@@ -1,5 +1,229 @@
 [
  {
+  "fecha": "2026-11-30",
+  "titulo": "La portada decide: un juego sacó solo 0.4% de clics",
+  "resumen": "Sigue pendiente la portada de Born to Rally para CrazyGames, y la prioridad no cambia. Un desarrollador que lanzó ahí sacó 0.4% de clics cuando esperaba 2–4%: su portada se veía como una cuadrícula en chiquito. Game Off cierra mañana, déjalo pasar. Para vacaciones hay jams de diciembre muy largas y sin presión, y una permite IA si la declaras.",
+  "vi": [
+   {
+    "texto": "Un desarrollador lanzó en CrazyGames y en el día 2 tenía 6,100 vistas de portada y solo 23 clics: 0.4%, cuando él esperaba 2–4%. Su conclusión: prueba la portada al tamaño real, en chiquito.",
+    "fuente": "https://fxf8.itch.io/larss-io/devlog/1586849/launching-a-1v1-strategy-game-on-crazygames-04-ctr-and-what-im-learning"
+   },
+   {
+    "texto": "Otro desarrollador que hizo su juego Three.js con Claude Code escribió que la portada y los primeros segundos del video deciden si alguien da clic. Lleva $0 porque en el lanzamiento básico no hay anuncios.",
+    "fuente": "https://froessell.substack.com/p/15000-from-one-browser-game-the-math"
+   },
+   {
+    "texto": "Encuesta de Poki (junio de 2026): el 62% de los jugadores descargó o compró un juego después de probarlo en el navegador, y el 58% juega en web porque es gratis. Ojo: la encuesta es de Poki.",
+    "fuente": "https://poki.com/blog/state-of-web-gaming-report-2026"
+   },
+   {
+    "texto": "Jams de diciembre en itch.io: Advent Jam (1 al 24, sin presión), 303Haley's Holiday Jam (1 al 26, IA permitida si dices dónde la usaste), TapzPlay Christmas Jam (1 de diciembre al 3 de enero, juego HTML5 corto) y Comfy Jam Winter (4 al 18).",
+    "fuente": "https://itch.io/jam/303haleys-holiday-jam"
+   },
+   {
+    "texto": "Kotaku: en noviembre de 2026 Claude se negó a ayudar con sprites de Pokémon en un juego de fans hecho con IA. Su creador dice que gasta más de 2,000 dólares al mes en IA.",
+    "fuente": "https://kotaku.com/pokemon-arena-2d-fan-project-vibe-coded-claude-ai-big-kid-nation-2000756082"
+   }
+  ],
+  "cobertura": "Los devlogs de itch.io y un blog de Substack dieron lo más útil. TikTok solo por listas de blogs, sin cifras reales. X y YouTube no dieron nada nuevo esta semana. Reddit no dio hilos. Las páginas de jams de itch.io sí dieron fechas.",
+  "redes": [
+   {
+    "red": "Foros",
+    "quien": "Devlog de Larss IO en itch.io",
+    "dice": "6,100 vistas y 23 clics: mi portada en chiquito parecía una cuadrícula.",
+    "veredicto": "si",
+    "porQue": "Antes de enviar Born to Rally, mira tu portada del tamaño de una estampita en el iPhone. Si no se entiende que es un rally, no sirve.",
+    "url": "https://fxf8.itch.io/larss-io/devlog/1586849/launching-a-1v1-strategy-game-on-crazygames-04-ctr-and-what-im-learning"
+   },
+   {
+    "red": "X",
+    "quien": "@froessell (y su blog en Substack)",
+    "dice": "La portada y los primeros segundos del video deciden los clics. Mi juego hecho con Claude Code lleva $0 en el lanzamiento básico.",
+    "veredicto": "si",
+    "porQue": "Es tu mismo camino. Tu video debe empezar con lo más espectacular, no con el menú.",
+    "url": "https://froessell.substack.com/p/15000-from-one-browser-game-the-math"
+   },
+   {
+    "red": "Noticias",
+    "quien": "Kotaku: Pokémon Arena 2D",
+    "dice": "Un juego de fans hecho con IA se hizo viral, pero Claude ya no ayuda con personajes de Pokémon.",
+    "veredicto": "no",
+    "porQue": "Los juegos con personajes ajenos se caen. Lo tuyo es original y eso es una ventaja.",
+    "url": "https://kotaku.com/pokemon-arena-2d-fan-project-vibe-coded-claude-ai-big-kid-nation-2000756082"
+   },
+   {
+    "red": "Google",
+    "quien": "Listas de 'juegos para la escuela'",
+    "dice": "Slope, Run 3, Geometry Dash, 2048 y Subway Surfers se repiten en casi todas, y aparecen varios de carros, como Drive Mad.",
+    "veredicto": "cuidado",
+    "porQue": "Confirma que los juegos de manejo rápidos gustan mucho. Pero esos sitios suben juegos ajenos; no subas el tuyo ahí.",
+    "url": "https://ottergames.org/blog/10-best-unblocked-games-for-school/"
+   },
+   {
+    "red": "TikTok",
+    "quien": "Guía de Otter Games (actualizada el 25 de noviembre)",
+    "dice": "Juegos de navegador que salen en TikTok: Crazy Motorcycle, Pumpkin Panic, Cowpocalypse.",
+    "veredicto": "cuidado",
+    "porQue": "La misma guía dice que no mide vistas reales. Lo que sí se nota: juegos de motos y carros salen bien en clips cortos.",
+    "url": "https://ottergames.org/blog/most-viral-browser-games-on-tiktok/"
+   }
+  ],
+  "oportunidades": [
+   {
+    "nombre": "Portada nueva y Born to Rally a CrazyGames",
+    "veredicto": "si",
+    "que": "Hacer la portada (carro levantando polvo y título grande), revisarla en chiquito en el iPhone, grabar 15–20 s de lo mejor y enviar al lanzamiento básico.",
+    "donde": "CrazyGames, con público de todo el mundo.",
+    "porQue": "Desde el 23 de noviembre la portada se califica. Otro juego sacó solo 0.4% de clics; su autor esperaba 2–4%.",
+    "publicar": "Portal de desarrolladores de CrazyGames con la cuenta de un adulto.",
+    "dificultad": "Baja",
+    "tiempo": "2–3 días",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "Métricas del lanzamiento básico (CrazyGames)",
+      "url": "https://docs.crazygames.com/resources/basic-launch-metrics/"
+     },
+     {
+      "titulo": "Requisitos de portadas (CrazyGames)",
+      "url": "https://docs.crazygames.com/requirements/game-covers/"
+     }
+    ]
+   },
+   {
+    "nombre": "Juego navideño chiquito en vacaciones",
+    "veredicto": "cuidado",
+    "que": "Un juego HTML5 corto para una jam de diciembre sin presión, como Advent Jam o TapzPlay Christmas Jam.",
+    "donde": "itch.io, dentro de la jam.",
+    "porQue": "Son largas y caen en vacaciones. En 303Haley's la IA está permitida si dices dónde la usaste; en las demás, lee las reglas antes.",
+    "publicar": "itch.io dentro de la jam, como ERAGames.",
+    "dificultad": "Media",
+    "tiempo": "3–5 días",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "Advent Jam (itch.io)",
+      "url": "https://itch.io/jam/advent-jam"
+     },
+     {
+      "titulo": "TapzPlay Christmas Jam 2026 (itch.io)",
+      "url": "https://itch.io/jam/tapzplay-game-jam"
+     },
+     {
+      "titulo": "303Haley's Holiday Jam (itch.io)",
+      "url": "https://itch.io/jam/303haleys-holiday-jam"
+     }
+    ]
+   },
+   {
+    "nombre": "Poner Born to Rally en galerías de juegos hechos con IA",
+    "veredicto": "cuidado",
+    "que": "Agregar tu juego a galerías gratis de juegos hechos con IA, como VibeStar o la lista awesome-ai-built-games en GitHub.",
+    "donde": "Galerías y listas de juegos hechos con IA.",
+    "porQue": "Es gratis y te da algunos jugadores más. Ojo: traen poco tráfico y algunas piden cuenta; revisen las reglas con un adulto.",
+    "publicar": "Con el link de itch.io, revisando antes las reglas de cada galería.",
+    "dificultad": "Baja",
+    "tiempo": "1 hora",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "awesome-ai-built-games (lista en GitHub)",
+      "url": "https://awesome.ecosyste.ms/lists/lappemic%2Fawesome-ai-built-games"
+     },
+     {
+      "titulo": "VibeStar: galería de juegos hechos con IA",
+      "url": "https://forum.cursor.com/t/a-simple-home-for-vibe-coded-games-come-play-or-add-yours/163196"
+     }
+    ]
+   }
+  ],
+  "noVale": [
+   {
+    "nombre": "Entregar algo a Game Off mañana",
+    "porQue": "Cierra el 1 de diciembre y el puzzle no se empezó. Mejor que tu primer envío serio sea Born to Rally."
+   },
+   {
+    "nombre": "Juegos con personajes de otros",
+    "porQue": "Claude ya no ayuda con eso y los portales los quitan. Lo original vale más."
+   },
+   {
+    "nombre": "Subir tu juego a sitios de 'juegos desbloqueados'",
+    "porQue": "Muchos suben juegos ajenos sin permiso y no te dan crédito. Mejor CrazyGames e itch.io."
+   }
+  ],
+  "recomendacion": {
+   "idea": "Portada nueva y Born to Rally a CrazyGames",
+   "porQue": "Es lo único que falta para que tu mejor juego llegue a mucha más gente, y ya sabemos que la portada es lo que más pesa al principio.",
+   "pasos": [
+    "Hoy: pídele a Claude 'portada de CrazyGames para Born to Rally' y mírala en chiquito en tu iPhone. Si no se nota que es un rally, se rehace.",
+    "Esta semana: graba 15–20 segundos que empiecen con lo más espectacular (un salto o el copiloto cantando la curva).",
+    "Con tu papá o mamá: corran el SQL de las tablas TC7–TC11 en Supabase, creen la cuenta en CrazyGames y envíen el juego."
+   ]
+  },
+  "fuentes": [
+   {
+    "titulo": "Devlog de Larss IO: 0.4% de CTR (itch.io)",
+    "url": "https://fxf8.itch.io/larss-io/devlog/1586849/launching-a-1v1-strategy-game-on-crazygames-04-ctr-and-what-im-learning"
+   },
+   {
+    "titulo": "Lo que cambié para llevar mi juego Three.js a CrazyGames (Substack)",
+    "url": "https://froessell.substack.com/p/15000-from-one-browser-game-the-math"
+   },
+   {
+    "titulo": "Métricas del lanzamiento básico (CrazyGames)",
+    "url": "https://docs.crazygames.com/resources/basic-launch-metrics/"
+   },
+   {
+    "titulo": "Requisitos de portadas (CrazyGames)",
+    "url": "https://docs.crazygames.com/requirements/game-covers/"
+   },
+   {
+    "titulo": "2026 State of Web Gaming (Poki)",
+    "url": "https://poki.com/blog/state-of-web-gaming-report-2026"
+   },
+   {
+    "titulo": "Game Off 2026 (itch.io)",
+    "url": "https://itch.io/jam/game-off-2026"
+   },
+   {
+    "titulo": "Advent Jam (itch.io)",
+    "url": "https://itch.io/jam/advent-jam"
+   },
+   {
+    "titulo": "303Haley's Holiday Jam (itch.io)",
+    "url": "https://itch.io/jam/303haleys-holiday-jam"
+   },
+   {
+    "titulo": "TapzPlay Christmas Jam 2026 (itch.io)",
+    "url": "https://itch.io/jam/tapzplay-game-jam"
+   },
+   {
+    "titulo": "Comfy Jam Winter 2026 (itch.io)",
+    "url": "https://itch.io/jam/comfy-jam-winter-2026"
+   },
+   {
+    "titulo": "Pokémon Arena 2D y los límites de la IA (Kotaku)",
+    "url": "https://kotaku.com/pokemon-arena-2d-fan-project-vibe-coded-claude-ai-big-kid-nation-2000756082"
+   },
+   {
+    "titulo": "Mejores juegos para la escuela (Otter Games)",
+    "url": "https://ottergames.org/blog/10-best-unblocked-games-for-school/"
+   },
+   {
+    "titulo": "Juegos de navegador virales en TikTok (Otter Games)",
+    "url": "https://ottergames.org/blog/most-viral-browser-games-on-tiktok/"
+   },
+   {
+    "titulo": "awesome-ai-built-games (GitHub)",
+    "url": "https://awesome.ecosyste.ms/lists/lappemic%2Fawesome-ai-built-games"
+   },
+   {
+    "titulo": "VibeStar en el foro de Cursor",
+    "url": "https://forum.cursor.com/t/a-simple-home-for-vibe-coded-games-come-play-or-add-yours/163196"
+   }
+  ]
+ },
+ {
   "fecha": "2026-11-23",
   "titulo": "CrazyGames cambió hoy: ahora la portada cuenta",
   "resumen": "Desde hoy CrazyGames también mide el CTR en el lanzamiento básico: de cada 100 personas que ven tu portada, cuántas le dan clic. Antes de mandar Born to Rally, haz una portada fuerte y un video de 15 a 20 segundos. Además salió otro rally de navegador con tramo diario. Game Off cierra en 8 días: este año déjalo pasar.",
