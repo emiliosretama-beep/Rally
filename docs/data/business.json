@@ -1,5 +1,213 @@
 [
  {
+  "fecha": "2026-11-30",
+  "titulo": "La rosca se adelanta: ya hay preventas abiertas",
+  "resumen": "Una pastelería de CDMX abrió la preventa de su rosca 2027 desde el 1 de noviembre, y Costco abrió la suya en línea el 1 de diciembre del año pasado. La ventana de la rosca empieza antes de lo que pensábamos. La página de rosca sigue siendo la idea, pero hay que tenerla lista a mediados de diciembre, no a finales. Es una tarde de trabajo partiendo de la taquería.",
+  "vi": [
+   {
+    "texto": "La pastelería L'Autrichienne (CDMX) abrió la preventa de su rosca 2027 desde el 1 de noviembre, con entregas del 2 al 8 de enero. Se aparta desde su página web.",
+    "fuente": "https://sacher.com.mx/en"
+   },
+   {
+    "texto": "Costco abrió la preventa en línea de su rosca el 1 de diciembre de 2025, la temporada pasada. Un medio cree que se volverá costumbre; eso es opinión, no anuncio.",
+    "fuente": "https://www.merca20.com/costco-ya-abre-preventa-para-la-rosca-de-reyes-2026/"
+   },
+   {
+    "texto": "Las cadenas grandes ya tienen su página de 'pide tu rosca', como Tagers en Puebla y CDMX. Las panaderías chicas siguen pidiendo anticipo por WhatsApp o Instagram.",
+    "fuente": "https://tagers.com/pide-tu-rosca/"
+   },
+   {
+    "texto": "Hostinger dice que en México ya hay 59,520 páginas hechas con IA, pero no sabe cuántas venden algo (Expansión, octubre de 2026). Hacer una página ya es fácil; lo que vale es que sirva para pedir.",
+    "fuente": "https://expansion.mx/tecnologia/2026/10/15/en-mexico-hay-mas-de-59-000-sitios-creados-con-ia"
+   },
+   {
+    "texto": "Los ingresos de Fiverr cayeron 15.8% en el tercer trimestre de 2026. El trabajo freelance genérico está bajando; el servicio local y cercano no compite ahí.",
+    "fuente": "https://www.staffingindustry.com/news/global-daily-news/fiverr-q3-revenue-falls-158-amid-downturn-in-marketplace-segment"
+   }
+  ],
+  "cobertura": "Instagram y TikTok por notas de panaderías, no por videos directos. X no dio nada útil esta semana. Reddit no dio hilos, solo páginas que dicen resumir Reddit (y venden cursos). YouTube solo por títulos. Las noticias de México y las páginas de panaderías sí dieron datos.",
+  "redes": [
+   {
+    "red": "Instagram",
+    "quien": "Panaderías de CDMX (nota de El Tiempo)",
+    "dice": "Una panadería vendió su rosca temática solo por preventa en Instagram, con entrega en CDMX y Edomex.",
+    "veredicto": "si",
+    "porQue": "Las panaderías chicas ya venden así, pero por mensajes sueltos. Tu página ordena esos pedidos. Ojo: la nota es de la temporada pasada.",
+    "url": "https://eltiempomx.com/noticia/2025/panaderias-en-cdmx-lanzan-rosca-de-reyes-de-stranger-things.html"
+   },
+   {
+    "red": "Google",
+    "quien": "Guía de Minderlab para conseguir clientes",
+    "dice": "La primera pantalla debe decir qué ofreces y para quién, con un botón de WhatsApp visible. Los primeros clientes salen de tu círculo cercano.",
+    "veredicto": "si",
+    "porQue": "Es justo tu plan: una página clara y un primer cliente que conozca tu familia.",
+    "url": "https://minderlab.com.ar/como-conseguir-tus-primeros-clientes-con-tu-sitio-web-guia-practica-2026/"
+   },
+   {
+    "red": "Noticias",
+    "quien": "Expansión: 59 mil sitios hechos con IA",
+    "dice": "Cualquiera ya puede crear una página con IA sin saber programar.",
+    "veredicto": "cuidado",
+    "porQue": "No vendas 'te hago una página'. Vende 'te llegan los pedidos de rosca ordenados, con fecha y anticipo'.",
+    "url": "https://expansion.mx/tecnologia/2026/10/15/en-mexico-hay-mas-de-59-000-sitios-creados-con-ia"
+   },
+   {
+    "red": "Noticias",
+    "quien": "Meta Business Agent (vía Ecosistema Startup)",
+    "dice": "El agente de IA de Meta ya contesta en WhatsApp a nombre de negocios en México, con su catálogo, precios y horarios.",
+    "veredicto": "cuidado",
+    "porQue": "Los bots los da Meta. Tu página complementa eso: es el catálogo con fecha límite al que el bot puede mandar a la gente.",
+    "url": "https://ecosistemastartup.com/meta-business-agent-llega-a-whatsapp-casos-en-mexico/"
+   },
+   {
+    "red": "Google",
+    "quien": "\"Earn $2,000/Week With AI-Built Websites\"",
+    "dice": "Gana 2,000 dólares a la semana haciendo páginas con IA.",
+    "veredicto": "no",
+    "porQue": "Vende el curso, no clientes. Nadie serio promete eso.",
+    "url": "https://www.goodreads.com/author_blog_posts/25834839-earn-2-000-week-with-ai-built-websites"
+   },
+   {
+    "red": "YouTube",
+    "quien": "\"Cómo Conseguir Clientes y Vender Páginas Web\"",
+    "dice": "Un método para conseguir clientes de diseño web.",
+    "veredicto": "cuidado",
+    "porQue": "Es viejo y piensa en agencias. Para ti basta con un negocio conocido y un adulto que lo ofrezca.",
+    "url": "https://www.youtube.com/watch?v=BM_LPxhI9fc"
+   }
+  ],
+  "oportunidades": [
+   {
+    "nombre": "Página de pedidos de Rosca de Reyes para una panadería",
+    "veredicto": "si",
+    "que": "La taquería convertida en página de rosca: tamaños, rellenos, precio, fecha límite, anticipo y botón de WhatsApp.",
+    "donde": "Una panadería conocida de tu zona que ya tome pedidos por WhatsApp o Instagram.",
+    "porQue": "Ya hay preventas abiertas desde noviembre y las entregas son del 2 al 8 de enero. Las grandes tienen página y las chicas no: ese hueco es tuyo.",
+    "adulto": "Tu papá o mamá se la ofrece a la panadería y recibe el pago. El anticipo de los clientes lo cobra la panadería.",
+    "dificultad": "Baja",
+    "tiempo": "1 tarde partiendo de la taquería",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "Preventa de rosca 2027 (L'Autrichienne)",
+      "url": "https://sacher.com.mx/en"
+     },
+     {
+      "titulo": "Pide tu rosca (Tagers)",
+      "url": "https://tagers.com/pide-tu-rosca/"
+     }
+    ]
+   },
+   {
+    "nombre": "Ficha de Google con el link de la página",
+    "veredicto": "cuidado",
+    "que": "Ayudar a la misma panadería a completar su ficha gratis de Google y poner ahí el link de su página de pedidos.",
+    "donde": "El mismo negocio que acepte la página.",
+    "porQue": "Es gratis y según la guía de Minderlab trae consultas desde la primera semana. Ojo: la cuenta la tiene que manejar el dueño del negocio, no tú.",
+    "adulto": "El dueño del negocio maneja su cuenta de Google; tu papá o mamá acompaña.",
+    "dificultad": "Baja",
+    "tiempo": "1 hora",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "Cómo conseguir tus primeros clientes (Minderlab)",
+      "url": "https://minderlab.com.ar/como-conseguir-tus-primeros-clientes-con-tu-sitio-web-guia-practica-2026/"
+     }
+    ]
+   },
+   {
+    "nombre": "Vender páginas genéricas en Fiverr",
+    "veredicto": "no",
+    "que": "Ofrecer 'te hago tu página con IA' a cualquiera en internet.",
+    "donde": "Fiverr o Workana.",
+    "porQue": "Fiverr está perdiendo ingresos, el trabajo genérico baja y hay miles de páginas hechas con IA. Además piden 18+.",
+    "adulto": "La cuenta sería de un adulto.",
+    "dificultad": "Media",
+    "tiempo": "Semanas sin garantía",
+    "costo": "Comisión de la plataforma",
+    "links": [
+     {
+      "titulo": "Fiverr: ingresos del tercer trimestre (Staffing Industry)",
+      "url": "https://www.staffingindustry.com/news/global-daily-news/fiverr-q3-revenue-falls-158-amid-downturn-in-marketplace-segment"
+     }
+    ]
+   }
+  ],
+  "noVale": [
+   {
+    "nombre": "Cursos de 'gana miles con páginas de IA'",
+    "porQue": "Prometen cifras que nadie comprueba. Lo que vende es el curso."
+   },
+   {
+    "nombre": "Hacerle bots a negocios",
+    "porQue": "Meta ya da su agente de IA en WhatsApp. No compitas con eso."
+   },
+   {
+    "nombre": "Hacer páginas 'por si acaso' para negocios que no conoces",
+    "porQue": "Sin alguien que te presente, casi nadie contesta. Empieza por un conocido."
+   }
+  ],
+  "recomendacion": {
+   "idea": "Adelanta la página de la rosca",
+   "porQue": "Ya hay preventas abiertas, así que esperar a finales de diciembre es llegar tarde. Es una tarde de trabajo y usa lo que ya tienes.",
+   "pasos": [
+    "Una tarde de esta semana o del fin: en la pestaña Hablar escribe 'versión Rosca de Reyes de la taquería'.",
+    "Antes del 12 de diciembre: tu papá o mamá escoge UNA panadería conocida y se la enseña en el celular.",
+    "Si dice que no, pregunten por qué. Esa respuesta vale para la próxima temporada."
+   ]
+  },
+  "fuentes": [
+   {
+    "titulo": "L'Autrichienne: preventa de rosca 2027",
+    "url": "https://sacher.com.mx/en"
+   },
+   {
+    "titulo": "Costco abre preventa de rosca (Merca2.0)",
+    "url": "https://www.merca20.com/costco-ya-abre-preventa-para-la-rosca-de-reyes-2026/"
+   },
+   {
+    "titulo": "Tagers: pide tu rosca",
+    "url": "https://tagers.com/pide-tu-rosca/"
+   },
+   {
+    "titulo": "Roscas de Reyes a domicilio (Chilango)",
+    "url": "https://www.chilango.com/comida/roscas-de-reyes-a-domicilio/"
+   },
+   {
+    "titulo": "Rosca vendida por preventa en Instagram (El Tiempo)",
+    "url": "https://eltiempomx.com/noticia/2025/panaderias-en-cdmx-lanzan-rosca-de-reyes-de-stranger-things.html"
+   },
+   {
+    "titulo": "59 mil sitios creados con IA en México (Expansión)",
+    "url": "https://expansion.mx/tecnologia/2026/10/15/en-mexico-hay-mas-de-59-000-sitios-creados-con-ia"
+   },
+   {
+    "titulo": "Fiverr: ingresos del tercer trimestre (Staffing Industry)",
+    "url": "https://www.staffingindustry.com/news/global-daily-news/fiverr-q3-revenue-falls-158-amid-downturn-in-marketplace-segment"
+   },
+   {
+    "titulo": "Meta Business Agent en México (Ecosistema Startup)",
+    "url": "https://ecosistemastartup.com/meta-business-agent-llega-a-whatsapp-casos-en-mexico/"
+   },
+   {
+    "titulo": "Cómo conseguir tus primeros clientes (Minderlab)",
+    "url": "https://minderlab.com.ar/como-conseguir-tus-primeros-clientes-con-tu-sitio-web-guia-practica-2026/"
+   },
+   {
+    "titulo": "Pymes y redes en fin de año (Expansión)",
+    "url": "https://expansion.mx/empresas/2026/10/24/pymes-redes-sociales-ventas-fin-de-ano"
+   },
+   {
+    "titulo": "\"Earn $2,000/Week With AI-Built Websites\"",
+    "url": "https://www.goodreads.com/author_blog_posts/25834839-earn-2-000-week-with-ai-built-websites"
+   },
+   {
+    "titulo": "\"Cómo Conseguir Clientes y Vender Páginas Web\" (YouTube)",
+    "url": "https://www.youtube.com/watch?v=BM_LPxhI9fc"
+   }
+  ]
+ },
+ {
   "fecha": "2026-11-23",
   "titulo": "Pausa la de Navidad: la próxima es la Rosca de Reyes",
   "resumen": "Mañana vence el plazo que pusimos para la página de Navidad y llevamos 6 semanas sin moverle. Toca pausarla sin culpa: el 70% planeaba empezar sus compras en noviembre y el Buen Fin ya pasó. La misma base (pedido por WhatsApp con fecha límite) sirve para la Rosca de Reyes, que las panaderías venden con anticipo a finales de diciembre. Esta semana la prioridad es Born to Rally en CrazyGames.",
