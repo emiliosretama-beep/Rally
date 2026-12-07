@@ -1,5 +1,209 @@
 [
  {
+  "fecha": "2026-12-07",
+  "titulo": "Ya hay un rally con copiloto en CrazyGames",
+  "resumen": "Esta semana encontré en CrazyGames 'Slideways Rally', un rally de bloques con copiloto y botones táctiles en el celular. En itch.io también salieron varios rallies de navegador desde octubre. Tu copiloto ya no es único, pero Born to Rally sigue teniendo campeonato de ida y regreso, 11 tramos, noche, lluvia y estaciones. Cada semana que pasa sin enviarlo hay más competencia.",
+  "vi": [
+   {
+    "texto": "En CrazyGames ya está 'Slideways Rally': rally de bloques con copiloto en el oído y botones izquierda/derecha en el celular.",
+    "fuente": "https://www.crazygames.com/no/game/slideways-rally-hsv"
+   },
+   {
+    "texto": "Desde octubre salieron varios rallies de navegador en itch.io, como DirtBound, Mini Ralli y Racingverse. Racingverse agregó modo Rally Raid y ya corre en celular.",
+    "fuente": "https://rookieracing.itch.io/racingverse/devlog/1781660/major-update"
+   },
+   {
+    "texto": "Poki tiene una sección de Navidad con versiones de invierno de sus juegos, como Moto X3M Winter y Winter Clash 3D. En diciembre lo nevado vende.",
+    "fuente": "https://poki.com/en/christmas"
+   },
+   {
+    "texto": "Yahoo (4 de diciembre) dice que Krillion, el juego diario donde las respuestas obvias pierden, se está volviendo viral en redes. Los juegos diarios siguen funcionando.",
+    "fuente": "https://tech.yahoo.com/gaming/articles/krillion-daily-trivia-game-where-100000280.html"
+   },
+   {
+    "texto": "Game Off 2026 ya cerró entregas; la votación sigue hasta el 1 de enero de 2027. El año pasado hubo 730 juegos.",
+    "fuente": "https://itch.io/jam/game-off-2026"
+   }
+  ],
+  "cobertura": "CrazyGames, Poki e itch.io por sus propias páginas. TikTok y YouTube Shorts sin un juego viral claro en español esta semana. X y Reddit no dieron nada útil. Yahoo y los devlogs sí dieron datos.",
+  "redes": [
+   {
+    "red": "Google",
+    "quien": "Slideways Rally en CrazyGames",
+    "dice": "Rally de bloques con copiloto y controles táctiles en el celular.",
+    "veredicto": "cuidado",
+    "porQue": "Es competencia directa en el mismo portal. Tu portada y tu video tienen que mostrar lo que él no tiene: campeonato, noche, lluvia y nieve.",
+    "url": "https://www.crazygames.com/no/game/slideways-rally-hsv"
+   },
+   {
+    "red": "Foros",
+    "quien": "Devlog de Racingverse en itch.io",
+    "dice": "Gran actualización: modo Rally Raid y ahora corre en celulares, gratis y en el navegador.",
+    "veredicto": "cuidado",
+    "porQue": "Los rallies de navegador se están llenando rápido. Llegar antes a CrazyGames cuenta.",
+    "url": "https://rookieracing.itch.io/racingverse/devlog/1781660/major-update"
+   },
+   {
+    "red": "Google",
+    "quien": "Blog de Mars Rally Championship",
+    "dice": "Comparativa de 'los mejores rallies gratis en el navegador'.",
+    "veredicto": "cuidado",
+    "porQue": "Lo escribe un rally para salir en Google, así que no es neutral. Pero la idea sirve: un devlog tuyo contando qué tiene Born to Rally puede traer búsquedas.",
+    "url": "https://marsrallychampionship.com/blog/best-rally-games-online-free"
+   },
+   {
+    "red": "Noticias",
+    "quien": "Yahoo Tech sobre Krillion",
+    "dice": "Un juego diario donde ganas siendo original se está volviendo viral.",
+    "veredicto": "si",
+    "porQue": "Confirma que el formato diario sigue vivo. Guárdalo para tu puzzle cuando toque.",
+    "url": "https://tech.yahoo.com/gaming/articles/krillion-daily-trivia-game-where-100000280.html"
+   },
+   {
+    "red": "Google",
+    "quien": "Sección de Navidad de Poki",
+    "dice": "Versiones de invierno y Navidad de juegos conocidos.",
+    "veredicto": "si",
+    "porQue": "En diciembre, una portada de Born to Rally con nieve y de noche entra perfecto en el ambiente.",
+    "url": "https://poki.com/en/christmas"
+   }
+  ],
+  "oportunidades": [
+   {
+    "nombre": "Portada nevada y Born to Rally a CrazyGames",
+    "veredicto": "si",
+    "que": "Portada con el carro en Montecarlo de noche y con nieve, título grande, video de 15–20 s y envío al lanzamiento básico.",
+    "donde": "CrazyGames, con público de todo el mundo.",
+    "porQue": "Ya hay un rally con copiloto ahí. Tu ventaja es el campeonato de ida y regreso, 11 tramos y el clima. La portada es lo primero que se califica.",
+    "publicar": "Portal de desarrolladores de CrazyGames con la cuenta de un adulto.",
+    "dificultad": "Baja",
+    "tiempo": "2–3 días",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "Métricas del lanzamiento básico (CrazyGames)",
+      "url": "https://docs.crazygames.com/resources/basic-launch-metrics/"
+     },
+     {
+      "titulo": "Requisitos de portadas (CrazyGames)",
+      "url": "https://docs.crazygames.com/requirements/game-covers/"
+     }
+    ]
+   },
+   {
+    "nombre": "Jam de vacaciones para jóvenes o en español",
+    "veredicto": "cuidado",
+    "que": "Un juego chiquito para la YouthGames Christmas Jam (para jóvenes y principiantes, hasta el 24 de diciembre) o la Curijam (en español, del 18 al 27 de diciembre).",
+    "donde": "itch.io, dentro de la jam.",
+    "porQue": "Caen en vacaciones y son tranquilas. Ojo: YouthGames menciona Scratch, Unity y Godot; revisa si acepta HTML y JavaScript antes de entrar.",
+    "publicar": "itch.io dentro de la jam, como ERAGames.",
+    "dificultad": "Media",
+    "tiempo": "3–5 días",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "YouthGames Christmas Jam 2026 (itch.io)",
+      "url": "https://itch.io/jam/youthgames-christmas-jam-2026"
+     },
+     {
+      "titulo": "Curijam 2026 (itch.io)",
+      "url": "https://itch.io/jam/curijam-2026"
+     }
+    ]
+   },
+   {
+    "nombre": "Devlog: qué tiene Born to Rally que otros no",
+    "veredicto": "cuidado",
+    "que": "Un devlog corto en itch.io comparando tu rally con los demás de forma honesta: campeonato, copiloto, noche, lluvia y nieve.",
+    "donde": "Tu página de itch.io.",
+    "porQue": "Otros rallies ya escriben así para salir en Google. Ojo: no hables mal de nadie; solo cuenta lo tuyo.",
+    "publicar": "Devlog en itch.io con capturas.",
+    "dificultad": "Baja",
+    "tiempo": "1 hora",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "Rallies de navegador comparados (Mars Rally Championship)",
+      "url": "https://marsrallychampionship.com/blog/best-rally-games-online-free"
+     }
+    ]
+   }
+  ],
+  "noVale": [
+   {
+    "nombre": "Esperar a que Born to Rally esté 'perfecto'",
+    "porQue": "Cada semana sale otro rally de navegador. Ya está listo para el lanzamiento básico."
+   },
+   {
+    "nombre": "Meterle multijugador como DirtBound",
+    "porQue": "Los servidores cuestan cada mes. Tu tabla de tiempos ya da competencia."
+   },
+   {
+    "nombre": "Copiar los juegos de invierno de Poki",
+    "porQue": "Ya hay muchos. Usa la nieve que ya tiene tu rally en vez de empezar otro juego."
+   }
+  ],
+  "recomendacion": {
+   "idea": "Esta semana, solo la portada",
+   "porQue": "Llevamos tres semanas con el mismo plan sin moverlo, y ahora ya hay un rally con copiloto en CrazyGames. Empecemos por lo más chico: la portada son 10 minutos.",
+   "pasos": [
+    "Hoy: escribe 'portada' en el chat con Claude. La hacemos con Montecarlo de noche, nieve y el título grande.",
+    "Mírala en chiquito en tu iPhone. Si se nota que es un rally, queda.",
+    "Cuando puedas, con tu papá o mamá: corran el SQL de las tablas TC7–TC11, creen la cuenta en CrazyGames y envíen el juego."
+   ]
+  },
+  "fuentes": [
+   {
+    "titulo": "Slideways Rally (CrazyGames)",
+    "url": "https://www.crazygames.com/no/game/slideways-rally-hsv"
+   },
+   {
+    "titulo": "Racingverse: gran actualización (itch.io)",
+    "url": "https://rookieracing.itch.io/racingverse/devlog/1781660/major-update"
+   },
+   {
+    "titulo": "Mini Ralli: demo en el navegador (itch.io)",
+    "url": "https://fatsar.itch.io/mini-ralli-off-road-racing/devlog/1784444/mini-ralli-is-live-on-itchio-play-the-browser-demo"
+   },
+   {
+    "titulo": "Juegos nuevos y populares de rally (itch.io)",
+    "url": "https://itch.io/games/new-and-popular/tag-rally"
+   },
+   {
+    "titulo": "Rallies de navegador comparados (Mars Rally Championship)",
+    "url": "https://marsrallychampionship.com/blog/best-rally-games-online-free"
+   },
+   {
+    "titulo": "Juegos de Navidad (Poki)",
+    "url": "https://poki.com/en/christmas"
+   },
+   {
+    "titulo": "Krillion (Yahoo Tech)",
+    "url": "https://tech.yahoo.com/gaming/articles/krillion-daily-trivia-game-where-100000280.html"
+   },
+   {
+    "titulo": "Game Off 2026 (itch.io)",
+    "url": "https://itch.io/jam/game-off-2026"
+   },
+   {
+    "titulo": "YouthGames Christmas Jam 2026 (itch.io)",
+    "url": "https://itch.io/jam/youthgames-christmas-jam-2026"
+   },
+   {
+    "titulo": "Curijam 2026 (itch.io)",
+    "url": "https://itch.io/jam/curijam-2026"
+   },
+   {
+    "titulo": "Métricas del lanzamiento básico (CrazyGames)",
+    "url": "https://docs.crazygames.com/resources/basic-launch-metrics/"
+   },
+   {
+    "titulo": "Requisitos de portadas (CrazyGames)",
+    "url": "https://docs.crazygames.com/requirements/game-covers/"
+   }
+  ]
+ },
+ {
   "fecha": "2026-11-30",
   "titulo": "La portada decide: un juego sacó solo 0.4% de clics",
   "resumen": "Sigue pendiente la portada de Born to Rally para CrazyGames, y la prioridad no cambia. Un desarrollador que lanzó ahí sacó 0.4% de clics cuando esperaba 2–4%: su portada se veía como una cuadrícula en chiquito. Game Off cierra mañana, déjalo pasar. Para vacaciones hay jams de diciembre muy largas y sin presión, y una permite IA si la declaras.",
