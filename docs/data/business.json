@@ -1,5 +1,217 @@
 [
  {
+  "fecha": "2026-12-07",
+  "titulo": "Antes de hacer la página, haz una pregunta",
+  "resumen": "La página de la rosca sigue pendiente, y esta semana salió algo que la puede validar sin trabajo: guías de negocios de comida dicen que pedir por mensaje funciona con 2 o 3 pedidos a la semana, pero con 10 o más se vuelve un caos. Entonces la pregunta para la panadería es sencilla: ¿cuántos pedidos de rosca les llegan por mensaje? Si son muchos, la página vale. Si son pocos, no.",
+  "vi": [
+   {
+    "texto": "Una guía para vender comida por Instagram dice que pedir por mensaje funciona con 2 o 3 pedidos a la semana y se vuelve un caos con 10 o más. Ojo: la escribe una empresa que vende formularios.",
+    "fuente": "https://findhomegrown.com/blog/instagram-food-order-form"
+   },
+   {
+    "texto": "Ya existen formularios gratis de 'preventa de temporada' para negocios. Tu página tiene que ser mejor que un formulario: fotos, precios claros y el pedido directo a WhatsApp.",
+    "fuente": "https://menuthere.com/tools/holiday-order-form"
+   },
+   {
+    "texto": "Jalisco abrió el 2 de diciembre una convocatoria para que panaderías participen en 'Rosca y Tradición'. Las panaderías ya están preparando la temporada.",
+    "fuente": "https://www.debate.com.mx/guadalajara/llaman-a-panaderias-de-jalisco-a-incluir-piezas-artesanales-en-rosca-de-reyes-asi-pueden-sumarse-20261202-0081.html"
+   },
+   {
+    "texto": "La AMVO prevé que en México la Navidad impulse las compras en línea más que el Black Friday y el Cyber Monday al cierre de 2026.",
+    "fuente": "https://planoinformativo.com/1177675/navidad-le-gana-terreno-al-black-friday-entre-los-compradores-mexicanos"
+   },
+   {
+    "texto": "Upwork (febrero de 2026): diseño web y desarrollo front-end siguen entre lo más pedido, y la demanda de habilidades de IA creció 109% en un año.",
+    "fuente": "https://upwork.com/research/in-demand-skills-2026"
+   }
+  ],
+  "cobertura": "TikTok por páginas de descubrir de panaderías, sin cifras. Instagram por guías de empresas que venden formularios. X y Reddit no dieron nada útil. YouTube solo títulos de 'ideas para 2027'. Las noticias de México y Argentina sí dieron datos.",
+  "redes": [
+   {
+    "red": "TikTok",
+    "quien": "Panadería Panmex (página de descubrir)",
+    "dice": "Invita a ver sus roscas y a hacer el pedido anticipado.",
+    "veredicto": "si",
+    "porQue": "Las panaderías ya piden preventa en TikTok. Lo que les falta es un lugar ordenado donde caigan esos pedidos.",
+    "url": "https://www.tiktok.com/discover/rosca-de-reyes-panaderia-panmex"
+   },
+   {
+    "red": "Instagram",
+    "quien": "BakeProfit: cómo no perder pedidos de pasteles en mensajes",
+    "dice": "Cada pedido que empieza por mensaje directo se puede perder, olvidar o terminar en pleito.",
+    "veredicto": "si",
+    "porQue": "Es el problema que resuelve tu página. Ojo: lo dice una empresa que vende una herramienta.",
+    "url": "https://bakeprofit.com/blog/how-to-stop-losing-cake-orders-in-instagram-dms"
+   },
+   {
+    "red": "Google",
+    "quien": "Formulario gratis de preventa navideña (Menuthere)",
+    "dice": "Plantilla gratis para tomar pedidos de temporada.",
+    "veredicto": "cuidado",
+    "porQue": "Es tu competencia gratis. Tu ventaja: se ve como la panadería, tiene fotos y manda el pedido listo a WhatsApp.",
+    "url": "https://menuthere.com/tools/holiday-order-form"
+   },
+   {
+    "red": "Noticias",
+    "quien": "Mercado (Argentina)",
+    "dice": "Después del Cyber Monday, los comercios ven WhatsApp como el canal central para vender en Navidad. No contestar rápido es perder ventas.",
+    "veredicto": "si",
+    "porQue": "Pasa igual en México: los pedidos llegan por mensaje y se pierden si nadie los ordena.",
+    "url": "https://mercado.com.ar/ruta-digital/tras-el-cybermonday-empresas-argentinas-buscan-vender-por-whatsapp-con-inteligencia-artificial-en-navidad"
+   },
+   {
+    "red": "Noticias",
+    "quien": "Ecosistema Startup sobre Meta",
+    "dice": "Meta dice que un millón de empresas ya usan sus agentes de IA en WhatsApp.",
+    "veredicto": "cuidado",
+    "porQue": "No compitas con bots. Una página de pedidos sí la puede mandar el bot.",
+    "url": "https://ecosistemastartup.com/meta-1m-de-empresas-usan-agentes-de-ia-en-whatsapp/"
+   },
+   {
+    "red": "YouTube",
+    "quien": "\"5 Best Digital Products to Sell in 2027 (How I Earn $83K/Month)\"",
+    "dice": "Cinco productos digitales para ganar miles al mes.",
+    "veredicto": "no",
+    "porQue": "La cifra es para dar clic. No te dice cómo conseguir el primer cliente.",
+    "url": "https://www.youtube.com/watch?v=6HwPNcEK7XE"
+   }
+  ],
+  "oportunidades": [
+   {
+    "nombre": "Página de rosca, solo si la panadería recibe muchos pedidos",
+    "veredicto": "si",
+    "que": "La taquería convertida en página de rosca: fotos, tamaños, precio, fecha límite, anticipo y botón de WhatsApp.",
+    "donde": "Una panadería conocida que reciba 10 o más pedidos de rosca por mensaje.",
+    "porQue": "Con pocos pedidos el mensaje basta; con muchos se pierden. La pregunta te dice si vale antes de trabajar.",
+    "adulto": "Tu papá o mamá hace la pregunta, ofrece la página y recibe el pago. El anticipo de los clientes lo cobra la panadería.",
+    "dificultad": "Baja",
+    "tiempo": "1 tarde si la respuesta es sí",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "Pedidos por mensaje: cuándo se vuelven caos (Homegrown)",
+      "url": "https://findhomegrown.com/blog/instagram-food-order-form"
+     },
+     {
+      "titulo": "Roscas de Reyes a domicilio (Chilango)",
+      "url": "https://www.chilango.com/comida/roscas-de-reyes-a-domicilio/"
+     }
+    ]
+   },
+   {
+    "nombre": "Convertir la página en plantilla de temporada",
+    "veredicto": "cuidado",
+    "que": "Dejar la página lista para cambiar fotos, precios y fechas y usarla en otras temporadas o negocios.",
+    "donde": "Panaderías y pastelerías que venden por temporada.",
+    "porQue": "Si la rosca sale bien, la misma página sirve para otras fechas sin empezar de cero. Ojo: primero que funcione una vez.",
+    "adulto": "Igual que la página: trato y pago con un adulto.",
+    "dificultad": "Baja",
+    "tiempo": "1 hora extra",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "Cómo no perder pedidos en mensajes (BakeProfit)",
+      "url": "https://bakeprofit.com/blog/how-to-stop-losing-cake-orders-in-instagram-dms"
+     }
+    ]
+   },
+   {
+    "nombre": "Manejar las redes de negocios locales",
+    "veredicto": "no",
+    "que": "Publicar en Instagram o TikTok a nombre de un negocio cada semana.",
+    "donde": "Negocios de tu zona.",
+    "porQue": "Es trabajo diario de publicar, no de programar, y manejar cuentas de otros siendo menor complica las cosas. Tu fuerte es hacer cosas que funcionen.",
+    "adulto": "Las cuentas serían del negocio y el trato, de un adulto.",
+    "dificultad": "Media",
+    "tiempo": "Todas las semanas",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "Guía: adolescentes y redes de negocios locales (Foundra)",
+      "url": "https://www.foundra.ai/kids/learn/teen-social-media-manager-local-business-summer-2026-parent-plan"
+     }
+    ]
+   }
+  ],
+  "noVale": [
+   {
+    "nombre": "Hacer la página sin preguntar primero",
+    "porQue": "Si la panadería recibe pocos pedidos, no la va a necesitar y habrás trabajado de más."
+   },
+   {
+    "nombre": "Videos de 'gana 83 mil dólares al mes con productos digitales'",
+    "porQue": "Son cifras para dar clic, no un plan."
+   },
+   {
+    "nombre": "Hacerle bots a negocios",
+    "porQue": "Meta ya los da y dice que un millón de empresas los usan."
+   }
+  ],
+  "recomendacion": {
+   "idea": "Una pregunta antes de la página",
+   "porQue": "Llevamos varias semanas sin moverle, y está bien. Esta prueba cuesta un minuto, no la haces tú y te dice si vale la pena trabajar.",
+   "pasos": [
+    "Esta semana: tu papá o mamá le pregunta a UNA panadería conocida cuántos pedidos de rosca les llegan por mensaje.",
+    "Si son 10 o más a la semana: esa tarde escribes 'versión Rosca de Reyes de la taquería' en la pestaña Hablar.",
+    "Si son pocos: no hace falta página. Pausamos el negocio hasta febrero, sin culpa."
+   ]
+  },
+  "fuentes": [
+   {
+    "titulo": "Formulario de pedidos para Instagram (Homegrown)",
+    "url": "https://findhomegrown.com/blog/instagram-food-order-form"
+   },
+   {
+    "titulo": "Cómo no perder pedidos en mensajes (BakeProfit)",
+    "url": "https://bakeprofit.com/blog/how-to-stop-losing-cake-orders-in-instagram-dms"
+   },
+   {
+    "titulo": "Formulario de preventa navideña (Menuthere)",
+    "url": "https://menuthere.com/tools/holiday-order-form"
+   },
+   {
+    "titulo": "Rosca y Tradición en Jalisco (Debate)",
+    "url": "https://www.debate.com.mx/guadalajara/llaman-a-panaderias-de-jalisco-a-incluir-piezas-artesanales-en-rosca-de-reyes-asi-pueden-sumarse-20261202-0081.html"
+   },
+   {
+    "titulo": "Navidad le gana al Black Friday (Plano Informativo)",
+    "url": "https://planoinformativo.com/1177675/navidad-le-gana-terreno-al-black-friday-entre-los-compradores-mexicanos"
+   },
+   {
+    "titulo": "In-Demand Skills 2026 (Upwork)",
+    "url": "https://upwork.com/research/in-demand-skills-2026"
+   },
+   {
+    "titulo": "Panmex en TikTok",
+    "url": "https://www.tiktok.com/discover/rosca-de-reyes-panaderia-panmex"
+   },
+   {
+    "titulo": "WhatsApp y ventas de Navidad en Argentina (Mercado)",
+    "url": "https://mercado.com.ar/ruta-digital/tras-el-cybermonday-empresas-argentinas-buscan-vender-por-whatsapp-con-inteligencia-artificial-en-navidad"
+   },
+   {
+    "titulo": "Meta: 1M de empresas usan agentes de IA (Ecosistema Startup)",
+    "url": "https://ecosistemastartup.com/meta-1m-de-empresas-usan-agentes-de-ia-en-whatsapp/"
+   },
+   {
+    "titulo": "Roscas de Reyes a domicilio (Chilango)",
+    "url": "https://www.chilango.com/comida/roscas-de-reyes-a-domicilio/"
+   },
+   {
+    "titulo": "Adolescentes y redes de negocios locales (Foundra)",
+    "url": "https://www.foundra.ai/kids/learn/teen-social-media-manager-local-business-summer-2026-parent-plan"
+   },
+   {
+    "titulo": "Cyber Monday 2026 récord (Adobe)",
+    "url": "https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record"
+   },
+   {
+    "titulo": "\"5 Best Digital Products to Sell in 2027\" (YouTube)",
+    "url": "https://www.youtube.com/watch?v=6HwPNcEK7XE"
+   }
+  ]
+ },
+ {
   "fecha": "2026-11-30",
   "titulo": "La rosca se adelanta: ya hay preventas abiertas",
   "resumen": "Una pastelería de CDMX abrió la preventa de su rosca 2027 desde el 1 de noviembre, y Costco abrió la suya en línea el 1 de diciembre del año pasado. La ventana de la rosca empieza antes de lo que pensábamos. La página de rosca sigue siendo la idea, pero hay que tenerla lista a mediados de diciembre, no a finales. Es una tarde de trabajo partiendo de la taquería.",
