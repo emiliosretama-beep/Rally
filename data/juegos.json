@@ -1,5 +1,209 @@
 [
  {
+  "fecha": "2026-12-14",
+  "titulo": "Salió el rival más parecido: Little Rally",
+  "resumen": "En itch.io salió Little Rally, un rally de navegador inspirado en DiRT Rally, con copiloto que lee las notas en voz alta, caminos infinitos, un tramo diario y rivales con IA. Es el más parecido a Born to Rally hasta ahora. La diferencia: recomienda jugar con control y no habla de celular, y tú tienes campeonato de ida y regreso, 11 tramos hechos a mano, clima y tabla de tiempos. Con las vacaciones cerca, es buen momento para la portada.",
+  "vi": [
+   {
+    "texto": "Little Rally (itch.io, hace unas 3 semanas): rally gratis en el navegador, inspirado en DiRT Rally, con copiloto que lee las notas, casi un millón de tramos generados, tramo diario y modo Rivales. Recomienda gamepad y no menciona celular.",
+    "fuente": "https://riyading.itch.io/little-rally/devlog/1795188/little-rally-is-out-a-cozy-rally-game-where-the-roads-never-run-out"
+   },
+   {
+    "texto": "También salieron Regolith Rally (21 carros, 4.2 MB en el navegador) y la demo de navegador de Reckless Retro Rally, con 5 tramos. El rally de navegador se está llenando.",
+    "fuente": "https://quinprobably.itch.io/regolith-rally/devlog/1838794/regolith-rally-launch-21-cars-earth-off-world-stages-42-mb-browser-native-linux"
+   },
+   {
+    "texto": "The News (6 de diciembre): entre los juegos top de Poki para diciembre hay varios de manejo, como Hill Climb Racing Lite, Moto X3M y Snow Rider 3D.",
+    "fuente": "https://www.thenews.com.pk/latest/1426594-top-poki-games-to-play-for-free-in-december-2026"
+   },
+   {
+    "texto": "Euronews (5 de diciembre): Krillion, el trivia diario que salió en julio, ya tiene unos 6 millones de jugadores al día. TechRadar da la misma cifra.",
+    "fuente": "https://www.euronews.com/2026/12/05/krillion-whos-playing-the-online-trivia-game-thats-blowing-up-the-internet"
+   },
+   {
+    "texto": "Jams de vacaciones: Winter Battle Jam (26 de diciembre al 4 de enero, sin votación, cualquier motor) y Wilderist Beginner's Holiday Jam (15 de diciembre al 3 de enero). La de Wilderist prohíbe el arte hecho con IA y desalienta el código con IA.",
+    "fuente": "https://itch.io/jam/winter-battle-jam-2026"
+   }
+  ],
+  "cobertura": "itch.io y Poki por sus páginas y por noticias. TikTok solo por el caso que contó CNBC. YouTube, solo títulos de Shorts. Reddit y X no salieron en ninguna búsqueda. CrazyGames sin novedades: el lanzamiento básico sigue igual.",
+  "redes": [
+   {
+    "red": "Foros",
+    "quien": "Devlog de Little Rally en itch.io",
+    "dice": "Rally tranquilo de navegador con caminos que nunca se acaban y un copiloto que lee las notas en voz alta.",
+    "veredicto": "cuidado",
+    "porQue": "Es competencia directa. Tu portada y tu video tienen que mostrar lo que él no tiene: campeonato, noche, lluvia y nieve.",
+    "url": "https://riyading.itch.io/little-rally/devlog/1795188/little-rally-is-out-a-cozy-rally-game-where-the-roads-never-run-out"
+   },
+   {
+    "red": "TikTok",
+    "quien": "Ride FX, la app de un chavo de 16 años (según CNBC)",
+    "dice": "Un clip de 17 segundos de una bici en un lago congelado se hizo viral.",
+    "veredicto": "si",
+    "porQue": "Para Born to Rally: un clip corto de un derrape de noche con nieve puede funcionar mejor que un tráiler largo. Ojo: es un caso, no una regla.",
+    "url": "https://www.cnbc.com/make-it/2026/12/12/evan-coxon-ride-fx-ai-side-hustle.html"
+   },
+   {
+    "red": "Noticias",
+    "quien": "Euronews sobre Krillion",
+    "dice": "Un trivia diario de navegador llegó a unos 6 millones de jugadores al día en menos de medio año.",
+    "veredicto": "si",
+    "porQue": "Lo diario funciona, y Little Rally ya tiene tramo diario. Un 'tramo del día' con tu tabla de tiempos es buena idea para después de enviar el juego.",
+    "url": "https://www.euronews.com/2026/12/05/krillion-whos-playing-the-online-trivia-game-thats-blowing-up-the-internet"
+   },
+   {
+    "red": "Google",
+    "quien": "Top de Poki para diciembre (The News)",
+    "dice": "Los juegos de manejo y de nieve están entre los más jugados del mes.",
+    "veredicto": "si",
+    "porQue": "Un rally con nieve entra en lo que la gente ya juega en invierno.",
+    "url": "https://www.thenews.com.pk/latest/1426594-top-poki-games-to-play-for-free-in-december-2026"
+   },
+   {
+    "red": "YouTube",
+    "quien": "Short: \"1,000 Wishlists EVERY DAY? Here's What Happened. #devlog\"",
+    "dice": "Un dev cuenta que un video viral le trajo mil wishlists al día en Steam.",
+    "veredicto": "cuidado",
+    "porQue": "Es de Steam y es un solo caso. Te sirve la idea de mostrar el juego en video corto, no el número.",
+    "url": "https://www.youtube.com/shorts/C2Zo8oT2YkU"
+   }
+  ],
+  "oportunidades": [
+   {
+    "nombre": "Portada nevada y Born to Rally a CrazyGames",
+    "veredicto": "si",
+    "que": "Portada con Montecarlo de noche y nieve, título grande, y un video de 15–20 s con un derrape. Después, envío al lanzamiento básico.",
+    "donde": "CrazyGames: el lanzamiento básico dura al menos 7 días y 500 partidas, sin anuncios.",
+    "porQue": "Little Rally, Regolith Rally y Slideways Rally ya están publicados. Un rally con nieve encaja con lo que se juega en invierno.",
+    "publicar": "Portal de desarrolladores de CrazyGames con la cuenta de un adulto.",
+    "dificultad": "Baja",
+    "tiempo": "2–3 días",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "Métricas del lanzamiento básico (CrazyGames)",
+      "url": "https://docs.crazygames.com/resources/basic-launch-metrics/"
+     },
+     {
+      "titulo": "Requisitos de portadas (CrazyGames)",
+      "url": "https://docs.crazygames.com/requirements/game-covers/"
+     }
+    ]
+   },
+   {
+    "nombre": "Winter Battle Jam en vacaciones",
+    "veredicto": "cuidado",
+    "que": "Un juego chiquito de una pelea estilo caricatura (un héroe, un enemigo, un golpe) para la Winter Battle Jam, del 26 de diciembre al 4 de enero.",
+    "donde": "itch.io, dentro de la jam. No hay votación ni ranking.",
+    "porQue": "Acepta cualquier motor y pide declarar con honestidad el uso de IA, así que encaja con cómo trabajas. Ojo: solo si la portada ya está, para no distraerte.",
+    "publicar": "itch.io dentro de la jam, como ERAGames.",
+    "dificultad": "Media",
+    "tiempo": "3–4 días",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "Winter Battle Jam (itch.io)",
+      "url": "https://itch.io/jam/winter-battle-jam-2026"
+     }
+    ]
+   },
+   {
+    "nombre": "Tramo del día con tabla de tiempos",
+    "veredicto": "cuidado",
+    "que": "Un tramo distinto cada día en Born to Rally, con su propia tabla de tiempos.",
+    "donde": "Born to Rally en itch.io y, después, en CrazyGames.",
+    "porQue": "Krillion muestra que lo diario funciona, y Little Rally ya lo tiene. Tú ya tienes tabla de tiempos en Supabase, aunque puede necesitar otra tabla. Ojo: después de enviar el juego, no antes.",
+    "publicar": "Actualización del juego.",
+    "dificultad": "Media",
+    "tiempo": "2–3 días",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "Krillion (Euronews)",
+      "url": "https://www.euronews.com/2026/12/05/krillion-whos-playing-the-online-trivia-game-thats-blowing-up-the-internet"
+     },
+     {
+      "titulo": "Little Rally (itch.io)",
+      "url": "https://riyading.itch.io/little-rally/devlog/1795188/little-rally-is-out-a-cozy-rally-game-where-the-roads-never-run-out"
+     }
+    ]
+   }
+  ],
+  "noVale": [
+   {
+    "nombre": "Entrar a la Wilderist Beginner's Holiday Jam",
+    "porQue": "Prohíbe el arte hecho con IA y desalienta el código con IA. Tú programas con Claude, así que no encaja."
+   },
+   {
+    "nombre": "Competir con Little Rally en caminos infinitos",
+    "porQue": "Él ya tiene casi un millón de tramos generados. Tu fuerte son los tramos hechos a mano y el campeonato."
+   },
+   {
+    "nombre": "Esperar a que Born to Rally esté 'perfecto'",
+    "porQue": "Casi cada semana encuentro otro rally de navegador. Ya está listo para el lanzamiento básico."
+   }
+  ],
+  "recomendacion": {
+   "idea": "La portada, antes de Navidad",
+   "porQue": "Llevamos cuatro semanas con el mismo paso, y ahora salió el rival más parecido. La buena noticia: tu juego tiene cosas que Little Rally no muestra. La portada son 10 minutos.",
+   "pasos": [
+    "Hoy: escribe 'portada' en el chat con Claude. La hacemos con Montecarlo de noche, nieve y el título grande.",
+    "Mírala en chiquito en tu iPhone. Si se nota que es un rally, queda.",
+    "En vacaciones, con tu papá o mamá: corran el SQL de las tablas TC7–TC11, creen la cuenta en CrazyGames y envíen el juego."
+   ]
+  },
+  "fuentes": [
+   {
+    "titulo": "Little Rally (itch.io)",
+    "url": "https://riyading.itch.io/little-rally/devlog/1795188/little-rally-is-out-a-cozy-rally-game-where-the-roads-never-run-out"
+   },
+   {
+    "titulo": "Regolith Rally (itch.io)",
+    "url": "https://quinprobably.itch.io/regolith-rally/devlog/1838794/regolith-rally-launch-21-cars-earth-off-world-stages-42-mb-browser-native-linux"
+   },
+   {
+    "titulo": "Reckless Retro Rally: demo en el navegador (itch.io)",
+    "url": "https://apeaviary.itch.io/projectr3-reckless-retro-rally/devlog/1812282/dev-log-3-play-in-your-browser-remap-every-control-and-better-crashes"
+   },
+   {
+    "titulo": "Top de Poki para diciembre de 2026 (The News)",
+    "url": "https://www.thenews.com.pk/latest/1426594-top-poki-games-to-play-for-free-in-december-2026"
+   },
+   {
+    "titulo": "Krillion (Euronews)",
+    "url": "https://www.euronews.com/2026/12/05/krillion-whos-playing-the-online-trivia-game-thats-blowing-up-the-internet"
+   },
+   {
+    "titulo": "Krillion (TechRadar)",
+    "url": "https://techradar.com/phones/krillion-has-taken-the-internet-by-storm-i-spoke-to-gamers-and-publishers-about-what-the-browser-based-trivia-phenomenon-could-mean-for-the-future-of-mobile-gaming-i-play-it-every-day-when-i-wake-up"
+   },
+   {
+    "titulo": "Winter Battle Jam (itch.io)",
+    "url": "https://itch.io/jam/winter-battle-jam-2026"
+   },
+   {
+    "titulo": "Wilderist Beginner's Holiday Jam 2026 (itch.io)",
+    "url": "https://itch.io/jam/wilderist-holiday-beginner-jam-2026"
+   },
+   {
+    "titulo": "Ride FX (CNBC)",
+    "url": "https://www.cnbc.com/make-it/2026/12/12/evan-coxon-ride-fx-ai-side-hustle.html"
+   },
+   {
+    "titulo": "\"1,000 Wishlists EVERY DAY?\" (YouTube Shorts)",
+    "url": "https://www.youtube.com/shorts/C2Zo8oT2YkU"
+   },
+   {
+    "titulo": "Métricas del lanzamiento básico (CrazyGames)",
+    "url": "https://docs.crazygames.com/resources/basic-launch-metrics/"
+   },
+   {
+    "titulo": "Requisitos de portadas (CrazyGames)",
+    "url": "https://docs.crazygames.com/requirements/game-covers/"
+   }
+  ]
+ },
+ {
   "fecha": "2026-12-07",
   "titulo": "Ya hay un rally con copiloto en CrazyGames",
   "resumen": "Esta semana encontré en CrazyGames 'Slideways Rally', un rally de bloques con copiloto y botones táctiles en el celular. En itch.io también salieron varios rallies de navegador desde octubre. Tu copiloto ya no es único, pero Born to Rally sigue teniendo campeonato de ida y regreso, 11 tramos, noche, lluvia y estaciones. Cada semana que pasa sin enviarlo hay más competencia.",
