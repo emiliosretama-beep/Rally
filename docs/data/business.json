@@ -1,5 +1,201 @@
 [
  {
+  "fecha": "2026-12-14",
+  "titulo": "Rosca: sí o no, esta semana",
+  "resumen": "Llevamos cinco semanas con la página de rosca sin moverla, y la temporada ya llegó: la rosca se compra hasta el 6 de enero. Un dato nuevo ayuda a decidir: una guía para panaderías caseras dice que un formulario gratis de Google aguanta hasta unos 15 pedidos por semana. Si la panadería recibe pocos, con eso le basta. Además, CNBC contó de un chavo de 16 años que vendió 22,700 dólares en un día con una app de IA… y ahora vende unos 400 al día.",
+  "vi": [
+   {
+    "texto": "Una guía para panaderías caseras (7 de septiembre de 2026) dice que Google Forms y Sheets gratis funcionan hasta unos 15 pedidos por semana, sin cobro integrado y con confirmaciones a mano. Es una estimación, no un estudio.",
+    "fuente": "https://www.bakingsubs.com/blog/home-bakery-order-form-template"
+   },
+   {
+    "texto": "CNBC (12 de diciembre): Evan Coxon, de 16 años, hizo una app con IA que cambia el fondo de videos de bicis eléctricas. Un TikTok de 17 segundos le dio más de 22,700 dólares en ventas el 1 de octubre. Hoy vende unos 400 dólares al día.",
+    "fuente": "https://www.cnbc.com/make-it/2026/12/12/evan-coxon-ride-fx-ai-side-hustle.html"
+   },
+   {
+    "texto": "Expansión (7 de octubre): con IA, taquerías y panaderías ya pueden hacer su página sin programar. Pero la misma nota aclara que tener página no garantiza que lleguen clientes.",
+    "fuente": "https://expansion.mx/tecnologia/2026/10/07/la-ia-permite-que-taquerias-o-panaderias-automaticen"
+   },
+   {
+    "texto": "Fiverr, con búsquedas de noviembre de 2025 a abril de 2026 (nota de julio): la demanda de freelancers que saben usar Claude Code subió 938%. Es lo que tú ya usas, pero Fiverr pide 18 años, así que sería con un adulto.",
+    "fuente": "https://www.jpost.com/business-and-innovation/tech-and-start-ups/article-901956"
+   },
+   {
+    "texto": "Temporada pasada: Concanaco estimó que el Día de Reyes 2026 dejaría unos 26 mil millones de pesos. Las cifras de 2027 suelen salir a principios de enero.",
+    "fuente": "https://www.elimparcial.com/dinero/2026/01/06/dia-de-reyes-2026-podria-dejar-derrama-economica-de-26-mil-136-millones-de-pesos-concanaco/"
+   }
+  ],
+  "cobertura": "TikTok: no encontré preventas de rosca de este año, solo una de Bogotá que puede ser de la temporada pasada y el caso de Ride FX que contó CNBC. Instagram solo por guías de marketing. Reddit no salió en ninguna búsqueda; usé un foro de Square. X no dio nada. YouTube, solo títulos genéricos de 2027. Las noticias sí dieron datos.",
+  "redes": [
+   {
+    "red": "TikTok",
+    "quien": "Evan Coxon (16 años) y su app Ride FX, según CNBC",
+    "dice": "Un video de 17 segundos de una bici en un lago congelado se hizo viral y vendió su app.",
+    "veredicto": "cuidado",
+    "porQue": "Es real, pero fue un solo día: ahora vende unos 400 dólares diarios y él mismo dice que el público se aburre. Además cobra suscripciones, y siendo menor eso necesita a un adulto.",
+    "url": "https://www.cnbc.com/make-it/2026/12/12/evan-coxon-ride-fx-ai-side-hustle.html"
+   },
+   {
+    "red": "TikTok",
+    "quien": "Mercado México Bogotá (página de descubrir)",
+    "dice": "Preventa de rosca tradicional, con entregas desde el 3 de enero.",
+    "veredicto": "si",
+    "porQue": "Las tiendas venden rosca en preventa por TikTok, y los pedidos tienen que caer en algún lado. Ojo: la página puede ser de la temporada pasada.",
+    "url": "https://www.tiktok.com/discover/rosca-de-reyes-en-bogota"
+   },
+   {
+    "red": "Instagram",
+    "quien": "Socinova: encuestas en historias para pedidos de temporada",
+    "dice": "Sugiere una encuesta en historias ('¿ya hiciste tu pedido?') con un sticker de link directo al formulario.",
+    "veredicto": "si",
+    "porQue": "Tu página de rosca sería ese link. Ojo: es un blog de marketing, no un estudio.",
+    "url": "https://socinova.com/bakery-instagram-story-polls/"
+   },
+   {
+    "red": "Foros",
+    "quien": "Un vendedor en la comunidad de Square",
+    "dice": "Usa un formulario de Google que llena una hoja de cálculo; la revisa a diario para mandar confirmaciones y cobros. Le funciona para pasteles de temporada.",
+    "veredicto": "cuidado",
+    "porQue": "Es tu competencia gratis. Si la panadería recibe pocos pedidos, con eso le basta y tu página no hace falta.",
+    "url": "https://community.squareup.com/t5/Food-Beverage/Bakery-Pre-orders/m-p/364673"
+   },
+   {
+    "red": "Noticias",
+    "quien": "Expansión: la IA y los pequeños negocios",
+    "dice": "Cualquier taquería o panadería ya puede hacer su página con IA sin programar.",
+    "veredicto": "cuidado",
+    "porQue": "Hacer páginas ya no es tu ventaja. Lo que vale es que el pedido llegue ordenado al WhatsApp y que la página se vea como la panadería.",
+    "url": "https://expansion.mx/tecnologia/2026/10/07/la-ia-permite-que-taquerias-o-panaderias-automaticen"
+   },
+   {
+    "red": "YouTube",
+    "quien": "\"How to Sell a Digital Product in 2027\"",
+    "dice": "Guía general para vender productos digitales el año que viene.",
+    "veredicto": "no",
+    "porQue": "Es genérica: no te dice quién te va a comprar. La pregunta a la panadería sí te lo dice.",
+    "url": "https://www.youtube.com/watch?v=c7gixorUsMc"
+   }
+  ],
+  "oportunidades": [
+   {
+    "nombre": "Página de rosca, solo si la panadería recibe muchos pedidos",
+    "veredicto": "si",
+    "que": "La taquería convertida en página de rosca: fotos, tamaños, precio, fecha límite, anticipo y un botón que manda el pedido listo a WhatsApp.",
+    "donde": "Una panadería conocida que reciba 10 o más pedidos de rosca por mensaje.",
+    "porQue": "Con pocos pedidos, el mensaje o un formulario gratis bastan. Con muchos se pierden, y ahí tu página ayuda. La rosca se compra hasta el 6 de enero, así que tendría que estar lista antes de Navidad.",
+    "adulto": "Tu papá o mamá hace la pregunta, ofrece la página y recibe el pago. El anticipo de los clientes lo cobra la panadería.",
+    "dificultad": "Baja",
+    "tiempo": "1 tarde si la respuesta es sí",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "Formulario de pedidos para panadería casera (BakingSubs)",
+      "url": "https://www.bakingsubs.com/blog/home-bakery-order-form-template"
+     },
+     {
+      "titulo": "Preventas de panadería con Google Forms (comunidad de Square)",
+      "url": "https://community.squareup.com/t5/Food-Beverage/Bakery-Pre-orders/m-p/364673"
+     }
+    ]
+   },
+   {
+    "nombre": "Si no hay rosca, versión San Valentín en enero",
+    "veredicto": "cuidado",
+    "que": "Usar la misma página para una pastelería, florería o chocolatería en San Valentín (14 de febrero), preparándola con calma en enero.",
+    "donde": "Pastelerías, florerías y chocolaterías de tu zona.",
+    "porQue": "Es la siguiente fecha fuerte de pedidos y te da un mes sin prisa. Ojo: todavía no hay datos de 2027; esto es opinión mía.",
+    "adulto": "Igual que con la rosca: el trato y el pago los ve un adulto.",
+    "dificultad": "Baja",
+    "tiempo": "1 tarde en enero",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "Encuestas en historias para pedidos de temporada (Socinova)",
+      "url": "https://socinova.com/bakery-instagram-story-polls/"
+     }
+    ]
+   },
+   {
+    "nombre": "App de IA para un nicho, como Ride FX",
+    "veredicto": "cuidado",
+    "que": "Una app que hace con IA algo muy específico (como cambiarle el fondo a videos de bicis) y se vende con un TikTok.",
+    "donde": "TikTok, con un público muy concreto.",
+    "porQue": "Funcionó un día y luego bajó mucho; él dice que hay que moverse rápido porque la gente se aburre. Cobra suscripción y usa una plataforma de IA que normalmente cobra por uso (estimación), así que no arranca en $0.",
+    "adulto": "Las suscripciones, los cobros y la cuenta de anuncios necesitan a un adulto.",
+    "dificultad": "Media",
+    "tiempo": "Semanas",
+    "costo": "Pago por uso de la IA",
+    "links": [
+     {
+      "titulo": "Ride FX: la app de IA de un chavo de 16 años (CNBC)",
+      "url": "https://www.cnbc.com/make-it/2026/12/12/evan-coxon-ride-fx-ai-side-hustle.html"
+     }
+    ]
+   }
+  ],
+  "noVale": [
+   {
+    "nombre": "Dejar la rosca para enero",
+    "porQue": "Para entonces la temporada ya se acabó. O se decide esta semana o se pausa hasta febrero."
+   },
+   {
+    "nombre": "Vender solo 'te hago tu página'",
+    "porQue": "Expansión dice que hoy cualquiera hace su página con IA. Lo que vale es resolver un problema, como los pedidos perdidos."
+   },
+   {
+    "nombre": "Creerle al 'gané 23 mil dólares en un día'",
+    "porQue": "Fue un solo día y ahora vende unos 400 diarios. Es la excepción, no un plan."
+   }
+  ],
+  "recomendacion": {
+   "idea": "Rosca: sí o no, esta semana",
+   "porQue": "Llevamos cinco semanas con esta idea sin moverla, y está bien. Pero la rosca se compra hasta el 6 de enero: si no se decide ahora, ya no da tiempo. Cualquiera de las dos respuestas sirve.",
+   "pasos": [
+    "Hoy o mañana: tu papá o mamá le pregunta a UNA panadería conocida cuántos pedidos de rosca les llegan por mensaje.",
+    "Si son 10 o más por semana: escribe 'rosca' en la pestaña Hablar y la dejamos lista en una tarde, antes del 22 de diciembre.",
+    "Si son pocos o no hay respuesta: cerramos la rosca sin culpa y en enero preparamos la versión de San Valentín con calma."
+   ]
+  },
+  "fuentes": [
+   {
+    "titulo": "Formulario de pedidos para panadería casera (BakingSubs)",
+    "url": "https://www.bakingsubs.com/blog/home-bakery-order-form-template"
+   },
+   {
+    "titulo": "Ride FX: la app de IA de un chavo de 16 años (CNBC)",
+    "url": "https://www.cnbc.com/make-it/2026/12/12/evan-coxon-ride-fx-ai-side-hustle.html"
+   },
+   {
+    "titulo": "La IA y las páginas de taquerías y panaderías (Expansión)",
+    "url": "https://expansion.mx/tecnologia/2026/10/07/la-ia-permite-que-taquerias-o-panaderias-automaticen"
+   },
+   {
+    "titulo": "Fiverr: demanda de Claude Code +938% (Jerusalem Post)",
+    "url": "https://www.jpost.com/business-and-innovation/tech-and-start-ups/article-901956"
+   },
+   {
+    "titulo": "Día de Reyes 2026: derrama según Concanaco (El Imparcial)",
+    "url": "https://www.elimparcial.com/dinero/2026/01/06/dia-de-reyes-2026-podria-dejar-derrama-economica-de-26-mil-136-millones-de-pesos-concanaco/"
+   },
+   {
+    "titulo": "Preventas de panadería con Google Forms (comunidad de Square)",
+    "url": "https://community.squareup.com/t5/Food-Beverage/Bakery-Pre-orders/m-p/364673"
+   },
+   {
+    "titulo": "Encuestas en historias para pedidos de temporada (Socinova)",
+    "url": "https://socinova.com/bakery-instagram-story-polls/"
+   },
+   {
+    "titulo": "Rosca de Reyes en Bogotá (TikTok)",
+    "url": "https://www.tiktok.com/discover/rosca-de-reyes-en-bogota"
+   },
+   {
+    "titulo": "\"How to Sell a Digital Product in 2027\" (YouTube)",
+    "url": "https://www.youtube.com/watch?v=c7gixorUsMc"
+   }
+  ]
+ },
+ {
   "fecha": "2026-12-07",
   "titulo": "Antes de hacer la página, haz una pregunta",
   "resumen": "La página de la rosca sigue pendiente, y esta semana salió algo que la puede validar sin trabajo: guías de negocios de comida dicen que pedir por mensaje funciona con 2 o 3 pedidos a la semana, pero con 10 o más se vuelve un caos. Entonces la pregunta para la panadería es sencilla: ¿cuántos pedidos de rosca les llegan por mensaje? Si son muchos, la página vale. Si son pocos, no.",
