@@ -4384,22 +4384,22 @@ const JOLT_URL='https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physic
 const JT=(es,en)=>settings.lang==='es'?es:en;
 // Ajustes del coche Jolt. Los que cambian el manejo están explicados en dev-jolt/README.md
 const JCFG={
-  halfW:0.9,halfH:0.32,halfL:2.0,comY:-0.3,          // caja del chasis (m) y centro de masas bajado 30 cm (vuelca menos)
+  halfW:0.9,halfH:0.32,halfL:2.0,comY:-0.55,         // caja del chasis (m) y centro de masas muy bajo (22 cm del suelo): con agarre de rally arcade (~2 g) un coche real levanta las ruedas de dentro
   wheelR:0.33,wheelW:0.22,wheelX:0.8,wheelY:-0.1,     // ruedas (m)
   suspMin:0.12,suspMax:0.45,springHz:1.45,springDamp:0.6, // suspensión larga y blanda de rally, bien amortiguada
-  arb:1800,                                           // barras estabilizadoras (N·m/rad)
+  arb:6000,                                           // barras estabilizadoras duras (N·m/rad): menos balanceo
   maxSteer:0.7,                                       // ángulo máximo de la rueda (rad); el ángulo real lo decide la dirección del juego
   torque:850,maxRPM:7000,minRPM:1000,gearK:0.9,       // par del Rally 2 (los otros coches escalan con su potencia y su peso); gearK<1: marchas algo más largas
   engI:0.05,wheelI:4,clutchK:10,                      // inercia baja del motor y alta de las ruedas: sin esto las ruedas oscilaban (patina-agarra) cada paso
-  brakeF:6000,brakeR:2200,hb:4200,                    // frenos (N·m por rueda): muy cargados adelante para que frenar en curva no haga trompo; freno de mano atrás
-  muK:0.8,                                            // agarre: parte del agarre del juego que se le da a Jolt (1 = igual que la física actual)
+  brakeF:6000,brakeR:2200,hb:3000,                    // frenos (N·m por rueda): muy cargados adelante para que frenar en curva no haga trompo; freno de mano atrás
+  muK:0.95,                                           // agarre: parte del agarre del juego que se le da a Jolt (1 = igual que la física actual)
   latPeak:5,lonPeak:0.15,latFallF:0.9,latFallR:0.8,  // curvas del neumático: pico lateral a 5º y longitudinal a 15 % de patinaje; pasado el pico la trasera pierde más
-  yawDamp:0.35,                                       // amortiguación de giro (que un derrape no acabe en trompo)
+  yawDamp:0.6,                                        // amortiguación de giro (que un derrape no acabe en trompo)
   drift:0.22,                                         // ayuda arcade: con gas en pleno derrape el coche empuja hacia delante
   pitchRoll:0.6,
   tcSlip:0.45,absSlip:0.15,                           // control de tracción (sólo si patina mucho) y ABS
   slipLat:0.45,                                       // agarre lateral que pierde una rueda patinando o bloqueada
-  hbLat:0.7,                                          // agarre lateral que pierde la trasera con el freno de mano tirado                                      // inclinación máxima permitida (rad): no vuelca
+  hbLat:0.55,                                         // agarre lateral que pierde la trasera con el freno de mano tirado
 };
 const JP={st:'off',J:null,jolt:null,ps:null,bi:null,ground:null,gx:1e9,gz:1e9,veh:null,car:null,active:false,mu:[1,1],loadMs:0,steps:0,stepMs:0,
   hfMs:0,hfN:0,last:null,vyPrev:0};

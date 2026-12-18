@@ -32,13 +32,13 @@ let fails=0;const ok=(c,m)=>{console.log((c?'  OK   ':'  FALLA ')+m);if(!c)fails
       r.brakeFrom=v0;r.brakeT=tb;r.brakeM=bm;
       // giro: a ~60 km/h, volante a la derecha 1,2 s
       S.car=init3D(newCar(S.trk,S.trk.startI));I={steer:0,gas:1,brake:0,hand:0};run(8,t=>{I.steer=bot();I.gas=kmh()<60?1:0;});collide=function(){}; // giro y derrape sin árboles: sólo la dinámica del coche
-      const a0=car().a;r.v60=kmh();I={steer:1,gas:0.6,brake:0,hand:0};let bMax=0;run(1.2,()=>{const c=car(),fx=Math.cos(c.a),fy=Math.sin(c.a),vf=c.vx*fx+c.vy*fy,vr=-c.vx*fy+c.vy*fx;bMax=Math.max(bMax,Math.abs(Math.atan2(vr,Math.abs(vf)+1e-3)));});
-      r.turnDeg=(car().a-a0)*180/Math.PI;r.turnBeta=bMax*180/Math.PI;
+      let yawT=0,pt=car().a;r.v60=kmh();I={steer:1,gas:0.6,brake:0,hand:0};let bMax=0;run(1.2,()=>{yawT+=angNorm(car().a-pt);pt=car().a;const c=car(),fx=Math.cos(c.a),fy=Math.sin(c.a),vf=c.vx*fx+c.vy*fy,vr=-c.vx*fy+c.vy*fx;bMax=Math.max(bMax,Math.abs(Math.atan2(vr,Math.abs(vf)+1e-3)));});
+      r.turnDeg=yawT*180/Math.PI;r.turnBeta=bMax*180/Math.PI;
       // derrape con freno de mano a ~70 km/h
       I={steer:0,gas:1,brake:0,hand:0};collide=keep;S.car=init3D(newCar(S.trk,S.trk.startI));run(8,()=>{I.steer=bot();I.gas=kmh()<70?1:0;});collide=function(){};
-      const a1=car().a;r.v70=kmh();I={steer:-1,gas:1,brake:0,hand:1};let b2=0;run(0.8,()=>{const c=car(),fx=Math.cos(c.a),fy=Math.sin(c.a),vf=c.vx*fx+c.vy*fy,vr=-c.vx*fy+c.vy*fx;b2=Math.max(b2,Math.abs(Math.atan2(vr,Math.abs(vf)+1e-3)));});
-      I={steer:0,gas:1,brake:0,hand:0};run(1.5);
-      collide=keep;r.hbDeg=(car().a-a1)*180/Math.PI;r.hbBeta=b2*180/Math.PI;r.endKmh=kmh();
+      let yaw=0,pa=car().a;const acc=()=>{yaw+=angNorm(car().a-pa);pa=car().a;};r.v70=kmh();I={steer:-1,gas:1,brake:0,hand:1};let b2=0;run(0.8,()=>{acc();const c=car(),fx=Math.cos(c.a),fy=Math.sin(c.a),vf=c.vx*fx+c.vy*fy,vr=-c.vx*fy+c.vy*fx;b2=Math.max(b2,Math.abs(Math.atan2(vr,Math.abs(vf)+1e-3)));});
+      I={steer:0,gas:1,brake:0,hand:0};run(1.5,acc);
+      collide=keep;r.hbDeg=yaw*180/Math.PI;r.hbBeta=b2*180/Math.PI;r.endKmh=kmh();
       r.joltSteps=JP.steps;
       out[ph]=r;}
     return out;});
@@ -48,7 +48,7 @@ let fails=0;const ok=(c,m)=>{console.log((c?'  OK   ':'  FALLA ')+m);if(!c)fails
   ok(J.t100!=null&&J.t100<6,'Jolt acelera: 0-100 km/h en '+(J.t100==null?'-':J.t100.toFixed(2))+' s (actual '+(man.classic.t100||0).toFixed(2)+' s)');
   ok(J.brakeT!=null&&J.brakeT<4.5,'Jolt frena: de '+J.brakeFrom.toFixed(0)+' km/h a 0 en '+(J.brakeT||0).toFixed(2)+' s y '+J.brakeM.toFixed(1)+' m');
   ok(Math.abs(J.turnDeg)>20&&J.turnDeg>0,'Jolt gira a la derecha: '+J.turnDeg.toFixed(0)+'º en 1,2 s a '+J.v60.toFixed(0)+' km/h');
-  ok(J.hbBeta>12&&J.hbDeg<-20,'Jolt derrapa con freno de mano: ángulo de deriva '+J.hbBeta.toFixed(0)+'º, giro '+J.hbDeg.toFixed(0)+'º');
+  ok(J.hbBeta>12&&J.hbDeg<-20&&J.hbDeg>-200,'Jolt derrapa con freno de mano: ángulo de deriva '+J.hbBeta.toFixed(0)+'º, giro '+J.hbDeg.toFixed(0)+'º');
   ok(errs.length===0,'sin errores de consola '+(errs.length?JSON.stringify(errs.slice(0,3)):''));
   await b.close();console.log(fails?'\n'+fails+' fallos':'\nTodo en verde');process.exit(fails?1:0);
 })();
