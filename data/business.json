@@ -1,5 +1,213 @@
 [
  {
+  "fecha": "2026-12-21",
+  "titulo": "La rosca ya pasó; sigue San Valentín",
+  "resumen": "La rosca ya no dio tiempo: las cadenas grandes venden en línea desde el 1 de diciembre y Costco cierra sus pedidos el 27. Como no supimos nada de la panadería, la cerramos sin culpa. Lo que sigue es San Valentín: en 2026 Concanaco estimó 36,200 millones de pesos, con florerías y pastelerías entre los más beneficiados. Es la misma página, adaptada y hecha con calma en enero. Esta semana, vacaciones.",
+  "vi": [
+   {
+    "texto": "Emprendedor (2 de diciembre): Costco vende rosca de 2 kg en $599 con pedidos hasta el 27 de diciembre, y Tagers abrió pedidos en línea el 1 de diciembre. Las cadenas grandes se adelantan semanas; una página nueva tendría que haber salido a principios de diciembre.",
+    "fuente": "https://emprendedor.com/mejor-rosca-de-reyes-costco-sams-club-el-globo-panaderias-walmart-aurrera-soriana-cuanto-cuesta-sabores-recetas/"
+   },
+   {
+    "texto": "Temporada pasada: Concanaco estimó que San Valentín 2026 dejaría 36,200 millones de pesos, 11.4% más que el año anterior, con florerías y pastelerías entre los giros más beneficiados.",
+    "fuente": "https://www.elimparcial.com/dinero/2026/02/09/dia-del-amor-y-la-amistad-dejara-derrama-economica-de-362-mdp-mexicanos-gastaran-mas-estima-concanaco/"
+   },
+   {
+    "texto": "Expansión (febrero de 2026): según datos de Trebel, hasta 60% de los pedidos de flores en línea se juntan en cuatro días del año, sobre todo San Valentín y el Día de las Madres.",
+    "fuente": "https://expansion.mx/tecnologia/2026/02/13/san-valentin-presiona-al-e-commerce-floral-el-76-exige-entregas-el-mismo-dia"
+   },
+   {
+    "texto": "Encuesta a 751 dueños de negocios chicos de EE. UU. (octubre): 74% ya usa IA en algo. Para 2027, 45% pone primero vender más y solo 19% agregar herramientas de IA.",
+    "fuente": "https://www.under30ceo.com/small-business-trends-2027-chamber-index/"
+   },
+   {
+    "texto": "Expansión (16 de diciembre): en el Buen Fin 2026 las ventas en línea llegaron a 51,800 millones de pesos, pero crecieron solo 12.8%, contra 31% en 2025.",
+    "fuente": "https://expansion.mx/tecnologia/2026/12/16/buen-fin-2026-ventas-online-crecimiento-desaceleracion"
+   }
+  ],
+  "cobertura": "TikTok: solo creadores de flores que venden cursos para San Valentín. Instagram, por guías para la temporada baja de enero. X: una publicación contra los videos de 'app en una semana'. Reddit no salió en ninguna búsqueda. YouTube: muchos videos de 'negocios con IA para 2027'. Las noticias sí dieron datos.",
+  "redes": [
+   {
+    "red": "TikTok",
+    "quien": "@arte_online_pro, que vende un curso de arreglos florales",
+    "dice": "San Valentín es la mejor fecha para vender flores con estrategia; comenta y te da 40% de descuento en su curso.",
+    "veredicto": "cuidado",
+    "porQue": "Confirma que los negocios se preparan con tiempo, pero lo que vende es un curso. Ojo: el video es de enero de 2026.",
+    "url": "https://www.tiktok.com/@arte_online_pro/video/7593867626770746642"
+   },
+   {
+    "red": "Instagram",
+    "quien": "Guía de temporada baja en Instagram (Verified Blu)",
+    "dice": "En temporada baja, publica menos pero no dejes de publicar, y usa el tiempo para preparar la temporada fuerte.",
+    "veredicto": "si",
+    "porQue": "Es el plan de enero: preparar San Valentín con calma antes de las prisas.",
+    "url": "https://verifiedblu.com/2026/06/15/how-to-handle-a-slow-season-on-instagram-without-losing-momentum/"
+   },
+   {
+    "red": "X",
+    "quien": "@Sifurbo sobre los videos de 'apps hechas en una semana'",
+    "dice": "Los videos de 'un chavo de 19 años hace una app en una semana y gana 10 mil al mes' no cuentan lo complicado que es en realidad.",
+    "veredicto": "si",
+    "porQue": "Tiene razón y sirve para no creerle a esos títulos. Ojo: la publicación es de enero de 2026.",
+    "url": "https://x.com/Sifurbo/status/2014243826190442794"
+   },
+   {
+    "red": "YouTube",
+    "quien": "\"The Hottest AI Side Hustle to Start BEFORE 2027 (Built ENTIRELY with Claude)\"",
+    "dice": "Un negocio con IA hecho todo con Claude para empezar antes de 2027.",
+    "veredicto": "no",
+    "porQue": "Es un título para dar clic. Tú ya sabes hacer cosas con Claude; lo difícil es conseguir al primer cliente, no la herramienta.",
+    "url": "https://www.youtube.com/watch?v=XRm6luxK-v8"
+   },
+   {
+    "red": "Noticias",
+    "quien": "Encuesta de negocios chicos para 2027 (Under30CEO)",
+    "dice": "Casi la mitad de los dueños quiere vender más en 2027; solo 19% piensa en agregar herramientas de IA.",
+    "veredicto": "si",
+    "porQue": "A los negocios no les vendas 'IA'; véndeles más pedidos y menos pedidos perdidos.",
+    "url": "https://www.under30ceo.com/small-business-trends-2027-chamber-index/"
+   },
+   {
+    "red": "Google",
+    "quien": "Guía de Nova School sobre programar con IA para adolescentes",
+    "dice": "Un adolescente hizo un generador de facturas para el negocio de comida de su mamá, y ella lo usa con clientes reales.",
+    "veredicto": "cuidado",
+    "porQue": "Es buen modelo: empezar con un negocio de la familia. Ojo: la historia no trae nombre y la página es publicidad de una escuela, así que no se puede comprobar.",
+    "url": "https://novaschool.ai/blog/what-is-vibe-coding"
+   }
+  ],
+  "oportunidades": [
+   {
+    "nombre": "Página de pedidos de San Valentín",
+    "veredicto": "si",
+    "que": "La taquería convertida en página de San Valentín: fotos de arreglos o pasteles, precios, fecha límite, anticipo y un botón que manda el pedido listo a WhatsApp.",
+    "donde": "Una florería, pastelería o chocolatería conocida que reciba muchos pedidos por mensaje.",
+    "porQue": "San Valentín es de las fechas con más pedidos del año, y en enero hay tiempo de prepararla sin prisa. Primero se pregunta; solo se hace si dicen que reciben muchos pedidos.",
+    "adulto": "Tu papá o mamá hace la pregunta, ofrece la página y recibe el pago. El anticipo de los clientes lo cobra el negocio.",
+    "dificultad": "Baja",
+    "tiempo": "1 tarde en enero",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "San Valentín 2026: derrama según Concanaco (El Imparcial)",
+      "url": "https://www.elimparcial.com/dinero/2026/02/09/dia-del-amor-y-la-amistad-dejara-derrama-economica-de-362-mdp-mexicanos-gastaran-mas-estima-concanaco/"
+     },
+     {
+      "titulo": "San Valentín y las flores en línea (Expansión)",
+      "url": "https://expansion.mx/tecnologia/2026/02/13/san-valentin-presiona-al-e-commerce-floral-el-76-exige-entregas-el-mismo-dia"
+     }
+    ]
+   },
+   {
+    "nombre": "Una herramienta para el negocio de alguien conocido",
+    "veredicto": "cuidado",
+    "que": "Algo chiquito que un negocio de la familia o de conocidos use de verdad: lista de pedidos, cotizaciones o recibos.",
+    "donde": "Familia o conocidos con negocio.",
+    "porQue": "Es la forma más fácil de tener un primer usuario real y algo que enseñar. Ojo: la historia del adolescente de las facturas no se puede comprobar; es un ejemplo, no un dato.",
+    "adulto": "Si hay pago, lo acuerda un adulto.",
+    "dificultad": "Baja",
+    "tiempo": "1–2 tardes",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "Programar con IA, guía para adolescentes (Nova School)",
+      "url": "https://novaschool.ai/blog/what-is-vibe-coding"
+     }
+    ]
+   },
+   {
+    "nombre": "Planners 2027 para Etsy",
+    "veredicto": "no",
+    "que": "Vender planificadores digitales de Año Nuevo.",
+    "donde": "Etsy, que pide 18 años.",
+    "porQue": "Enero es su mejor mes, pero solo 'digital planner pdf' ya tiene más de 455 mil anuncios, y los vendedores publicaron desde noviembre. Llegarías tarde y con mucha competencia.",
+    "adulto": "La tienda y los cobros serían de un adulto.",
+    "dificultad": "Baja",
+    "tiempo": "1–2 días",
+    "costo": "$0 más comisiones de Etsy",
+    "links": [
+     {
+      "titulo": "Competencia en 'digital planner pdf' (Listify)",
+      "url": "https://www.listifyai.net/keyword/digital-planner-pdf"
+     }
+    ]
+   }
+  ],
+  "noVale": [
+   {
+    "nombre": "Seguir con la rosca",
+    "porQue": "Costco cierra pedidos el 27 de diciembre y las cadenas venden desde el 1. Ya no da tiempo para una página nueva."
+   },
+   {
+    "nombre": "Cursos y videos de 'negocios con IA para 2027'",
+    "porQue": "Venden el curso o el clic, no te consiguen clientes."
+   },
+   {
+    "nombre": "Ofrecerle 'IA' a los negocios",
+    "porQue": "En la encuesta de EE. UU., solo 19% piensa agregar herramientas de IA en 2027; 45% quiere vender más. Ofrece pedidos ordenados, no tecnología."
+   }
+  ],
+  "recomendacion": {
+   "idea": "Vacaciones ahora, San Valentín en enero",
+   "porQue": "La rosca no se dio, y está bien: aprendimos que preguntar antes ahorra trabajo. San Valentín da más tiempo. Esta semana descansa; solo piensa a quién preguntarle.",
+   "pasos": [
+    "Esta semana: piensa en UNA florería, pastelería o chocolatería que conozca tu familia.",
+    "Del 5 al 9 de enero: tu papá o mamá les pregunta cuántos pedidos de San Valentín les llegan por mensaje y si se les pierden.",
+    "Si dicen que muchos: escribe 'San Valentín' en la pestaña Hablar y adaptamos la página antes del 25 de enero."
+   ]
+  },
+  "fuentes": [
+   {
+    "titulo": "Roscas de Reyes 2026-2027: precios y pedidos (Emprendedor)",
+    "url": "https://emprendedor.com/mejor-rosca-de-reyes-costco-sams-club-el-globo-panaderias-walmart-aurrera-soriana-cuanto-cuesta-sabores-recetas/"
+   },
+   {
+    "titulo": "San Valentín 2026: derrama según Concanaco (El Imparcial)",
+    "url": "https://www.elimparcial.com/dinero/2026/02/09/dia-del-amor-y-la-amistad-dejara-derrama-economica-de-362-mdp-mexicanos-gastaran-mas-estima-concanaco/"
+   },
+   {
+    "titulo": "San Valentín y las flores en línea (Expansión)",
+    "url": "https://expansion.mx/tecnologia/2026/02/13/san-valentin-presiona-al-e-commerce-floral-el-76-exige-entregas-el-mismo-dia"
+   },
+   {
+    "titulo": "Negocios chicos de EE. UU. para 2027 (Under30CEO)",
+    "url": "https://www.under30ceo.com/small-business-trends-2027-chamber-index/"
+   },
+   {
+    "titulo": "Negocios chicos que usan IA (Bloomberg en CPA Practice Advisor)",
+    "url": "https://www.cpapracticeadvisor.com/2026/12/16/small-businesses-using-ai-are-more-likely-to-boost-hiring-survey-shows/196213/"
+   },
+   {
+    "titulo": "Buen Fin 2026: ventas en línea (Expansión)",
+    "url": "https://expansion.mx/tecnologia/2026/12/16/buen-fin-2026-ventas-online-crecimiento-desaceleracion"
+   },
+   {
+    "titulo": "Curso de flores para San Valentín (TikTok)",
+    "url": "https://www.tiktok.com/@arte_online_pro/video/7593867626770746642"
+   },
+   {
+    "titulo": "Temporada baja en Instagram (Verified Blu)",
+    "url": "https://verifiedblu.com/2026/06/15/how-to-handle-a-slow-season-on-instagram-without-losing-momentum/"
+   },
+   {
+    "titulo": "Publicación sobre apps hechas en una semana (X)",
+    "url": "https://x.com/Sifurbo/status/2014243826190442794"
+   },
+   {
+    "titulo": "\"The Hottest AI Side Hustle to Start BEFORE 2027\" (YouTube)",
+    "url": "https://www.youtube.com/watch?v=XRm6luxK-v8"
+   },
+   {
+    "titulo": "Programar con IA, guía para adolescentes (Nova School)",
+    "url": "https://novaschool.ai/blog/what-is-vibe-coding"
+   },
+   {
+    "titulo": "Competencia en 'digital planner pdf' (Listify)",
+    "url": "https://www.listifyai.net/keyword/digital-planner-pdf"
+   }
+  ]
+ },
+ {
   "fecha": "2026-12-14",
   "titulo": "Rosca: sí o no, esta semana",
   "resumen": "Llevamos cinco semanas con la página de rosca sin moverla, y la temporada ya llegó: la rosca se compra hasta el 6 de enero. Un dato nuevo ayuda a decidir: una guía para panaderías caseras dice que un formulario gratis de Google aguanta hasta unos 15 pedidos por semana. Si la panadería recibe pocos, con eso le basta. Además, CNBC contó de un chavo de 16 años que vendió 22,700 dólares en un día con una app de IA… y ahora vende unos 400 al día.",
