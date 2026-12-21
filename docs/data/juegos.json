@@ -1,5 +1,201 @@
 [
  {
+  "fecha": "2026-12-21",
+  "titulo": "Bruma Rally: otro rally en el celular, con copa diaria",
+  "resumen": "Esta semana salió Bruma Rally en itch.io: rally gratis en el navegador de PC y celular, con nieve, bosque, montaña y desierto, una copa diaria y salas en línea. Ya hay varios rallies con tramo diario (Little Rally, RALLY52 y ahora Bruma). Revisé tu juego: Born to Rally pesa 1.6 MB y ya tiene controles táctiles, así que entra de sobra en el límite de CrazyGames para salir en celular. Técnicamente está listo; falta la portada y enviarlo.",
+  "vi": [
+   {
+    "texto": "Bruma Rally (itch.io, esta semana): rally gratis en el navegador de PC y celular, en beta abierta, con tramos de bosque, montaña, nieve y desierto, contrarreloj, copa diaria y salas en línea con amigos.",
+    "fuente": "https://dbgames4u.itch.io/bruma-rally/devlog/1886991/bruma-rally-is-now-on-itchio"
+   },
+   {
+    "texto": "RALLY52: rally diario en el navegador, con controles en pantalla para celular. Hay un tramo nuevo cada día, 3 intentos gratis y tabla por tramo; cobra un pase de £3.99 al mes.",
+    "fuente": "https://rally52.com/home"
+   },
+   {
+    "texto": "CrazyGames pide que la descarga inicial sea de 50 MB o menos, y de 20 MB o menos para salir en su portada de celular. Dato que medí: Born to Rally pesa 1.6 MB.",
+    "fuente": "https://docs.crazygames.com/requirements/technical/"
+   },
+   {
+    "texto": "Jams de enero: Gamevision 2027.1 (entrega del 1 al 10 de enero, cualquier motor, permite IA si la idea es tuya) y High Score Jam (15 al 24 de enero, el juego tiene que dar ganas de repetir por mejor puntaje y necesita una tabla en línea real).",
+    "fuente": "https://itch.io/jam/gamevision-20271-"
+   },
+   {
+    "texto": "Una guía de juegos para jugar en Safari en el iPhone sin descargar destaca los que se controlan bien con el dedo. La gente busca juegos de navegador para el celular.",
+    "fuente": "https://www.macobserver.com/es/resumenes/5-juegos-gratis-que-puedes-jugar-en-safari-ahora-mismo-no-requiere-descarga/"
+   }
+  ],
+  "cobertura": "itch.io, RALLY52 y CrazyGames por sus propias páginas. X por una lista de juegos 'virales' del mes. YouTube solo por Shorts de derrapes y videos de Krillion. TikTok y Reddit no dieron nada útil. Poki sin cambios: siguen arriba los de manejo y nieve.",
+  "redes": [
+   {
+    "red": "Foros",
+    "quien": "Devlog de Bruma Rally en itch.io",
+    "dice": "Rally gratis en el navegador de PC y celular, con copa diaria y salas con amigos. Está en beta abierta.",
+    "veredicto": "cuidado",
+    "porQue": "Es competencia directa y ya juega en celular. Tu ventaja: campeonato de ida y regreso, 11 tramos hechos a mano, noche, lluvia y copiloto.",
+    "url": "https://dbgames4u.itch.io/bruma-rally/devlog/1886991/bruma-rally-is-now-on-itchio"
+   },
+   {
+    "red": "Google",
+    "quien": "RALLY52",
+    "dice": "Un tramo nuevo cada día, con tabla de tiempos y medallas a medianoche.",
+    "veredicto": "cuidado",
+    "porQue": "Ya son tres rallies con tramo diario. Para ti no es una ventaja, es algo para después de enviar el juego.",
+    "url": "https://rally52.com/home"
+   },
+   {
+    "red": "X",
+    "quien": "Lista de juegos de navegador 'virales en X' de diciembre (Playshelf)",
+    "dice": "Incluye una carrera de sillas; el más jugado de la lista tiene 239 partidas.",
+    "veredicto": "cuidado",
+    "porQue": "'Viral' a veces son pocas partidas. No te compares con esos números.",
+    "url": "https://playshelfgames.com/en/month/2026-12/"
+   },
+   {
+    "red": "YouTube",
+    "quien": "Short: \"BRO REALLY PULLED OFF A 360° DRIFT!\"",
+    "dice": "Un solo derrape de 360 grados como gancho del video.",
+    "veredicto": "si",
+    "porQue": "Para tu video de CrazyGames: abre con tu mejor derrape de noche con nieve, en los primeros segundos.",
+    "url": "https://www.youtube.com/shorts/4ga613jhvlI"
+   },
+   {
+    "red": "YouTube",
+    "quien": "Video diario de Krillion (20 de diciembre)",
+    "dice": "Siguen saliendo videos de cada día del trivia diario.",
+    "veredicto": "si",
+    "porQue": "Lo diario sigue jalando gente, y por eso los rallies nuevos traen tramo diario.",
+    "url": "https://www.youtube.com/watch?v=o011tYVusC0"
+   }
+  ],
+  "oportunidades": [
+   {
+    "nombre": "Portada nevada y Born to Rally a CrazyGames",
+    "veredicto": "si",
+    "que": "Portada con Montecarlo de noche y nieve, título grande, y un video de 15–20 s que abra con un derrape. Después, envío al lanzamiento básico.",
+    "donde": "CrazyGames: el lanzamiento básico dura al menos 7 días y 500 partidas, sin anuncios.",
+    "porQue": "Tu juego pesa 1.6 MB y ya tiene controles táctiles, así que cumple lo que piden para salir en celular. Bruma Rally ya juega en celular; cada semana llega otro.",
+    "publicar": "Portal de desarrolladores de CrazyGames con la cuenta de un adulto.",
+    "dificultad": "Baja",
+    "tiempo": "2–3 días",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "Requisitos técnicos (CrazyGames)",
+      "url": "https://docs.crazygames.com/requirements/technical/"
+     },
+     {
+      "titulo": "Requisitos de portadas (CrazyGames)",
+      "url": "https://docs.crazygames.com/requirements/game-covers/"
+     }
+    ]
+   },
+   {
+    "nombre": "Jam de enero: Gamevision 2027.1",
+    "veredicto": "cuidado",
+    "que": "Un juego chiquito para la Gamevision 2027.1, con entrega del 1 al 10 de enero, todavía en vacaciones.",
+    "donde": "itch.io, dentro de la jam. Hay votación del 10 al 16 de enero.",
+    "porQue": "Acepta cualquier motor y permite IA si la idea es tuya, así que encaja con cómo trabajas. Ojo: solo si la portada ya está, para no distraerte. La High Score Jam (15 al 24 de enero) pide tabla en línea, que tú ya sabes hacer, pero probablemente cae ya en clases.",
+    "publicar": "itch.io dentro de la jam, como ERAGames.",
+    "dificultad": "Media",
+    "tiempo": "3–5 días",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "Gamevision 2027.1 (itch.io)",
+      "url": "https://itch.io/jam/gamevision-20271-"
+     },
+     {
+      "titulo": "High Score Jam (itch.io)",
+      "url": "https://itch.io/jam/high-score-jam"
+     }
+    ]
+   },
+   {
+    "nombre": "Tramo del día con tabla de tiempos",
+    "veredicto": "cuidado",
+    "que": "Un tramo distinto cada día en Born to Rally, con su propia tabla de tiempos.",
+    "donde": "Born to Rally en itch.io y, después, en CrazyGames.",
+    "porQue": "Little Rally, RALLY52 y Bruma Rally ya lo tienen, así que se está volviendo lo normal. Tú ya tienes tabla de tiempos en Supabase, aunque puede necesitar otra tabla. Ojo: después de enviar el juego, no antes.",
+    "publicar": "Actualización del juego.",
+    "dificultad": "Media",
+    "tiempo": "2–3 días",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "RALLY52 (tramo diario)",
+      "url": "https://rally52.com/home"
+     }
+    ]
+   }
+  ],
+  "noVale": [
+   {
+    "nombre": "Salas en línea como Bruma Rally",
+    "porQue": "Los servidores cuestan cada mes. Tu tabla de tiempos ya da competencia."
+   },
+   {
+    "nombre": "La IGS Game Jam",
+    "porQue": "Es solo para mayores de 18 que vivan en EE. UU."
+   },
+   {
+    "nombre": "Esperar a que Born to Rally esté 'perfecto'",
+    "porQue": "En un mes encontré Little Rally y Bruma Rally. Tu juego ya cumple lo técnico."
+   }
+  ],
+  "recomendacion": {
+   "idea": "La portada, en vacaciones",
+   "porQue": "Llevamos cinco semanas con el mismo paso. Revisé tu juego y ya está listo por dentro: 1.6 MB y controles táctiles. Solo falta la portada y enviarlo con un adulto.",
+   "pasos": [
+    "Cuando quieras: escribe 'portada' en el chat con Claude. La hacemos con Montecarlo de noche, nieve y el título grande.",
+    "Mírala en chiquito en tu iPhone. Si se nota que es un rally, queda.",
+    "Antes de que vuelvan las clases, con tu papá o mamá: corran el SQL de las tablas TC7–TC11, creen la cuenta en CrazyGames y envíen el juego."
+   ]
+  },
+  "fuentes": [
+   {
+    "titulo": "Bruma Rally (itch.io)",
+    "url": "https://dbgames4u.itch.io/bruma-rally/devlog/1886991/bruma-rally-is-now-on-itchio"
+   },
+   {
+    "titulo": "RALLY52",
+    "url": "https://rally52.com/home"
+   },
+   {
+    "titulo": "Requisitos técnicos (CrazyGames)",
+    "url": "https://docs.crazygames.com/requirements/technical/"
+   },
+   {
+    "titulo": "Requisitos de portadas (CrazyGames)",
+    "url": "https://docs.crazygames.com/requirements/game-covers/"
+   },
+   {
+    "titulo": "Gamevision 2027.1 (itch.io)",
+    "url": "https://itch.io/jam/gamevision-20271-"
+   },
+   {
+    "titulo": "High Score Jam (itch.io)",
+    "url": "https://itch.io/jam/high-score-jam"
+   },
+   {
+    "titulo": "Juegos para Safari en el iPhone (Macobserver)",
+    "url": "https://www.macobserver.com/es/resumenes/5-juegos-gratis-que-puedes-jugar-en-safari-ahora-mismo-no-requiere-descarga/"
+   },
+   {
+    "titulo": "Juegos de navegador virales en X, diciembre (Playshelf)",
+    "url": "https://playshelfgames.com/en/month/2026-12/"
+   },
+   {
+    "titulo": "Short de derrape de 360° (YouTube)",
+    "url": "https://www.youtube.com/shorts/4ga613jhvlI"
+   },
+   {
+    "titulo": "Krillion, 20 de diciembre (YouTube)",
+    "url": "https://www.youtube.com/watch?v=o011tYVusC0"
+   }
+  ]
+ },
+ {
   "fecha": "2026-12-14",
   "titulo": "Salió el rival más parecido: Little Rally",
   "resumen": "En itch.io salió Little Rally, un rally de navegador inspirado en DiRT Rally, con copiloto que lee las notas en voz alta, caminos infinitos, un tramo diario y rivales con IA. Es el más parecido a Born to Rally hasta ahora. La diferencia: recomienda jugar con control y no habla de celular, y tú tienes campeonato de ida y regreso, 11 tramos hechos a mano, clima y tabla de tiempos. Con las vacaciones cerca, es buen momento para la portada.",
