@@ -43,6 +43,8 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--cond);
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 button{font:inherit;color:inherit;cursor:pointer}
+/* algunos Safari traen align-items:flex-start de fábrica en los botones: su contenido no se estiraba y las fotos de los tramos quedaban a 0 px de ancho */
+button{align-items:normal;justify-items:normal}
 button:focus-visible,input:focus-visible+.sw{outline:3px solid #ffb703;outline-offset:2px}
 [hidden]{display:none!important}
 #game{position:fixed;inset:0;display:block;touch-action:none}
@@ -4703,7 +4705,7 @@ function startRace(i){
   Snd.init();Snd.resume();Voice.stop();Voice.d=0;Voice.unlock();
   loadStage(i);resetDamage();
   S.car=init3D(newCar(S.trk,S.trk.startI-6));placeCamera();
-  shiftQ.up=shiftQ.dn=0;S.t=0;S.pen=0;S.cd=3.2;S.cdLast=4;S.splitT=[];S.noteI=0;S.noteV=250;S.spoken=new Set();S.shake=0;S.stuckT=0;S.hits=0;S.resets=0;
+  shiftQ.up=shiftQ.dn=0;S.t=0;S.pen=0;S.cd=3.2;S.cdLast=4;S.splitT=[];S.noteI=0;S.showI=0;S.noteV=250;S.spoken=new Set();S.shake=0;S.stuckT=0;S.hits=0;S.resets=0;
   S.ghostRec=[S.car.x,S.car.y,S.car.a,S.car.h];S.recT=0;S.best=store.get(bestKey(S.st.id),null);S.cpT=[];S.vmax=0;setDelta(null);
   S.ghostPlay=settings.ghost&&S.best&&S.best.ghost?S.best.ghost:null;
   if(S.tut){S.best=null;S.ghostPlay=null;S.tut=tutNew();S.tutK=1;}
@@ -4758,7 +4760,7 @@ function finishRace(){
   S.finShown=false; // la tarjeta la enseña tick() cuando el coche se para en el control STOP
 }
 // las notas que aún quedan por delante se vuelven a cantar (tras una pausa o al volver a la pista)
-function renote(){const d=S.car.ti*SP,N=S.trk.notes;for(const k of [...S.spoken])if(N[k].s>d+30)S.spoken.delete(k);}
+function renote(){S.showI=0;const d=S.car.ti*SP,N=S.trk.notes;for(const k of [...S.spoken])if(N[k].s>d+30)S.spoken.delete(k);}
 function resetToTrack(){
   if(S.mode!=='run')return;
   if(S.tut)S.tut.reset5=true; // volver a la pista cuenta como aprendida la lección 5
@@ -5210,13 +5212,19 @@ function sayDur(ks,txt){const B=VO.on()&&VO.ready(ks)&&VO.buf[settings.lang];if(
 function noteAct(n,d,v){let q=n.s-d; // segundos hasta tener que actuar
   if(n.sev){const vc2=latGrip(S.st)*(n.hair?95:NOTE_R[n.sev]);if(v*v>vc2)q-=(v*v-vc2)/(2*brakeGrip(S.st)*0.75);}
   return q/v;}
+const noteSpd=spd=>Math.max(spd,S.noteV,90)*(S.tut?S.tutK:1);
+// Nota de la ficha amarilla: la curva actual, pero en cuanto entras en ella pasa a la siguiente si ya toca prepararse (NOTE_SHOW segundos antes de actuar)
+const NOTE_SHOW=2.2;
+function noteShow(d){const notes=S.trk.notes,N=notes.length,v=noteSpd(Math.hypot(S.car.vx,S.car.vy));let i=Math.max(S.noteI,S.showI);
+  while(i<N&&(notes[i].e<d||i+1<N&&d>=notes[i].s&&noteAct(notes[i+1],d,v)<NOTE_SHOW))i++;
+  return S.showI=i;}
 function paceNotes(d,spd){
   const notes=S.trk.notes,N=notes.length,passed=n=>n.s+(n.e-n.s)*0.3<d;
   S.noteV+=(spd-S.noteV)*FIX/3; // ritmo reciente: en una horquilla vas lento, pero enseguida volverás a ir rápido
   while(S.noteI<N&&notes[S.noteI].e<d)S.noteI++;
   let k=S.noteI;while(k<N&&(S.spoken.has(k)||passed(notes[k])))k++;
   if(k<N&&!Voice.busy&&!Voice.q.length){
-    const v=Math.max(spd,S.noteV,90)*(S.tut?S.tutK:1),need=[];let nd=Infinity; // need[j]: segundos que quedan para tener que empezar a decir la nota j
+    const v=noteSpd(spd),need=[];let nd=Infinity; // need[j]: segundos que quedan para tener que empezar a decir la nota j
     const say=(n,c=n.caution)=>({txt:(c?t('caution'):'')+noteText(n),ks:[...(c?['caution']:[]),...noteKeys(n)]}); // lo mismo, en texto y en clips grabados
     for(let j=Math.min(N,k+9)-1;j>=k;j--){const q=say(notes[j]);if(j>k&&notes[j-1].into)q.ks.unshift('chain');nd=Math.min(noteAct(notes[j],d,v)-NOTE_REACT,nd)-sayDur(q.ks,q.txt);need[j]=nd;}
     const prisa=need[k]<-0.25; // va atrasado: frase corta, sin "¡Ojo!" ni "y"
@@ -5612,7 +5620,7 @@ function updateHUD(){
     $('dF').style.fill=col(D.f);$('dB').style.fill=col(D.b);$('dL').style.fill=col(D.l);$('dR').style.fill=col(D.r);
     if(!first&&D.v){el.classList.remove('hit');void el.getBoundingClientRect();el.classList.add('hit');}}
   setSty('progFill','transform',`scaleX(${clamp((d-trk.startD)/(trk.finishD-trk.startD),0,1).toFixed(3)})`);
-  const notes=trk.notes;let i=S.noteI;while(i<notes.length&&notes[i].e<d)i++;
+  const notes=trk.notes,i=noteShow(d);
   let key,main,sub,next='';
   if(i<notes.length){const n=notes[i],dist=(n.s-d)*PX2M;
     main=noteText(n);sub=(n.caution?t('cautionShort'):'')+(dist>4?t('inM')+' '+Math.max(10,Math.round(dist/10)*10)+' m':t('now'));

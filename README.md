@@ -40,6 +40,8 @@ En los menús se navega con las flechas o la cruceta; Enter o A acepta y Esc o B
 **Notas del copiloto a tiempo (DEV, diciembre de 2026: sólo en `born-to-rally-DEV.html`)**
 - Cada nota se planifica por tiempo (`paceNotes`): cuenta lo que dura la frase, la frenada y las notas que vienen detrás. Si el
   copiloto va justo, acorta la frase y no dice la distancia. Se ajusta con `NOTE_REACT` (segundos de margen).
+- La ficha amarilla pasa a la siguiente nota al entrar en la curva, si ya toca prepararse (`noteShow`, `NOTE_SHOW`).
+- Arreglo en Safari de Mac: las fotos de los tramos, los dibujos y las barras de los coches salían vacíos (`node test/botones.test.js`).
 - Prueba: `node test/medir-notas.js` y `node test/medir-notas.js born-to-rally-DEV.html en`.
 
 **Progresión (DEV, diciembre de 2026: sólo en `born-to-rally-DEV.html`)**
