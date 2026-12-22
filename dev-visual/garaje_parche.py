@@ -134,3 +134,5 @@ r("use=has&&settings.livery===i;","use=has&&livIdx()===i;")
 r("settings.livery=+b.dataset.liv;saveSettings();ensureCar();","settings.livery=+b.dataset.liv;{const L=LIVERIES[settings.livery];if(L.solo)settings.car=CARS.findIndex(c=>c.id===L.solo);}saveSettings();ensureCar();")
 # en la prueba, la primera vez se estrena el blanco
 r("applyLang();applyGasBtn();prgFixLivery();","if(!store.get('garajePrueba',0)){store.set('garajePrueba',1);settings.livery=LIVERIES.findIndex(L=>L.id==='blanco');saveSettings();}\n  applyLang();applyGasBtn();prgFixLivery();")
+# el modelo es un 208: sólo cambia el nombre visible; récords, premios y clasificación usan el id 'lino'
+r("{id:'lino',name:'Lino 206',","{id:'lino',name:'Lino 208',")

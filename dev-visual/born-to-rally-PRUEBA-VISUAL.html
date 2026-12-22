@@ -3734,7 +3734,7 @@ const SPEED_K=0.75; // velocidad general del juego (más bajo = más lento)
 const CARS=[
  {id:'r1',name:'Rally 1',turbo:true,bf:4,cv:520,kg:1260,power:1.32,maxSpeed:0.99,grip:1.06,offGrip:1.05,tyre:1.08,brake:1.1,steer:1.0,shift:0.05,snd:1.12,lw:16,inertia:250,rearK:1.08,pF:0.42,pR:0.45,dCap:1,ratios:[0.27,0.42,0.56,0.7,0.85,1]},
  {id:'r2',name:'Rally 2',turbo:true,bf:3,cv:290,kg:1230,power:1,maxSpeed:0.96,grip:1,offGrip:1,tyre:1,brake:1,steer:1,shift:0.1,snd:1,lw:15.5,inertia:225,rearK:1.1,pF:0.5,pR:0.4,dCap:1,ratios:[0.25,0.4,0.55,0.7,0.85,1]},
- {id:'lino',name:'Lino 206',bf:2,cv:210,kg:1080,power:0.78,maxSpeed:0.88,grip:0.93,offGrip:0.95,tyre:0.93,brake:0.95,steer:1.06,shift:0.17,snd:0.92,lw:14,inertia:185,rearK:1.05,pF:0.85,pR:0.1,dCap:0.72,ratios:[0.22,0.37,0.52,0.67,0.83,1]},
+ {id:'lino',name:'Lino 208',bf:2,cv:210,kg:1080,power:0.78,maxSpeed:0.88,grip:0.93,offGrip:0.95,tyre:0.93,brake:0.95,steer:1.06,shift:0.17,snd:0.92,lw:14,inertia:185,rearK:1.05,pF:0.85,pR:0.1,dCap:0.72,ratios:[0.22,0.37,0.52,0.67,0.83,1]},
 ];
 const curCar=()=>CARS[settings.car]||CARS[1];
 function carStage(e,C){C=C||curCar();const o=Object.assign({},e);
