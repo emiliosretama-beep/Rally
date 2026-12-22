@@ -125,6 +125,9 @@ r("// Carrocería deformable:","function suaviza(g,ct){const M=new Map(),k=i=>Ma
 r("vec3 env=mix(uGnd*1.1,uSky*1.6+vec3(0.05),smoothstep(-0.2,0.4,reflect(-V,n).y));sp+=env*(0.07+0.55*fr)*uGloss;}","vec3 Rf=reflect(-V,n);float az=atan(Rf.z,Rf.x)*5.0,hr=0.05+0.2*nq(vec2(az,1.0))+0.1*nq(vec2(az*4.0,3.0));vec3 env=mix(uGnd*0.7+uFog*0.12,mix(uFog*1.05,uSky*1.5,smoothstep(0.1,0.8,Rf.y)),smoothstep(-0.03,0.03,Rf.y-hr));sp+=env*(0.09+0.6*fr)*uGloss;}")
 # suelo y camino con más resolución
 r("return canvasTex(256,256,(g,w,h)=>{\n    if(style==='snow')","return canvasTex(512,512,(g,w,h)=>{g.scale(2,2);w/=2;h/=2;\n    if(style==='snow')")
+import os
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'coche_parche.py'),encoding='utf8').read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'cabina_parche.py'),encoding='utf8').read())
 r("<title>Born to Rally</title>","<title>Born to Rally: prueba visual</title>")
 r("requestAnimationFrame(()=>requestAnimationFrame(boot));","""requestAnimationFrame(()=>requestAnimationFrame(boot));
 {const e=document.createElement('div');e.id='fps';e.style.cssText='position:fixed;right:8px;bottom:6px;z-index:99;font:700 13px monospace;color:#fff;background:rgba(0,0,0,.6);padding:3px 7px;pointer-events:none';document.body.append(e);let n=0,t0=performance.now();const f=t=>{n++;if(t-t0>1000){e.textContent=Math.round(n*1000/(t-t0))+' FPS · '+gfxLevel();n=0;t0=t;}requestAnimationFrame(f);};requestAnimationFrame(f);}""")
