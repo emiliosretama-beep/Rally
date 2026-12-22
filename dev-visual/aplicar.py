@@ -129,7 +129,7 @@ import os
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'coche_parche.py'),encoding='utf8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'cabina_parche.py'),encoding='utf8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'movil_parche.py'),encoding='utf8').read())
-exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'carroceria_parche.py'),encoding='utf8').read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'garaje_parche.py'),encoding='utf8').read())
 r("<title>Born to Rally</title>","<title>Born to Rally: prueba visual</title>")
 r("requestAnimationFrame(()=>requestAnimationFrame(boot));","""requestAnimationFrame(()=>requestAnimationFrame(boot));
 {const e=document.createElement('div');e.id='fps';e.style.cssText='position:fixed;right:8px;bottom:6px;z-index:99;font:700 13px monospace;color:#fff;background:rgba(0,0,0,.6);padding:3px 7px;pointer-events:none';document.body.append(e);let n=0,t0=performance.now();const f=t=>{n++;if(t-t0>1000){e.textContent=Math.round(n*1000/(t-t0))+' FPS · '+gfxLevel()+' · '+PR.toFixed(2)+'x'+(S.tope30?' · límite 30 del aparato':'');n=0;t0=t;}requestAnimationFrame(f);};requestAnimationFrame(f);}""")
