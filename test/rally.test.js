@@ -80,7 +80,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   await p.unroute(/rest\/v1\/rpc\/rally_(submit|top)/);
   await p.route(/rest\/v1\/rpc\/rally_(submit|top)/,r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({error:'board'})}));
   await p.evaluate(()=>{settings.car=1;settings.rev=false;settings.season='invierno';startRace(STAGES.findIndex(q=>q.id==='montecarlo'));S.mode='run';S.t=90;S.pen=0;S.cpT=Array.from({length:51},(_,k)=>(k+1)*1.7);finishRace();});
-  await p.waitForTimeout(800);
+  await p.waitForFunction(()=>$('finRank').hidden,null,{timeout:15000,polling:200}).catch(()=>{}); // sin tarjeta gráfica la respuesta tarda en procesarse
   ok(await p.evaluate(()=>$('finRank').hidden),'si el servidor aún no tiene la tabla de un tramo, la tarjeta de meta no enseña nada (en vez de "tiempo no válido")');
   await p.unroute(/rest\/v1\/rpc\/rally_(submit|top)/);
   await p.evaluate(()=>toMenu('title'));
@@ -393,10 +393,12 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
     await p.screenshot({path:path.join(OUT,'contexto-perdido.png')});
     await p.waitForTimeout(3200);
     ok(await p.evaluate(()=>!$('reloadBtn').hidden),'a los 3 s aparece el botón Recargar');
+    // el aviso sólo dura 1,4 s: se apunta en cuanto sale, aunque el equipo vaya lento
+    await p.addInitScript(()=>new MutationObserver(l=>{for(const m of l)if(m.target.id==='toast'&&m.target.classList.contains('show'))window.__toast=m.target.textContent;}).observe(document,{subtree:true,attributes:true,attributeFilter:['class']}));
     const nav=p.waitForNavigation({timeout:15000});await p.evaluate(()=>__lc.restoreContext());await nav;
     await p.waitForFunction(()=>typeof S!=='undefined'&&S.mode==='menu'&&!!S.W,null,{timeout:30000});
     await p.waitForTimeout(300);
-    ok(await p.evaluate(()=>$('toast').classList.contains('show')&&$('glBack')===null),'al volver el 3D se recarga solo y avisa: "'+await p.evaluate(()=>$('toast').textContent)+'"');
+    ok(await p.evaluate(()=>window.__toast===t('glBack')),'al volver el 3D se recarga solo y avisa: "'+await p.evaluate(()=>window.__toast)+'"');
     await p.screenshot({path:path.join(OUT,'tras-recuperar.png')});
   }
   ok(errs.length===0,'sin errores de consola al final '+(errs.length?JSON.stringify(errs.slice(0,3)):''));
