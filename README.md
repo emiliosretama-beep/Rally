@@ -37,6 +37,11 @@ En los menús se navega con las flechas o la cruceta; Enter o A acepta y Esc o B
 
 ## Novedades de esta versión
 
+**Notas del copiloto a tiempo (DEV, diciembre de 2026: sólo en `born-to-rally-DEV.html`)**
+- Cada nota se planifica por tiempo (`paceNotes`): cuenta lo que dura la frase, la frenada y las notas que vienen detrás. Si el
+  copiloto va justo, acorta la frase y no dice la distancia. Se ajusta con `NOTE_REACT` (segundos de margen).
+- Prueba: `node test/medir-notas.js` y `node test/medir-notas.js born-to-rally-DEV.html en`.
+
 **Progresión (DEV, diciembre de 2026: sólo en `born-to-rally-DEV.html`)**
 - **Cuatro dificultades en el campeonato** (Debutante, Amateur, Profesional y Leyenda). Sólo cambia el ritmo de los rivales (`DIF`);
   Leyenda es el de siempre. Un campeonato empezado antes sigue en Leyenda.

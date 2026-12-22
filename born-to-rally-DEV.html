@@ -4703,7 +4703,7 @@ function startRace(i){
   Snd.init();Snd.resume();Voice.stop();Voice.d=0;Voice.unlock();
   loadStage(i);resetDamage();
   S.car=init3D(newCar(S.trk,S.trk.startI-6));placeCamera();
-  shiftQ.up=shiftQ.dn=0;S.t=0;S.pen=0;S.cd=3.2;S.cdLast=4;S.splitT=[];S.noteI=0;S.spoken=new Set();S.shake=0;S.stuckT=0;S.hits=0;S.resets=0;
+  shiftQ.up=shiftQ.dn=0;S.t=0;S.pen=0;S.cd=3.2;S.cdLast=4;S.splitT=[];S.noteI=0;S.noteV=250;S.spoken=new Set();S.shake=0;S.stuckT=0;S.hits=0;S.resets=0;
   S.ghostRec=[S.car.x,S.car.y,S.car.a,S.car.h];S.recT=0;S.best=store.get(bestKey(S.st.id),null);S.cpT=[];S.vmax=0;setDelta(null);
   S.ghostPlay=settings.ghost&&S.best&&S.best.ghost?S.best.ghost:null;
   if(S.tut){S.best=null;S.ghostPlay=null;S.tut=tutNew();S.tutK=1;}
@@ -5202,17 +5202,30 @@ const Skid={cap:7000,n:0,head:0,m:null,pos:null,uv:null,
   const a1=a0==null?1:a0,a2=a1b==null?a1:a1b,uv=[a1,0,a1,0,a2,0,a1,0,a2,0,a2,0];gl.bindBuffer(gl.ARRAY_BUFFER,this.m.ub);gl.bufferSubData(gl.ARRAY_BUFFER,i*12*4,new Float32Array(uv));
   this.head=(this.head+1)%this.cap;this.n=Math.min(this.cap,this.n+1);}
 };
+// Copiloto: cada nota se planifica por tiempo, no por distancia. Tiene que haberse terminado de oír NOTE_REACT segundos antes de actuar
+// (empezar a frenar, o llegar si no hace falta frenar), contando lo que dura la frase y las notas que vienen detrás.
+const NOTE_REACT=1.4,NOTE_MAX=5.5,NOTE_R=[0,115,155,200,265,345,470]; // NOTE_MAX: como mucho, segundos de adelanto; NOTE_R: radio típico (px) de cada número
+function sayDur(ks,txt){const B=VO.on()&&VO.ready(ks)&&VO.buf[settings.lang];if(!B)return 0.2+txt.length*0.06;
+  return ks.reduce((a,k,i)=>a+(k==='chain'&&B['y'+ks[i+1]]?0:B[k].duration+0.04),0);} // en español "y derecha 3" es un solo clip
+function noteAct(n,d,v){let q=n.s-d; // segundos hasta tener que actuar
+  if(n.sev){const vc2=latGrip(S.st)*(n.hair?95:NOTE_R[n.sev]);if(v*v>vc2)q-=(v*v-vc2)/(2*brakeGrip(S.st)*0.75);}
+  return q/v;}
 function paceNotes(d,spd){
-  const notes=S.trk.notes;
-  while(S.noteI<notes.length&&notes[S.noteI].e<d)S.noteI++;
-  const look=150+spd*1.7;
-  for(let k=S.noteI;k<notes.length&&notes[k].s-d<look;k++){
-    if(S.spoken.has(k))continue;
-    let txt=(notes[k].caution?t('caution'):'')+noteText(notes[k]);S.spoken.add(k);
-    const ks=[...(notes[k].caution?['caution']:[]),...noteKeys(notes[k])]; // lo mismo, en clips grabados
-    let j=k;while(notes[j].into&&j+1<notes.length&&!S.spoken.has(j+1)){j++;S.spoken.add(j);txt+=t('chain')+noteText(notes[j]).toLowerCase();ks.push('chain',...noteKeys(notes[j]));}
-    const nx=notes[j+1];if(nx&&!notes[j].into){const g=(nx.s-notes[j].e)*PX2M;if(g>=38){txt+=', '+Math.round(g/10)*10;ks.push('d'+Math.round(g/10)*10);}} // distancia a la siguiente, como un copiloto real
-    Voice.say(txt,{until:notes[k].s+(notes[k].e-notes[k].s)*0.3,clips:ks});
+  const notes=S.trk.notes,N=notes.length,passed=n=>n.s+(n.e-n.s)*0.3<d;
+  S.noteV+=(spd-S.noteV)*FIX/3; // ritmo reciente: en una horquilla vas lento, pero enseguida volverás a ir rápido
+  while(S.noteI<N&&notes[S.noteI].e<d)S.noteI++;
+  let k=S.noteI;while(k<N&&(S.spoken.has(k)||passed(notes[k])))k++;
+  if(k<N&&!Voice.busy&&!Voice.q.length){
+    const v=Math.max(spd,S.noteV,90)*(S.tut?S.tutK:1),need=[];let nd=Infinity; // need[j]: segundos que quedan para tener que empezar a decir la nota j
+    const say=(n,c=n.caution)=>({txt:(c?t('caution'):'')+noteText(n),ks:[...(c?['caution']:[]),...noteKeys(n)]}); // lo mismo, en texto y en clips grabados
+    for(let j=Math.min(N,k+9)-1;j>=k;j--){const q=say(notes[j]);if(j>k&&notes[j-1].into)q.ks.unshift('chain');nd=Math.min(noteAct(notes[j],d,v)-NOTE_REACT,nd)-sayDur(q.ks,q.txt);need[j]=nd;}
+    const prisa=need[k]<-0.25; // va atrasado: frase corta, sin "¡Ojo!" ni "y"
+    let {txt,ks}=say(notes[k],notes[k].caution&&!prisa),tk=sayDur(ks,txt);
+    if(need[k]<=0&&(notes[k].s-d)/v-tk<=NOTE_MAX){S.spoken.add(k);let j=k;
+      while(!prisa&&notes[j].into&&j+1<N&&!S.spoken.has(j+1)&&need[j+1]-tk<1){j++;S.spoken.add(j);txt+=t('chain')+noteText(notes[j]).toLowerCase();ks.push('chain',...noteKeys(notes[j]));tk=sayDur(ks,txt);} // enlazadas: juntas sólo si la segunda ya toca
+      const nx=notes[j+1];if(nx&&!notes[j].into){const g=(nx.s-notes[j].e)*PX2M,m=Math.round(g/10)*10; // distancia a la siguiente, como un copiloto real, sólo si da tiempo
+        if(g>=38&&!(need[j+1]<tk+0.8)){txt+=', '+m;ks.push('d'+m);}}
+      Voice.say(txt,{until:notes[k].s+(notes[k].e-notes[k].s)*0.3,clips:ks});}
   }
   Voice.d=d;Voice.pump();
 }
