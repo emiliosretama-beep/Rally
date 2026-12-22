@@ -483,6 +483,26 @@ body[data-mode="race"]:not(.pod) #dmgAlert{display:flex}
 #tutSkip::after{display:none}
 #tutReplay{margin:12px 0 0;width:min(560px,100%);flex:none;pointer-events:auto;min-height:44px}#tutReplay+.panel{margin-top:10px}
 .tutF #finTime,.tutF #finMedals,.tutF #finSec,.tutF #finRows,.tutF #finRank{display:none!important}
+/* Etapa 2: asistencia del campeonato (tarjeta .fin: a la izquierda los minutos, a la derecha las piezas) */
+#finCond{white-space:pre-line}
+#service .svSub{margin:2px 0 0;color:var(--muted);font-size:17px;font-weight:500}
+#svLeft{display:block;margin:6px 0 0;font-size:72px;font-weight:900;line-height:1;color:var(--yel);font-variant-numeric:tabular-nums;transform:skewX(-8deg);transform-origin:left}
+#svLeftT{display:block;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.svRow{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px 46px;gap:6px;align-items:center;padding:4px 0;border-bottom:1px dashed var(--line)}
+.svRow b{display:block;font-size:18px;line-height:1.1;text-transform:uppercase}
+.svRow small{display:block;font-size:14px;line-height:1.15;color:var(--muted);font-weight:500}.svRow.no small{color:var(--yel);font-weight:800}
+.svMeter{display:flex;align-items:center;gap:8px;margin-top:3px}
+#service .bar{flex:1;height:7px;background:#2b2f37;position:relative;transform:skewX(-20deg)}
+#service .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--red)}#service .bar i.was{opacity:.35}
+.svMeter em{font-style:normal;font-size:13px;font-weight:800;min-width:24px;line-height:1;font-variant-numeric:tabular-nums}
+.svUsed{font-size:14px;font-weight:800;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#service .svB{width:44px;height:44px;padding:0;text-align:center;font-size:28px;line-height:1;letter-spacing:0;clip-path:none;background:#272b34;color:#fff}
+#service .svB::after{display:none}
+#service .svB:disabled,#service .svB[aria-disabled="true"]{opacity:.3}
+#service .btns .cta{min-height:48px;white-space:normal;line-height:1.05;padding-right:72px;font-size:21px}#service .btns .cta::after{display:none}
+#svLater{min-height:44px}
+@media (orientation:landscape) and (min-width:640px){.card.fin.sv{grid-template-columns:minmax(0,220px) minmax(0,1fr)}}
+@media (max-height:520px) and (orientation:landscape){#svLeft{font-size:60px}.svRow{padding:3px 0}.fin.sv .btns{margin-top:8px}}
 @keyframes pop{0%{opacity:0;transform:translate(-50%,10px) skewX(-10deg)}15%{opacity:1;transform:translate(-50%,0) skewX(-10deg)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-14px) skewX(-10deg)}}
 
 /* ---------- Tarjetas ---------- */
@@ -1027,6 +1047,29 @@ body.touch #scrHelp .panel>[data-i18n="touchT"],body.touch #scrHelp .panel>[data
     <div class="podR">
       <div id="podCup" class="podCup"></div>
       <button id="podGo" class="cta"></button>
+    </div>
+  </div>
+</div>
+<div id="service" class="overlay" hidden>
+  <div class="card fin sv" role="dialog" aria-labelledby="svTitle">
+    <div class="finA">
+      <h2 id="svTitle"></h2>
+      <p class="svSub" id="svSub"></p>
+      <b id="svLeft">30</b><span id="svLeftT"></span>
+    </div>
+    <div class="finB">
+      <div id="svRows">
+        <div class="svRow" data-k="eng"><div><b></b><small></small><div class="svMeter"><span class="bar"><i class="was"></i><i class="now"></i></span><em></em></div></div>
+          <button class="btn2 svB" data-d="-1">−</button><button class="btn2 svB" data-d="1">+</button><span class="svUsed"></span></div>
+        <div class="svRow" data-k="steer"><div><b></b><small></small><div class="svMeter"><span class="bar"><i class="was"></i><i class="now"></i></span><em></em></div></div>
+          <button class="btn2 svB" data-d="-1">−</button><button class="btn2 svB" data-d="1">+</button><span class="svUsed"></span></div>
+        <div class="svRow" data-k="rear"><div><b></b><small></small><div class="svMeter"><span class="bar"><i class="was"></i><i class="now"></i></span><em></em></div></div>
+          <button class="btn2 svB" data-d="-1">−</button><button class="btn2 svB" data-d="1">+</button><span class="svUsed"></span></div>
+      </div>
+      <div class="btns">
+        <button id="svOut" class="cta"></button>
+        <button id="svLater" class="btn2"></button>
+      </div>
     </div>
   </div>
 </div>
@@ -3685,6 +3728,13 @@ Object.assign(T.en,{tutName:'Learn to rally',tutAskT:'First time?',tutAskP:'A sh
  tutFree:'Your turn. Go to the finish!',tutDoneT:"You're ready to rally!",tutDoneP:"No times are saved here. Now it's for real.",tutMenu:'Main menu',tutAgain:'Replay tutorial'});
 Object.assign(HTML_T.es,{tutReplay:'Repetir el tutorial',tutSkip:'Saltar',tutAskT:'¿Primera vez?',tutAskP:'Un tramo corto y guiado. Puedes saltarlo cuando quieras.',tutYes:'Enséñame',tutNo:'Ahora no'});
 Object.assign(HTML_T.en,{tutReplay:'Replay tutorial',tutSkip:'Skip',tutAskT:'First time?',tutAskP:'A short guided stage. Skip it any time.',tutYes:'Show me',tutNo:'Not now'});
+// Etapa 2: asistencia del campeonato (docs/DISENO-ETAPAS.md, 2.5)
+Object.assign(T.es,{svTitle:'Asistencia',svSub:'30 minutos. Elige qué reparar.',svLeft:'Minutos libres',svEng:'Motor',svEngH:'Dañado: corre menos',svSteer:'Dirección',svSteerH:'Dañada: el coche tira de lado',svSteerL:'Tocada: agarra un poco menos',
+ svRear:'Trasera',svRearH:'Dañada: pierde fuerza',svOk:'Como nuevo',svMin:'min',svNoTime:'No alcanza el tiempo',svOut:'Salir al tramo',svSure:'¿Salir así? Toca otra vez',svSureK:'¿Salir así? Pulsa otra vez',
+ svLater:'Guardar y salir',svGo:'Ir a la asistencia',svClean:'Coche intacto. No hace falta asistencia.'});
+Object.assign(T.en,{svTitle:'Service',svSub:'30 minutes. Choose what to fix.',svLeft:'Minutes left',svEng:'Engine',svEngH:'Damaged: less speed',svSteer:'Steering',svSteerH:'Damaged: the car pulls',svSteerL:'Knocked: slightly less grip',
+ svRear:'Rear',svRearH:'Damaged: less power',svOk:'Good as new',svMin:'min',svNoTime:'Not enough time',svOut:'Drive out',svSure:'Leave it like this? Tap again',svSureK:'Leave it like this? Press again',
+ svLater:'Save and quit',svGo:'Go to service',svClean:'Car is fine. No service needed.'});
 function applyLang(){
   const H=HTML_T[settings.lang];document.documentElement.lang=settings.lang;
   document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=H[el.dataset.i18n];});
@@ -4299,6 +4349,58 @@ const ord=n=>t('ord')(n);
 function champCond(C){if(!CH_OV)CH_OV={season:settings.season,night:settings.night,rain:settings.rain,rev:!!settings.rev};settings.season=C.season;settings.night=C.night;settings.rain=C.rain;settings.rev=!!C.rev;}
 function champRestore(){if(CH_OV){Object.assign(settings,CH_OV);CH_OV=null;}}
 function champLoad(){const p=store.get(CH_KEY,null);return p&&p.v===3&&Array.isArray(p.res)&&Array.isArray(p.rt)&&CARS[p.car]?p:null;}
+// ===== Etapa 2: daño entre tramos y asistencia (docs/DISENO-ETAPAS.md, 2). p.dmg={f,b,l,r} es el daño de entrada; p.sv, asistencia pendiente =====
+const SV_CAP={f:.5,l:.5,r:.5,b:.6},SV_MIN=30,SV_COST={eng:5,steer:4,rear:2},SV_AFTER=[2,4,6,8];
+function svClean(d){const o={};for(const k of ['f','b','l','r']){const v=d&&d[k];o[k]=Number.isFinite(v)&&v>=0.02?Math.min(SV_CAP[k],v):0;}return o;}
+const svPasos=x=>Math.ceil(x*10-1e-6); // pasos de 10 puntos que faltan
+function svSteps(d){const c=svClean(d);return {eng:svPasos(c.f),steer:svPasos(c.l)+svPasos(c.r),rear:svPasos(c.b)};}
+function svApply(d,n){const o=svClean(d),baja=k=>{o[k]=svPasos(o[k])<=1?0:Math.round((o[k]-0.1)*1e6)/1e6;};
+  for(let i=0;i<n.eng;i++)if(o.f)baja('f');
+  for(let i=0;i<n.steer;i++)if(o.l||o.r)baja(o.l>=o.r?'l':'r'); // primero el lado más dañado
+  for(let i=0;i<n.rear;i++)if(o.b)baja('b');
+  return svClean(o);}
+const svCost=n=>n.eng*SV_COST.eng+n.steer*SV_COST.steer+n.rear*SV_COST.rear;
+const svNeed=p=>!!(settings.damage&&p&&p.sv&&svCost(svSteps(p.dmg))>0);
+let SV=null,svTO=0; // asistencia abierta: {p, n: pasos elegidos en esta visita, no: fila a la que no le alcanzó el tiempo}
+const SV_TX={eng:['svEng','svEngH'],steer:['svSteer','svSteerH'],rear:['svRear','svRearH']};
+const svRow=k=>$('svRows').querySelector('[data-k="'+k+'"]');
+function svState(){const was=svClean(SV.p.dmg),now=svApply(was,SV.n);return {was,now,rem:svSteps(now),left:SV_MIN-svCost(SV.n)};}
+function svUnsure(){clearTimeout(svTO);delete $('svOut').dataset.sure;$('svOut').textContent=t('svOut');}
+function svRender(){const {was,now,rem,left}=svState(),amt=(d,k)=>k==='eng'?d.f/SV_CAP.f:k==='rear'?d.b/SV_CAP.b:Math.max(d.l,d.r)/SV_CAP.l,foc=document.activeElement;
+  $('svTitle').textContent=t('svTitle');$('svSub').textContent=t('svSub');$('svLeftT').textContent=t('svLeft');$('svLater').textContent=t('svLater');$('svLeft').textContent=left;
+  for(const k in SV_TX){const R=svRow(k),[m,pl]=R.querySelectorAll('button'),no=SV.no===k;R.classList.toggle('no',no);
+    R.querySelector('b').textContent=t(SV_TX[k][0]);R.querySelector('small').textContent=no?t('svNoTime'):t(!rem[k]?'svOk':k==='steer'&&!steerPull(now)?'svSteerL':SV_TX[k][1]); // sólo tira si un lado está bastante peor que el otro
+    R.querySelector('.was').style.width=(amt(was,k)*100).toFixed(1)+'%';R.querySelector('.now').style.width=(amt(now,k)*100).toFixed(1)+'%';
+    R.querySelector('em').textContent=rem[k]?'×'+rem[k]:'';R.querySelector('.svUsed').textContent=SV.n[k]*SV_COST[k]+' '+t('svMin');
+    m.disabled=!SV.n[k];pl.disabled=!rem[k];pl.setAttribute('aria-disabled',String(!!rem[k]&&SV_COST[k]>left)); // sin tiempo sigue enfocable, para decirlo
+    m.setAttribute('aria-label','− '+t(SV_TX[k][0]));pl.setAttribute('aria-label','+ '+t(SV_TX[k][0]));
+    if((foc===m||foc===pl)&&foc.disabled)(foc===m?pl:m).focus({preventScroll:true});}}
+function svAct(k,d){if(!SV)return;const {rem,left}=svState();SV.no='';svUnsure();
+  if(d<0){if(SV.n[k])SV.n[k]--;}else if(rem[k]){if(SV_COST[k]>left)SV.no=k;else SV.n[k]++;}
+  svRender();}
+function svOpen(p){SV={p,n:{eng:0,steer:0,rear:0},no:''};hide('finish');if(S.mode==='menu')hide('menu');svUnsure();svRender();show('service');
+  const b=$('svRows').querySelector('[data-d="1"]:not(:disabled)');(b||$('svOut')).focus({preventScroll:true});}
+function svClose(){SV=null;clearTimeout(svTO);hide('service');}
+// teclado y mando: ← → quitan o ponen en la fila; ↑ ↓ cambian de fila y llegan a los botones
+function svKey(e){
+  if(e.code==='Escape'){e.preventDefault();if(!e.repeat)$('svLater').click();return;}
+  const a=document.activeElement,row=a&&a.closest&&a.closest('.svRow');
+  if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();if(!row)return;const d=e.code==='ArrowRight'?1:-1;
+    svAct(row.dataset.k,d);const b=row.querySelector('[data-d="'+d+'"]');if(!b.disabled)b.focus({preventScroll:true});return;}
+  if(e.code==='ArrowUp'||e.code==='ArrowDown'){e.preventDefault();
+    const list=[...$('svRows').children].filter(r=>r.querySelector('button:not(:disabled)')).concat($('svOut'),$('svLater'));
+    const i=list.indexOf(row||a),el=list[i<0?0:clamp(i+(e.code==='ArrowDown'?1:-1),0,list.length-1)];
+    let b=el;if(el.classList.contains('svRow')){const d=row&&a.dataset.d||'1';b=el.querySelector('[data-d="'+d+'"]:not(:disabled)')||el.querySelector('button:not(:disabled)');}
+    if(b!==a){b.focus({preventScroll:true});Snd.ui('move');}return;}
+  if(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space'){
+    if(e.repeat){e.preventDefault();return;} // mantener Enter no repara de más ni confirma sola la salida
+    if(!$('service').contains(a)){e.preventDefault();$('svOut').click();}}}
+$('svRows').addEventListener('click',e=>{const b=e.target.closest('button');if(b)svAct(b.closest('.svRow').dataset.k,+b.dataset.d);});
+$('svOut').onclick=e=>{if(!SV)return;const {now,rem,left}=svState(),b=$('svOut'),p=SV.p;
+  if(!b.dataset.sure&&Object.keys(SV_COST).some(k=>rem[k]&&SV_COST[k]<=left)){ // queda daño y aún cabe un paso: se confirma
+    b.dataset.sure='1';b.textContent=t(e.detail===0||tutDev()!=='T'?'svSureK':'svSure');svTO=setTimeout(svUnsure,3000);return;}
+  p.dmg=now;delete p.sv;store.set(CH_KEY,p);svClose();champRun(p);};
+$('svLater').onclick=()=>{svClose();menuChamp=true;toMenu('champ');}; // no guarda nada: p.sv sigue
 const champCondLabel=C=>t('seasons')[seasonLocked(C.id)?'invierno':C.season]+' · '+(C.night?t('night'):t('day'));
 // tiempos de los rivales en el país k, con el coche y las condiciones de ese país ya puestos (las medallas dependen de ambos)
 function champRivalTimes(p,k){const C=CHAMP[k],b=medalsFor(C.si).gold/1.03,surf=effStage(getStage(C.si)).surface,rnd=mulberry32((p.seed^(k+1)*7919)>>>0);
@@ -4310,10 +4412,16 @@ function champStand(p){const rows=[{name:t('chYou'),cc:'',co:t('chCoYou'),me:tru
     order.forEach((j,pos)=>{rows[j].pts+=PTS[pos]||0;rows[j].t+=times[j];});});
   return rows.slice().sort((a,b)=>b.pts-a.pts||a.t-b.t);}
 function champStartNew(){const p={v:3,seed:(Date.now()%2147483647)>>>0,car:settings.car,i:0,res:[],rt:[]};store.set(CH_KEY,p);champRun(p);}
-function champRun(p){if(settings.car!==p.car){settings.car=p.car;saveSettings();}const C=CHAMP[p.i];champCond(C);S.rally=null;S.tut=null;startRace(C.si);S.champ=p;}
+function champRun(p){if(svNeed(p)){svOpen(p);return;}
+  if(p.sv&&settings.damage){delete p.sv;store.set(CH_KEY,p);} // nada que reparar
+  if(settings.car!==p.car){settings.car=p.car;saveSettings();}const C=CHAMP[p.i];champCond(C);S.rally=null;S.tut=null;startRace(C.si);S.champ=p;
+  const d=svClean(p.dmg);if(settings.damage&&(d.f||d.b||d.l||d.r)){S.dmg=Object.assign({v:1},d);S.dmgShown=-1;}} // entra con el daño del tramo anterior
 // tarjeta de meta de un país: puesto en el tramo, puntos y clasificación general; devuelve lo que dice el copiloto
 function champFinish(total){const p=S.champ,k=p.i,C=CHAMP[k];
-  p.res[k]={t:total};p.rt[k]=champRivalTimes(p,k);p.i=k+1;store.set(CH_KEY,p);
+  p.res[k]={t:total};p.rt[k]=champRivalTimes(p,k);p.i=k+1;
+  const service=settings.damage&&p.i<CHAMP.length&&SV_AFTER.includes(p.i);
+  if(settings.damage&&p.i<CHAMP.length){p.dmg=svClean(S.dmg);if(service)p.sv=true;} // con daños apagados quedan dormidos
+  store.set(CH_KEY,p);
   const pos=champStagePos(p,k),st=champStand(p),last=p.i>=CHAMP.length,my=1+st.findIndex(r=>r.me);
   S.podQ=[champPodium(p,k)];if(last)S.podQ.push(champFinalPodium(p)); // antes de la tarjeta: el podio del país (y al final, el del campeonato)
   $('finish').querySelector('.card').classList.add('rally');
@@ -4322,7 +4430,8 @@ function champFinish(total){const p=S.champ,k=p.i,C=CHAMP[k];
   const rows=st.slice(0,5);if(my>5)rows.push(st[my-1]);
   $('finSec').innerHTML=rows.map(r=>`<div class="${r.me?'cur':''}"><dt>${ord(st.indexOf(r)+1)} · ${r.name}</dt><dd>${r.pts} ${t('chPts')}</dd></div>`).join('');
   $('againBtn').hidden=!last;$('againBtn').textContent=t('chAgain');
-  $('nextBtn').hidden=last;$('nextBtn').className='cta';if(!last)$('nextBtn').textContent=t('chNext')+' '+champLeg(CHAMP[p.i]);
+  $('nextBtn').hidden=last;$('nextBtn').className='cta';if(!last)$('nextBtn').textContent=svNeed(p)?t('svGo'):t('chNext')+' '+champLeg(CHAMP[p.i]);
+  if(service&&!svNeed(p))$('finCond').textContent+='\n'+t('svClean');
   $('menuBtn').textContent=last?t('menu'):t('chSaveQuit');
   return last?(my===1?t('sayChamp'):t('sayChampEnd')):null;}
 // Podio del país k: los 3 primeros del tramo (y tú debajo si no estás entre ellos) con su copiloto, tiempo, diferencia y puntos
@@ -4367,7 +4476,7 @@ function startRace(i){
   S.ghostPlay=settings.ghost&&S.best&&S.best.ghost?S.best.ghost:null;
   if(S.tut){S.best=null;S.ghostPlay=null;S.tut=tutNew();S.tutK=1;}
   clearTimeout(attractTO);attractTO=null;S.mode='countdown';document.body.dataset.mode='race';
-  $('skipBtn').hidden=true;hide('menu');hide('finish');hide('pause');hide('podium');daClear();S.podQ=null;S.podCam=false;document.body.classList.remove('pod');$('resetBtn').hidden=true;$('split').className='';$('split').textContent='';
+  $('skipBtn').hidden=true;hide('menu');hide('finish');hide('pause');hide('podium');svClose();daClear();S.podQ=null;S.podCam=false;document.body.classList.remove('pod');$('resetBtn').hidden=true;$('split').className='';$('split').textContent='';
   $('cd').textContent='';$('cd').hidden=false;paceKey='';$('tut').hidden=true;$('tutSkip').hidden=!S.tut;$('tutSkip').textContent=t('tutSkip');$('quitBtn').textContent=S.tut?t('tutQuit'):HTML_T[settings.lang].quit;showIntro();
   setupProgress();
 }
@@ -4424,7 +4533,7 @@ function resetToTrack(){
 }
 function pauseGame(){if(S.mode!=='run'&&S.mode!=='countdown')return;releaseAll();$('restartBtn').hidden=!S.tut&&!!(S.rally||S.champ);$('quitBtn').textContent=S.tut?t('tutQuit'):HTML_T[settings.lang].quit;if(S.tut){S.tut.drawn='';$('tut').hidden=true;}S.prevMode=S.mode;S.mode='pause';show('pause');$('resumeBtn').focus({preventScroll:true});Voice.stop();Snd.engine(0,0,0,false,900);}
 function resumeGame(){if(S.mode!=='pause')return;hide('pause');S.mode=S.prevMode;last=performance.now();if(S.mode==='run')renote();}
-function toMenu(scr){S.rally=null;S.champ=null;S.tut=null;S.tutK=1;champRestore();tutClearUI();$('quitBtn').textContent=HTML_T[settings.lang].quit;$('finish').classList.remove('tutF');if(scr==='title'){menuRally=false;menuChamp=false;}hide('pause');hide('finish');hide('podium');daClear();S.podQ=null;S.podCam=false;document.body.classList.remove('pod');$('cd').hidden=true;hideIntro(true);renderMenu();show('menu');setScr(typeof scr==='string'?scr:'title',false);startAttract();}
+function toMenu(scr){S.rally=null;S.champ=null;S.tut=null;S.tutK=1;champRestore();tutClearUI();$('quitBtn').textContent=HTML_T[settings.lang].quit;$('finish').classList.remove('tutF');if(scr==='title'){menuRally=false;menuChamp=false;}hide('pause');hide('finish');hide('podium');svClose();daClear();S.podQ=null;S.podCam=false;document.body.classList.remove('pod');$('cd').hidden=true;hideIntro(true);renderMenu();show('menu');setScr(typeof scr==='string'?scr:'title',false);startAttract();}
 function cycleCam(){settings.cam=(settings.cam+1)%CAMS.length;saveSettings();toast(t('camera')+': '+t('cams')[settings.cam]);}
 
 // ---------- Entrada ----------
@@ -4458,7 +4567,7 @@ addEventListener('keydown',e=>{
 });
 addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')document.body.classList.remove('kbnav');},true);
 // ---------- Navegación con flechas o mando por los botones visibles ----------
-const overlayOpen=()=>!$('tutAsk').hidden?'tutAsk':!$('pause').hidden?'pause':!$('podium').hidden?'podium':!$('finish').hidden?'finish':null;
+const overlayOpen=()=>!$('tutAsk').hidden?'tutAsk':!$('pause').hidden?'pause':!$('service').hidden?'service':!$('podium').hidden?'podium':!$('finish').hidden?'finish':null;
 function focusables(root){return [...root.querySelectorAll('button,select,input')].filter(el=>!el.disabled&&!el.hidden&&el.getClientRects().length&&!el.closest('[hidden]'));}
 const navRect=el=>(el.closest('.opt')||el).getBoundingClientRect();
 function navFocus(dir,root){
@@ -4471,8 +4580,9 @@ function navFocus(dir,root){
   if(best){best.focus();Snd.ui('move');}
 }
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#menu button,.card button'))Snd.ui('ok');});
-function primaryOf(id){return id==='tutAsk'?$('tutYes'):id==='pause'?$('resumeBtn'):id==='finish'&&S.tut?$('menuBtn'):id==='podium'?$('podGo'):[$('againBtn'),$('nextBtn'),$('menuBtn')].find(b=>!b.hidden);}
+function primaryOf(id){return id==='service'?$('svOut'):id==='tutAsk'?$('tutYes'):id==='pause'?$('resumeBtn'):id==='finish'&&S.tut?$('menuBtn'):id==='podium'?$('podGo'):[$('againBtn'),$('nextBtn'),$('menuBtn')].find(b=>!b.hidden);}
 function overlayKey(e,id){
+  if(id==='service'){svKey(e);return;}
   const root=$(id).querySelector('.card');
   if(/^Arrow/.test(e.code)){e.preventDefault();navFocus(e.code.slice(5).toLowerCase(),root);return;}
   if(e.repeat)return;
@@ -4551,7 +4661,7 @@ function padUI(code){ // botones del mando en menús y tarjetas, como si fueran 
   document.body.classList.add('kbnav');
   if(ov){const root=$(ov).querySelector('.card');
     if(code==='A'){if(root.contains(document.activeElement))document.activeElement.click();else primaryOf(ov).click();}
-    else if(code==='B'){if(ov==='pause')resumeGame();else if(ov==='podium')podNext();else if(ov==='tutAsk')$('tutNo').click();else $('menuBtn').click();}
+    else if(code==='B'){if(ov==='pause')resumeGame();else if(ov==='podium')podNext();else if(ov==='tutAsk')$('tutNo').click();else if(ov==='service')$('svLater').click();else $('menuBtn').click();}
     else if(code==='Start'){if(ov==='pause')resumeGame();else primaryOf(ov).click();}
     else overlayKey(fe,ov);
     return;}
