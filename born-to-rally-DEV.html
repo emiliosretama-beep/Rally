@@ -4376,7 +4376,7 @@ function hitDamage(car,dx,dy,imp){
   bm.dent([lx*t,0.45+Math.random()*0.45,lz*t],[-lx,0,-lz],0.55+amt*1.1,0.05+amt*0.55);
   return amt;
 }
-function placeCamera(){const c=S.car;S.cam.a=c.a;S.cam.y=c.h;}
+function placeCamera(){const c=S.car;S.mf=null;S.cam.a=c.a;S.cam.y=c.h;}
 // Aviso de daño: uno detrás de otro (3,6 s cada uno), sin taparse; se borra al empezar o dejar el tramo
 const DA_Z={pullR:'r',pullL:'l',eng1:'f',eng2:'f',rear:'b'},DA_Q=[];let daTO=null;
 function dmgAlert(k){if(!DA_Z[k]||DA_Q.includes(k))return;DA_Q.push(k);if(!daTO)daNext();}
@@ -5372,6 +5372,15 @@ function carBasis(a,n){
 function menuCamFor(land){const s=typeof menuScr==='string'?menuScr:'title';
   if(land)return s==='title'?{s:-3.2,d:0}:(s==='free'||s==='stage'||s==='cond'||s==='car'||s==='sum'||s==='diff')?{s:0,d:2.2}:{s:-3.8,d:0};
   return s==='title'?{s:0,d:1.4}:{s:0,d:3.8};}
+// Menú y podio: si en ese ángulo la cámara quedaría detrás de un muro o una valla, gira hacia el eje de la carretera (ax: delante o detrás del coche)
+function camFree(oa,ax,R,dt){const c=S.car,T=S.trk,B=S.decor.bar,o=angNorm(oa-ax),sg=o<0?-1:1,base=Math.abs(o);let q=base;
+  if(B)for(const s of [0,0.5,1,1.5]){const n=Math.min(T.N-1-c.ti,Math.round((c.vf||0)*s/SP)),da=n>0?T.as[c.ti+n]-T.as[c.ti]:0, // ahora y hasta 1,5 s más adelante: se aparta antes de llegar al muro
+      cx=n>0?T.xs[c.ti+n]:c.x,cy=n>0?T.ys[c.ti+n]:c.y;
+    const bad=q=>{const w=ax+da+sg*q,ex=cx+Math.cos(w)*R/K,ey=cy+Math.sin(w)*R/K,i=nearestTrack(T,ex,ey,c.ti+Math.max(0,n),40)[0],a=T.as[i],
+      lat=(ey-T.ys[i])*Math.cos(a)-(ex-T.xs[i])*Math.sin(a),off=B[i*2+(lat>0?1:0)];return off>0&&Math.abs(lat)*K>off-0.7;};
+    while(q>0&&bad(q))q-=0.04;}
+  const k=base-Math.max(0,q);S.mf=S.mf==null?k:S.mf+clamp((k-S.mf)*Math.min(1,dt*5),-0.4*dt,1.35*dt); // se aparta con decisión y vuelve despacio
+  return ax+sg*Math.max(0,base-S.mf);}
 function updateCamera(dt){
   const c=S.car,cam=S.cam,X=c.x*K,Z=c.y*K,H=S.W.H;
   const spdN=clamp(Math.hypot(c.vx,c.vy)/S.st.maxSpeed,0,1);
@@ -5379,16 +5388,16 @@ function updateCamera(dt){
   const land=VW>VH;let fov=(land?58:74);
   if(S.mode==='menu'){
     cam.a+=angNorm(c.a-cam.a)*Math.min(1,dt*1.5);
-    const oa=cam.a+Math.PI*0.78+Math.sin(S.clock*0.22)*0.55;
+    const oa=menuScr==='car'?0:camFree(cam.a+Math.PI*0.78+Math.sin(S.clock*0.22)*0.55,cam.a+Math.PI,8.8,dt);
     cam.eye=[X+Math.cos(oa)*8.8,cam.y+2.4,Z+Math.sin(oa)*8.8];cam.tgt=[X,cam.y+0.8,Z];cam.up=[0,1,0];
     const mt=menuCamFor(land),mc=S.mc||(S.mc={s:mt.s,d:mt.d}),mk=Math.min(1,dt*3);mc.s+=(mt.s-mc.s)*mk;mc.d+=(mt.d-mc.d)*mk;
-    if(menuScr==='car'){const o2=cam.a+0.7+Math.sin(S.clock*0.35)*0.5,R=land?5.9:7.2; // elegir coche: de cerca y por delante, con la carretera libre
+    if(menuScr==='car'){const R=land?5.9:7.2,o2=camFree(cam.a+0.7+Math.sin(S.clock*0.35)*0.5,cam.a,R,dt); // elegir coche: de cerca y por delante, con la carretera libre
       cam.eye=[X+Math.cos(o2)*R,cam.y+1.5,Z+Math.sin(o2)*R];cam.eye[1]=Math.max(cam.eye[1],H(cam.eye[0],cam.eye[2])+0.8);mt.d=land?1.35:2.6;}
     if(!land)cam.eye[1]+=0.6;cam.tgt[1]-=mc.d;
     {const dx=cam.tgt[0]-cam.eye[0],dz=cam.tgt[2]-cam.eye[2],l=Math.hypot(dx,dz)||1;cam.tgt[0]+=-dz/l*mc.s;cam.tgt[2]+=dx/l*mc.s;}
   } else if(S.podCam){ // podio: la cámara da vueltas despacio alrededor del coche, que queda arriba (abajo está la tabla)
     // delante del coche (la carretera está libre; la carpa del STOP está a un lado), mirándolo de frente y balanceándose despacio
-    const oa=cam.a+0.75*Math.sin(S.clock*0.22),R=land?7.2:8.4;
+    const R=land?7.2:8.4,oa=camFree(cam.a+0.75*Math.sin(S.clock*0.22),cam.a,R,dt);
     cam.eye=[X+Math.cos(oa)*R,cam.y+2.0,Z+Math.sin(oa)*R];cam.eye[1]=Math.max(cam.eye[1],H(cam.eye[0],cam.eye[2])+0.9);
     cam.tgt=[X,cam.y-(land?0.9:1.6),Z];cam.up=[0,1,0];
   } else if(settings.cam===3){
