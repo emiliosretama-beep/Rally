@@ -37,6 +37,16 @@ En los menús se navega con las flechas o la cruceta; Enter o A acepta y Esc o B
 
 ## Novedades de esta versión
 
+**Progresión (DEV, diciembre de 2026: sólo en `born-to-rally-DEV.html`)**
+- **Cuatro dificultades en el campeonato** (Debutante, Amateur, Profesional y Leyenda). Sólo cambia el ritmo de los rivales (`DIF`);
+  Leyenda es el de siempre. Un campeonato empezado antes sigue en Leyenda.
+- **Las medallas cuentan**: 22 (11 tramos, ida y regreso; vale la mejor con cualquier coche y clima). Los récords que ya estaban
+  guardados se cuentan solos la primera vez.
+- **10 decoraciones de premio** (`LIVERIES` con `need`): 6 por medallas y 4 por ganar el campeonato en cada dificultad. Sólo son color.
+- **Pantalla Piloto**: medallas, copas y premios. Se entra por la placa `7/22` de la pantalla de inicio.
+- Si cambian la física, un tramo o un coche: `node test/ref-medallas.js` comprueba la tabla `PRG_REF`, con la que se cuentan los récords viejos.
+- Diseño en `docs/DISENO-PROGRESION.md`. Prueba: `node test/progresion.test.js`.
+
 **Tramo guiado, asistencia y clasificación justa (DEV, diciembre de 2026: sólo en `born-to-rally-DEV.html`)**
 - **Aprende a correr**: cinco avisos en Bosque de pinos con cámara lenta, y textos distintos para táctil, teclado y mando. Se ofrece
   una vez a quien no tiene récords, se repite desde Controles y se puede saltar siempre. No guarda tiempos ni cambia ajustes.

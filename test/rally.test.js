@@ -332,7 +332,9 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   ok(/Empezar/.test(scr.go)&&scr.nw,'sin campeonato guardado: "'+scr.go+'" y sin botón de nuevo campeonato');
   await p.screenshot({path:path.join(OUT,'campeonato-menu.png')});
   await p.click('#champGo');await p.waitForTimeout(200);
-  ok(await p.evaluate(()=>menuScr==='car'&&/campeonato/i.test($('go').textContent)),'"Empezar" pide elegir coche y el botón dice "'+await p.evaluate(()=>$('go').textContent)+'"');
+  ok(await p.evaluate(()=>menuScr==='diff'),'"Empezar" pide primero la dificultad');
+  await p.click('#difList [data-v="4"]');await p.waitForTimeout(200); // Leyenda: los rivales de siempre
+  ok(await p.evaluate(()=>menuScr==='car'&&/campeonato/i.test($('go').textContent)),'después pide elegir coche y el botón dice "'+await p.evaluate(()=>$('go').textContent)+'"');
   const champSent=[];
   await p.route(/rest\/v1\/rpc\/rally_(submit|top)/,r=>{const body=JSON.parse(r.request().postData()||'{}');champSent.push(body.p_board);
     r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(/submit/.test(r.request().url())?{rank:3,total:9,best_ms:body.p_time_ms,improved:false,name:'Test'}:{top:[],me:null,total:0})});});
@@ -373,7 +375,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   ok(cs.map(c=>c.id).join()==='suecia,suecia,portugal,portugal,finlandia,finlandia,vallserena,vallserena',`el resto del calendario en orden (${cs.map(c=>c.id).join(', ')})`);
   ok(cs.map(c=>c.season).join()==='invierno,invierno,primavera,primavera,verano,verano,otono,otono','cada país con su estación (Suecia invierno, Portugal primavera, Finlandia verano, España otoño)');
   ok([c1,c2,...cs].map(c=>c.rev?'R':'I').join('')==='IRIRIRIRIR','cada país corre su tramo de ida y después de regreso');
-  ok(cl.pods===2&&cl.podTags[1]==='Clasificación final',`al final, dos podios: el del último tramo y el del campeonato (${cl.podTags.join(' / ')})`);
+  ok(cl.pods===2&&cl.podTags[1]==='Clasificación final · Leyenda',`al final, dos podios: el del último tramo y el del campeonato (${cl.podTags.join(' / ')})`);
   ok(cl.again&&cl.next===null&&/(Campeón|Campeonato terminado)/.test(cl.title)&&cl.sec>=5,`tarjeta final: "${cl.title}", con la general y "Nuevo campeonato"`);
   await p.screenshot({path:path.join(OUT,'campeonato-final.png')});
   const tot=await p.evaluate(()=>{const st=champStand(store.get(CH_KEY,null));return {sum:st.reduce((a,r)=>a+r.pts,0),me:st.findIndex(r=>r.me)+1,pts:st.find(r=>r.me).pts,top:st[0].name+' '+st[0].pts};});
