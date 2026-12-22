@@ -27,9 +27,9 @@ function cabinaTex(){const f='"Saira Condensed","Arial Narrow",sans-serif',txt=(
 // por vértice: posición, normal, uv y color. En la pintura el color guarda la posición en el carro (para las franjas) y la uv la librea;
 // en lo demás el color es el del material y la uv lleva x=-1-rugosidad, y=metal (o 2+brillo propio, o -1 si es el rin)
 const _glb={};
-function carroMalla(g,mats){const b64=(x,T)=>{const q=atob(x),u=new Uint8Array(q.length);for(let i=0;i<u.length;i++)u[i]=q.charCodeAt(i);return new T(u.buffer);};const n=g.n,P=b64(g.p,Uint16Array),N=b64(g.nn,Int8Array),U=b64(g.u,Uint16Array),M=b64(g.m,Uint8Array),I=b64(g.i,n<65536?Uint16Array:Uint32Array);
+function carroMalla(g,mats){const b64=(x,T)=>{const q=atob(x),u=new Uint8Array(q.length);for(let i=0;i<u.length;i++)u[i]=q.charCodeAt(i);return new T(u.buffer);};const n=g.n,P=b64(g.p,Uint16Array),N=b64(g.nn,Int16Array),U=b64(g.u,Uint16Array),M=b64(g.m,Uint8Array),I=b64(g.i,n<65536?Uint16Array:Uint32Array);
   const p=new Float32Array(n*3),nn=new Float32Array(n*3),c=new Float32Array(n*3),u=new Float32Array(n*2);
-  for(let i=0;i<n;i++){const m=g.L[M[i]],q=mats[m];for(let k=0;k<3;k++){p[i*3+k]=g.a[k]+P[i*3+k]/65535*(g.z[k]-g.a[k]);nn[i*3+k]=N[i*3+k]/127;}if(Math.hypot(nn[i*3],nn[i*3+1],nn[i*3+2])<0.2)nn[i*3+1]=1; // sin normal clara: hacia arriba
+  for(let i=0;i<n;i++){const m=g.L[M[i]],q=mats[m];for(let k=0;k<3;k++){p[i*3+k]=g.a[k]+P[i*3+k]/65535*(g.z[k]-g.a[k]);nn[i*3+k]=N[i*3+k]/32767;}if(Math.hypot(nn[i*3],nn[i*3+1],nn[i*3+2])<0.2)nn[i*3+1]=1; // sin normal clara: hacia arriba
     if(m==='pintura'){c[i*3]=p[i*3]/5+0.5;c[i*3+1]=p[i*3+1]/2;c[i*3+2]=p[i*3+2]/2.4+0.5;u[i*2]=U[i*2]/65535;u[i*2+1]=U[i*2+1]/65535;}
     else{c.set(q[0].map(v=>Math.min(1,v)),i*3);u[i*2]=-1-Math.max(0.02,q[1]);u[i*2+1]=/^rin/.test(m)?-1:q[3]?2+({faro_luz:0.75,calavera:0.55}[m]||0.35):q[2];}}
   return {p,n:nn,c,u,i:new Uint32Array(I),M,L:g.L};}
@@ -96,7 +96,7 @@ r("vec4 tx=texture(uTex,vUV);if(uDet>3.5){","""vec4 tx=texture(uTex,vUV);if(uDet
        float c1=smoothstep(-0.24-a,-0.24+a,q.z)*(1.0-smoothstep(-0.05-a,-0.05+a,q.z)),c2=smoothstep(0.05-a,0.05+a,q.z)*(1.0-smoothstep(0.24-a,0.24+a,q.z));b=mix(mix(b,uF1,c1),uF2,c2);}}}
   }else if(uDet>3.5){""")
 r("float al=uAlpha,calca=0.0;","float al=uAlpha,calca=0.0,mR=0.5,mM=0.0,mB=0.0,mE=0.0;")
-r(" vec3 c=mix(b*lt+sp,vC,em)"," if(uDet>4.5){em=0.0;float nv=clamp(dot(n,V),0.0,1.0),fr=pow(1.0-nv,5.0);vec3 Hs=normalize(uSun+V),Rf=reflect(-V,n);float nh=clamp(dot(n,Hs),0.0001,1.0),az=atan(Rf.z,Rf.x)*5.0,hr=0.06+0.10*nq(vec2(az*0.6,1.0));\n  vec3 liso=mix(uGnd*0.6+uFog*0.10,mix(uFog*1.05,uSky*1.5,smoothstep(0.1,0.8,Rf.y)),smoothstep(-0.16,0.16,Rf.y-hr)),difu=mix(uGnd,uSky,Rf.y*0.5+0.5)*0.9,env=mix(liso,difu,smoothstep(0.15,0.75,mR));\n  vec3 f0=mix(vec3(0.045),b,mM);sp+=env*(f0+(1.0-mR)*0.55*fr)*(1.0-0.6*mR)+uSunCol*sh*pow(nh,mix(260.0,10.0,sqrt(mR)))*mix(1.3,0.10,mR)*mix(vec3(1.0),b,mM);\n  if(mB>0.0)sp+=(liso*(0.035+0.42*fr)+uSunCol*sh*pow(nh,240.0)*0.7)*mB;b*=1.0-0.75*mM;luz+=b*mE*2.0;}\n vec3 c=mix(b*lt+sp,vC,em)")
+r(" vec3 c=mix(b*lt+sp,vC,em)"," if(uDet>4.5){em=0.0;float nv=clamp(dot(n,V),0.0,1.0),fr=pow(1.0-nv,5.0);vec3 Hs=normalize(uSun+V),Rf=reflect(-V,n);float nh=clamp(dot(n,Hs),0.0001,1.0),az=atan(Rf.z,Rf.x)*5.0,hr=0.06+0.10*nq(vec2(az*0.6,1.0));\n  vec3 liso=mix(uGnd*0.6+uFog*0.10,mix(uFog*1.05,uSky*1.5,smoothstep(0.1,0.8,Rf.y)),smoothstep(-0.07,0.07,Rf.y-hr)),difu=mix(uGnd,uSky,Rf.y*0.5+0.5)*0.9,env=mix(liso,difu,smoothstep(0.15,0.75,mR));\n  vec3 f0=mix(vec3(0.045),b,mM);sp+=env*(f0+(1.0-mR)*0.55*fr)*(1.0-0.6*mR)+uSunCol*sh*pow(nh,mix(260.0,10.0,sqrt(mR)))*mix(1.3,0.10,mR)*mix(vec3(1.0),b,mM);\n  if(mB>0.0)sp+=(liso*(0.035+0.42*fr)+uSunCol*sh*pow(nh,240.0)*0.7)*mB;b*=1.0-0.75*mM;luz+=b*mE*2.0;}\n vec3 c=mix(b*lt+sp,vC,em)")
 # ---------- dibujo ----------
 i=s.index("  if(clean)GL.draw(carMesh.clean);else{carMesh.body.upload();"); j=s.index("}\n}",i)
 s=s[:i]+"""  const lit=!!p.u.uGloss&&!clean;if(lit)garajeMat(p,'d');if(clean)GL.draw(carMesh.clean);else{carMesh.body.upload();GL.draw(carMesh.body);}
