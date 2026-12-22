@@ -37,6 +37,17 @@ En los menús se navega con las flechas o la cruceta; Enter o A acepta y Esc o B
 
 ## Novedades de esta versión
 
+**Tramo guiado, asistencia y clasificación justa (DEV, diciembre de 2026: sólo en `born-to-rally-DEV.html`)**
+- **Aprende a correr**: cinco avisos en Bosque de pinos con cámara lenta, y textos distintos para táctil, teclado y mando. Se ofrece
+  una vez a quien no tiene récords, se repite desde Controles y se puede saltar siempre. No guarda tiempos ni cambia ajustes.
+- **Daño entre tramos y asistencia** (sólo campeonato): el daño pasa al tramo siguiente, con tope. Al cambiar de país hay 30 minutos
+  para reparar: cada 10 % cuesta 5 min en el motor, 4 en la dirección y 2 en la trasera (`SV_COST`, `SV_CAP`).
+- **Clasificación por tramo, coche y seco/mojado**. Necesita `ranking/supabase-v3.sql` (pasos en `ranking/README.md`); mientras no
+  esté aplicado, el juego usa la clasificación anterior.
+- Arreglo: chocar ya no vuelve más fáciles las medallas ni más lentos a los rivales.
+- Diseño en `docs/DISENO-ETAPAS.md`. Pruebas: `node test/etapa1.test.js`, `etapa2` y `etapa3`; la batería completa con
+  `GAME=born-to-rally-DEV.html node test/rally.test.js`; y `node test/ref-tiempos.js`, que debe dar lo mismo que `test/ref-base.json`.
+
 **Menú nuevo, Juego libre, campeonato de 10 tramos y tramos de ida y regreso (DEV)**
 - **Menú principal** en este orden: 1. Campeonato, 2. Juego libre, 3. Controles, 4. Clasificación (y 5. Opciones, que sigue
   ahí). Los números se recolocan solos si la clasificación online no está disponible.

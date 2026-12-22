@@ -63,6 +63,45 @@ sólo invierno). El SQL se probó en un PostgreSQL 16 local encima de la base de
 los cinco tramos aceptan un tiempo válido, se rechazan un tiempo imposible, puntos de control de menos y un tablero
 desconocido, el Rally clásico sigue funcionando y el SQL se puede ejecutar dos veces seguidas.
 
+## Clasificación justa: por tramo, coche y clima (diciembre de 2026, versión DEV)
+
+Cada tramo de ida pasa a tener **6 tablas**: Rally 1, Rally 2 y Lino 206, cada uno en seco y en mojado (lluvia o nieve
+cayendo). Son 66 en total. Va en un archivo aparte, `ranking/supabase-v3.sql`, que sólo **añade** dos tablas
+(`rally3_boards`, `rally3_scores`) y dos funciones (`rally3_submit`, `rally3_top`). No borra ni cambia nada de lo actual, y
+la versión publicada del juego sigue funcionando igual. El Rally clásico se queda en su tabla de siempre.
+
+**Para activarla:**
+
+1. Supabase → **SQL Editor** → **New query** → pega todo `ranking/supabase-v3.sql` → **Run** (*Success*). Se puede
+   ejecutar más de una vez. Necesita que `ranking/supabase.sql` ya esté aplicado (lo está si la clasificación funciona hoy).
+2. Comprueba que quedó bien con esta consulta; debe responder **66**:
+
+   ```sql
+   select count(*) from public.rally3_boards;
+   ```
+
+3. Abre el juego DEV, corre un tramo de ida y mira que la tarjeta de meta enseñe tu puesto.
+4. **Decide si quieres conservar los tiempos actuales en las tablas nuevas.** Nacen vacías. Al final del SQL hay un bloque
+   comentado que copia los tiempos de la temporada 2 a la tabla de su coche y su clima, sin borrar los originales. Para
+   usarlo, copia esas líneas en una consulta nueva, quita los `-- ` del principio y pulsa **Run**. Ojo: hasta ahora sólo se
+   guardaba el mejor tiempo de cada jugador por tramo, así que se copia uno por tramo, no uno por coche.
+
+No hay prisa: si el servidor aún no tiene lo nuevo, el juego se da cuenta solo y usa la clasificación anterior.
+
+**Qué comprueba** (además del nombre y de los 40 s entre tramos): un tiempo mínimo propio de cada tramo, coche y clima (el
+mejor del piloto automático × 0,72); que estén todos los puntos de control; que ni la salida, ni ningún trozo de 40 m, ni
+ninguno de 400 m sean más rápidos de lo posible; que los parciales no sean todos iguales, y que el clima declarado
+coincida con las condiciones. Los límites se miden con `node test/medir-limites.js`, y el SQL se prueba con
+`bash test/sql-v3.test.sh` en un PostgreSQL 16 local. Si cambias la física o un tramo, hay que volver a medirlos.
+
+**Para deshacerla** (borra los tiempos nuevos, no los de siempre):
+
+```sql
+drop function public.rally3_submit(uuid, text, text, text, boolean, int, text, int[]);
+drop function public.rally3_top(text, text, boolean, uuid, int);
+drop table public.rally3_scores, public.rally3_boards;
+```
+
 ## Qué comprueba el servidor
 
 - **Tiempo mínimo por tramo**: el piloto automático más rápido (cualquier coche y condición) × 0,72.

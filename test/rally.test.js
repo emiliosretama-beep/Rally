@@ -50,6 +50,9 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
 
   console.log('5. Clasificación: temporada 2 (sin tocar el servidor real: la respuesta es falsa)');
   const sent=[];
+  // las funciones nuevas (rally3_*) responden 404, como un servidor sin ranking/supabase-v3.sql: el juego usa las de siempre
+  const cors={'access-control-allow-origin':'*','access-control-allow-headers':'*'};
+  await p.route(/rest\/v1\/rpc\/rally3_/,r=>r.fulfill({status:r.request().method()==='OPTIONS'?204:404,headers:cors,contentType:'application/json',body:r.request().method()==='OPTIONS'?'':'{"code":"PGRST202"}'}));
   await p.route(/rest\/v1\/rpc\/rally_(submit|top)/,r=>{const body=JSON.parse(r.request().postData()||'{}');sent.push(body);
     r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(/submit/.test(r.request().url())?{rank:1,total:1,best_ms:body.p_time_ms,improved:true,name:'Test'}:{top:[],me:null,total:0})});});
   await p.evaluate(()=>{settings.car=1;settings.stage=0;playerInput=function(){return botInput(S.car,S.st,S.trk,1.4);};startRace();
