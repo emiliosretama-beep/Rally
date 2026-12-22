@@ -3,7 +3,7 @@
 // Bloquea Supabase: ningún tiempo de prueba llega a la clasificación real.
 const {chromium}=require('playwright');
 const path=require('path');
-const URL='file://'+path.resolve(__dirname,'..','index.html');
+const URL='file://'+path.resolve(process.env.GAME||path.resolve(__dirname,'..','index.html')); // GAME=archivo.html para probar otra versión (p. ej. born-to-rally-DEV.html)
 const OUT=process.env.SHOTS||path.resolve(__dirname,'shots');
 let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)fails++;};
 
