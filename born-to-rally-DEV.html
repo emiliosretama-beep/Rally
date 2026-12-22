@@ -645,6 +645,7 @@ body[data-mode="race"]:not(.pod) #dmgAlert{display:flex}
 #pauseBtn:active,#camBtn:active{background:var(--yel)}#pauseBtn:active svg *,#camBtn:active svg *{fill:#0e0f12}
 #clock{border-radius:0;border-top:3px solid var(--red);clip-path:polygon(0 0,100% 0,100% 100%,14px 100%,0 calc(100% - 14px))}
 #split{border-radius:0;border-left:4px solid var(--yel)}
+@media (max-height:370px) and (orientation:landscape){body.touch #split{align-self:center}} /* pantallas muy bajas: al centro, para no caer sobre el freno de mano */
 #map{background:rgba(12,13,16,.55);box-shadow:0 0 0 2px rgba(255,255,255,.22),0 0 0 5px rgba(12,13,16,.35)}
 #resetBtn{border-radius:0;color:#0e0f12;font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:18px;padding:12px 58px 10px 22px;box-shadow:none;
   background:linear-gradient(90deg,var(--yel) 0 calc(100% - 40px),transparent calc(100% - 40px)),repeating-linear-gradient(-45deg,#0e0f12 0 7px,var(--yel) 7px 14px);
@@ -5963,7 +5964,12 @@ function frame(now){
   pollPad(dt);
   perfT+=dt;perfN++;if(perfN>=90){const avg=perfT/perfN;perfT=0;perfN=0;
     const pk=v=>Math.min(PR_MAX,v).toFixed(2),lv=GFX_ORDER.indexOf(gfxLevel());
-    if(avg>1/38&&(PR>0.75||lv>0)){perfBad[pk(PR)]=(perfBad[pk(PR)]||0)+1;perfGood=0;
+    // Tope del aparato (modo de bajo consumo del iPhone: 30 cuadros exactos): si bajar la calidad no cambia nada, se deja como estaba
+    if(S.tope30){if(avg<1/40)S.tope30=false;}
+    else if(Math.abs(avg-1/30)<0.0012){if(!S.antes)S.antes={PR,cap:gfxCap,n:0};
+      else if(++S.antes.n>=3){const a=S.antes;S.tope30=true;S.antes=null;gfxCap=a.cap;applyGfx(true);PR=Math.min(a.PR,PR_MAX);resize();}}
+    else S.antes=null;
+    if(avg>(S.tope30?1/26:1/38)&&(PR>0.75||lv>0)){perfBad[pk(PR)]=(perfBad[pk(PR)]||0)+1;perfGood=0;
       if(PR>1.001){PR=Math.max(1,PR-(avg>1/24?0.5:0.25));resize();}           // 1º: resolución hasta 1x
       else if(lv>1){gfxCap=GFX_ORDER[lv-1];applyGfx(true);toast(t('gfxAuto')+' '+HTML_T[settings.lang][{media:'qMed',alta:'qHigh'}[gfxCap]]);} // 2º: calidad (sin bajar de Media)
       else if(PR>0.75){PR=0.75;resize();}}                                     // 3º: por debajo de 1x sólo como último recurso
