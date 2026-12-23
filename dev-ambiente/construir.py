@@ -88,6 +88,13 @@ r("  fov+=spdN*9;", "  fov+=spdN*(S.env.amb?12.5:9);") # algo más de sensación
 r("updateHUD();drawMap(dt);\n  requestAnimationFrame(frame);", "updateHUD();drawMap(dt);AmbS.upd(dt);\n  requestAnimationFrame(frame);")
 
 r("*(1-E.cloud*0.5)*0.6;", "*(1-E.cloud*0.5)*(E.amb?0.2:0.6);") # con el sol bajo y de frente, los rayos tapaban la siguiente curva
+# el cielo (nubes: lo más caro por píxel) se pinta después de lo opaco y sólo donde se ve; con el ambiente original, en su orden de siempre
+r("  const sp=GL.progs.sky;gl.useProgram(sp.p);", "  const cielo=()=>{const sp=GL.progs.sky;gl.useProgram(sp.p);")
+r("ambSky(sp.u);GL.draw(GL.tri);", "ambSky(sp.u);GL.draw(GL.tri);};if(!E.amb)cielo();")
+r("  gl.uniform1f(u.uWet,0);\n  Post.grabDepth();", "  gl.uniform1f(u.uWet,0);\n  if(E.amb){gl.depthMask(false);cielo();gl.depthMask(true);gl.useProgram(lp.p);}\n  Post.grabDepth();")
+# sombras: en la cascada lejana, ni público ni matas (no se distinguen)
+r("c.R*1.45+m.rad)continue;gl.uniform1f(u.uSway,(m.sway||0)*S.env.wind);GL.draw(m);}", "c.R*1.45+m.rad)continue;if(ci&&S.env.amb&&/^(bush|shrub|garrigue|mound|dry|post|x_)/.test(m.key))continue;gl.uniform1f(u.uSway,(m.sway||0)*S.env.wind);GL.draw(m);}")
+r("gl.uniform1f(u.uSway,0);GL.draw(W.fanBody);GL.draw(W.fanHead);\n    gl.uniform1f(u.uInst,0);", "gl.uniform1f(u.uSway,0);if(!ci||!S.env.amb){GL.draw(W.fanBody);GL.draw(W.fanHead);}\n    gl.uniform1f(u.uInst,0);")
 # --- interruptor en Opciones y en Pausa, en los dos idiomas ---
 r('''      <p id="gfxNote" class="gfxNote"></p>\n''', '''      <p id="gfxNote" class="gfxNote"></p>
       <div class="row"><span data-i18n="ambLbl">Ambiente</span><div class="seg" id="segAmb" role="group"><button data-v="new" data-i18n="ambNewS">Nuevo</button><button data-v="old" data-i18n="ambOldS">Original</button></div></div>\n''')
