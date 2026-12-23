@@ -26,11 +26,12 @@ Las estaciones, la noche y la lluvia modifican esa hora (aurora boreal en las no
 - **Nada nuevo choca**: lo que está al alcance del coche es blando; los árboles añadidos empiezan a más de 36 m del borde, y el coche vuelve a la pista a 34.
 - **Calidad**: Baja pinta menos hierba y bosque; Media, Alta y Ultra, más.
 
-## Facetas (tramo de prueba: Bosque de pinos)
+## Facetas (suelo de triángulos en Bosque de pinos, su luz en todos)
 
 Tercer ambiente, `src/facetas.js`: suelo y camino de triángulos planos con tono propio, roderas y manchas, borde irregular, pinos por pisos, hierba
 grande y sol de lado. La técnica (low-poly facetado) está inspirada en el juego rival; los modelos, colores y señales son propios. El trazado y los
-choques no cambian. En los demás tramos, *Facetas* se ve como *Nuevo*.
+choques no cambian. En los demás tramos *Facetas* cambia **sólo la luz** (`facLuz`): sol cálido de lado, sombras frías, cielo claro y poca bruma;
+suelo, camino, árboles y sonido son los del tramo (`test/suelo.test.js` lo comprueba). Es el ambiente que sale por defecto.
 
 ## Luz en Alta y Ultra
 

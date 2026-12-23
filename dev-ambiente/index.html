@@ -3565,12 +3565,12 @@ const AMB={
  vallserena:{n:['Caliza al sol','Limestone light'],el:34,az:-112,zen:'#1f62b0',hor:'#dfe3d8',fog:'#cfd2c6',sun:[1.52,1.34,1.02],sky:[0.30,0.37,0.50],gnd:[0.32,0.29,0.23],band:[0.14,0.1,0.04],mist:[-10,20,0.35],
   g1:'#97864e',g2:'#7c8a44',mount:'#7c8a90',cloud:0.3,cl:'#ffffff',cd:'#a8b8cc',air:'polen',forest:'mata',grass:0.8,gc:'#bca85c',bush:['#5c6c38','#70763e','#4e6032'],lo:[-0.006,0,0.02],hi:[0.022,0.012,-0.014],snd:'grillo'}};
 const ambOn=()=>settings.amb!=='old';
-const ambMode=id=>!ambOn()?false:settings.amb==='fac'&&FAC[id]?'fac':'new';
-const ambName=id=>AMB[id]?(ambMode(id)==='fac'?FAC[id]:AMB[id]).n[settings.lang==='es'?0:1]:'';
+const ambMode=id=>!ambOn()?false:settings.amb==='fac'&&AMB[id]?'fac':'new';
+const ambName=id=>AMB[id]?(ambMode(id)==='fac'?facLuz(id):AMB[id]).n[settings.lang==='es'?0:1]:'';
 const mix3=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
 const toHex=c=>'#'+c.map(v=>Math.round(clamp(v,0,1)*255).toString(16).padStart(2,'0')).join('');
 // aspecto del tramo en su estación: la hora del tramo manda; la estación la enfría, la calienta o la nieva
-function ambLook(L,st,season,dc){const fac=ambMode(st.id)==='fac',A=fac?FAC[st.id]:AMB[st.id];if(!A)return;L.fac=fac;L.hora=A;L.sunAz=A.az;L.sunEl=A.el;
+function ambLook(L,st,season,dc){const fac=ambMode(st.id)==='fac',A=fac?facLuz(st.id):AMB[st.id];if(!A)return;L.fac=fac&&!!FAC[st.id];L.hora=A;L.sunAz=A.az;L.sunEl=A.el;
   const lock=seasonLocked(st.id),s=lock?'verano':season,base={zen:L.zen,hor:L.hor};
   let zen=hex(A.zen),hor=hex(A.hor),fog=hex(A.fog);L.aSun=A.sun.slice();L.aSky=A.sky.slice();L.aGnd=A.gnd.slice();L.aBand=A.band.slice();
   if(s==='verano'||s==='primavera'&&st.id==='portugal'){if(A.g1&&!dc.winter){L.ground=toHex(mix3(hex(L.ground),hex(A.g1),0.75));L.ground2=toHex(mix3(hex(L.ground2||L.ground),hex(A.g2),0.75));}}
@@ -3733,6 +3733,13 @@ function ambUI(){const s=$('segAmb');if(s)s.querySelectorAll('button').forEach(b
 const FAC={bosque:Object.assign({},AMB.bosque,{n:['Mañana en facetas','Faceted morning'],el:29,az:4,zen:'#4f93b8',hor:'#e4e6cc',fog:'#bccdb8',sun:[1.52,1.26,0.86],sky:[0.27,0.34,0.44],gnd:[0.24,0.24,0.18],band:[0.2,0.15,0.05],mist:[1.6,8,0.42],
   g1:'#7a9a34',g2:'#a3a83e',tonos:['#5f8a2c','#8aa636','#b0b04a','#74963a'],tierra:['#c08a52','#a8713e','#d0a064','#8a5a34'],mount:'#567c80',cloud:0.26,cl:'#fff4dc',cd:'#a9bcc4',
   grass:1.3,gn:3,gh:1.5,gc:'#b4c650',bush:['#557a2c','#6c8c34','#46692a'],lo:[-0.006,0.004,0.016],hi:[0.018,0.012,-0.012]})};
+// La misma LUZ en los demás tramos: sol cálido siempre de lado, sombras frías, cielo claro y poca bruma. Suelo, camino, árboles, sierras y sonido
+// son los de cada tramo: aquí sólo hay luz, cielo, niebla y color. El rumbo del sol es el que más de lado cae a lo largo de cada trazado.
+const FAC_AZ={nieve:6,asfalto:6,desierto:-2,colinas:-150,riudecanyes:-150,finlandia:-82,portugal:-20,suecia:-116,montecarlo:84,vallserena:-144},_fl={};
+const facLuz=id=>FAC[id]||_fl[id]||(_fl[id]=(()=>{const A=AMB[id],F=FAC.bosque,o=Object.assign({},A);for(const k of ['el','zen','hor','sun','sky','gnd','band','cloud','cl','cd','lo','hi'])o[k]=F[k];
+  const k={nieve:0.72,suecia:0.72,montecarlo:0.84,desierto:0.8}[id]; // suelos muy claros: menos sol, para que no se quemen y se lea la textura
+  if(k){o.sun=F.sun.map(v=>v*k);if(id!=='desierto'){o.sky=F.sky.map((v,i)=>v*[1.12,1.18,1.3][i]);o.gnd=[0.32,0.35,0.42];}}
+  return Object.assign(o,{n:['Mañana clara','Clear morning'],az:FAC_AZ[id],fog:toHex(mix3(hex(F.fog),hex(A.fog),0.4)),mist:[A.mist[0],A.mist[1],Math.min(A.mist[2],F.mist[2])]});})());
 const facH=(x,z,k)=>{const s=Math.sin(x*12.9898+z*78.233+k*37.719)*43758.5453;return s-Math.floor(s);};
 const facJit=(x,z)=>[facH(x,z,1)-0.5,facH(x,z,2)-0.5]; // depende sólo del punto: las baldosas vecinas encajan
 function facTono(c,x,z,A){const h=facH(x,z,3),i=Math.floor(h*3.999),t=hex(A.tonos[i]),w=c[0]>0.8&&c[2]>0.8?0.04:0.42,k=0.9+0.2*facH(x,z,4);return c.map((v,j)=>(v+(t[j]-v)*w)*k);} // sobre nieve casi no se tiñe
@@ -3942,7 +3949,7 @@ const HTML_T={
   paused:'Pausa',resume:'Continuar',backTrack:'Volver a la pista (+5 s)',restart:'Reiniciar tramo',quit:'Salir al menú',retry:'Repetir tramo',choose:'Elegir tramo',
   hand:'Freno de mano',brake:'Freno',gas:'Gas',noglT:'No se puede mostrar el 3D',lostT:'Recuperando el 3D…',lostP:'El dispositivo liberó los gráficos. El juego se recargará solo; tus récords y ajustes están guardados.',reloadB:'Recargar',noglP:'Este navegador no tiene WebGL 2 activado. Ábrelo en una versión reciente de Chrome, Safari o Firefox.',
   aPause:'Pausa',aCam:'Cambiar cámara',aPick:'Elegir tramo',aTime:'Hora del día',aWeather:'Clima',aSeason:'Estación',pickCond:'Condiciones',winterOnly:'Este tramo solo se corre en invierno.',
-  gGfx:'Gráficos',ambLbl:'Ambiente',ambFacS:'Facetas',ambNewS:'Nuevo',ambOldS:'Original',ambNote:'Facetas: estilo de triángulos planos, por ahora sólo en Bosque de pinos.',gfxLbl:'Calidad',qLow:'Baja',qMed:'Media',qHigh:'Alta',qUltra:'Ultra',
+  gGfx:'Gráficos',ambLbl:'Ambiente',ambFacS:'Facetas',ambNewS:'Nuevo',ambOldS:'Original',ambNote:'Facetas: sol de lado y sombras frías en todos los tramos. Nuevo: cada tramo con su propia hora.',gfxLbl:'Calidad',qLow:'Baja',qMed:'Media',qHigh:'Alta',qUltra:'Ultra',
   mStart:'Iniciar',mRally:'Rally completo',mOpts:'Opciones',mHelp:'Controles',mLb:'Clasificación',lbYou:'Tu nombre en la clasificación',lbSave:'Guardar',navHint:'↑ ↓ elegir · Enter aceptar',back:'Atrás',next:'Siguiente',pickCar:'Elige tu coche',
   gLang:'Idioma',gDrive:'Conducción',gSound:'Sonido',kbd:'Teclado',kSpace:'Espacio',hSteer:'Girar',hGas:'Acelerar',hBrake:'Frenar',hHand:'Freno de mano',
   hReset:'Volver a la pista (+5 s)',hCam:'Cambiar cámara',hPause:'Pausa',touchT:'Pantalla táctil',
@@ -3956,7 +3963,7 @@ const HTML_T={
   paused:'Paused',resume:'Resume',backTrack:'Back on track (+5 s)',restart:'Restart stage',quit:'Quit to menu',retry:'Retry stage',choose:'Choose stage',
   hand:'Handbrake',brake:'Brake',gas:'Gas',noglT:'3D is not available',lostT:'Restoring 3D…',lostP:'The device released the graphics. The game will reload by itself; your records and settings are saved.',reloadB:'Reload',noglP:'This browser does not have WebGL 2 enabled. Open it in a recent version of Chrome, Safari or Firefox.',
   aPause:'Pause',aCam:'Change camera',aPick:'Choose a stage',aTime:'Time of day',aWeather:'Weather',aSeason:'Season',pickCond:'Conditions',winterOnly:'This stage is only run in winter.',
-  gGfx:'Graphics',ambLbl:'Ambience',ambFacS:'Facets',ambNewS:'New',ambOldS:'Original',ambNote:'Facets: flat-triangle style, only on Pine Forest for now.',gfxLbl:'Quality',qLow:'Low',qMed:'Medium',qHigh:'High',qUltra:'Ultra',
+  gGfx:'Graphics',ambLbl:'Ambience',ambFacS:'Facets',ambNewS:'New',ambOldS:'Original',ambNote:'Facets: side sun and cool shadows on every stage. New: each stage at its own time of day.',gfxLbl:'Quality',qLow:'Low',qMed:'Medium',qHigh:'High',qUltra:'Ultra',
   mStart:'Start',mRally:'Full rally',mOpts:'Options',mHelp:'Controls',mLb:'Leaderboard',lbYou:'Your leaderboard name',lbSave:'Save',navHint:'↑ ↓ select · Enter confirm',back:'Back',next:'Next',pickCar:'Choose your car',
   gLang:'Language',gDrive:'Driving',gSound:'Sound',kbd:'Keyboard',kSpace:'Space',hSteer:'Steer',hGas:'Throttle',hBrake:'Brake',hHand:'Handbrake',
   hReset:'Back on track (+5 s)',hCam:'Change camera',hPause:'Pause',touchT:'Touchscreen',

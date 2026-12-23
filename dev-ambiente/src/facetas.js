@@ -5,6 +5,13 @@
 const FAC={bosque:Object.assign({},AMB.bosque,{n:['Mañana en facetas','Faceted morning'],el:29,az:4,zen:'#4f93b8',hor:'#e4e6cc',fog:'#bccdb8',sun:[1.52,1.26,0.86],sky:[0.27,0.34,0.44],gnd:[0.24,0.24,0.18],band:[0.2,0.15,0.05],mist:[1.6,8,0.42],
   g1:'#7a9a34',g2:'#a3a83e',tonos:['#5f8a2c','#8aa636','#b0b04a','#74963a'],tierra:['#c08a52','#a8713e','#d0a064','#8a5a34'],mount:'#567c80',cloud:0.26,cl:'#fff4dc',cd:'#a9bcc4',
   grass:1.3,gn:3,gh:1.5,gc:'#b4c650',bush:['#557a2c','#6c8c34','#46692a'],lo:[-0.006,0.004,0.016],hi:[0.018,0.012,-0.012]})};
+// La misma LUZ en los demás tramos: sol cálido siempre de lado, sombras frías, cielo claro y poca bruma. Suelo, camino, árboles, sierras y sonido
+// son los de cada tramo: aquí sólo hay luz, cielo, niebla y color. El rumbo del sol es el que más de lado cae a lo largo de cada trazado.
+const FAC_AZ={nieve:6,asfalto:6,desierto:-2,colinas:-150,riudecanyes:-150,finlandia:-82,portugal:-20,suecia:-116,montecarlo:84,vallserena:-144},_fl={};
+const facLuz=id=>FAC[id]||_fl[id]||(_fl[id]=(()=>{const A=AMB[id],F=FAC.bosque,o=Object.assign({},A);for(const k of ['el','zen','hor','sun','sky','gnd','band','cloud','cl','cd','lo','hi'])o[k]=F[k];
+  const k={nieve:0.72,suecia:0.72,montecarlo:0.84,desierto:0.8}[id]; // suelos muy claros: menos sol, para que no se quemen y se lea la textura
+  if(k){o.sun=F.sun.map(v=>v*k);if(id!=='desierto'){o.sky=F.sky.map((v,i)=>v*[1.12,1.18,1.3][i]);o.gnd=[0.32,0.35,0.42];}}
+  return Object.assign(o,{n:['Mañana clara','Clear morning'],az:FAC_AZ[id],fog:toHex(mix3(hex(F.fog),hex(A.fog),0.4)),mist:[A.mist[0],A.mist[1],Math.min(A.mist[2],F.mist[2])]});})());
 const facH=(x,z,k)=>{const s=Math.sin(x*12.9898+z*78.233+k*37.719)*43758.5453;return s-Math.floor(s);};
 const facJit=(x,z)=>[facH(x,z,1)-0.5,facH(x,z,2)-0.5]; // depende sólo del punto: las baldosas vecinas encajan
 function facTono(c,x,z,A){const h=facH(x,z,3),i=Math.floor(h*3.999),t=hex(A.tonos[i]),w=c[0]>0.8&&c[2]>0.8?0.04:0.42,k=0.9+0.2*facH(x,z,4);return c.map((v,j)=>(v+(t[j]-v)*w)*k);} // sobre nieve casi no se tiñe

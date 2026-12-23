@@ -28,12 +28,12 @@ const AMB={
  vallserena:{n:['Caliza al sol','Limestone light'],el:34,az:-112,zen:'#1f62b0',hor:'#dfe3d8',fog:'#cfd2c6',sun:[1.52,1.34,1.02],sky:[0.30,0.37,0.50],gnd:[0.32,0.29,0.23],band:[0.14,0.1,0.04],mist:[-10,20,0.35],
   g1:'#97864e',g2:'#7c8a44',mount:'#7c8a90',cloud:0.3,cl:'#ffffff',cd:'#a8b8cc',air:'polen',forest:'mata',grass:0.8,gc:'#bca85c',bush:['#5c6c38','#70763e','#4e6032'],lo:[-0.006,0,0.02],hi:[0.022,0.012,-0.014],snd:'grillo'}};
 const ambOn=()=>settings.amb!=='old';
-const ambMode=id=>!ambOn()?false:settings.amb==='fac'&&FAC[id]?'fac':'new';
-const ambName=id=>AMB[id]?(ambMode(id)==='fac'?FAC[id]:AMB[id]).n[settings.lang==='es'?0:1]:'';
+const ambMode=id=>!ambOn()?false:settings.amb==='fac'&&AMB[id]?'fac':'new';
+const ambName=id=>AMB[id]?(ambMode(id)==='fac'?facLuz(id):AMB[id]).n[settings.lang==='es'?0:1]:'';
 const mix3=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
 const toHex=c=>'#'+c.map(v=>Math.round(clamp(v,0,1)*255).toString(16).padStart(2,'0')).join('');
 // aspecto del tramo en su estación: la hora del tramo manda; la estación la enfría, la calienta o la nieva
-function ambLook(L,st,season,dc){const fac=ambMode(st.id)==='fac',A=fac?FAC[st.id]:AMB[st.id];if(!A)return;L.fac=fac;L.hora=A;L.sunAz=A.az;L.sunEl=A.el;
+function ambLook(L,st,season,dc){const fac=ambMode(st.id)==='fac',A=fac?facLuz(st.id):AMB[st.id];if(!A)return;L.fac=fac&&!!FAC[st.id];L.hora=A;L.sunAz=A.az;L.sunEl=A.el;
   const lock=seasonLocked(st.id),s=lock?'verano':season,base={zen:L.zen,hor:L.hor};
   let zen=hex(A.zen),hor=hex(A.hor),fog=hex(A.fog);L.aSun=A.sun.slice();L.aSky=A.sky.slice();L.aGnd=A.gnd.slice();L.aBand=A.band.slice();
   if(s==='verano'||s==='primavera'&&st.id==='portugal'){if(A.g1&&!dc.winter){L.ground=toHex(mix3(hex(L.ground),hex(A.g1),0.75));L.ground2=toHex(mix3(hex(L.ground2||L.ground),hex(A.g2),0.75));}}
