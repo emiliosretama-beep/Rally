@@ -56,12 +56,15 @@ const Gar={m:null,th:2.15,sw:null,out:0,k:1,drag:0,rev:0,
   Q([[X0+0.03,3.15,1.6],[X0+0.03,4.0,1.6]],[[X0+0.03,3.15,-3.4],[X0+0.03,4.0,-3.4]],[0,336,1024,512],[X0-5,3,0]);Q([[-6.9,1.7,Z0+0.03],[-6.9,2.75,Z0+0.03]],[[-4.9,1.7,Z0+0.03],[-4.9,2.75,Z0+0.03]],[832,212,1024,322],[-6,2,Z0-5]);
   o.letras=GL.fromGeo(v);o.Z0=Z0;o.DH=DH;this.m=o;},
  // cambiar de carro: la sala parpadea, la plataforma gira y suena el motor del nuevo
- cambia(dir){if(this.sw||this.out)return;const a=CAR_ORD[(CAR_ORD.indexOf(settings.car)+dir+CAR_ORD.length)%CAR_ORD.length];this.sw={t:0,dir,a,hecho:false,lib:CARROS[CARS[a].id]&&LIVERIES[settings.livery]?.fab?libreaPide(CARS[a].id):null,esp:0};Snd.clank(0.5);},
+ cambia(dir){if(this.sw||this.out)return;const O=claseCarros(claseDe(settings.car));if(O.length<2)return;const a=O[(O.indexOf(settings.car)+dir+O.length)%O.length];this.sw={t:0,dir,a,hecho:false,lib:this.pide(a),esp:0};Snd.clank(0.5);},
+ pide(a){const id=CARS[a].id,L=libDe(id);return CARROS[id]&&L.fab?libreaPide(id,L):null;},
+ // entrar con un carro, o cambiarle la librea: a oscuras hasta que la pintura está lista
+ va(a,mudo){settings.car=a;saveSettings();const lib=this.pide(a);if(mudo&&(!lib||lib.ok)){this.sw=null;ensureCar();return;}this.sw={t:0.2,dir:mudo?0:1,a,hecho:false,lib,esp:0,mudo};},
  sale(fn){if(this.out)return;this.out=0.001;this.fin=fn;Snd.blowoff();},
- env(){const c=[1.02,0.98,0.90];return {gar:true,sunDir:sunVec(66,62),sunCol:c,ambSky:[0.60,0.62,0.68],ambGnd:[0.30,0.29,0.30],fog:[0.1,0.1,0.12],fogN:60,fogF:120,sunK:0.1,stars:0,hl:0,wet:0,rain:false,fogSun:[0,0,0],cloud:0,wind:0,amb:true,mist:[0,1,0],sunP:0.6,lo:[-0.004,0,0.014],hi:[0.014,0.006,-0.008],grade:{tint:[1,1,1],sat:1.08,con:1.08,vig:0.44,bloom:0.5}};},
- render(dt){const gl=GL.gl;if(!this.m)this.build();ensureCar();const o=this.m,cam=S.cam,land=VW>VH;
+ env(){const c=[0.60,0.575,0.53];return {gar:true,sunDir:sunVec(66,62),sunCol:c,ambSky:[0.62,0.64,0.69],ambGnd:[0.36,0.35,0.36],fog:[0.1,0.1,0.12],fogN:60,fogF:120,sunK:0.1,stars:0,hl:0,wet:0,rain:false,fogSun:[0,0,0],cloud:0,wind:0,amb:true,mist:[0,1,0],sunP:0.6,lo:[-0.004,0,0.014],hi:[0.014,0.006,-0.008],grade:{tint:[1,1,1],sat:1.08,con:1.08,vig:0.44,bloom:0.3}};},
+ render(dt){const gl=GL.gl;if(!this.m)this.build();if(!carMesh||!this.sw||this.sw.hecho)ensureCar();const o=this.m,cam=S.cam,land=VW>VH;
   let luz=1;if(this.sw){const w=this.sw;w.t+=dt;if(!w.hecho&&w.t>0.2&&w.lib&&!w.lib.ok&&w.esp<1.5){w.esp+=dt;w.t=0.2;} // a oscuras hasta que la librea esté lista
-   if(!w.hecho&&w.t>0.2){w.hecho=true;settings.car=w.a;saveSettings();ensureCar();uiRender();this.rev=0.001;}
+   if(!w.hecho&&w.t>0.2){w.hecho=true;settings.car=w.a;saveSettings();ensureCar();uiRender();if(!w.mudo)this.rev=0.001;}
     luz=w.t<0.2?1-w.t/0.2*0.88:w.t<0.32?0.12:w.t<0.38?0.8:w.t<0.44?0.3:Math.min(1,0.4+(w.t-0.44)*2.4);this.th+=w.dir*dt*7*Math.exp(-w.t*4.2);if(w.t>0.72)this.sw=null;}
   if(this.rev){this.rev+=dt;const r=this.rev,k=r<0.32?r/0.32:r<0.5?1:Math.max(0,1-(r-0.5)/0.7);Snd.engine(0.12+0.8*k,r<0.5?1:0,0,true,900,0,false,false);if(r>1.25){this.rev=0;Snd.engine(0,0,0,false,900);}}
   this.th+=dt*0.22;if(this.out){this.out=Math.min(1.05,this.out+dt/0.95);if(this.out>=1){const f=this.fin;this.out=0;this.fin=null;if(f)f();if(menuScr!=='gar')return false;}}
@@ -71,7 +74,7 @@ const Gar={m:null,th:2.15,sw:null,out:0,k:1,drag:0,rev:0,
   cam.eye=e0.map((v,i)=>v+(e1[i]-v)*ade);cam.eye[0]-=1.9*Math.sin(Math.PI*ade);cam.eye[1]+=0.7*Math.sin(Math.PI*ade); // rodea el carro
   cam.tgt=t0.map((v,i)=>v+(t1[i]-v)*ade);cam.y=0;cam.fov=(land?44:60)*Math.PI/180;if(this.drag)cam.eye[0]-=this.drag*0.004;
   // sombra: sólo el carro y lo que está cerca
-  S.shOn=!!Shadow.size;S.shK=S.shOn?0.8:0;const R0=Shadow.C.map(c=>c.R);S.flash=0;S.hlPos=[0,HT_G,0.6];S.hlDir=[0,-1,0];E.hl=0.9*luz;Shadow.C[0].R=5.5;Shadow.C[1].R=13;
+  S.shOn=!!Shadow.size;S.shK=S.shOn?0.8:0;const R0=Shadow.C.map(c=>c.R);S.flash=0;S.hlPos=[0,HT_G,0.6];S.hlDir=[0,-1,0];E.hl=0.42*luz;Shadow.C[0].R=5.5;Shadow.C[1].R=13;
   if(S.shOn){const dp=GL.progs.depth,u=dp.u,sz=Shadow.size;gl.bindFramebuffer(gl.FRAMEBUFFER,Shadow.fbo);gl.viewport(0,0,sz*2,sz);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.BLEND);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(2,4);gl.useProgram(dp.p);gl.uniform1f(u.uInst,0);gl.uniform1f(u.uSway,0);
     for(let ci=0;ci<2;ci++){const c=Shadow.C[ci];shadowMatrix(c,0,0,0,E.sunDir);gl.viewport(ci*sz,0,sz,sz);gl.uniformMatrix4fv(u.uLVP,false,c.LVP);this.carro(dp);}gl.disable(gl.POLYGON_OFFSET_FILL);}
   Post.begin();gl.clearColor(0.05,0.05,0.06,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.depthMask(true);gl.disable(gl.BLEND);

@@ -55,6 +55,12 @@ Van al final de `CARS` (índices 3-6), así los récords y campeonatos guardados
 comprueba con el piloto automático que cada uno queda en su clase. **Clasificación online:** el servidor (`ranking/supabase.sql`) sólo acepta
 `r1`, `r2` y `lino`; con los nuevos no se envía el tiempo y la pantalla final lo dice. Para abrirla hay que añadir los ids allí y en `LB_CARS`.
 
+### Libreas
+
+`src/carros/empacar_libreas.py CARPETA` pasa las libreas extra a `libreas.json`: 4 para Rally 2, 3 para Lanza, 4 para Fiera, 4 para Lino y 5 para Rayo,
+cada una con su color de rines. En esos carros sustituyen a los cuatro colores lisos; Rally 1 y Lince los conservan hasta tener las suyas.
+La elegida se guarda por carro (`settings.libs`). Se llaman por patrocinador inventado y dorsal: **sin nombres de pilotos reales** (lo pide el LEEME).
+
 ## Cabinas
 
 `src/cabinas.js` y `src/carros/empacar_cabinas.py CARPETA` (sólo guarda lo que el piloto ve desde su asiento). Con la cámara de cabina, cada carro
@@ -68,7 +74,8 @@ Se ve la carrocería propia, con sus abolladuras, y el parabrisas se estrella co
 `src/portada.js`, `src/portada.css` y `src/garaje.js`. Los menús no llevan el carro de fondo:
 
 1. **Portada**: cámaras de TV sobre el tramo elegido (público, dron, grúa, a ras de suelo), sin carro. *Jugar*, Campeonato, Rally de 5 y, arriba, Tiempos, Controles y Opciones.
-2. **Garaje**: sala 3D propia. Se desliza o se tocan las flechas para cambiar de carro; pintura y relojes de potencia, agarre y agilidad. *Llevarme este* abre la puerta.
+2. **Categoría**: Rally 1, 2, 3 o 4, con foto de sus carros (`test/clases.js` las hace en el propio garaje → `src/clases.json`).
+3. **Garaje**, sólo con los carros de esa categoría: sala 3D propia. Se desliza o se tocan las flechas para cambiar de carro; pintura y relojes de potencia, agarre y agilidad. *Llevarme este* abre la puerta.
 3. **Afuera**: se desliza (o flechas, o la tira de números) para cambiar de tramo; estación, día/noche, clima e ida/regreso se ven al momento.
 4. *A correr*. En el Rally de 5 se eligen los cinco tramos y sale el resumen; en el campeonato, del garaje se pasa directo al primer tramo.
 

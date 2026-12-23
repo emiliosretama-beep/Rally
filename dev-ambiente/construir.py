@@ -6,6 +6,8 @@ AQUI = pathlib.Path(__file__).resolve().parent
 src = (AQUI.parent / 'index.html').read_text(encoding='utf-8')
 print('estable', hashlib.sha256(src.encode()).hexdigest())
 mod = (AQUI / 'src' / 'ambiente.js').read_text(encoding='utf-8') + (AQUI / 'src' / 'facetas.js').read_text(encoding='utf-8') + (AQUI / 'src' / 'carros.js').read_text(encoding='utf-8') + (AQUI / 'src' / 'cabinas.js').read_text(encoding='utf-8')
+libreas = (AQUI / 'src' / 'carros' / 'libreas.json').read_text(encoding='utf-8')
+clases = (AQUI / 'src' / 'clases.json').read_text(encoding='utf-8')
 cabinas = (AQUI / 'src' / 'carros' / 'cabinas.json').read_text(encoding='utf-8')
 carros = (AQUI / 'src' / 'carros' / 'carros.json').read_text(encoding='utf-8')
 n = 0
@@ -140,7 +142,7 @@ tras("#controls #bHand{height:44px;font-size:13px}}", '''
 @media (max-width:383px) and (min-height:521px){#controls .pad.steer{width:76px;height:70px}#controls #bGas{width:74px;height:112px}#controls #bBrake{width:72px;height:84px}#controls #bHand{padding:0 14px 0 12px;font-size:13px}.swatch{width:32px;height:26px}}
 #toast.amb{font-size:27px;white-space:nowrap}''')
 # --- carros nuevos (sólo el aspecto; settings.carros='old' queda para las pruebas) ---
-antes('<script id="vo-data">', '<script id="carros-data">/* carros de ERAGames: generado por src/carros/empacar.py */const CARROS=' + carros + ',CABINAS=' + cabinas + ';</script>\n')
+antes('<script id="vo-data">', '<script id="carros-data">/* carros de ERAGames: generado por src/carros/empacar.py */const CARROS=' + carros + ',CABINAS=' + cabinas + ',LIBREAS=' + libreas + ',CLASE_FOTO=' + clases + ';</script>\n')
 r("function buildCar(L,model){model=CAR_DEF[model]?model:'r2';", "function buildCar(L,model){model=CAR_DEF[model]?model:'r2';const nuevo=settings.carros!=='old',pedido=model;model=CAR_BASE[model]||model;")
 r("  const ck=new Geo();\n  for(let i=0;i<b.p.length;i+=9){", "  const ck=new Geo();\n  if(!nuevo)for(let i=0;i<b.p.length;i+=9){")
 r("  return {body:makeDentable(b),clean:GL.fromGeo(b),wheel:GL.fromGeo(w),wl,wr,col:body,lights,", "  const base={body:makeDentable(b),clean:GL.fromGeo(b),wheel:GL.fromGeo(w),wl,wr,col:body,lights,")
@@ -159,7 +161,8 @@ r(" {name:'Verde',body:'#0f6b4f',s1:'#f2c230',s2:'#ffffff'},\n", " {name:'Verde'
 r("liv:['Blanco y azul','Rojo','Amarillo','Verde']", "liv:['Blanco y azul','Rojo','Amarillo','Verde','De equipo']")
 r("liv:['White and blue','Red','Yellow','Green']", "liv:['White and blue','Red','Yellow','Green','Team livery']")
 r("{id:'lino',name:'Lino 206',", "{id:'lino',name:'Lino 208',")
-r("livery:0,car:1,", "livery:4,car:1,")
+r("livery:0,car:1,", "livery:4,libs:{},car:1,")
+r("function ensureCar(){const k=settings.livery+':'+curCar().id;if(carLivery!==k){carroFree(carMesh);carMesh=buildCar(LIVERIES[settings.livery]||LIVERIES[0],curCar().id);", "function ensureCar(){const L=libDe(curCar().id),k=(L.n||L.name)+':'+curCar().id;if(carLivery!==k){carroFree(carMesh);carMesh=buildCar(L,curCar().id);")
 r('<title>Born to Rally</title>', '<title>Born to Rally · Ambiente DEV</title>\n<meta name="claude:search" content="Juego de rally en 3D contra el crono, versión de prueba con ambiente nuevo: cada uno de los 11 tramos tiene su propia hora y luz. Se maneja con botones táctiles, teclado o mando, con carros low-poly, copiloto y campeonato. En Pausa se compara el ambiente nuevo con el original. Rally racing game.">')
 # --- cuatro carros más: ficha de manejo propia, por clase (los índices 0-2 no cambian: récords y campeonatos guardados siguen igual) ---
 r("function buildCar(L,model){model=CAR_DEF[model]?model:'r2';", "function buildCar(L,model){")
@@ -191,7 +194,7 @@ r("season:'verano',amb:'fac',", "season:'verano',ui:'new',amb:'fac',")
 r("S.clock+=dt;\n  let inp;", "S.clock+=dt;if(sinCarro()){Cine.tick(dt);return;}\n  let inp;")
 r("  if(S.mode==='menu'){\n    cam.a+=", "  if(sinCarro()){fov=Cine.cam();return;}\n  if(S.mode==='menu'){\n    cam.a+=")
 r("applyLang();applyGasBtn();renderMenu();startAttract();\n  try{", "applyLang();applyGasBtn();renderMenu();if(uiNew())setScr('home',false);startAttract();\n  try{")
-r("function render(dt){\n", "function render(dt){if(garOn()&&Gar.render(dt))return;\n")
+r("function render(dt){\n", "function render(dt){if(sinCarro()&&menuScr==='cat')return; // las cuatro fotos tapan todo: no se gasta GPU\n if(garOn()&&Gar.render(dt))return;\n")
 r("if(settings.cam!==2||camExt())drawCarMesh(dp,", "if(!sinCarro()&&(settings.cam!==2||camExt()))drawCarMesh(dp,")
 r("if(settings.cam!==2||camExt()){const g0=", "if(!sinCarro()&&(settings.cam!==2||camExt())){const g0=")
 r("  if(settings.cam<2||camExt()||inCab){", "  if(!sinCarro()&&(settings.cam<2||camExt()||inCab)){")

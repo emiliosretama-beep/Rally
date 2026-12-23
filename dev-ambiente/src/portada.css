@@ -66,3 +66,17 @@
 @media (prefers-reduced-motion:reduce){.ui,#uiPlay>i{animation:none}}
 @media (orientation:landscape){.outHead .uiArr{position:relative;top:44px}}
 #scrGar h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#garName{white-space:nowrap}
+/* categorías: cuatro boxes con la foto de sus carros */
+#menu[data-scr=cat]::before{background:#0b0c0f}#scrCat h2{font-weight:900;font-size:30px;text-transform:uppercase;transform:skewX(-10deg)}
+#catL{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:10px}
+#catL button{position:relative;overflow:hidden;padding:0;text-align:left;background:linear-gradient(0deg,rgba(8,9,12,.94),rgba(8,9,12,.5) 34%,transparent 56%),var(--v) center/cover,#1a1c21;display:flex;flex-direction:column;justify-content:space-between;border-bottom:8px solid var(--c);transition:filter .15s}
+#catL button:nth-child(1){--c:#e10600;border-radius:14px 0 0 14px}#catL button:nth-child(2){--c:#ffcc00}#catL button:nth-child(3){--c:#28b463}#catL button:nth-child(4){--c:#3d8bff;border-radius:0 14px 14px 0}
+#catL button:active{filter:brightness(1.35)}#catL button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff}
+.catN{display:flex;align-items:flex-start;gap:6px;font-weight:900;font-size:clamp(58px,17vh,120px);line-height:.8;padding:14px 0 0 14px;transform:skewX(-10deg);text-shadow:0 3px 14px rgba(0,0,0,.75)}.catN small{font-size:.3em;line-height:1;text-transform:uppercase;background:var(--c);padding:.1em .35em 0;text-shadow:none}#catL button:nth-child(n+2) .catN small{color:#0e0f12}
+.catT{padding:0 12px 10px 14px;text-shadow:0 1px 5px #000}.catT b,.catT em,.catT i{display:block;font-style:normal;line-height:1.15}.catT b{font-size:21px;font-weight:800}.catT em{font-size:16px;font-weight:600}.catT i{font-size:15px;font-weight:600;color:#c9ccd4;margin-top:4px}
+@media (max-height:520px) and (orientation:landscape){#scrCat h2{font-size:24px}#catL{margin-top:4px}.catT b{font-size:18px}.catT em{font-size:14.5px}.catT i{font-size:14px}}
+@media (orientation:portrait){#catL{grid-template-columns:1fr;grid-template-rows:repeat(4,minmax(0,1fr));margin-top:14px}#catL button{background:linear-gradient(90deg,rgba(8,9,12,.92),rgba(8,9,12,.62) 38%,transparent 72%),var(--h) right center/cover,#1a1c21;border-bottom:0;border-left:8px solid var(--c)}#catL button:nth-child(n){border-radius:0}#catL button:first-child{border-radius:0 14px 0 0}#catL button:last-child{border-radius:0 0 14px 0}.catN{font-size:min(7.6vh,76px);padding-top:10px}.catT em{max-width:62%}}
+.garPaint>span b{color:var(--yel);font-weight:700}
+#garGo b{white-space:nowrap}@media (max-height:520px) and (orientation:landscape){#garLiv{gap:4px}.garDock{column-gap:12px}}
+@media (min-height:521px) and (max-width:1240px) and (orientation:landscape){.garDock{column-gap:14px}#garName{font-size:48px}#garDials{gap:4px}#garDials div,#garDials svg{width:62px}#garLiv{gap:5px}#garGo{padding:0 16px 0 12px;font-size:21px;gap:8px}}
+@media (max-width:840px) and (orientation:landscape){.garDock{column-gap:8px}#garDials div,#garDials svg{width:50px}#garDials{gap:2px}#garLiv{gap:3px}#garGo{padding:0 12px 0 8px;font-size:17px;gap:6px}#garGo .ic{width:22px;height:22px}}@media (min-width:801px) and (max-width:840px) and (orientation:landscape){#garName{font-size:34px}#garSpec,#garTag{font-size:14px}}

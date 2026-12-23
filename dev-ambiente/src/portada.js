@@ -4,11 +4,13 @@
 const uiNew=()=>settings.ui!=='old';
 const sinCarro=()=>S.mode==='menu'&&uiNew(); // fuera del garaje, en los menús no hay carro
 const garOn=()=>sinCarro()&&menuScr==='gar';
-const uiMap=s=>({title:'home',free:'home',car:'gar',stage:'out',cond:'out'})[s]||s;
+// categorías: cada carro lleva la suya; el garaje sólo enseña los de la elegida
+const CLASES=['Rally1','Rally2','Rally3','Rally4'],claseDe=i=>CARS[i].cls||{r1:'Rally1',r2:'Rally2',lino:'Rally4'}[CARS[i].id],claseCarros=c=>CAR_ORD.filter(i=>claseDe(i)===c);
+const uiMap=s=>({title:'home',free:'home',car:'cat',stage:'out',cond:'out'})[s]||s;
 const UT={es:{play:'Jugar',playS:'Elige carro y tramo',champ:'Campeonato',champN:'5 países · 10 tramos',champC:'Vas en',rally:'Rally de 5',rallyS:'Cinco tramos seguidos',rank:'Tiempos',help:'Controles',opts:'Opciones',gar:'Garaje',take:'Llevarme este',takeC:'Empezar campeonato',prevC:'Carro anterior',nextC:'Carro siguiente',prevS:'Tramo anterior',nextS:'Tramo siguiente',
-  pow:'Potencia',grip:'Agarre',agil:'Agilidad',run:'¡A correr!',nextT:'Siguiente tramo',sum:'Ver resumen',of:'Tramo',day:'Día',night:'Noche',dry:'Seco',rain:'Lluvia',snow:'Nieve',go:'Ida',back:'Regreso',best:'Tu mejor tiempo',none:'Sin tiempo todavía',seas:'Estación',time:'Hora del día',wx:'Clima',dir:'Sentido',atras:'Atrás',paint:'Pintura',lock:'Aquí siempre es invierno',swipe:'Desliza para cambiar',all:'Todos los tramos'},
+  pow:'Potencia',grip:'Agarre',agil:'Agilidad',run:'¡A correr!',nextT:'Siguiente tramo',sum:'Ver resumen',of:'Tramo',day:'Día',night:'Noche',dry:'Seco',rain:'Lluvia',snow:'Nieve',go:'Ida',back:'Regreso',best:'Tu mejor tiempo',none:'Sin tiempo todavía',seas:'Estación',time:'Hora del día',wx:'Clima',dir:'Sentido',atras:'Atrás',paint:'Pintura',lock:'Aquí siempre es invierno',swipe:'Desliza para cambiar',cat:'Elige categoría',catN:['La más rápida: para expertos','Rápida y equilibrada','La más fácil para empezar','Ligera, tracción delantera'],cats:'Categorías',all:'Todos los tramos'},
  en:{play:'Play',playS:'Pick your car and stage',champ:'Championship',champN:'5 countries · 10 stages',champC:'Up next:',rally:'5-stage rally',rallyS:'Five stages in a row',rank:'Times',help:'Controls',opts:'Options',gar:'Garage',take:'Take this one',takeC:'Start championship',prevC:'Previous car',nextC:'Next car',prevS:'Previous stage',nextS:'Next stage',
-  pow:'Power',grip:'Grip',agil:'Agility',run:'Let’s race!',nextT:'Next stage',sum:'See summary',of:'Stage',day:'Day',night:'Night',dry:'Dry',rain:'Rain',snow:'Snow',go:'Forward',back:'Reverse',best:'Your best time',none:'No time yet',seas:'Season',time:'Time of day',wx:'Weather',dir:'Direction',atras:'Back',paint:'Paint',lock:'It is always winter here',swipe:'Swipe to change',all:'All stages'}};
+  pow:'Power',grip:'Grip',agil:'Agility',run:'Let’s race!',nextT:'Next stage',sum:'See summary',of:'Stage',day:'Day',night:'Night',dry:'Dry',rain:'Rain',snow:'Snow',go:'Forward',back:'Reverse',best:'Your best time',none:'No time yet',seas:'Season',time:'Time of day',wx:'Weather',dir:'Direction',atras:'Back',paint:'Paint',lock:'It is always winter here',swipe:'Swipe to change',cat:'Choose a class',catN:['The fastest: for experts','Fast and balanced','Easiest to start with','Light, front-wheel drive'],cats:'Classes',all:'All stages'}};
 const ut=k=>UT[settings.lang==='es'?'es':'en'][k];
 
 // ---------- Cámaras de televisión: tomas del tramo elegido, sin carro ----------
@@ -44,6 +46,7 @@ const svg=(k,c)=>`<svg viewBox="0 0 24 24" class="ic ${c||''}" aria-hidden="true
   <h1 class="uiLogo"><small>Born to</small>Rally</h1>
   <div class="uiStart"><button id="uiPlay"><i aria-hidden="true"></i><span><b></b><small></small></span></button>
    <div class="uiModes"><button id="uiChamp">${svg('trofeo')}<span><b></b><small></small></span><em aria-hidden="true"></em></button><button id="uiRally"><span class="ruta" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span><b></b><small></small></span></button></div></div>`);
+ mk('scrCat',`<div class="uiBar"><button class="uiBack">${svg('izq')}</button><h2></h2></div><div id="catL">${CLASES.map((c,i)=>`<button data-c="${c}" style="--h:url(data:image/jpeg;base64,${CLASE_FOTO[c]?.h||''});--v:url(data:image/jpeg;base64,${CLASE_FOTO[c]?.v||''})"><span class="catN" aria-hidden="true"><small>Rally</small>${i+1}</span><span class="catT"><b></b><em></em><i></i></span></button>`).join('')}</div>`);
  mk('scrGar',`<div class="uiBar"><button class="uiBack">${svg('izq')}</button><h2></h2><p id="garDots" aria-hidden="true"></p></div>
   <button class="uiArr izq" id="garPrev">${svg('izq')}</button><button class="uiArr der" id="garNext">${svg('der')}</button>
   <div class="garDock"><div class="garId"><p id="garTag"></p><h3 id="garName" aria-live="polite"></h3><p id="garSpec"></p></div><div id="garDials"></div>
@@ -54,18 +57,21 @@ const svg=(k,c)=>`<svg viewBox="0 0 24 24" class="ic ${c||''}" aria-hidden="true
    <div class="outRow"><div id="outSeas" role="group">${SEASONS.map(s=>`<button data-v="${s}">${svg(s)}</button>`).join('')}</div>
     <button id="outSky" role="switch"><i aria-hidden="true"></i><span></span></button><button id="outWx" role="switch"></button><button id="outDir" role="switch"><span class="mapa"></span><b></b></button>
     <button id="outGo"><i aria-hidden="true"><u></u><u></u><u></u></i><b></b></button></div></div>`);
- const v=document.createElement('div');v.id='uiVelo';document.body.insertBefore(v,$('menu'));Object.assign(SCR,{home:'scrHome',gar:'scrGar',out:'scrOut'});})();
+ const v=document.createElement('div');v.id='uiVelo';document.body.insertBefore(v,$('menu'));Object.assign(SCR,{cat:'scrCat',home:'scrHome',gar:'scrGar',out:'scrOut'});})();
 const uiVelo=(on,c)=>{const v=$('uiVelo');if(c)v.style.background=c;v.classList.toggle('on',!!on);};
 function uiRender(){if(!uiNew())return;const q=(s,r)=>(r||document).querySelector(s),lab=(e,x)=>{e.setAttribute('aria-label',x);},H=HTML_T[settings.lang];
  for(const [id,k] of [['uiRank','rank'],['uiHelp','help'],['uiOpts','opts']])q('span',$(id)).textContent=ut(k);$('uiRank').hidden=!LB.on;
  q('b',$('uiPlay')).textContent=ut('play');q('small',$('uiPlay')).textContent=ut('playS');q('b',$('uiRally')).textContent=ut('rally');q('small',$('uiRally')).textContent=ut('rallyS');q('b',$('uiChamp')).textContent=ut('champ');
  {const p=champLoad(),on=p&&p.i<CHAMP.length;q('small',$('uiChamp')).textContent=on?ut('champC')+' '+champLeg(CHAMP[p.i]):ut('champN');q('em',$('uiChamp')).innerHTML=CH_ORDER.map((c,i)=>`<i class="${on&&p.i>=(i+1)*2?'ok':''}"></i>`).join('');}
  for(const b of document.querySelectorAll('.uiBack'))lab(b,ut('atras'));
+ // categorías
+ q('h2',$('scrCat')).textContent=ut('cat');[...$('catL').children].forEach((b,i)=>{const L=claseCarros(b.dataset.c).map(k=>CARS[k]),v=[...new Set(L.map(C=>C.cv))].sort((a,c)=>a-c),d=`${L[0].dCap<0.8?'4×2':'4×4'} · ${v.length>1?v[0]+'–'+v[v.length-1]:v[0]} ${t('pw')}`,n=L.map(C=>C.name).join(' · ');
+  q('b',b).textContent=d;q('em',b).textContent=ut('catN')[i];q('i',b).textContent=n;lab(b,`Rally ${i+1}: ${d}. ${ut('catN')[i]}. ${n}`);b.setAttribute('aria-pressed',String(claseDe(settings.car)===b.dataset.c));});
  // garaje
- q('h2',$('scrGar')).textContent=ut('gar');lab($('garPrev'),ut('prevC'));lab($('garNext'),ut('nextC'));q('b',$('garGo')).textContent=ut(menuChamp?'takeC':'take');q('.garPaint>span').textContent=ut('paint');
- {const i=settings.car,C=CARS[i];$('garDots').innerHTML=CAR_ORD.map(k=>`<i class="${k===i?'on':''}"></i>`).join('');$('garName').textContent=C.name;$('garTag').textContent=`${C.cls||{r1:'Rally1',r2:'Rally2',lino:'Rally4'}[C.id]} · ${H.tags[i]}`;$('garSpec').textContent=`${C.dCap<0.8?'4×2':'4×4'} · ${C.cv} ${t('pw')} · ${C.kg} kg`;
+ q('h2',$('scrGar')).textContent=ut('gar');lab($('garPrev'),ut('prevC'));lab($('garNext'),ut('nextC'));q('b',$('garGo')).textContent=ut(menuChamp?'takeC':'take');
+ {const i=settings.car,C=CARS[i],O=claseCarros(claseDe(i));$('garDots').innerHTML=O.length>1?O.map(k=>`<i class="${k===i?'on':''}"></i>`).join(''):'';$('garPrev').hidden=$('garNext').hidden=O.length<2;$('garName').textContent=C.name;$('garTag').textContent=`${claseDe(i).replace('y','y ')} · ${H.tags[i]}`;$('garSpec').textContent=`${C.dCap<0.8?'4×2':'4×4'} · ${C.cv} ${t('pw')} · ${C.kg} kg`;
   const D=[['pow',C.cv/520],['grip',(C.grip-0.8)/0.3],['agil',(1400-C.kg)/400*0.6+(C.steer-0.9)/0.2*0.4]];$('garDials').innerHTML=D.map(([k,v])=>{v=clamp(v,0.08,1);const a=Math.PI*(1-v),x=30-22*Math.cos(Math.PI-a),y=30-22*Math.sin(a);return `<div role="img" aria-label="${ut(k)} ${Math.round(v*100)} %"><svg viewBox="0 0 60 36" aria-hidden="true"><path class="f" d="M8 30A22 22 0 0 1 52 30"/><path class="v" d="M8 30A22 22 0 0 1 52 30" pathLength="100" stroke-dasharray="${v*100} 100"/><path class="n" d="M30 30L${(30+17*Math.cos(a)).toFixed(1)} ${(30-17*Math.sin(a)).toFixed(1)}"/><circle cx="30" cy="30" r="3"/></svg><span>${ut(k)}</span></div>`;}).join('');
-  const G=$('garLiv');G.innerHTML='';LIVERIES.map((L,k)=>[L,k]).sort((a,b)=>(b[0].fab?1:0)-(a[0].fab?1:0)).forEach(([L,k])=>{const b=document.createElement('button');b.style.background=L.fab?(f=>`conic-gradient(${f[0]} 0 34%,${f[1]} 34% 67%,${f[2]} 67%)`)(CAR_FAB[C.id]):`linear-gradient(115deg,${L.body} 0 56%,${L.s1} 56% 76%,${L.s2} 76%)`;lab(b,t('liv')[k]);b.setAttribute('aria-pressed',String(k===settings.livery));b.onclick=()=>{settings.livery=k;saveSettings();ensureCar();uiRender();};G.appendChild(b);});}
+  const G=$('garLiv'),act=libDe(C.id);q('.garPaint>span').innerHTML=`${ut('paint')}: <b>${libNombre(act)}</b>`;G.innerHTML='';libLista(C.id).forEach((L,k)=>{const b=document.createElement('button'),f=L.col||CAR_FAB[C.id];b.style.background=L.fab?`conic-gradient(${f[0]} 0 34%,${f[1]} 34% 67%,${f[2]} 67%)`:`linear-gradient(115deg,${L.body} 0 56%,${L.s1} 56% 76%,${L.s2} 76%)`;lab(b,libNombre(L));b.setAttribute('aria-pressed',String(L===act));b.onclick=()=>{if(Gar.sw||Gar.out)return;settings.libs=Object.assign({},settings.libs,{[C.id]:k});Gar.va(i,true);uiRender();};G.appendChild(b);});}
  // afuera
  {const si=settings.stage,st=STAGES[si],id=st.id,c=getStage(si),lock=seasonLocked(id),sea=seasonOf(id),snow=isSnowing(id);
   $('outStep').textContent=menuRally?`${ut('of')} ${freeK+1}/${FR_N}`:ut('swipe');lab($('outPrev'),ut('prevS'));lab($('outNext'),ut('nextS'));$('outPlate').textContent=plate(si);$('outName').textContent=stName(id);
@@ -83,13 +89,14 @@ function uiMundo(){uiVelo(true,'#0b0c0f');attractSoon();uiRender();}
 function uiTramo(i){if(i===settings.stage)return;settings.stage=i;saveSettings();uiMundo();}
 const uiPaso=d=>{const k=FREE.indexOf(settings.stage);uiTramo(FREE[(k+d+FREE.length)%FREE.length]);};
 function uiListo(){if(!uiNew())return;Cine.reset();requestAnimationFrame(()=>requestAnimationFrame(()=>uiVelo(false)));}
-function uiBack(){const s=menuScr;if(s==='home')return;if(s==='gar'){if(Gar.out)return;setScr(menuChamp?'champ':'home');return;}
+function uiBack(){const s=menuScr;if(s==='home')return;if(s==='gar'){if(Gar.out)return;setScr('cat');return;}if(s==='cat'){setScr(menuChamp?'champ':'home');return;}
  if(s==='out'){if(menuRally&&freeK>0){freeList[freeK]=freeSnap();freeK--;freeLoad(freeList[freeK]);uiMundo();}else setScr('gar');return;}
  if(s==='sum'){setScr('out');return;}menuRally=menuChamp=false;setScr('home');}
-function uiEntra(s){if(!uiNew())return;if(s==='home'||s==='gar'||s==='out')uiRender();if(s!=='gar'&&Gar.rev){Gar.rev=0;Snd.engine(0,0,0,false,900);}if(s==='gar')Gar.sw=null;if((s==='home'||s==='out')&&S.trk&&S.W&&S.mode==='menu'&&!attractTO)Cine.reset();}
-$('uiPlay').onclick=()=>{menuChamp=menuRally=false;setScr('gar');};
+function uiEntra(s){if(!uiNew())return;if(s==='home'||s==='cat'||s==='gar'||s==='out')uiRender();if(s!=='gar'&&Gar.rev){Gar.rev=0;Snd.engine(0,0,0,false,900);}if(s==='gar')Gar.sw=null;if((s==='home'||s==='out')&&S.trk&&S.W&&S.mode==='menu'&&!attractTO)Cine.reset();}
+$('uiPlay').onclick=()=>{menuChamp=menuRally=false;setScr('cat');};
+$('catL').onclick=e=>{const b=e.target.closest('button');if(!b)return;const L=claseCarros(b.dataset.c),mio=L.includes(settings.car),a=mio?settings.car:L[0];settings.car=a;setScr('gar');Gar.va(a,mio);};
 $('uiChamp').onclick=()=>{menuRally=false;menuChamp=true;setScr('champ');};
-$('uiRally').onclick=()=>{menuChamp=false;menuRally=true;freeK=0;freeList=[];freeLoad(freeDef(0));setScr('gar');};
+$('uiRally').onclick=()=>{menuChamp=false;menuRally=true;freeK=0;freeList=[];freeLoad(freeDef(0));setScr('cat');};
 $('uiRank').onclick=()=>{lbBoard=STAGES[settings.stage].id;setScr('lb');};$('uiHelp').onclick=()=>setScr('help');$('uiOpts').onclick=()=>setScr('opts');
 document.querySelectorAll('.uiBack').forEach(b=>b.onclick=uiBack);
 $('garPrev').onclick=()=>Gar.cambia(-1);$('garNext').onclick=()=>Gar.cambia(1);
@@ -104,9 +111,9 @@ $('outGo').onclick=()=>{if(menuRally){freeList[freeK]=freeSnap();if(freeK<FR_N-1
  cv.addEventListener('pointerdown',e=>{if(!sinCarro()||(menuScr!=='gar'&&menuScr!=='out'))return;id=e.pointerId;x0=e.clientX;y0=e.clientY;t0=performance.now();});
  addEventListener('pointermove',e=>{if(e.pointerId===id&&menuScr==='gar')Gar.drag=clamp(e.clientX-x0,-160,160);});addEventListener('pointerup',fin);addEventListener('pointercancel',fin);})();
 // teclado y mando en las pantallas nuevas
-function uiKey(e){if(!uiNew()||!['home','gar','out'].includes(menuScr))return false;const c=e.code,root=$(SCR[menuScr]),b=e.target&&e.target.closest&&e.target.closest('button');
+function uiKey(e){if(!uiNew()||!['home','cat','gar','out'].includes(menuScr))return false;const c=e.code,root=$(SCR[menuScr]),b=e.target&&e.target.closest&&e.target.closest('button');
  if(c==='Escape'||c==='Backspace'){e.preventDefault();uiBack();return true;}
- if((c==='ArrowLeft'||c==='ArrowRight')&&menuScr!=='home'&&!(b&&b.closest('#outSeas,#garLiv,.outRow'))){e.preventDefault();const d=c==='ArrowRight'?1:-1;if(menuScr==='gar')Gar.cambia(d);else uiPaso(d);return true;}
- if(/^Arrow/.test(c)){e.preventDefault();if(!root.contains(document.activeElement))({home:$('uiPlay'),gar:$('garGo'),out:$('outGo')})[menuScr].focus();else navFocus(c.slice(5).toLowerCase(),root);return true;}
- if(c==='Enter'&&!b){e.preventDefault();({home:$('uiPlay'),gar:$('garGo'),out:$('outGo')})[menuScr].click();return true;}
+ if((c==='ArrowLeft'||c==='ArrowRight')&&menuScr!=='home'&&menuScr!=='cat'&&!(b&&b.closest('#outSeas,#garLiv,.outRow'))){e.preventDefault();const d=c==='ArrowRight'?1:-1;if(menuScr==='gar')Gar.cambia(d);else uiPaso(d);return true;}
+ if(/^Arrow/.test(c)){e.preventDefault();if(!root.contains(document.activeElement))({home:$('uiPlay'),cat:document.querySelector('#catL [aria-pressed=true]'),gar:$('garGo'),out:$('outGo')})[menuScr].focus();else navFocus(c.slice(5).toLowerCase(),root);return true;}
+ if(c==='Enter'&&!b){e.preventDefault();({home:$('uiPlay'),cat:document.querySelector('#catL [aria-pressed=true]'),gar:$('garGo'),out:$('outGo')})[menuScr].click();return true;}
  return false;}
