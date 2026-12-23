@@ -19,7 +19,7 @@ def antes(a, b): r(a, b + a)
 r('float fogF(vec3 w){if(uFogConst>=0.0)return uFogConst;float d=distance(w,uEye);return smoothstep(uFogR.x,uFogR.y,d);}',
   '''uniform vec3 uMist; // bruma baja: altura de la cima, grosor y densidad
 float fogF(vec3 w){if(uFogConst>=0.0)return uFogConst;float d=distance(w,uEye),f=smoothstep(uFogR.x,uFogR.y,d);
- if(uMist.z>0.0)f=1.0-(1.0-f)*(1.0-uMist.z*clamp((uMist.x-w.y)/uMist.y,0.0,1.0)*(1.0-exp(-d*0.016)));return f;}''')
+ if(uMist.z>0.0)f=1.0-(1.0-f)*(1.0-uMist.z*clamp((uMist.x-w.y)/uMist.y,0.0,1.0)*d/(d+48.0));return f;}''')
 r('''uniform mat4 uVP;uniform mat4 uModel;uniform float uInst;
 out vec3 vN;''', '''uniform mat4 uVP;uniform mat4 uModel;uniform float uInst;uniform float uFade;uniform float uCheer;uniform highp vec3 uEye;
 out vec3 vN;''')
@@ -32,11 +32,12 @@ r('''
   if(uSway>0.0)p.xz+=sway(aPos.y,iPos);if(uCheer>0.0)p.y+=max(0.0,sin(uTime*(4.0+fract(iPos.x)*3.0)+iPos.z*3.7))*uCheer*step(0.4,fract(iPos.x*7.3));}
  vec4 w=''')
 r('uniform vec3 uHL;uniform vec3 uHD;uniform float uHI;uniform float uWet;uniform float uFlash;', 'uniform vec3 uHL;uniform vec3 uHD;uniform float uHI;uniform float uWet;uniform float uFlash;uniform float uSunP;')
-r('float sh=d>0.0?shadowF(n):1.0;', 'float sh=d>0.0?shadowF(n):1.0;if(uSunP>0.0)d=pow(d,uSunP);')
+r('float sh=d>0.0?shadowF(n):1.0;', 'float sh=d>0.0?shadowF(n):1.0;d*=1.0+uSunP-uSunP*d;')
 r('uniform vec3 uCloudDark;uniform vec3 uFogSun;out vec4 o;', 'uniform vec3 uCloudDark;uniform vec3 uFogSun;uniform vec3 uBand;uniform float uBandK;uniform float uAur;out vec4 o;')
 antes(' // nubes: ruido fractal proyectado sobre un techo', ''' if(uBandK>0.0){c+=uBand*exp(-max(d.y,0.0)*7.0)*(0.2+0.8*pow(s,2.5))*uBandK;c=mix(c,vec3(1.35,1.18,0.92),smoothstep(0.9989,0.9994,s)*uBandK);} // franja encendida del horizonte y disco del sol
- if(uAur>0.0&&d.y>0.03){vec2 q=d.xz/(d.y+0.3);float w=q.y*0.8+sin(q.x*1.3+uTime*0.06)*0.5,b1=exp(-pow(fract(w*0.42+fbm(q*0.7+uTime*0.015)*0.5)-0.5,2.0)*42.0),st2=0.55+0.45*vn(vec2(q.x*9.0+uTime*0.25,q.y*1.2));
-  c+=mix(vec3(0.08,0.75,0.42),vec3(0.45,0.2,0.7),smoothstep(0.15,0.6,d.y))*b1*st2*smoothstep(0.03,0.2,d.y)*(1.0-smoothstep(0.5,0.95,d.y))*0.6*uAur;} // aurora boreal
+ if(uAur>0.0&&d.y>0.0){float az=atan(d.z,d.x);for(int k=0;k<2;k++){float fk=float(k),b=0.10+0.09*fk+0.05*sin(az*2.0+uTime*0.05+fk*2.3)+0.025*sin(az*5.0-uTime*0.08+fk),h=d.y-b;
+   float ray=0.45+0.55*vn(vec2(az*26.0+fk*7.0+uTime*0.2,uTime*0.1)),on=0.35+0.65*vn(vec2(az*2.2+fk*5.0+uTime*0.03,3.0));
+   c+=mix(vec3(0.10,0.85,0.45),vec3(0.50,0.22,0.80),smoothstep(0.03,0.28,h))*smoothstep(-0.015,0.02,h)*exp(-max(h,0.0)*7.5)*ray*on*(0.62-0.2*fk)*uAur;}} // aurora boreal
 ''')
 r('uniform float uBloomK;uniform float uVig;uniform float uSat;uniform float uCon;uniform vec3 uTint;', 'uniform float uBloomK;uniform float uVig;uniform float uSat;uniform float uCon;uniform vec3 uTint;uniform vec3 uLo;uniform vec3 uHi;')
 r('c=mix(vec3(l),c,uSat);c=(c-0.5)*uCon+0.5;', 'c=mix(vec3(l),c,uSat);c=(c-0.5)*uCon+0.5;c+=uLo*(1.0-smoothstep(0.0,0.6,l))+uHi*smoothstep(0.35,1.0,l);')
@@ -45,18 +46,19 @@ r('c=mix(vec3(l),c,uSat);c=(c-0.5)*uCon+0.5;', 'c=mix(vec3(l),c,uSat);c=(c-0.5)*
 antes('// ===== Juego 3D: estado, entrada, cámara, render, interfaz =====', mod + '\n')
 
 # --- mundo ---
-tras("const look=Object.assign({},LOOK[st.id],fx.look||{})", ";if(ambOn())ambLook(look,st,season,dc);const amb=!!look.amb")
+tras("const look=Object.assign({},LOOK[st.id],fx.look||{})", ";if(ambOn())ambLook(look,st,season,dc);const amb=!!look.hora")
 r("const W={st,trk,look,deco:dc,season,", "const W={st,trk,look,deco:dc,season,amb:ambOn(),")
 r("if(!g)g=groups[ck]={key,geoFn,d:[],cx:(gx+0.5)*CELL,cz:(gz+0.5)*CELL};g.d.push(",
   "if(!g)g=groups[ck]={key,geoFn,d:[],cx:(gx+0.5)*CELL,cz:(gz+0.5)*CELL};\n    if(amb&&/^(pine|snowpine|tree_|birch_|euca|aleppo|upine|oak|cypress)/.test(key)){const q=0.5+0.5*Math.sin(x*12.9898+z*78.233);sy*=0.98+0.42*q;const v=Math.sin(x*3.1+z*5.7)*0.09;col=[col[0]*(1.06+v),col[1],col[2]*(0.94-v)];} // más altura (nunca más ancho: el choque es el mismo) y verdes variados\n    g.d.push(")
 r("v=sunVec(look.sunEl||51.4,-132.4)", "v=sunVec(look.sunEl||51.4,look.sunAz==null?-132.4:look.sunAz)")
 antes("  const SWAYK={pine:", "  if(amb)ambDecor(W,decor,D,add,groundCol);\n")
 r("const SWAYK={pine:0.18,", "const SWAYK={x_band:0.02,x_mata:0.04,pine:0.18,")
-r("m.noShadow=k==='patch';", "m.noShadow=k==='patch'||k.startsWith('x_')&&k!=='x_band';")
+r("m.noShadow=k==='patch';", "m.noShadow=k==='patch'||k.startsWith('x_')&&k!=='x_band';m.far=k.startsWith('x_c');")
+r("W.updateFans=()=>{const F=W.fans;for(", "W.updateFans=()=>{const F=W.fans;if(amb&&S.car){ambFans(W);return;}for(")
 # manchas de sombra (lejos y en calidad Baja): alargadas en la dirección contraria al sol
 r("for(let q=0;q<dec.length;q+=4){const x=dec[q],z=dec[q+1],r=dec[q+2],al=dec[q+3],b0=P.length/3;",
   "const sl=Math.hypot(SD[0],SD[2])||1,sX=-SD[0]/sl,sZ=-SD[2]/sl;\n   for(let q=0;q<dec.length;q+=4){const x=dec[q],z=dec[q+1],r=dec[q+2],al=dec[q+3],b0=P.length/3;")
-r("px=x+uu*r,pz=z+vv*r;P.push(px,", "e=amb?r*(uu*1.9+0.9):0,px=amb?x+sX*e-sZ*vv*r*0.8:x+uu*r,pz=amb?z+sZ*e+sX*vv*r*0.8:z+vv*r;P.push(px,")
+r("px=x+uu*r,pz=z+vv*r;P.push(px,", "e=amb?r*(uu*1.55+0.75):0,px=amb?x+sX*e-sZ*vv*r*0.68:x+uu*r,pz=amb?z+sZ*e+sX*vv*r*0.68:z+vv*r;P.push(px,")
 r("W.fans=decor.fans;W.fanBody=GL.instOf(geoBody());W.fanHead=GL.instOf(geoHead());", "W.fans=W.xfans?decor.fans.concat(W.xfans):decor.fans;W.fanBody=GL.instOf(amb?geoFanAmb():geoBody());W.fanHead=GL.instOf(amb?geoHeadAmb():geoHead());")
 r("W.fanJ=decor.fans.map(f=>hex(f.c));W.fanSkin=decor.fans.map(", "W.fanJ=W.fans.map(f=>hex(f.c));W.fanSkin=W.fans.map(")
 r("W.fanData=new Float32Array(decor.fans.length*10);W.headData=new Float32Array(decor.fans.length*10);", "W.fanData=new Float32Array(W.fans.length*10);W.headData=new Float32Array(W.fans.length*10);")
@@ -64,12 +66,14 @@ r("'leaves':null)),true);\n  return W;", "'leaves':null)),true);\n  if(amb)ambBu
 r("function freeWorld(W){const f=m=>GL.free(m),gl=GL.gl;", "function freeWorld(W){const f=m=>GL.free(m),gl=GL.gl;ambFree(W);")
 r("if(!c.W||c.W.season!==s||!!c.W.rev!==rv){", "if(!c.W||c.W.season!==s||!!c.W.rev!==rv||c.W.amb!==ambOn()){")
 r("  if(n){e.grade.tint=[0.95,0.98,1.05];e.grade.sat=0.96;e.grade.con=1.07;e.grade.vig=0.42;e.grade.bloom=0.6;}\n  return e;",
-  "  if(n){e.grade.tint=[0.95,0.98,1.05];e.grade.sat=0.96;e.grade.con=1.07;e.grade.vig=0.42;e.grade.bloom=0.6;}\n  if(L.amb)ambEnv(e,L,dc,st,n,r);\n  return e;")
+  "  if(n){e.grade.tint=[0.95,0.98,1.05];e.grade.sat=0.96;e.grade.con=1.07;e.grade.vig=0.42;e.grade.bloom=0.6;}\n  if(L.hora)ambEnv(e,L,dc,st,n,r);\n  return e;")
 r("for(const f of S.decor.fans){f.x=f.hx;f.y=f.hy;}", "for(const f of S.W.fans){f.x=f.hx;f.y=f.hy;}")
 r("  fansDodge(dt);\n  effects(inp,dt);", "  fansDodge(dt);ambDodge(dt);\n  effects(inp,dt);")
 tras("function addPart(x,y,z,vx,vy,vz,life,size,col,hard){", "if(!hard&&S.env.amb){const d=S.env.dust;col=[col[0]*d[0],col[1]*d[1],col[2]*d[2]];size*=1.3;life*=1.25;} // polvo más denso, del color de la luz\n  ")
 
 # --- pintado ---
+r("for(const m of W.inst){if(!vis(m.cx,m.cz,m.rad))continue;gl.uniform1f(u.uSway,(m.sway||0)*E.wind);", "const poco=E.amb&&gfxLevel()==='baja';for(const m of W.inst){if(!vis(m.cx,m.cz,m.rad))continue;if(poco&&m.far&&(m.key==='x_canto'||Math.hypot(m.cx-ex,m.cz-ez)>190))continue;gl.uniform1f(u.uSway,(m.sway||0)*E.wind);")
+r("E=S.env;\n  updateCamera(dt);", "E=S.env;\n  updateCamera(dt);ambNear();")
 r("(E.sunK>0.15?Math.min(1,E.sunK)*0.74:0.5)", "(E.sunK>0.15?Math.min(1,E.sunK)*(E.shK||0.74):0.5)")
 r("gl.uniform3fv(u.uFogSun,E.fogSun);gl.uniform3fv(u.uSunDir,E.sunDir);\n}", "gl.uniform3fv(u.uFogSun,E.fogSun);gl.uniform3fv(u.uSunDir,E.sunDir);ambUni(u);\n}")
 r("if(u.uSunDir)gl.uniform3fv(u.uSunDir,E.sunDir);}", "if(u.uSunDir)gl.uniform3fv(u.uSunDir,E.sunDir);ambUni(u);}")

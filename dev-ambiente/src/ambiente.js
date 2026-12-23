@@ -32,7 +32,7 @@ const ambName=id=>AMB[id]?AMB[id].n[settings.lang==='es'?0:1]:'';
 const mix3=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
 const toHex=c=>'#'+c.map(v=>Math.round(clamp(v,0,1)*255).toString(16).padStart(2,'0')).join('');
 // aspecto del tramo en su estación: la hora del tramo manda; la estación la enfría, la calienta o la nieva
-function ambLook(L,st,season,dc){const A=AMB[st.id];if(!A)return;L.amb=A;L.sunAz=A.az;L.sunEl=A.el;
+function ambLook(L,st,season,dc){const A=AMB[st.id];if(!A)return;L.hora=A;L.sunAz=A.az;L.sunEl=A.el;
   const lock=seasonLocked(st.id),s=lock?'verano':season,base={zen:L.zen,hor:L.hor};
   let zen=hex(A.zen),hor=hex(A.hor),fog=hex(A.fog);L.aSun=A.sun.slice();L.aSky=A.sky.slice();L.aGnd=A.gnd.slice();L.aBand=A.band.slice();
   if(s==='verano'||s==='primavera'&&st.id==='portugal'){if(A.g1&&!dc.winter){L.ground=toHex(mix3(hex(L.ground),hex(A.g1),0.75));L.ground2=toHex(mix3(hex(L.ground2||L.ground),hex(A.g2),0.75));}}
@@ -42,14 +42,15 @@ function ambLook(L,st,season,dc){const A=AMB[st.id];if(!A)return;L.amb=A;L.sunAz
     L.aSun=mix3(L.aSun,c?[1.3,0.95,0.82]:[1.3,1.06,0.84],0.7);L.aSky=mix3(L.aSky,c?[0.42,0.52,0.74]:[0.36,0.42,0.54],0.8);L.aGnd=mix3(L.aGnd,c?[0.4,0.44,0.56]:L.aGnd,0.8);}
   L.zen=toHex(zen);L.hor=toHex(hor);L.fog=toHex(fog);L.mount=toHex(mix3(hex(L.mount),hex(A.mount),0.7));L.old=base;}
 // luz, cielo, niebla y color final. De noche y con lluvia se parte de la luz de siempre (los faros siguen mandando) y se le añade la bruma
-function ambEnv(e,L,dc,st,n,r){const A=L.amb;if(!A)return;e.amb=true;e.snd=A.snd;e.mist=A.mist.slice();e.lo=[0,0,0];e.hi=[0,0,0];e.band=[0,0,0];e.bandK=0;e.aur=0;e.sunP=0;e.air=null;e.dust=[1,1,1];
-  if(!n&&!r){Object.assign(e,{sunDir:sunVec(L.sunEl,L.sunAz),sunCol:L.aSun,ambSky:L.aSky.map(v=>v*1.14),ambGnd:L.aGnd.map(v=>v*1.2),sunP:0.62,shK:0.88,fogN:45,fogF:320,cloud:A.cloud,cloudCol:hex(A.cl),cloudDark:hex(A.cd),
+function ambEnv(e,L,dc,st,n,r){const A=L.hora;if(!A)return;e.amb=true;e.snd=A.snd;e.mist=A.mist.slice();e.lo=[0,0,0];e.hi=[0,0,0];e.band=[0,0,0];e.bandK=0;e.aur=0;e.sunP=0;e.air=null;e.dust=[1,1,1];
+  if(!n&&!r){Object.assign(e,{sunDir:sunVec(L.sunEl,L.sunAz),sunCol:L.aSun,ambSky:L.aSky.map(v=>v*1.14),ambGnd:L.aGnd.map(v=>v*1.2),sunP:0.9,shK:0.88,fogN:45,fogF:320,cloud:A.cloud,cloudCol:hex(A.cl),cloudDark:hex(A.cd),
       fogSun:L.aSun.map((v,i)=>v*[0.26,0.2,0.12][i]),band:L.aBand,bandK:1,lo:A.lo,hi:A.hi,air:A.air,dust:mix3([1,1,1],L.aSun.map(v=>v/L.aSun[1]),0.35),ptK:1.06});
     e.grade={tint:[1,1,1],sat:1.05,con:1.07,vig:0.34,bloom:0.42};
     if(st.id==='asfalto')e.wind=1.8;}
   else{e.sunDir=sunVec(n?27:Math.max(30,L.sunEl),n?A.az-20:A.az);e.mist[2]*=r?0.9:0.7;
     if(r){e.fogN*=0.8;e.grade.con=1.06;e.lo=[-0.004,0,0.012];}
     if(n&&!r&&(st.id==='suecia'||st.id==='nieve'||st.id==='finlandia'))e.aur=st.id==='finlandia'?0.35:1; // aurora boreal en los tramos del norte
+    if(n){e.sunCol=e.sunCol.map(v=>v*1.45);e.ambSky=e.ambSky.map(v=>v*1.3);e.ambGnd=e.ambGnd.map(v=>v*1.3);} // luna más clara: se leen mejor los bordes
     if(n&&!r)e.air=A.air==='cristal'?'cristal':A.air==='bruma'?'bruma':null;}}
 
 // ---------- Geometría propia ----------
@@ -81,7 +82,7 @@ function ridgeMesh(st,L,far,snow){const r=mulberry32(st.seed+(far?71:53)),p=[r()
   const m=GL.fromGeo(g,{inst:true});GL.setInst(m,new Float32Array([0,0,0,0,1,1,1,1,1,1]),1);return m;}
 
 // ---------- Decorado blando: hierba, matas, piedras, cinta, banderas, más público y el bosque del fondo ----------
-function ambDecor(W,decor,D,add,groundCol){const st=W.st,L=W.look,A=L.amb,H=W.H,hw=W.hw,trk=W.trk,dc=W.deco,cd=!!st.cd,rnd=mulberry32(st.seed+4099),N=trk.N;W.xfans=[];W.tuft=[];
+function ambDecor(W,decor,D,add,groundCol){const st=W.st,L=W.look,A=L.hora,H=W.H,hw=W.hw,trk=W.trk,dc=W.deco,cd=!!st.cd,rnd=mulberry32(st.seed+4099),N=trk.N;W.xfans=[];W.tuft=[];
   // rejilla de la carretera para saber a qué distancia queda cualquier punto (también de la otra pasada de una horquilla)
   const CS=20,G=new Map();for(let i=0;i<N;i+=2){const k=Math.floor(trk.xs[i]*K/CS)*65537+Math.floor(trk.ys[i]*K/CS);let a=G.get(k);if(!a)G.set(k,a=[]);a.push(i);}
   const roadD=(x,z,R)=>{const q=Math.ceil(R/CS),ci=Math.floor(x/CS),cj=Math.floor(z/CS);let m=1e9;for(let a=-q;a<=q;a++)for(let b=-q;b<=q;b++){const l=G.get((ci+a)*65537+cj+b);if(l)for(const i of l){const dx=x-trk.xs[i]*K,dz=z-trk.ys[i]*K,d=dx*dx+dz*dz;if(d<m)m=d;}}return Math.sqrt(m);};
@@ -106,7 +107,7 @@ function ambDecor(W,decor,D,add,groundCol){const st=W.st,L=W.look,A=L.amb,H=W.H,
     for(let v=0;v<2;v++){const l=c.d.filter((_,i)=>i%2===v);if(l.length)W.tuft.push({cx:c.cx,cz:c.cz,v,n:l.length,d:new Float32Array(l.flat())});}}
   // bosque del fondo: árboles sencillos a partir de 37 m de cualquier punto de la carretera (el coche no llega)
   if(A.forest){const F=A.forest,ot=dc.tree==='autumn',sp=dc.tree==='spring',CB=snow||F==='nevado'?null:ot?['#b8641e','#c98a2a','#8a5a28','#7a6a34']:F==='mata'?['#55683a','#64723e','#485c34']:sp?['#6f9a40','#82a84a','#5c8a38']:['#4c7432','#5a8038','#426a2e'];
-    for(let i=0;i<N;i+=2)for(const sd of [-1,1]){if(rnd()>(F==='mata'?0.5:0.8))continue;const [x,z]=at(i,(hw+37+Math.pow(rnd(),1.4)*75)*sd),v=rnd();if(roadD(x,z,40)<hw+36||wet(x,z)||inSolid(x,z,3))continue;
+    for(let i=0;i<N;i+=2)for(const sd of [-1,1]){if(rnd()>(F==='mata'?0.45:0.62))continue;const [x,z]=at(i,(hw+37+Math.pow(rnd(),1.4)*75)*sd),v=rnd();if(roadD(x,z,40)<hw+36||wet(x,z)||inSolid(x,z,3))continue;
       const con=F==='cono'||F==='nevado'||snow||F==='mixto'&&rnd()<0.6;
       if(con){const h=9+v*8,R=h*0.2;add(snow||F==='nevado'?'x_conoN':'x_cono',()=>geoFarCone(snow||F==='nevado'),x,z,v*20,R,h,R,vj([1,1,1],0.35),-0.4);}
       else{const h=F==='mata'?3+v*3.5:6+v*6,R=h*(F==='mata'?0.5:0.36);add('x_copa',geoFarBall,x,z,v*20,R,h,R,vj(hex(CB[Math.floor(rnd()*CB.length)]),0.3),-0.3);}}}
@@ -139,7 +140,7 @@ function ambDecor(W,decor,D,add,groundCol){const st=W.st,L=W.look,A=L.amb,H=W.H,
 function lonaCanvas(){return canvasTex(512,150,(g,w,h)=>{g.fillStyle='#ffcf33';g.fillRect(0,0,w,h);g.fillStyle='#15161a';for(let k=0;k<4;k++){g.beginPath();g.moveTo(14+k*20,h);g.lineTo(26+k*20,h);g.lineTo(66+k*20,0);g.lineTo(54+k*20,0);g.fill();}
   g.fillStyle='#d7263d';g.fillRect(0,h-12,w,12);g.fillStyle='#15161a';g.textAlign='center';g.textBaseline='middle';g.font='900 72px "Saira Condensed",sans-serif';g.fillText('BORN TO RALLY',w/2+62,h/2-2,350);});}
 // mallas compartidas de la hierba y sierras (se crean con el mundo y se liberan con él)
-function ambBuild(W){if(!W.look.amb)return;const B=[0,1].map(v=>GL.fromGeo(geoTuft(v)));W.tuftB=B;for(const t of W.tuft){t.m=GL.instFrom(B[t.v]);GL.setInst(t.m,t.d,t.n);t.d=null;}
+function ambBuild(W){if(!W.look.hora)return;const B=[0,1].map(v=>GL.fromGeo(geoTuft(v)));W.tuftB=B;for(const t of W.tuft){t.m=GL.instFrom(B[t.v]);GL.setInst(t.m,t.d,t.n);t.d=null;}
   const sn=!!W.deco.mountSnow;W.ridges=[[ridgeMesh(W.st,W.look,true,sn),0.72],[ridgeMesh(W.st,W.look,false,sn&&!W.look.mesa&&W.st.id!=='suecia'&&W.st.id!=='nieve'),0.46]];}
 function ambFree(W){const f=m=>GL.free(m);(W.tuft||[]).forEach(t=>f(t.m));(W.tuftB||[]).forEach(f);(W.ridges||[]).forEach(r=>f(r[0]));f(W.tapeM);f(W.lonaM);if(W.lonaT)GL.gl.deleteTexture(W.lonaT);W.tuft=W.tuftB=W.ridges=W.tapeM=W.lonaM=W.lonaT=null;}
 
@@ -148,7 +149,7 @@ function ambUni(u){const gl=GL.gl,E=S.env,m=E.mist;if(u.uMist){if(m&&E.amb)gl.un
   if(u.uSunP)gl.uniform1f(u.uSunP,E.sunP||0);if(u.uFade)gl.uniform1f(u.uFade,0);if(u.uCheer)gl.uniform1f(u.uCheer,0);}
 function ambSky(u){const gl=GL.gl,E=S.env;gl.uniform3fv(u.uBand,E.band||[0,0,0]);gl.uniform1f(u.uBandK,E.bandK||0);gl.uniform1f(u.uAur,GFX_ORDER.indexOf(gfxLevel())>0?E.aur||0:0);}
 function ambRidges(u){const gl=GL.gl;for(const [m,f] of S.W.ridges){gl.uniform1f(u.uFogConst,S.env.stars||S.env.rain?Math.min(0.92,f+0.2):f);GL.draw(m);}}
-const TUFT_D={baja:[34,0.5],media:[52,0.8],alta:[68,1],ultra:[84,1]}; // [hasta dónde, qué parte]
+const TUFT_D={baja:[26,0.4],media:[52,0.8],alta:[68,1],ultra:[84,1]}; // [hasta dónde, qué parte]
 function ambDraw(u,vis){const W=S.W,gl=GL.gl;if(!W.tuftB)return;const E=S.env,ex=S.cam.eye[0],ez=S.cam.eye[2],[R,k]=TUFT_D[gfxLevel()];
   gl.uniform1f(u.uInst,1);gl.uniform1f(u.uFade,R);gl.uniform1f(u.uSway,0.05*E.wind);
   for(const t of W.tuft){if(Math.hypot(t.cx-ex,t.cz-ez)>R+26||!vis(t.cx,t.cz,26))continue;t.m.ninst=Math.max(1,Math.round(t.n*k));GL.draw(t.m);}
@@ -159,6 +160,11 @@ function ambDraw(u,vis){const W=S.W,gl=GL.gl;if(!W.tuftB)return;const E=S.env,ex
 const AIR={polen:{vel:[0.35,-0.12,0.2],ex:0.004,drop:0.028,w:0.014,n:90,sway:0.8,cv:0.05,nr:1.4,col:[1.0,0.9,0.6,0.55]},cristal:{vel:[0.25,-0.35,0.15],ex:0.004,drop:0.03,w:0.013,n:190,sway:0.5,cv:0.05,nr:1.2,col:[1,0.97,0.94,0.75]},
   bruma:{vel:[1.2,-0.05,0.4],ex:0.01,drop:0.03,w:0.02,n:70,sway:0.6,cv:0.05,nr:1.6,col:[1,1,1,0.3]},arena:{vel:[5.5,-0.3,1.6],ex:0.05,drop:0.01,w:0.012,n:240,sway:0.4,cv:0.4,nr:1.2,col:[1.0,0.72,0.42,0.42]}};
 function ambAir(E){const a=E.air&&AIR[E.air];if(!a)return;const k=gfxLevel()==='baja'?0.4:1,dk=E.stars?0.35:1;fallPass(E,Object.assign({},a,{n:Math.round(a.n*k),col:[a.col[0]*dk,a.col[1]*dk,a.col[2]*dk,a.col[3]]}));}
+// sólo se pinta (y proyecta sombra) el público a menos de 170 m del coche; la lista se rehace cada 25 m
+function ambFans(W){const F=W.fans,X=S.car.x*K,Z=S.car.y*K;let n=0;W.fanAt=[X,Z];for(let i=0;i<F.length;i++){const f=F[i],x=f.x*K,z=f.y*K,dx=x-X,dz=z-Z;if(dx*dx+dz*dz>28900)continue;const y=W.H(x,z)+(f.yo||0),b=n*10;n++;
+    W.fanData.set([x,y,z,f.v*9,1,1+f.v*0.25,1,...W.fanJ[i]],b);W.headData.set([x,y+1.3+f.v*0.28,z,0,1,1,1,...W.fanSkin[i]],b);}
+  const k=Math.max(1,n);if(!n){W.fanData.fill(0,0,10);W.headData.fill(0,0,10);}GL.setInst(W.fanBody,W.fanData.subarray(0,k*10),k);GL.setInst(W.fanHead,W.headData.subarray(0,k*10),k);}
+function ambNear(){const W=S.W,A=W.fanAt;if(W.amb&&(!A||S.fansDirty||Math.abs(A[0]-S.car.x*K)+Math.abs(A[1]-S.car.y*K)>25)){ambFans(W);S.fansDirty=false;}}
 function ambDodge(dt){const X=S.W&&S.W.xfans;if(!X||!X.length)return;const car=S.car;for(const f of X){const dx=f.x-car.x,dy=f.y-car.y;if(Math.abs(dx)>140||Math.abs(dy)>140)continue;const d=Math.hypot(dx,dy)||1;
     if(d<95){f.x+=dx/d*170*dt;f.y+=dy/d*170*dt;S.fansDirty=true;}else if(Math.abs(f.x-f.hx)+Math.abs(f.y-f.hy)>0.5){f.x+=(f.hx-f.x)*dt*0.6;f.y+=(f.hy-f.y)*dt*0.6;S.fansDirty=true;}}}
 
