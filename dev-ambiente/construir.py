@@ -5,7 +5,8 @@ import hashlib, pathlib, sys
 AQUI = pathlib.Path(__file__).resolve().parent
 src = (AQUI.parent / 'index.html').read_text(encoding='utf-8')
 print('estable', hashlib.sha256(src.encode()).hexdigest())
-mod = (AQUI / 'src' / 'ambiente.js').read_text(encoding='utf-8')
+mod = (AQUI / 'src' / 'ambiente.js').read_text(encoding='utf-8') + (AQUI / 'src' / 'carros.js').read_text(encoding='utf-8')
+carros = (AQUI / 'src' / 'carros' / 'carros.json').read_text(encoding='utf-8')
 n = 0
 def r(a, b, veces=1):
     global src, n
@@ -98,5 +99,24 @@ r("padOn:'Gamepad connected',", "padOn:'Gamepad connected',ambLbl:'Ambience',amb
 tras("  $('gfxNote').textContent=t('gfxNote')[settings.gfx]||'';", "ambUI();")
 antes("$('pauseBtn').onclick=pauseGame;", "$('segAmb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ambSwitch(b.dataset.v);});\n$('ambBtn').onclick=()=>ambSwitch();\n")
 r("$('restartBtn').hidden=!!(S.rally||S.champ);", "ambUI();$('restartBtn').hidden=!!(S.rally||S.champ);")
+r(" if(uGloss>0.0){vec3 Hs=", " float glo=min(uGloss,1.0);if(uGloss>1.5&&dot(n,V)<0.0){glo=0.0;b*=0.25;lt=amb*0.6;} // carros nuevos: el interior visto por detrás no brilla\n if(glo>0.0){vec3 Hs=")
+r("*1.4*sh*uGloss;", "*1.4*sh*glo;")
+r("sp+=env*(0.07+0.55*fr)*uGloss;}", "sp+=env*(0.07+0.55*fr)*glo;}")
+# --- carros nuevos (sólo el aspecto; settings.carros='old' queda para las pruebas) ---
+antes('<script id="vo-data">', '<script id="carros-data">/* carros de ERAGames: generado por src/carros/empacar.py */const CARROS=' + carros + ';</script>\n')
+r("function buildCar(L,model){model=CAR_DEF[model]?model:'r2';", "function buildCar(L,model){model=CAR_DEF[model]?model:'r2';const nuevo=settings.carros!=='old',xa=CAR_DEF[model].cab.xa;")
+r("  const ck=new Geo();\n  for(let i=0;i<b.p.length;i+=9){", "  const ck=nuevo?carroCapo(model,xa):new Geo();\n  if(nuevo)for(const q of [ci])for(let i=0;i<q.u.length;i+=2){q.u[i]=0.5;q.u[i+1]=LIB_W;}\n  else for(let i=0;i<b.p.length;i+=9){")
+r("  return {body:makeDentable(b),clean:GL.fromGeo(b),wheel:GL.fromGeo(w),wl,wr,col:body,lights,", "  const base={body:makeDentable(b),clean:GL.fromGeo(b),wheel:GL.fromGeo(w),wl,wr,col:body,lights,")
+r("sw:[0.27*ckS[0],0.84*ckS[1],-0.36*ckS[2]]}};\n}", "sw:[0.27*ckS[0],0.84*ckS[1],-0.36*ckS[2]]}};\n  return nuevo?carroNuevo(L,model,base):base;\n}")
+r("if(carLivery!==k){carMesh=buildCar(", "if(carLivery!==k){carroFree(carMesh);carMesh=buildCar(")
+r("  GL.draw(C.mesh);GL.draw(C.ledOff);", "  carroTex(p,true);GL.draw(C.mesh);carroTex(p,false);GL.draw(C.ledOff);")
+r("if(p.u.uGloss)gl.uniform1f(p.u.uGloss,1);GL.draw(carMesh.body);if(p.u.uGloss)gl.uniform1f(p.u.uGloss,0);}", "if(p.u.uGloss)gl.uniform1f(p.u.uGloss,carMesh.nuevo?2:1);carroTex(p,true);GL.draw(carMesh.body);carroTex(p,false);if(p.u.uGloss)gl.uniform1f(p.u.uGloss,0);}")
+r("for(const [wx,wz,fr] of carMesh.wl){", "for(const [wx,wz,fr,wm] of carMesh.wl){")
+r("GL.draw(carMesh.wheel);}\n}", "GL.draw(wm||carMesh.wheel);}\n}")
+r(" {name:'Verde',body:'#0f6b4f',s1:'#f2c230',s2:'#ffffff'},\n", " {name:'Verde',body:'#0f6b4f',s1:'#f2c230',s2:'#ffffff'},\n {name:'De equipo',body:'#14235a',s1:'#e9261f',s2:'#a4d61a',fab:true},\n")
+r("liv:['Blanco y azul','Rojo','Amarillo','Verde']", "liv:['Blanco y azul','Rojo','Amarillo','Verde','De equipo']")
+r("liv:['White and blue','Red','Yellow','Green']", "liv:['White and blue','Red','Yellow','Green','Team livery']")
+r("{id:'lino',name:'Lino 206',", "{id:'lino',name:'Lino 208',")
+r("livery:0,car:1,", "livery:4,car:1,")
 (AQUI / 'index.html').write_text(src, encoding='utf-8')
 print(f'{n} enganches; dev-ambiente/index.html', len(src.encode()), 'bytes')
