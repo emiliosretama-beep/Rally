@@ -72,7 +72,7 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
 
 (async()=>{
   fs.mkdirSync(OUT,{recursive:true});
-  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
 
   console.log('0. El archivo');
   const src=fs.readFileSync(FILE,'utf8');

@@ -5,7 +5,14 @@
 - **Ambiente** (`dev-ambiente/`): estilo low-poly, 7 carros, cabinas, 20 libreas, garaje, portada y menús. Esa carpeta queda como referencia;
   volver a ejecutar su `construir.py` no actualiza este archivo.
 - **DEV anterior al estilo realista**: tutorial, daños entre tramos, asistencia, clasificación por carro y clima, dificultad, medallas y premios.
-- Después: música del menú, rivales en vivo, repetición, reto semanal y optimizaciones. **Los motores son los de siempre.**
+- Después: música del menú, rivales en vivo, repetición, reto semanal y optimizaciones. 
+
+## Sonido y afición (23 de diciembre)
+
+- `MOT`: un motor sintetizado por carro, según los cilindros del carro real en que se inspira (Fiera y Lino, tres; los demás, cuatro). No hay grabaciones de nadie.
+- `AFICION` / `AFI_T`: cornetas, trompetas, silbatos, cencerros y motosierras, según el tramo; se oyen al pasar junto al público.
+- Campamentos (`x_carpa`, `x_iglu`, `x_silla`, `x_fogata`) y humo de colores (`W.beng`, `bengalas`). Son decorado: no chocan ni cambian la física.
+- Los navegadores no dejan sonar nada sin un toque: si hace falta, la pantalla de carga pide "Toca para entrar". `test/ambiente.test.js` lo imita.
 
 La versión realista está en `respaldos/born-to-rally-DEV-realista.html`.
 

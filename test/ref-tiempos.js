@@ -3,7 +3,7 @@
 const {chromium}=require('playwright');const path=require('path');
 const FILE=path.resolve(process.argv[2]||path.resolve(__dirname,'..','born-to-rally-DEV.html'));
 (async()=>{
-  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
   const p=await b.newPage({viewport:{width:844,height:390}});
   const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.route(/supabase/,r=>r.abort());

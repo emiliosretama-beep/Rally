@@ -4,7 +4,7 @@
 const {chromium}=require('playwright'),path=require('path');
 const FILE=path.resolve(process.argv[2]||path.resolve(__dirname,'..','born-to-rally-DEV.html'));
 // sim: lo que haría un navegador cuyos <button> traen align-items:flex-start de fábrica (mínima especificidad, antes de los estilos del juego)
-(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
 for(const sim of [0,1]){const p=await b.newPage({viewport:{width:1260,height:720}});await p.route(/supabase/,r=>r.abort());await p.addInitScript(()=>localStorage.setItem('tramo3d:tutSeen','1'));
 await p.goto('file://'+FILE);await p.waitForFunction(()=>typeof S!=='undefined'&&S.mode==='menu'&&!!S.W&&!document.getElementById('era-splash'),null,{timeout:90000});
 if(sim)await p.evaluate(()=>{const e=document.createElement('style');e.textContent=':where(button){align-items:flex-start;justify-items:start}';document.head.prepend(e);});

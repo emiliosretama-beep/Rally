@@ -11,7 +11,7 @@ const CORS={'access-control-allow-origin':'*','access-control-allow-headers':'*'
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 async function parte(k,todos,errs){
-  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
   const ctx=await b.newContext({viewport:{width:844,height:390}});
   await ctx.addInitScript(()=>localStorage.setItem('tramo3d:tutSeen','1'));
   const got=[];

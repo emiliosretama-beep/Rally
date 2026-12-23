@@ -1,7 +1,7 @@
 // Reto semanal: flujo en el juego con un servidor simulado (nunca se toca Supabase) y volcado para test/reto-sql.test.sh.
 // GAME=archivo SHOTS=carpeta VOLCADO=reto.json node test/reto.test.js
 const {chromium}=require('playwright');const path=require('path'),fs=require('fs');const F=path.resolve(process.env.GAME||__dirname+'/../born-to-rally-DEV.html'),SH=process.env.SHOTS;let bad=0;const ok=(c,t)=>{console.log((c?'  OK    ':'  FALLA ')+t);if(!c)bad++;};if(SH)fs.mkdirSync(SH,{recursive:true});
-(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
 const abre=async(sql,o={})=>{const p=await b.newPage({viewport:o.v||{width:844,height:390}});p.err=[];p.env=[];p.on('pageerror',e=>p.err.push(e.message));await p.route(/supabase/,r=>{const fn=r.request().url().split('/').pop(),a=r.request().postDataJSON();p.env.push([fn,a]);const h={'access-control-allow-origin':'*','access-control-allow-headers':'*'};if(r.request().method()==='OPTIONS')return r.fulfill({status:204,headers:h});
   if(/^rally4/.test(fn)&&!sql)return r.fulfill({status:404,headers:h,json:{code:'PGRST202'}});if(sql==='red')return r.abort();
   const D={rally4_submit:{week:a.p_week,rank:2,total:14,best_ms:a.p_time_ms,improved:true,name:'Emi'},rally4_top:{top:Array.from({length:10},(_,k)=>({rank:k+1,name:'Piloto '+(k+1),time_ms:88000+k*731,me:false})),me:{rank:12,name:'Emi',time_ms:97123,me:true},total:14},rally3_submit:{rank:1,total:3,best_ms:1,improved:true,name:'Emi'}};return r.fulfill({status:200,headers:h,json:D[fn]||{}});});

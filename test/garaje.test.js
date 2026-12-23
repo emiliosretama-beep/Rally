@@ -3,7 +3,7 @@
 const {chromium}=require('playwright');const path=require('path');const F=path.resolve(process.env.GAME||__dirname+'/../born-to-rally-DEV.html'),SH=process.env.SHOTS;if(SH)require('fs').mkdirSync(SH,{recursive:true});
 let bad=0;const ok=(c,t)=>{console.log((c?'  OK    ':'  FALLA ')+t);if(!c)bad++;};
 (async()=>{const web=require('http').createServer((q,r)=>{r.setHeader('content-type','text/html; charset=utf-8');r.end(require('fs').readFileSync(F));});await new Promise(r=>web.listen(0,'127.0.0.1',r));const URL='http://127.0.0.1:'+web.address().port+'/';
-const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
 const abre=async(perfil,vp,tut)=>{const ctx=await b.newContext({viewport:vp||{width:844,height:390}});const p=await ctx.newPage();p.err=[];p.on('pageerror',e=>p.err.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/supabase|Failed|ERR_/.test(m.text()))p.err.push(m.text());});await p.route(/supabase/,r=>r.abort());
   await p.addInitScript(o=>{if(!localStorage.getItem('__ya')){localStorage.setItem('__ya',1);for(const k in o)localStorage.setItem('tramo3d:'+k,JSON.stringify(o[k]));}},Object.assign({langEn:true,settings:{lang:'es',voice:false,gfx:'baja'}},tut?{}:{tutSeen:1},perfil));
   await p.goto(URL);await p.waitForFunction(()=>typeof S!=='undefined'&&S.mode==='menu'&&!!S.W&&prgReady,null,{timeout:60000});return p;};

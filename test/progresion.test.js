@@ -70,7 +70,7 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
 
 (async()=>{
   fs.mkdirSync(OUT,{recursive:true});
-  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
   const orig=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'prg-')),'antes.html');
   fs.writeFileSync(orig,cp.execFileSync('git',['show',BASE+':born-to-rally-DEV.html'],{cwd:ROOT,maxBuffer:1<<26}));
 

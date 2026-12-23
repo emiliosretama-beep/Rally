@@ -48,7 +48,7 @@ const RUN_TUT=()=>{
 };
 
 (async()=>{
-  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
   const allErrs=[];let allReqs=0;
 
   console.log('1. Oferta');

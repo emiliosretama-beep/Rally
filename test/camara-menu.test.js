@@ -3,7 +3,7 @@
 // Uso:  node test/camara-menu.test.js [archivo.html]
 const {chromium}=require('playwright'),path=require('path');
 const FILE=path.resolve(process.argv[2]||path.resolve(__dirname,'..','born-to-rally-DEV.html'));
-(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
 const jobs=[...Array(11).keys()],R=[],errs=[];
 await Promise.all([0,1,2,3].map(async()=>{const p=await b.newPage({viewport:{width:640,height:360}});p.on('pageerror',e=>errs.push(e.message));await p.route(/supabase/,r=>r.abort());await p.addInitScript(()=>localStorage.setItem('tramo3d:tutSeen','1'));
  await p.goto('file://'+FILE);await p.waitForFunction(()=>typeof S!=='undefined'&&S.mode==='menu'&&!!S.W,null,{timeout:120000});await p.evaluate(()=>{window.requestAnimationFrame=()=>0;effects=()=>{};});

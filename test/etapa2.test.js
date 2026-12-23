@@ -48,7 +48,7 @@ const guardado=(i,extra)=>Object.assign({v:3,seed:1,car:1,i,res:Array.from({leng
 
 (async()=>{
   fs.mkdirSync(OUT,{recursive:true});
-  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
 
   console.log('1. Funciones puras (ejemplos de 2.3 y datos corruptos)');
   {

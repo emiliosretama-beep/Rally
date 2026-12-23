@@ -6,7 +6,7 @@ const {chromium}=require('playwright'),path=require('path');
 const FILE=path.resolve(process.argv[2]||path.resolve(__dirname,'..','born-to-rally-DEV.html')),LANG=process.argv[3]||'es';
 const PIL=[['rapido (Rally 1)',0,1e9],['normal (Rally 2)',1,1e9],['70 km/h',1,241],['45 km/h',1,155],['25 km/h',1,86]];
 (async()=>{
-  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
   const jobs=[];for(let s=0;s<11;s++)jobs.push(s);const R=[],errs=[];
   await Promise.all([0,1,2,3].map(async()=>{
     const c=await b.newContext({viewport:{width:320,height:180}});await c.route(/supabase/,r=>r.abort());await c.addInitScript(()=>localStorage.setItem('tramo3d:tutSeen','1'));
