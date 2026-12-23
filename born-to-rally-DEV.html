@@ -98,6 +98,16 @@ html:root:root{
   padding:14px 20px 12px;font-weight:800;font-size:28px;text-transform:uppercase;letter-spacing:.06em;
   clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);border-left:0;transition:transform .14s,background .14s,color .14s}
 .mbtn i{font-style:normal;font-size:14px;color:var(--muted);letter-spacing:.1em;font-weight:700;transition:color .14s}
+.mbtn em{font-style:normal;font-size:12px;letter-spacing:.06em;background:var(--yel);color:#0e0f12;padding:3px 8px 2px;margin-left:auto}.mbtn em:empty{display:none}
+.weekPanel{width:min(860px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 22px}.weekPanel>div{min-width:0}
+#weekPic{position:relative;height:150px;background:#23262d center/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 14px}#weekPic::before{content:"";position:absolute;inset:0;background:linear-gradient(#0000 25%,#000c)}
+#weekPic>*{position:relative}#weekName{font-size:26px;font-weight:900;line-height:1}#weekCond{font-size:15px;font-weight:600;margin-top:4px}#weekTxt{margin:8px 0;font-size:14px;color:var(--muted);line-height:1.3}
+#weekMine{margin:0 0 10px;display:grid;gap:2px}#weekMine div{display:flex;justify-content:space-between;padding:5px 10px 4px;background:rgba(255,255,255,.035)}#weekMine dt{color:var(--muted)}#weekMine dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums}
+#weekEnd{margin-left:auto;font-weight:700;color:var(--yel)}#weekGo{margin:0;width:100%}#weekMsg{color:var(--muted)}#weekMsg:empty{display:none}.weekB h3{margin-top:0}.weekB h3 span{margin-left:10px;color:var(--muted);font-size:13px}
+@media (max-height:520px) and (orientation:landscape){#weekPic{height:84px;padding:7px 12px}#weekName{font-size:21px}#weekCond{font-size:13px}#weekTxt{margin:5px 0;font-size:12px}#weekMine{margin-bottom:6px}#weekMine div{padding:2px 10px 1px;font-size:14px}.weekB{max-height:calc(100vh - 92px);overflow-y:auto}.mbtn em{font-size:11px;padding:2px 7px 1px}}
+@media (max-height:520px) and (orientation:landscape){.mainNav{display:grid;grid-template-columns:1fr 1fr;width:min(440px,100%)}.mbtn.primary,#btnWeek{grid-column:1/-1}
+  #finish .btns{grid-template-columns:1fr 1fr}#finish .btns .cta,#finish #repBtn{grid-column:1/-1}#finish .btns .btn2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media (orientation:portrait){#weekEnd{font-size:13px;text-align:right;line-height:1.15}.weekPanel{grid-template-columns:minmax(0,1fr);gap:14px 0}}
 .mbtn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red);transform:scaleY(0);transition:transform .14s}
 .mbtn:hover,.mbtn:focus-visible{transform:translateX(10px);background:rgba(30,32,38,.92);outline:none}
 .mbtn:hover::before,.mbtn:focus-visible::before{transform:none}
@@ -617,15 +627,15 @@ body[data-mode="race"]:not(.pod) #dmgAlert{display:flex}
 @media (max-height:520px) and (orientation:landscape){#champCal{max-height:calc(100vh - 222px)}#champCal li{padding:3px 8px 2px}}
 @media (max-height:520px) and (max-width:740px) and (orientation:landscape){.champBtns .cta .cn{display:none}}
 @media (orientation:portrait){.champPanel{grid-template-columns:minmax(0,1fr)}.champBtns{flex-wrap:wrap}.champBtns .cta{flex:1 1 100%;font-size:20px;white-space:normal}}
-#lbList{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px;font-variant-numeric:tabular-nums}
-#lbList li{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 10px 5px;background:rgba(255,255,255,.035)}
-#lbList li.me{background:rgba(255,204,0,.14);box-shadow:inset 4px 0 0 var(--yel)}
-#lbList li.gap{display:block;background:none;padding:0;text-align:center;color:var(--muted);line-height:1}
-#lbList .rk{font-weight:900;font-size:20px;color:var(--muted);transform:skewX(-10deg)}
-#lbList .rk.p1{color:var(--yel)}#lbList .rk.p2{color:#d9dde4}#lbList .rk.p3{color:#e0915a}
-#lbList .nm{min-width:0;font-size:18px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#lbList .nm small{display:block;font-size:13px;font-weight:500;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
-#lbList .tm{font-size:20px;font-weight:800;color:var(--yel)}
+.lbL{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px;font-variant-numeric:tabular-nums}
+.lbL li{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 10px 5px;background:rgba(255,255,255,.035)}
+.lbL li.me{background:rgba(255,204,0,.14);box-shadow:inset 4px 0 0 var(--yel)}
+.lbL li.gap{display:block;background:none;padding:0;text-align:center;color:var(--muted);line-height:1}
+.lbL .rk{font-weight:900;font-size:20px;color:var(--muted);transform:skewX(-10deg)}
+.lbL .rk.p1{color:var(--yel)}.lbL .rk.p2{color:#d9dde4}.lbL .rk.p3{color:#e0915a}
+.lbL .nm{min-width:0;font-size:18px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbL .nm small{display:block;font-size:13px;font-weight:500;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.lbL .tm{font-size:20px;font-weight:800;color:var(--yel)}
 #lbMsg{margin:8px 0 0;font-size:16px;color:var(--muted)}
 #lbMsg:empty{display:none}
 .lbName{display:flex;gap:8px;padding:8px 0 2px}
@@ -642,7 +652,7 @@ body[data-mode="race"]:not(.pod) #dmgAlert{display:flex}
   .foot{margin-top:6px}
 }
 @media (max-height:520px) and (orientation:landscape){
-  #lbList li{padding:3px 10px 2px}#lbList .nm{font-size:16px}#lbList .nm small{font-size:12px}#lbList .rk,#lbList .tm{font-size:17px}
+  .lbL li{padding:3px 10px 2px}.lbL .nm{font-size:16px}.lbL .nm small{font-size:12px}.lbL .rk,.lbL .tm{font-size:17px}
   #finRank{padding:4px 10px 3px;font-size:15px;margin:-2px 0 2px}
 }
 /* ================= Capa de interfaz de rally =================
@@ -907,6 +917,7 @@ body.touch #scrHelp .panel>[data-i18n="touchT"],body.touch #scrHelp .panel>[data
     <header class="brand"><h1><small>Born to</small>Rally</h1><p data-i18n="tagline">Contra el crono, en 3D</p></header>
     <nav class="mainNav" aria-label="Menú">
       <button id="btnChamp" class="mbtn primary"><i>01</i><span data-i18n="mChamp">Campeonato</span></button>
+      <button id="btnWeek" class="mbtn"><i>02</i><span data-i18n="mWeek">Reto semanal</span><em id="weekTag"></em></button>
       <button id="btnStart" class="mbtn"><i>02</i><span data-i18n="mFree">Juego libre</span></button>
       <button id="btnHelp" class="mbtn"><i>03</i><span data-i18n="mHelp">Controles</span></button>
       <button id="btnLb" class="mbtn" hidden><i>04</i><span data-i18n="mLb">Clasificación</span></button>
@@ -1013,6 +1024,16 @@ body.touch #scrHelp .panel>[data-i18n="touchT"],body.touch #scrHelp .panel>[data
     </div>
   </section>
 
+  <!-- ===== Reto semanal ===== -->
+  <section id="scrWeek" class="scr" hidden>
+    <div class="topbar"><button class="back" data-i18n-aria="back" aria-label="Atrás"><b>‹</b> <span data-i18n="back">Atrás</span></button><h2><span data-i18n="mWeek">Reto semanal</span></h2><span id="weekEnd"></span></div>
+    <div class="panel weekPanel">
+      <div class="weekA"><div id="weekPic"><b id="weekName"></b><span id="weekCond"></span></div><p id="weekTxt" data-i18n="weekTxt">Mismo tramo, coche y clima para todos. Corre las veces que quieras: cuenta tu mejor tiempo.</p>
+        <dl id="weekMine"></dl><button id="weekGo" class="cta" data-i18n="weekGo">Correr</button></div>
+      <div class="weekB"><h3 id="weekTit"></h3><ol id="weekList" class="lbL"></ol><p id="weekMsg" aria-live="polite"></p></div>
+    </div>
+  </section>
+
   <!-- ===== Opciones ===== -->
   <!-- ===== Clasificación online ===== -->
   <section id="scrLb" class="scr" hidden>
@@ -1026,7 +1047,7 @@ body.touch #scrHelp .panel>[data-i18n="touchT"],body.touch #scrHelp .panel>[data
       </div>
       <div class="lbMain">
       <h3 id="lbTitle"></h3>
-      <ol id="lbList"></ol>
+      <ol id="lbList" class="lbL"></ol>
       <p id="lbMsg" aria-live="polite"></p>
       <h3 data-i18n="lbYou">Tu nombre en la clasificación</h3>
       <div class="lbName"><input id="lbNameIn" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><button id="lbNameOk" data-i18n="lbSave">Guardar</button></div>
@@ -4085,6 +4106,10 @@ Object.assign(HTML_T.en,{mChamp:'Championship',chCal:'Calendar',chTab:'Overall s
 Object.assign(T.es,{rivUp:'Pasas a {r}: vas {p}',rivDn:'{r} te pasa: vas {p}'});Object.assign(T.en,{rivUp:'Past {r}: you are {p}',rivDn:'{r} goes ahead: you are {p}'});
 Object.assign(T.es,{repCamT:'Cámara',repHeli:'Helicóptero',repSeg:'Seguimiento',repCab:'Cabina',repPau:'Pausa',repPlay:'Seguir'});Object.assign(T.en,{repCamT:'Camera',repHeli:'Helicopter',repSeg:'Chase',repCab:'Cockpit',repPau:'Pause',repPlay:'Play'});
 Object.assign(HTML_T.es,{repVer:'Ver repetición',repTag:'Repetición',repLen:'Cámara lenta',repSal:'Salir'});Object.assign(HTML_T.en,{repVer:'Watch replay',repTag:'Replay',repLen:'Slow motion',repSal:'Exit'});
+Object.assign(T.es,{weekEnds:'Termina en',weekBest:'Tu mejor tiempo',weekRun:'Racha',weekOne:'semana',weekMany:'semanas',weekTop:'Los más rápidos',weekFirst:'Nadie ha corrido todavía. ¡Sé el primero!',weekLocal:'La clasificación del reto todavía no está activa. Tu tiempo se guarda en este dispositivo.',weekNew:'Nuevo',weekWR:'¡Primero del reto!',weekOver:'Ese reto ya terminó',weekSee:'Ver clasificación',weekDone:'Reto completado'});
+Object.assign(T.en,{weekEnds:'Ends in',weekBest:'Your best time',weekRun:'Streak',weekOne:'week',weekMany:'weeks',weekTop:'Fastest',weekFirst:'Nobody has raced yet. Be the first!',weekLocal:'The challenge leaderboard is not active yet. Your time is saved on this device.',weekNew:'New',weekWR:'Challenge leader!',weekOver:'That challenge has ended',weekSee:'See leaderboard',weekDone:'Challenge complete'});
+Object.assign(HTML_T.es,{mWeek:'Reto semanal',weekGo:'Correr',weekTxt:'Mismo tramo, coche y clima para todos. Corre las veces que quieras: cuenta tu mejor tiempo.'});
+Object.assign(HTML_T.en,{mWeek:'Weekly challenge',weekGo:'Race',weekTxt:'Same stage, car and weather for everyone. Race as often as you like: your best time counts.'});
 const t=k=>T[settings.lang][k];
 const plate=i=>{const k=FREE.indexOf(i);return t('plate')+((k<0?i:k)+1);}; // TC según el orden del modo libre (FREE se define más abajo; sólo se usa después)
 const stName=id=>t('names')[id];
@@ -4675,7 +4700,7 @@ const freePlan=()=>menuRally?freeList.slice(0,FR_N):[freeSnap()];
 // Atrás (botón, Esc o Retroceso): en el rally, desde la lista de tramos vuelve a las condiciones del tramo anterior
 function menuBack(){const s=menuScr;
   if(s==='stage'&&menuRally&&freeK>0){freeList[freeK]=freeSnap();freeK--;freeLoad(freeList[freeK]);setScr('cond');return;}
-  setScr({champ:'title',free:'title',stage:'free',cond:'stage',car:menuChamp?'diff':'cond',diff:'champ',pilot:'title',sum:'car',opts:'title',help:'title',lb:'title'}[s]||'title');
+  setScr({champ:'title',week:'title',free:'title',stage:'free',cond:'stage',car:menuChamp?'diff':'cond',diff:'champ',pilot:'title',sum:'car',opts:'title',help:'title',lb:'title'}[s]||'title');
   if(s==='pilot')$('btnPilot').focus({preventScroll:true});}
 const stepH=(a,b,lbl)=>(lbl?`<small>${lbl}</small>`:'')+a+'<em>/'+b+'</em>';
 const snowsAt=(id,sea)=>id==='nieve'||((seasonLocked(id)?'invierno':sea)==='invierno'&&id!=='desierto'&&!(STAGES.find(q=>q.id===id)||{}).cd);
@@ -4849,6 +4874,27 @@ const PTS=[25,18,15,12,10,8,6,4,2,1],CH_KEY='champ:v3';
 const ord=n=>t('ord')(n);
 function champCond(C){if(!CH_OV)CH_OV={season:settings.season,night:settings.night,rain:settings.rain,rev:!!settings.rev};settings.season=C.season;settings.night=C.night;settings.rain=C.rain;settings.rev=!!C.rev;}
 function champRestore(){if(CH_OV){Object.assign(settings,CH_OV);CH_OV=null;}}
+// ===== Reto semanal: cada lunes (00:00 UTC) cambian el tramo, el coche y el clima, iguales para todos =====
+// TIENE QUE SER IGUAL que rally4_challenge() de ranking/supabase-v4-reto.sql
+const RETO_ST=['bosque','suecia','portugal','asfalto','finlandia','desierto','montecarlo','vallserena','colinas','nieve','riudecanyes'],SEMANA=6048e5;
+const semanaDe=ms=>Math.floor((ms/864e5+3)/7),finSemana=w=>((w+1)*7-3)*864e5;
+const retoDe=w=>({w,stage:RETO_ST[w%11],car:['r2','r1','lino'][w%3],season:['verano','otono','invierno','primavera'][w%4],night:w%5===3,rain:w%7===2||w%7===5,rev:false});
+// récord local: {w: semana, t: mejor tiempo, n: intentos, racha: semanas seguidas terminando el reto}
+function retoMio(w){const q=store.get('reto:v1',null);return q&&typeof q==='object'&&q.w===w&&q.t>0?q:null;}
+function retoGuarda(w,total){const q=store.get('reto:v1',null)||{},igual=q.w===w,sig={w,t:igual&&q.t>0?Math.min(q.t,total):total,n:(igual?q.n|0:0)+1,racha:igual?q.racha||1:q.w===w-1?(q.racha||0)+1:1},mejor=!igual||total<q.t;store.set('reto:v1',sig);return mejor;}
+const retoRacha=()=>{const q=store.get('reto:v1',null),w=semanaDe(Date.now());return q&&(q.w===w||q.w===w-1)?q.racha|0:0;};
+function retoFalta(w){const m=Math.max(0,Math.ceil((finSemana(w)-Date.now())/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?d+' d '+h+' h':h?h+' h '+m%60+' min':m+' min';}
+// Pone las condiciones del reto un momento para leer etiquetas o medallas y las deja como estaban
+function conReto(R,f){const o={};for(const k of ['season','night','rain','rev','car'])o[k]=settings[k];Object.assign(settings,{season:R.season,night:R.night,rain:R.rain,rev:false,car:CARS.findIndex(c=>c.id===R.car)});try{return f();}finally{Object.assign(settings,o);}}
+function retoRun(){const w=semanaDe(Date.now()),R=retoDe(w);S.rally=null;S.tut=null;S.champ=null;if(CH_OV)champRestore();const car=settings.car;champCond(R);CH_OV.car=car;settings.car=CARS.findIndex(c=>c.id===R.car);startRace(STAGES.findIndex(q=>q.id===R.stage));S.week=R;}
+let retoTok=0;
+function renderReto(){const w=semanaDe(Date.now()),R=retoDe(w),q=retoMio(w),ph=THUMB[R.stage];$('weekPic').style.backgroundImage=ph?`url(${ph})`:'';$('weekName').textContent=stName(R.stage);
+  $('weekCond').textContent=CARS.find(c=>c.id===R.car).name+' · '+conReto(R,()=>condLabel(R.stage));$('weekEnd').textContent=t('weekEnds')+' '+retoFalta(w);const n=retoRacha();
+  $('weekMine').innerHTML=`<div><dt>${t('weekBest')}</dt><dd>${q?fmt(q.t):'—'}</dd></div><div><dt>${t('weekRun')}</dt><dd>${n} ${t(n===1?'weekOne':'weekMany')}</dd></div>`;
+  $('weekTit').textContent=t('weekTop');$('weekList').innerHTML='';const msg=$('weekMsg'),tok=++retoTok;if(!LB.on){msg.textContent=t('weekLocal');return;}msg.textContent=t('lbLoading');
+  LB.weekTop(w).then(d=>{if(tok!==retoTok)return;if(!d){msg.textContent=t('weekLocal');return;}const row=r=>`<li class="${r.me?'me':''}"><span class="rk p${r.rank}">${r.rank}</span><span class="nm">${esc(r.name)}</span><span class="tm">${fmt(r.time_ms/1000)}</span></li>`,top=d.top||[];
+    $('weekList').innerHTML=top.map(row).join('')+(d.me&&d.me.rank>top.length?'<li class="gap" aria-hidden="true">⋮</li>'+row(d.me):'');if(d.total)$('weekTit').innerHTML=esc(t('weekTop'))+`<span>${d.total} ${t('lbDrivers')}</span>`;msg.textContent=top.length?'':t('weekFirst');}).catch(()=>{if(tok===retoTok)msg.textContent=t('lbOff');});}
+const retoTag=()=>{$('weekTag').textContent=retoMio(semanaDe(Date.now()))?'':t('weekNew');};
 function champLoad(){const p=store.get(CH_KEY,null);return p&&p.v===3&&Array.isArray(p.res)&&Array.isArray(p.rt)&&CARS[p.car]?p:null;}
 // ===== Etapa 2: daño entre tramos y asistencia (docs/DISENO-ETAPAS.md, 2). p.dmg={f,b,l,r} es el daño de entrada; p.sv, asistencia pendiente =====
 const SV_CAP={f:.5,l:.5,r:.5,b:.6},SV_MIN=30,SV_COST={eng:5,steer:4,rear:2},SV_AFTER=[2,4,6,8];
@@ -4988,7 +5034,7 @@ function startRace(i){
   loadStage(i);resetDamage();
   S.car=init3D(newCar(S.trk,S.trk.startI-6));placeCamera();
   shiftQ.up=shiftQ.dn=0;S.t=0;S.pen=0;S.cd=3.2;S.cdLast=4;S.splitT=[];S.noteI=0;S.showI=0;S.noteV=250;S.spoken=new Set();S.shake=0;S.stuckT=0;S.hits=0;S.resets=0;
-  S.ghostRec=[S.car.x,S.car.y,S.car.a,S.car.h];S.recT=0;S.best=store.get(bestKey(S.st.id),null);S.cpT=[];S.vmax=0;S.rec={d:[],t:0,q:0,golpes:[]};setDelta(null);S.riv=null;rivHud();
+  S.week=null;S.ghostRec=[S.car.x,S.car.y,S.car.a,S.car.h];S.recT=0;S.best=store.get(bestKey(S.st.id),null);S.cpT=[];S.vmax=0;S.rec={d:[],t:0,q:0,golpes:[]};setDelta(null);S.riv=null;rivHud();
   S.ghostPlay=settings.ghost&&S.best&&S.best.ghost?S.best.ghost:null;
   if(S.tut){S.best=null;S.ghostPlay=null;S.tut=tutNew();S.tutK=1;}
   clearTimeout(attractTO);attractTO=null;S.mode='countdown';document.body.dataset.mode='race';
@@ -5034,6 +5080,7 @@ function finishRace(){
     }else{$('finSec').innerHTML=rallyTable(R,null);
       $('againBtn').hidden=true;$('nextBtn').className='cta';$('nextBtn').textContent=t('nextSt')+' '+plate(R.list[R.i+1].si);$('menuBtn').textContent=t('quitRally');}
   }
+  if(S.week){const nb=retoGuarda(S.week.w,total);$('finCond').textContent=H.mWeek+' · '+condLabel(S.st.id);if(nb&&!prev)$('finTitle').textContent=t('weekDone');$('nextBtn').hidden=false;$('nextBtn').textContent=t('weekSee');$('menuBtn').textContent=t('menu');}
   if(S.champ){const cs=champFinish(total);if(cs){say=cs;sayK=cs===t('sayChamp')?'champ':'champEnd';}}
   prgNotice(own0,medalUp); // al final: el rally y el campeonato reescriben #finCond
   if(!hasBoard(S.si)||settings.rev)$('finRank').hidden=true; // el regreso no tiene tabla online (es otro recorrido)
@@ -5051,7 +5098,7 @@ function resetToTrack(){
 }
 function pauseGame(){if(S.mode!=='run'&&S.mode!=='countdown')return;releaseAll();$('restartBtn').hidden=!S.tut&&!!(S.rally||S.champ);$('quitBtn').textContent=S.tut?t('tutQuit'):HTML_T[settings.lang].quit;if(S.tut){S.tut.drawn='';$('tut').hidden=true;}S.prevMode=S.mode;S.mode='pause';show('pause');$('resumeBtn').focus({preventScroll:true});Voice.stop();Snd.engine(0,0,0,false,900);}
 function resumeGame(){if(S.mode!=='pause')return;hide('pause');S.mode=S.prevMode;last=performance.now();if(S.mode==='run')renote();}
-function toMenu(scr){S.rally=null;S.champ=null;S.tut=null;S.tutK=1;champRestore();tutClearUI();$('quitBtn').textContent=HTML_T[settings.lang].quit;$('finish').classList.remove('tutF');if(scr==='title'){menuRally=false;menuChamp=false;}hide('pause');hide('finish');hide('podium');svClose();daClear();S.podQ=null;S.podCam=false;document.body.classList.remove('pod');$('cd').hidden=true;hideIntro(true);renderMenu();show('menu');setScr(typeof scr==='string'?scr:'title',false);startAttract();}
+function toMenu(scr){S.rally=null;S.champ=null;S.week=null;S.tut=null;S.tutK=1;champRestore();tutClearUI();$('quitBtn').textContent=HTML_T[settings.lang].quit;$('finish').classList.remove('tutF');if(scr==='title'){menuRally=false;menuChamp=false;}hide('pause');hide('finish');hide('podium');svClose();daClear();S.podQ=null;S.podCam=false;document.body.classList.remove('pod');$('cd').hidden=true;hideIntro(true);renderMenu();show('menu');setScr(typeof scr==='string'?scr:'title',false);startAttract();}
 function cycleCam(){settings.cam=(settings.cam+1)%CAMS.length;saveSettings();toast(t('camera')+': '+t('cams')[settings.cam]);}
 
 // ---------- Entrada ----------
@@ -6128,6 +6175,12 @@ const LB={on:/^https:\/\//.test(LB_CFG.url)&&!!LB_CFG.key,v:3,cache:{},
     if(!v3)return this.call('rally_top',{p_board:LB_SEASON+stage,p_player,p_limit:10}).then(keep);
     return this.call('rally3_top',{p_stage:stage,p_car:car,p_wet:wet,p_player,p_limit:10})
       .then(keep,e=>{if(e.status!==404)throw e;this.old();return this.top(stage);});},
+  // Reto semanal: rally4_submit guarda la pasada en el reto y en la tabla normal. Sin esa función en el servidor (404) va sólo a la normal.
+  week4:true,
+  week(w,ms,cp,cnd){const stage=retoDe(w).stage,car=curCar().id;this.cache={};if(!this.week4)return this.submit(stage,ms,cp,cnd).then(()=>null);
+    return this.call('rally4_submit',{p_player:this.id(),p_name:this.name(),p_week:w,p_time_ms:ms,p_cp:cp}).catch(e=>{if(e.status!==404)throw e;this.week4=false;return this.submit(stage,ms,cp,cnd).then(()=>null);}).finally(()=>{this.cache={};});},
+  weekTop(w){const c=this.cache['w'+w];if(c&&performance.now()-c.at<20000)return Promise.resolve(c.data);if(!this.week4)return Promise.resolve(null);
+    return this.call('rally4_top',{p_week:w,p_player:this.id(),p_limit:10}).then(d=>{this.cache['w'+w]={at:performance.now(),data:d};return d;},e=>{if(e.status!==404)throw e;this.week4=false;return null;});},
   rename(n){this.cache={};return this.call('rally_rename',{p_player:this.id(),p_name:n});}
 };
 const LB_BOARDS=[...FREE.filter(hasBoard).map(i=>STAGES[i].id),'rally'];
@@ -6145,6 +6198,10 @@ function lbFinish(total){
   const el=$('finRank');if(!LB.on){el.hidden=true;return;}
   const R=S.rally,ms=x=>Math.round(x*1000),tok=++finTok;
   const C=curCar(),wet=!!settings.rain; // los de esta pasada: los de la tabla que abre el botón
+  if(S.week){const w=S.week.w;el.hidden=false;el.className='';el.dataset.board='week';el.textContent=t('lbSending');
+    LB.week(w,ms(total),S.cpT.map(ms),cond(S.st.id)).then(r=>{if(tok!==finTok)return;if(!r){el.hidden=true;return;}
+      if(r.rank){const wr=r.improved&&r.rank===1;el.className=wr?'wr':'';el.innerHTML=(wr?t('weekWR'):`${HTML_T[settings.lang].mWeek}: <b>${lbRank(r.rank)}</b> ${t('lbOf')} ${r.total}`+(r.improved?' · '+t('lbPb'):''))+' ›';}
+      else el.textContent=(r.error==='week'?t('weekOver'):r.error==='name'?t('lbNameBad'):t('lbBad'))+' ›';}).catch(()=>{if(tok===finTok)el.textContent=t('lbOff');});return;}
   let board=S.st.id,res=LB.submit(board,ms(total),S.cpT.map(ms),cond(board));
   if(R&&R.classic&&R.i>=R.list.length-1&&R.res.length===R.list.length){const times=R.res.map(r=>ms(r.t)); // sólo el rally clásico tiene tabla online
     res.catch(()=>{});board='rally';res=LB.submit('rally',times.reduce((a,b)=>a+b,0),times,rallyCond());}
@@ -6190,7 +6247,7 @@ function lbOpen(board,car,wet){lbBoard=board;lbCar=car;lbWet=wet;toMenu('lb');}
 $('btnLb').hidden=!LB.on;
 [...document.querySelectorAll('.mbtn')].filter(b=>!b.hidden).forEach((b,k)=>{b.querySelector('i').textContent=String(k+1).padStart(2,'0');});
 $('btnLb').onclick=()=>{lbBoard=menuRally?'rally':STAGES[settings.stage].id;lbCar=CARS.indexOf(curCar());lbWet=!!settings.rain;setScr('lb');};
-$('finRank').onclick=()=>{const d=$('finRank').dataset;lbOpen(d.board,+d.car,d.wet==='1');};
+$('finRank').onclick=()=>{const d=$('finRank').dataset;if(d.board==='week'){toMenu('week');return;}lbOpen(d.board,+d.car,d.wet==='1');};
 $('lbTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===lbBoard)return;lbBoard=b.dataset.v;lbShow();$('lbTabs').querySelector(`[data-v="${lbBoard}"]`).focus({preventScroll:true});});
 for(const [id,set] of [['lbCar',v=>{if(v===lbCar)return false;lbCar=v;return true;}],['lbWet',v=>{if(!!v===lbWet)return false;lbWet=!!v;return true;}]])
   $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!set(+b.dataset.v))return;lbShow();b.focus({preventScroll:true});});
@@ -6200,14 +6257,15 @@ $('lbNameOk').onclick=()=>{
   LB.rename(n).then(r=>{if(r&&r.name){store.set('lbName',r.name);$('lbNameIn').value=r.name;if(menuScr==='lb')lbShow(t('lbNameOk'));}else msg.textContent=t('lbNameBad');})
     .catch(()=>{msg.textContent=t('lbOff');});
 };
-const SCR={champ:'scrChamp',title:'scrTitle',free:'scrFree',stage:'scrStage',cond:'scrCond',car:'scrCar',sum:'scrSum',opts:'scrOpts',help:'scrHelp',lb:'scrLb',diff:'scrDiff',pilot:'scrPilot'};
+const SCR={week:'scrWeek',champ:'scrChamp',title:'scrTitle',free:'scrFree',stage:'scrStage',cond:'scrCond',car:'scrCar',sum:'scrSum',opts:'scrOpts',help:'scrHelp',lb:'scrLb',diff:'scrDiff',pilot:'scrPilot'};
 let menuScr='title';
-function setScr(s,focus=true){menuScr=s;$('menu').dataset.scr=s;for(const k in SCR)$(SCR[k]).hidden=k!==s;if(s==='free'||s==='stage'||s==='cond'||s==='car'||s==='sum')renderMenu();if(s==='lb')lbShow();if(s==='champ')renderChamp();if(s==='diff')renderDiff();if(s==='pilot')renderPilot();if(s==='title')prgBadge();
-  if(focus){const el=$(SCR[s]).querySelector({title:'.mbtn.primary',free:'.mode.sel',stage:'.stage.sel',cond:'.season.sel',car:'#segCar [aria-pressed="true"]',sum:'#sumGo',lb:'#lbTabs [aria-pressed="true"]',champ:'#champGo',diff:'#difList [aria-pressed="true"]',pilot:'#prgTabs [aria-pressed="true"]'}[s]||'.back');if(el)el.focus({preventScroll:true});
+function setScr(s,focus=true){menuScr=s;$('menu').dataset.scr=s;for(const k in SCR)$(SCR[k]).hidden=k!==s;if(s==='free'||s==='stage'||s==='cond'||s==='car'||s==='sum')renderMenu();if(s==='lb')lbShow();if(s==='week')renderReto();if(s==='title')retoTag();if(s==='champ')renderChamp();if(s==='diff')renderDiff();if(s==='pilot')renderPilot();if(s==='title')prgBadge();
+  if(focus){const el=$(SCR[s]).querySelector({week:'#weekGo',title:'.mbtn.primary',free:'.mode.sel',stage:'.stage.sel',cond:'.season.sel',car:'#segCar [aria-pressed="true"]',sum:'#sumGo',lb:'#lbTabs [aria-pressed="true"]',champ:'#champGo',diff:'#difList [aria-pressed="true"]',pilot:'#prgTabs [aria-pressed="true"]'}[s]||'.back');if(el)el.focus({preventScroll:true});
     if(s==='pilot'&&!el.getClientRects().length)($('prgRew').querySelector('[aria-pressed="true"]')||$('prgRew').firstElementChild).focus({preventScroll:true});}} // en pantallas grandes no hay pestañas
 document.querySelectorAll('#menu .back').forEach(b=>b.onclick=menuBack);
 function setMenuRally(on){menuRally=on;if(S.si!==attractStage())startAttract();}
 $('btnStart').onclick=()=>{menuChamp=false;setScr('free');}; // Juego libre: primero se elige tramo único o crear rally
+$('btnWeek').onclick=()=>{setMenuRally(false);menuChamp=false;setScr('week');};$('weekGo').onclick=retoRun;retoTag();
 $('btnChamp').onclick=()=>{setMenuRally(false);menuChamp=true;setScr('champ');};
 $('champGo').onclick=()=>{const p=champLoad();if(p&&p.i<CHAMP.length)champRun(p);else{menuChamp=true;setScr('diff');}};
 $('champNew').onclick=()=>{const b=$('champNew');if(!b.dataset.sure){b.dataset.sure='1';b.textContent=t('chSure');setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent=HTML_T[settings.lang].chNew;}},3000);return;}
@@ -6230,7 +6288,7 @@ function menuKey(e){
     const d=e.code==='ArrowRight'?1:-1,i=SEASONS.indexOf(seasonOf(condId()));if(pickSeason(SEASONS[(i+d+4)%4]))setScr('cond');return;}
   if(e.code==='Enter'&&!e.target.closest('button')){e.preventDefault();
     if(menuScr==='diff'){$('difList').querySelector('[aria-pressed="true"]').click();return;}
-    const b={title:'btnChamp',stage:'toCond',cond:'toCar',car:'go',sum:'sumGo'}[menuScr];if(b)$(b).click();return;}
+    const b={title:'btnChamp',week:'weekGo',stage:'toCond',cond:'toCar',car:'go',sum:'sumGo'}[menuScr];if(b)$(b).click();return;}
   if(/^Arrow/.test(e.code)&&!(e.target.type==='range'&&/Left|Right/.test(e.code))){e.preventDefault();navFocus(e.code.slice(5).toLowerCase(),$(SCR[menuScr]));}
 }
 $('segGfx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===settings.gfx)return;settings.gfx=b.dataset.v;gfxCap=null;S.ligero=0;saveSettings();applyGfx();renderMenu();});
@@ -6240,7 +6298,7 @@ for(const [id,key] of [['segNight','night'],['segRain','rain'],['segDir','rev']]
 $('pauseBtn').onclick=pauseGame;
 $('camBtn').onclick=cycleCam;
 $('resumeBtn').onclick=resumeGame;
-$('restartBtn').onclick=()=>{hide('pause');if(S.tut){startTut();return;}if(S.rally)startRace(S.si);else startRace();};
+$('restartBtn').onclick=()=>{hide('pause');if(S.tut){startTut();return;}if(S.week){retoRun();return;}if(S.rally)startRace(S.si);else startRace();};
 $('podGo').onclick=()=>podNext();
 $('stageList').addEventListener('scroll',stageMore,{passive:true});addEventListener('resize',()=>{if(menuScr==='stage')stageMore();});
 $('trackBtn').onclick=()=>{hide('pause');S.mode=S.prevMode;if(S.mode==='run')resetToTrack();last=performance.now();};
@@ -6249,9 +6307,9 @@ function sureRally(b,fn){const R=S.rally;if(!R||R.res.length>=R.list.length||b.d
   const old=b.textContent;b.dataset.sure='1';b.textContent=HTML_T[settings.lang].rallySure;setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;if(b.textContent===HTML_T[settings.lang].rallySure)b.textContent=old;}},3000);}
 $('quitBtn').onclick=()=>{if(S.tut){toMenu('title');return;}sureRally($('quitBtn'),()=>{$('quitBtn').textContent=HTML_T[settings.lang].quit;toMenu('title');});};
 $('skipBtn').onclick=()=>{S.finSkip=true;};
-$('againBtn').onclick=()=>{if(S.tut){startTut();return;}if(S.champ){menuChamp=true;toMenu('champ');return;}if(S.rally)startRally(S.rally.list);else startRace();};
-$('nextBtn').onclick=()=>{S.tut=null;if(S.champ){if(S.champ.i<CHAMP.length)champRun(S.champ);return;}if(S.rally){if(S.rally.i<S.rally.list.length-1){S.rally.i++;rallyRun();}return;}settings.stage=nextFree(S.si);saveSettings();startRace();};
-$('menuBtn').onclick=()=>{if(S.tut){toMenu('title');return;}if(S.champ){menuChamp=true;toMenu('champ');return;}sureRally($('menuBtn'),()=>toMenu(S.rally?'title':'stage'));};
+$('againBtn').onclick=()=>{if(S.tut){startTut();return;}if(S.week){retoRun();return;}if(S.champ){menuChamp=true;toMenu('champ');return;}if(S.rally)startRally(S.rally.list);else startRace();};
+$('nextBtn').onclick=()=>{S.tut=null;if(S.week){toMenu('week');return;}if(S.champ){if(S.champ.i<CHAMP.length)champRun(S.champ);return;}if(S.rally){if(S.rally.i<S.rally.list.length-1){S.rally.i++;rallyRun();}return;}settings.stage=nextFree(S.si);saveSettings();startRace();};
+$('menuBtn').onclick=()=>{if(S.tut){toMenu('title');return;}if(S.champ){menuChamp=true;toMenu('champ');return;}sureRally($('menuBtn'),()=>toMenu(S.rally||S.week?'title':'stage'));};
 $('resetBtn').onclick=resetToTrack;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame();});
 

@@ -102,6 +102,26 @@ drop function public.rally3_top(text, text, boolean, uuid, int);
 drop table public.rally3_scores, public.rally3_boards;
 ```
 
+## Reto semanal (diciembre de 2026, versión DEV)
+
+Cada lunes a las 00:00 UTC cambian el tramo, el coche y el clima, iguales para todos. Va en `ranking/supabase-v4-reto.sql`, que
+sólo **añade** la tabla `rally4_weekly` y cuatro funciones `rally4_…`. No borra ni cambia nada de lo actual.
+
+**Para activarlo:**
+
+1. Aplica antes `ranking/supabase-v3.sql` (el reto usa su validación y sus límites).
+2. Supabase → **SQL Editor** → **New query** → pega todo `ranking/supabase-v4-reto.sql` → **Run** (*Success*). Se puede repetir.
+3. Comprueba con esta consulta que sale el reto de esta semana, el mismo que enseña el juego:
+
+   ```sql
+   select public.rally4_week(now()) as semana, c.* from public.rally4_challenge(public.rally4_week(now())) c;
+   ```
+
+Mientras no lo apliques, el reto funciona igual con el récord de cada dispositivo, y los tiempos van a la tabla normal del tramo.
+Cada pasada del reto cuenta también en la tabla normal. El servidor decide la semana: no acepta tiempos de otra (sólo da dos horas
+de margen al cambiar). Para deshacerlo: `drop function public.rally4_top, public.rally4_submit, public.rally4_challenge,
+public.rally4_week; drop table public.rally4_weekly;` (borra las clasificaciones del reto).
+
 ## Qué comprueba el servidor
 
 - **Tiempo mínimo por tramo**: el piloto automático más rápido (cualquier coche y condición) × 0,72.
