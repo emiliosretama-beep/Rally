@@ -5,7 +5,8 @@ y guarda aparte lo que se mueve: volante, palanca, freno de mano y pedales, con 
 import base64, glob, io, json, math, pathlib, struct, sys
 import numpy as np
 from PIL import Image
-CAR = {'r1': 'hyundai_i20n_rally1', 'r2': 'skoda_fabia_rs_rally2', 'lino': 'peugeot_208_rally4'}
+CAR = {'r1': 'hyundai_i20n_rally1', 'r2': 'skoda_fabia_rs_rally2', 'lino': 'peugeot_208_rally4',
+       'lince': 'ford_puma_rally1', 'lanza': 'lancia_ypsilon_rally2', 'fiera': 'ford_fiesta_rally3', 'rayo': 'renault_clio_rally4'}
 MOV = ['volante', 'palanca_cambios', 'freno_mano', 'pedal_embrague', 'pedal_freno', 'pedal_acelerador']
 AQUI = pathlib.Path(__file__).resolve().parent; b64 = lambda a: base64.b64encode(a.tobytes()).decode()
 srgb = lambda c: np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - .055)

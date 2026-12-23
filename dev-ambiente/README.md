@@ -40,7 +40,20 @@ resplandor: `test/luz.test.js` mide 0 % quemado en los 11 tramos, con un brillo 
 ## Carros
 
 Los tres GLB low-poly de ERAGames con su librea (`src/carros/empacar.py CARPETA`): Hyundai → Rally 1, Škoda → Rally 2, Peugeot → Lino 208.
-Es sólo la carrocería: potencia, agarre, peso y choque no cambian. La decoración *De equipo* es la librea; los 4 colores de siempre siguen.
+En esos tres es sólo la carrocería: potencia, agarre, peso y choque no cambian. La decoración *De equipo* es la librea; los 4 colores de siempre siguen.
+
+### Cuatro carros más
+
+| Carro | id | Modelo del zip | Clase | Carácter |
+|---|---|---|---|---|
+| Lince R1 | `lince` | Puma Rally1 | 4×4, 500 CV | menos potencia que el Rally 1, más agarre y freno |
+| Lanza R2 | `lanza` | Ypsilon Rally2 | 4×4, 290 CV | gira más rápido que el Rally 2 |
+| Fiera R3 | `fiera` | Fiesta Rally3 | 4×4, 235 CV | entre el Rally 2 y el Lino |
+| Rayo R4 | `rayo` | Clio Rally4 | 4×2, 212 CV | más estable que el Lino |
+
+Van al final de `CARS` (índices 3-6), así los récords y campeonatos guardados no cambian; `CAR_ORD` da el orden del garaje. `test/equilibrio.test.js`
+comprueba con el piloto automático que cada uno queda en su clase. **Clasificación online:** el servidor (`ranking/supabase.sql`) sólo acepta
+`r1`, `r2` y `lino`; con los nuevos no se envía el tiempo y la pantalla final lo dice. Para abrirla hay que añadir los ids allí y en `LB_CARS`.
 
 ## Cabinas
 
@@ -48,7 +61,7 @@ Es sólo la carrocería: potencia, agarre, peso y choque no cambian. La decoraci
 tiene la suya: volante, palanca, freno de mano y pedales se mueven con los mandos, y las pantallas muestran marcha, velocidad, vueltas, tramo y crono.
 Se ve la carrocería propia, con sus abolladuras, y el parabrisas se estrella con el daño.
 
-**Antes de vender:** los diseños se parecen a carros de Hyundai, Škoda y Peugeot. El LEEME de los modelos lo avisa: hace falta permiso o cambiarles rasgos.
+**Antes de vender:** los diseños se parecen a carros de Hyundai, Škoda, Peugeot, Ford, Lancia y Renault. El LEEME de los modelos lo avisa: hace falta permiso o cambiarles rasgos.
 
 ## Interfaz: portada → garaje → afuera → correr
 
@@ -70,6 +83,6 @@ pista). No contiene código, modelos, texturas, sonidos, marcas ni pistas de otr
 ## Archivos y pruebas
 
 `src/ambiente.js` (ambiente), `src/carros.js` (carros), `src/facetas.js`, `src/cabinas.js`, `construir.py` (enganches), `TERMINADO.md` (criterios), `fotos/` (antes y después).
-En `test/`: `pistas`, `original`, `condiciones`, `interfaz`, `luz`, `fps` (`*.test.js`) y las cámaras `fotos.js` y `carros.js`.
+En `test/`: `pistas`, `original`, `condiciones`, `interfaz`, `luz`, `fps`, `portada`, `equilibrio` (`*.test.js`) y las cámaras `fotos.js` y `carros.js`.
 
 Pendiente: probar en iPhone/iPad de verdad (aquí no hay GPU: los FPS sólo se comparan entre versiones).

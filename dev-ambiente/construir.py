@@ -141,10 +141,10 @@ tras("#controls #bHand{height:44px;font-size:13px}}", '''
 #toast.amb{font-size:27px;white-space:nowrap}''')
 # --- carros nuevos (sólo el aspecto; settings.carros='old' queda para las pruebas) ---
 antes('<script id="vo-data">', '<script id="carros-data">/* carros de ERAGames: generado por src/carros/empacar.py */const CARROS=' + carros + ',CABINAS=' + cabinas + ';</script>\n')
-r("function buildCar(L,model){model=CAR_DEF[model]?model:'r2';", "function buildCar(L,model){model=CAR_DEF[model]?model:'r2';const nuevo=settings.carros!=='old';")
+r("function buildCar(L,model){model=CAR_DEF[model]?model:'r2';", "function buildCar(L,model){model=CAR_DEF[model]?model:'r2';const nuevo=settings.carros!=='old',pedido=model;model=CAR_BASE[model]||model;")
 r("  const ck=new Geo();\n  for(let i=0;i<b.p.length;i+=9){", "  const ck=new Geo();\n  if(!nuevo)for(let i=0;i<b.p.length;i+=9){")
 r("  return {body:makeDentable(b),clean:GL.fromGeo(b),wheel:GL.fromGeo(w),wl,wr,col:body,lights,", "  const base={body:makeDentable(b),clean:GL.fromGeo(b),wheel:GL.fromGeo(w),wl,wr,col:body,lights,")
-r("sw:[0.27*ckS[0],0.84*ckS[1],-0.36*ckS[2]]}};\n}", "sw:[0.27*ckS[0],0.84*ckS[1],-0.36*ckS[2]]}};\n  return nuevo?carroNuevo(L,model,base):base;\n}")
+r("sw:[0.27*ckS[0],0.84*ckS[1],-0.36*ckS[2]]}};\n}", "sw:[0.27*ckS[0],0.84*ckS[1],-0.36*ckS[2]]}};\n  return nuevo?carroNuevo(L,CARROS[pedido]?pedido:model,base):base;\n}")
 r("if(carLivery!==k){carMesh=buildCar(", "if(carLivery!==k){carroFree(carMesh);carMesh=buildCar(")
 r("  GL.draw(C.mesh);GL.draw(C.ledOff);", "  GL.draw(C.mesh);GL.draw(C.ledOff);")
 r("function drawCockpit(p,c){\n", "function drawCockpit(p,c){if(carMesh.cab){cabDraw(p,c);return;}\n")
@@ -161,6 +161,23 @@ r("liv:['White and blue','Red','Yellow','Green']", "liv:['White and blue','Red',
 r("{id:'lino',name:'Lino 206',", "{id:'lino',name:'Lino 208',")
 r("livery:0,car:1,", "livery:4,car:1,")
 r('<title>Born to Rally</title>', '<title>Born to Rally · Ambiente DEV</title>\n<meta name="claude:search" content="Juego de rally en 3D contra el crono, versión de prueba con ambiente nuevo: cada uno de los 11 tramos tiene su propia hora y luz. Se maneja con botones táctiles, teclado o mando, con carros low-poly, copiloto y campeonato. En Pausa se compara el ambiente nuevo con el original. Rally racing game.">')
+# --- cuatro carros más: ficha de manejo propia, por clase (los índices 0-2 no cambian: récords y campeonatos guardados siguen igual) ---
+r("function buildCar(L,model){model=CAR_DEF[model]?model:'r2';", "function buildCar(L,model){")
+r("ratios:[0.22,0.37,0.52,0.67,0.83,1]},\n];", "ratios:[0.22,0.37,0.52,0.67,0.83,1]},\n"
+  " {id:'lince',name:'Lince R1',cls:'Rally1',turbo:true,bf:4,cv:500,kg:1250,power:1.26,maxSpeed:0.985,grip:1.062,offGrip:1.04,tyre:1.08,brake:1.12,steer:1.02,shift:0.05,snd:1.07,lw:16.2,inertia:245,rearK:1.1,pF:0.42,pR:0.44,dCap:1,ratios:[0.27,0.42,0.56,0.7,0.85,1]},\n"
+  " {id:'lanza',name:'Lanza R2',cls:'Rally2',turbo:true,bf:3,cv:290,kg:1230,power:1.03,maxSpeed:0.965,grip:0.99,offGrip:1,tyre:1,brake:0.98,steer:1.03,shift:0.09,snd:1.03,lw:15.4,inertia:212,rearK:1.07,pF:0.48,pR:0.43,dCap:1,ratios:[0.25,0.4,0.55,0.7,0.85,1]},\n"
+  " {id:'fiera',name:'Fiera R3',cls:'Rally3',turbo:true,bf:2,cv:235,kg:1210,power:0.88,maxSpeed:0.92,grip:0.975,offGrip:1.01,tyre:0.97,brake:0.97,steer:1.02,shift:0.13,snd:0.97,lw:15,inertia:212,rearK:1.11,pF:0.5,pR:0.38,dCap:0.94,ratios:[0.24,0.39,0.54,0.69,0.84,1]},\n"
+  " {id:'rayo',name:'Rayo R4',cls:'Rally4',bf:2,cv:212,kg:1090,power:0.79,maxSpeed:0.885,grip:0.935,offGrip:0.95,tyre:0.93,brake:0.96,steer:1.03,shift:0.16,snd:0.9,lw:14.4,inertia:196,rearK:1.08,pF:0.83,pR:0.1,dCap:0.73,ratios:[0.22,0.37,0.52,0.67,0.83,1]},\n];\n"
+  "const CAR_BASE={lince:'r1',lanza:'r2',fiera:'r2',rayo:'lino'},CAR_ORD=[0,3,1,4,5,2,6]; // de qué carro toman la cabina de repuesto, y el orden en el garaje (de más a menos potente)\n"
+  "const LB_CARS=['r1','r2','lino']; // los que acepta hoy el servidor de la clasificación (ranking/supabase.sql)")
+r("const CAR_REF_K={r1:0.92,r2:1,lino:1.08};", "const CAR_REF_K={r1:0.92,r2:1,lino:1.08,lince:0.93,lanza:1,fiera:1.04,rayo:1.08};")
+r("tags:['Experto','Equilibrado','Ágil']", "tags:['Experto','Equilibrado','Ágil','Preciso','Nervioso','Noble','Estable']")
+r("tags:['Expert','Balanced','Nimble']", "tags:['Expert','Balanced','Nimble','Precise','Lively','Friendly','Stable']")
+r("agarra menos. Exige precisión.']", "agarra menos. Exige precisión.','Menos potencia que el Rally 1, pero más agarre y mejor freno.','Gira muy rápido y se cruza con ganas.','4x4 con menos potencia: perdona errores.','Tracción delantera, más estable que el Lino.']")
+r("less grip. Demands precision.']", "less grip. Demands precision.','Less power than the Rally 1, but more grip and better brakes.','Turns in fast and loves to slide.','4WD with less power: forgives mistakes.','Front-wheel drive, steadier than the Lino.']")
+r("const el=$('finRank');if(!LB.on){el.hidden=true;return;}", "const el=$('finRank');if(!LB.on){el.hidden=true;return;}\n  if(!LB_CARS.includes(curCar().id)){++finTok;el.hidden=false;el.className='';el.dataset.board=S.st.id;el.textContent=t('lbNoCar');return;} // el servidor lo rechazaría como tiempo no válido")
+r("padOn:'Mando conectado',", "padOn:'Mando conectado',lbNoCar:'Este carro todavía no entra en la clasificación online. Tu tiempo se guarda aquí.',")
+r("padOn:'Gamepad connected',", "padOn:'Gamepad connected',lbNoCar:'This car is not on the online leaderboard yet. Your time is saved here.',")
 # --- interfaz nueva: portada con vídeo, garaje y elección de tramo afuera (settings.ui='old' deja la de siempre, para las pruebas) ---
 r("</style>\n</head>", (AQUI / 'src' / 'portada.css').read_text(encoding='utf-8') + "</style>\n</head>")
 antes("function setScr(s,focus=true){", (AQUI / 'src' / 'garaje.js').read_text(encoding='utf-8') + (AQUI / 'src' / 'portada.js').read_text(encoding='utf-8') + "\n")

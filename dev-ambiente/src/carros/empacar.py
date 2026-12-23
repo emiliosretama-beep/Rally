@@ -4,7 +4,8 @@ Uso: python3 empacar.py CARPETA_CON_LOS_GLB . Sólo cambia de ejes, junta materi
 import base64, glob, io, json, pathlib, struct, sys
 import numpy as np
 from PIL import Image
-CAR = {'r1': 'hyundai_i20n_rally1', 'r2': 'skoda_fabia_rs_rally2', 'lino': 'peugeot_208_rally4'}
+CAR = {'r1': 'hyundai_i20n_rally1', 'r2': 'skoda_fabia_rs_rally2', 'lino': 'peugeot_208_rally4',
+       'lince': 'ford_puma_rally1', 'lanza': 'lancia_ypsilon_rally2', 'fiera': 'ford_fiesta_rally3', 'rayo': 'renault_clio_rally4'}
 EM = {'faro_luz': [1.75, 1.75, 1.65], 'calavera': [1.2, .10, .09], 'luz_roja': [1.3, .1, .08], 'luz_naranja': [1.25, .5, .08]}
 AQUI = pathlib.Path(__file__).resolve().parent
 srgb = lambda c: c * 12.92 if c <= .0031308 else 1.055 * c ** (1 / 2.4) - .055
@@ -37,8 +38,8 @@ for k, name in CAR.items():
     nod = {q['name']: q for q in j['nodes'] if 'mesh' in q}; body = junta(nod['carroceria'])
     def cen(m, f=lambda p: True):
         s = body[0][body[3] == m]; s = np.array([p for p in s if f(p)]); return [round(float(v), 3) for v in (s.min(0) + s.max(0)) / 2] if len(s) else None
-    xs = body[0][:, 0]; fr = cen('faro_luz', lambda p: p[2] > 0); tl = cen('calavera', lambda p: p[2] > 0 and p[0] < 0) or cen('luz_roja', lambda p: p[2] > 0)
-    ex = cen('metal') if k != 'r1' else [float(xs.min()), .33, 0]
+    xs = body[0][:, 0]; fr = cen('faro_luz', lambda p: p[2] > 0 and p[0] > 1) or cen('faro_fondo', lambda p: p[2] > 0 and p[0] > 1); tl = cen('calavera', lambda p: p[2] > 0 and p[0] < 0) or cen('luz_roja', lambda p: p[2] > 0)
+    ex = (cen('metal', lambda p: p[0] < -1.2) if k != 'r1' else None) or [float(xs.min()), .33, 0 if k == 'r1' else .3]
     v = j['bufferViews'][j['images'][0]['bufferView']]; im = Image.open(io.BytesIO(B[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']])).convert('RGB')
     im.save(f'/tmp/{k}.png'); pn = io.BytesIO(); im.quantize(128, dither=0).save(pn, 'PNG', optimize=True)
     T = lambda s: [-nod[s]['translation'][2], nod[s]['translation'][1], abs(nod[s]['translation'][0])]
