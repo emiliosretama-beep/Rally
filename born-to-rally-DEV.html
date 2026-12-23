@@ -3538,18 +3538,40 @@ function drawMarshals(prog,dt,shadow){const Wm=S.W.marsh;if(!Wm)return;const gl=
   gl.uniformMatrix4fv(u.uModel,false,MI);}
 // ===== Prototipo visual =====
 // hierba: [distancia en m, parte de las matas] y árboles: metros con todo el detalle, según la calidad
-const GRASS={baja:[26,0.35],media:[42,0.55],alta:[60,0.85],ultra:[75,1]},ARB={baja:16,media:26,alta:45,ultra:70};
+const GRASS={baja:[26,0.35],media:[42,0.55],alta:[60,0.85],ultra:[75,1]},ARB={baja:22,media:32,alta:48,ultra:75};
 // nivel del paisaje: el de la calidad, o el más ligero si el aparato no llega (S.ligero lo decide el bucle: 1 = recortado, 2 = mínimo)
 const paisaje=()=>S.ligero?'baja':gfxLevel();
-const ARL={baja:50,media:75,alta:125,ultra:180};
-function folNivel(q,sway){const D=new Float32Array(q.d),n=D.length/10,bh=GL.fromGeo(q.fn(false)),bl=GL.fromGeo(q.fn(true));_lejos=true;let bf;try{bf=GL.fromGeo(q.fn(true));}finally{_lejos=false;}
-  const hi=GL.instFrom(bh),lo=GL.instFrom(bl),fa=GL.instFrom(bf),s0=GL.instFrom(bl),s1=GL.instFrom(bf);
-  return {D,n,bh,bl,bf,hi,lo,fa,s0,s1,sway,S0:new Float32Array(D.length),S1:new Float32Array(D.length),A:new Float32Array(D.length),B:new Float32Array(D.length),F:new Float32Array(D.length)};}
+// Cada planta tiene dos formas: la malla completa (de cerca) y una tarjeta con su foto que mira a la cámara (de lejos); para las sombras, dos cruzadas. La foto se hace al cargar el tramo con la
+// propia malla completa, así que de lejos se ve el mismo árbol, entero, con 2 triángulos. IMP: tamaño de cada foto; IMPK: margen de brillo del color.
+const IMP=256,IMPK=1.3,IMPB=1;
+function folNivel(q,sway){const D=new Float32Array(q.d),n=D.length/10,g=q.fn(false),bh=GL.fromGeo(g);let w=0,y0=1e9,y1=-1e9;for(let i=0;i<g.p.length;i+=3){w=Math.max(w,Math.abs(g.p[i]),Math.abs(g.p[i+2]));y0=Math.min(y0,g.p[i+1]);y1=Math.max(y1,g.p[i+1]);}
+  return {D,n,bh,w:w*1.01,y0,y1,hi:GL.instFrom(bh),sway,A:new Float32Array(D.length),F:new Float32Array(D.length),S0:new Float32Array(D.length),S1:new Float32Array(D.length)};}
+let _impP=null;
+function folFotos(W){const L=W.folM;if(!L.length)return;const gl=GL.gl,CO=8,FI=Math.ceil(L.length*2/CO),AW=CO*IMP,AH=FI*IMP,SS=IMP*2,mg=10/IMP;
+  if(!_impP)_impP={a:GL.prog(`#version 300 es
+layout(location=0) in vec3 aPos;layout(location=1) in vec3 aNor;layout(location=2) in vec3 aCol;layout(location=3) in vec2 aUV;uniform vec4 uCaja;uniform float uLado;uniform float uMg;out vec3 vC;out vec2 vUV;out float vL;
+void main(){float x=uLado>0.5?aPos.z:aPos.x,z=uLado>0.5?-aPos.x:aPos.z;vC=aCol;vUV=aUV;vL=clamp(0.86+0.26*aNor.y,0.62,1.12);gl_Position=vec4(x/uCaja.x*(1.0-2.0*uMg),((aPos.y-uCaja.y)/(uCaja.z-uCaja.y)*2.0-1.0)*(1.0-2.0*uMg),-z/uCaja.x*0.9,1.0);}`,`#version 300 es
+precision highp float;in vec3 vC;in vec2 vUV;in float vL;uniform sampler2D uTex;out vec4 o;
+void main(){vec4 t=texture(uTex,vUV);if(t.a<0.36)discard;t.rgb/=max(t.a,0.05);t.rgb=mix(vec3(dot(t.rgb,vec3(0.3333))),t.rgb,smoothstep(0.25,0.7,t.a));o=vec4(clamp(vC*t.rgb*vL/${IMPK},0.0,1.0),1.0);}`),
+    b:GL.prog(`#version 300 es
+layout(location=0) in vec3 aPos;out vec2 vUV;void main(){vUV=aPos.xy*0.5+0.5;gl_Position=vec4(aPos.xy,0.0,1.0);}`,`#version 300 es
+precision highp float;in vec2 vUV;uniform sampler2D uTex;out vec4 o;void main(){o=texture(uTex,vUV);}`)};
+  const T=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,T);gl.texStorage2D(gl.TEXTURE_2D,5,gl.RGBA8,AW,AH);const tmp=Post.tex(SS,SS,gl.RGBA8),rd=gl.createRenderbuffer(),fb=gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER,tmp.f);gl.bindRenderbuffer(gl.RENDERBUFFER,rd);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,SS,SS);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rd);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,T,0);gl.disable(gl.BLEND);gl.depthMask(true);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);gl.activeTexture(gl.TEXTURE0);
+  const {a,b}=_impP;L.forEach((q,k)=>{const P=[],N=[],C=[],U=[];for(const lado of [0,1]){const c=k*2+lado,cx=c%CO,cy=Math.floor(c/CO);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,tmp.f);gl.viewport(0,0,SS,SS);gl.enable(gl.DEPTH_TEST);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(a.p);gl.bindTexture(gl.TEXTURE_2D,folTex());gl.uniform1i(a.u.uTex,0);gl.uniform4f(a.u.uCaja,q.w,q.y0,q.y1,0);gl.uniform1f(a.u.uLado,lado);gl.uniform1f(a.u.uMg,mg);GL.draw(q.bh);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(cx*IMP,cy*IMP,IMP,IMP);gl.disable(gl.DEPTH_TEST);gl.useProgram(b.p);gl.bindTexture(gl.TEXTURE_2D,tmp.t);gl.uniform1i(b.u.uTex,0);GL.draw(GL.tri);
+      const u0=(cx+mg)/CO,u1=(cx+1-mg)/CO,v0=(cy+mg)/FI,v1=(cy+1-mg)/FI,pt=(s,t)=>{const x=s?q.w:-q.w;P.push(lado?0:x,t?q.y1:q.y0,lado?x:0);const nx=s?0.55:-0.55,l=Math.hypot(0.55,0.62);N.push(lado?0:nx/l,0.62/l,lado?nx/l:0);C.push(IMPK,IMPK,IMPK);U.push(s?u1:u0,t?v1:v0);};
+      pt(0,0);pt(1,0);pt(1,1);pt(0,0);pt(1,1);pt(0,1);}
+    q.bi=GL.fromGeo({p:P,n:N,c:C,u:U,count:12});{const z=[];for(let i=0;i<6;i++){const nx=N[i*3],l=Math.hypot(nx,0.62,0.6);z.push(nx/l,0.62/l,0.6/l);}q.bc=GL.fromGeo({p:P.slice(0,18),n:z,c:C.slice(0,18).map(v=>v*IMPB),u:U.slice(0,12)});}q.im=GL.instFrom(q.bc);q.s0=GL.instFrom(q.bi);q.s1=GL.instFrom(q.bi);});
+  gl.bindTexture(gl.TEXTURE_2D,T);gl.generateMipmap(gl.TEXTURE_2D);for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);W.imp=T;
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(fb);gl.deleteFramebuffer(tmp.f);gl.deleteTexture(tmp.t);gl.deleteRenderbuffer(rd);gl.enable(gl.DEPTH_TEST);}
 function folReparte(W,cam){const now=S.clock,ex=cam.eye[0],ez=cam.eye[2],L=paisaje()+(S.ligero||'');if(W.folT!=null&&Math.abs(now-W.folT)<0.1&&Math.hypot(ex-W.folX,ez-W.folZ)<4&&W.folL===L)return;W.folT=now;W.publico(cam);W.folX=ex;W.folZ=ez;W.folL=L;
-  let fx=cam.tgt[0]-ex,fz=cam.tgt[2]-ez;const l=Math.hypot(fx,fz)||1;fx/=l;fz/=l;const R=S.env.fogF+20,R2=R*R,P=paisaje(),C=ARB[P]*ARB[P]*(S.ligero>1?0.4:1),C2=S.ligero>1?C:ARL[P]*ARL[P];
-  for(const q of W.folM){let a=0,b=0,c=0;const D=q.D;for(let i=0;i<D.length;i+=10){const dx=D[i]-ex,dz=D[i+2]-ez,d2=dx*dx+dz*dz;if(d2>R2)continue;const s=dx*fx+dz*fz;if(d2>1600&&s<0.25*Math.sqrt(d2))continue;
-      if(d2<C){for(let k=0;k<10;k++)q.A[a+k]=D[i+k];a+=10;}else if(d2<C2){for(let k=0;k<10;k++)q.B[b+k]=D[i+k];b+=10;}else{for(let k=0;k<10;k++)q.F[c+k]=D[i+k];c+=10;}}
-    GL.setInst(q.hi,q.A.subarray(0,a),a/10);GL.setInst(q.lo,q.B.subarray(0,b),b/10);GL.setInst(q.fa,q.F.subarray(0,c),c/10);
+  let fx=cam.tgt[0]-ex,fz=cam.tgt[2]-ez;const l=Math.hypot(fx,fz)||1;fx/=l;fz/=l;const R=S.env.fogF+20,R2=R*R,P=paisaje(),C=ARB[P]*ARB[P]*(S.ligero>1?0.5:1);
+  for(const q of W.folM){let a=0,b=0;const D=q.D;for(let i=0;i<D.length;i+=10){const dx=D[i]-ex,dz=D[i+2]-ez,d2=dx*dx+dz*dz;if(d2>R2)continue;const s=dx*fx+dz*fz;if(d2>1600&&s<0.25*Math.sqrt(d2))continue;
+      if(d2<C){for(let k=0;k<10;k++)q.A[a+k]=D[i+k];a+=10;}else{for(let k=0;k<10;k++)q.F[b+k]=D[i+k];q.F[b+3]=Math.atan2(-dx,-dz);b+=10;}}
+    GL.setInst(q.hi,q.A.subarray(0,a),a/10);GL.setInst(q.im,q.F.subarray(0,b),b/10);
     // sombras: los árboles que pueden tocar cada cascada, estén o no a la vista
     if(S.shOn){const X=S.car.x*K,Z=S.car.y*K,r0=(Shadow.C[0].R*1.75+14)**2,r1=S.ligero>1?0:(Shadow.C[1].R*(S.ligero?1.1:1.75)+14)**2;a=b=0;for(let i=0;i<D.length;i+=10){const dx=D[i]-X,dz=D[i+2]-Z,d2=dx*dx+dz*dz;if(d2<r0){for(let k=0;k<10;k++)q.S0[a+k]=D[i+k];a+=10;}if(d2<r1){for(let k=0;k<10;k++)q.S1[b+k]=D[i+k];b+=10;}}
       GL.setInst(q.s0,q.S0.subarray(0,a),a/10);GL.setInst(q.s1,q.S1.subarray(0,b),b/10);}else q.s0.ninst=q.s1.ninst=0;}}
@@ -3844,6 +3866,7 @@ function buildWorld(st,trk,decor,season,dtrk){ // dtrk: el trazado en el sentido
     m.cx=g.cx;m.cz=g.cz;m.rad=CELL*0.71+25;m.sway=k.startsWith('tree_')?0.3:k.startsWith('euca')?0.14:k.startsWith('birch_')?0.36:k.startsWith('olive_')?0.14:k.startsWith('almond_')?0.24:k.startsWith('vine_')?0.02:(SWAYK[k]||0);m.noShadow=k==='patch';m.key=k;m.fol=FOL.has(k.split('_')[0]);if(k==='rock'){m.lo=GL.instFrom(bases.rockLo||(bases.rockLo=GL.fromGeo(geoRock2(true))),m.ib);m.lo.ninst=m.ninst;}W.inst.push(m);}
   if(st.deco!=='cactus'&&!(st.cd&&dc.snowRoof))hierba(W,trk,H,hw,st,groundCol,!st.cd&&dc.winter);
   for(const k in folG)W.folM.push(folNivel(folG[k],k.startsWith('tree_')?0.3:k.startsWith('birch_')||k.startsWith('poplar_')?0.36:({olive:0.14,almond:0.24,vine:0.02,oak0:0.08,oak1:0.08,oak2:0.08,euca0:0.16,euca1:0.16,euca2:0.16,reed:0.3,oleander:0.05,oleanderF:0.05})[k.split('_')[0]]||SWAYK[k]||0.18));
+  folFotos(W);
   W.bases=Object.values(bases);
   // las manchas siguen el relieve tal como se pinta (triángulos de 6 m), así no se cortan ni flotan en las cuestas
   {const N=4,P=[],C=[],U=[],I=[],hc=GE.hc||(GE.hc=new Map()),Hg=(i,j)=>{const k=i*65536+j;let h=hc.get(k);if(h===undefined){h=H(i*RES,j*RES);hc.set(k,h);}return h;};
@@ -3894,7 +3917,7 @@ function buildWorld(st,trk,decor,season,dtrk){ // dtrk: el trazado en el sentido
   return W;
 }
 // Libera de la GPU un mundo que ya no se usa (al cambiar de estación)
-function freeWorld(W){const f=m=>GL.free(m),gl=GL.gl;for(const q of W.folM||[])for(const m of [q.bh,q.bl,q.bf,q.hi,q.lo,q.fa,q.s0,q.s1])f(m);
+function freeWorld(W){const f=m=>GL.free(m),gl=GL.gl;for(const q of W.folM||[])for(const m of [q.bh,q.bi,q.bc,q.hi,q.im,q.s0,q.s1])f(m);if(W.imp)gl.deleteTexture(W.imp);
   W.tiles.forEach(t=>f(t.m));W.roads.forEach(r=>{f(r.road);f(r.sh);});W.inst.forEach(f);(W.bases||[]).forEach(f);f(W.decals);for(const g of W.gente){f(g.c);f(g.h);}f(W.mount);
   W.gantries.forEach(g=>{f(g.posts);f(g.banner);gl.deleteTexture(g.tex);});gl.deleteTexture(W.roadTex);gl.deleteTexture(W.groundTex);
   if(W.finMesh){f(W.finMesh);f(W.finNight);}
@@ -5659,7 +5682,7 @@ function renderShadows(){const gl=GL.gl,W=S.W,car=S.car,dp=GL.progs.depth,u=dp.u
     shadowMatrix(c,cx,car.h,cz,S.env.sunDir);gl.viewport(ci*sz,0,sz,sz);gl.uniformMatrix4fv(u.uLVP,false,c.LVP);
     gl.uniformMatrix4fv(u.uModel,false,MI); // en cada cascada: el coche de la anterior deja puesta su matriz y movía todas las sombras lejanas
     gl.uniform1f(u.uInst,1);for(const m of W.inst){if(m.noShadow||Math.hypot(m.cx-cx,m.cz-cz)>c.R*1.45+m.rad)continue;gl.uniform1f(u.uSway,(m.sway||0)*S.env.wind);gl.uniform1f(u.uFol,m.fol?1:0);GL.draw(m);}
-    gl.uniform1f(u.uFol,1);for(const q of W.folM){gl.uniform1f(u.uSway,q.sway*S.env.wind);const sm=ci?q.s1:q.s0;if(sm.ninst)GL.draw(sm);}
+    if(W.imp){gl.bindTexture(gl.TEXTURE_2D,W.imp);gl.uniform1f(u.uFol,1);for(const q of W.folM){gl.uniform1f(u.uSway,q.sway*S.env.wind);const sm=ci?q.s1:q.s0;if(sm.ninst)GL.draw(sm);}gl.bindTexture(gl.TEXTURE_2D,folTex());}
     gl.uniform1f(u.uFol,0);gl.uniform1f(u.uSway,0);if(S.mode!=='menu'){for(const g of W.gente)if(g.n){GL.draw(g.c);GL.draw(g.h);}}
     gl.uniform1f(u.uInst,0);for(const g of W.gantries){GL.draw(g.posts);GL.draw(g.banner);}
     if(W.finMesh&&Math.hypot(W.marsh.list[0].x-cx,W.marsh.list[0].z-cz)<c.R*1.45+15){GL.draw(W.finMesh);drawMarshals(dp,0,true);}
@@ -5917,7 +5940,8 @@ function render(dt){
   gl.uniform1f(u.uInst,1);
   for(const m of W.inst){if(m.fol||!vis(m.cx,m.cz,m.rad))continue;gl.uniform1f(u.uDet,m.key==='rock'||m.key[0]==='c'&&m.key[1]==='r'||m.key==='hut'?-1:0);gl.uniform1f(u.uSway,(m.sway||0)*E.wind);if(m.lo){const d=Math.hypot(m.cx-ex,m.cz-ez)-m.rad;if(d>lej)continue;GL.draw(lej<1e9||d>45?m.lo:m);}else GL.draw(m);}
   gl.uniform1f(u.uUseTex,1);gl.uniform1f(u.uDet,3);gl.bindTexture(gl.TEXTURE_2D,folTex());if(Post.ms)gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);
-  for(const q of W.folM){gl.uniform1f(u.uSway,q.sway*E.wind);if(q.hi.ninst)GL.draw(q.hi);if(q.lo.ninst)GL.draw(q.lo);if(q.fa.ninst)GL.draw(q.fa);}
+  for(const q of W.folM){gl.uniform1f(u.uSway,q.sway*E.wind);if(q.hi.ninst)GL.draw(q.hi);}
+  if(W.imp){gl.bindTexture(gl.TEXTURE_2D,W.imp);gl.uniform1f(u.uShK,0);{const sl=Math.hypot(E.sunDir[0],E.sunDir[2])||1,k=0.96-0.22*(fx*E.sunDir[0]+fz*E.sunDir[2])/fl/sl;gl.uniform3fv(u.uSunCol,E.sunCol.map(v=>v*k));} /* a contraluz la copa se ve en sombra */if(E.sunK<0.2)gl.uniform1f(u.uHI,E.hl*0.5);for(const q of W.folM)if(q.im.ninst){gl.uniform1f(u.uSway,q.sway*E.wind);GL.draw(q.im);}gl.uniform1f(u.uShK,S.shK);gl.uniform1f(u.uHI,E.hl);gl.uniform3fv(u.uSunCol,E.sunCol);gl.bindTexture(gl.TEXTURE_2D,folTex());}
   if(!(S.ligero>1)){const gd=GRASS[paisaje()];for(const m of W.inst){if(!m.fol||!vis(m.cx,m.cz,m.rad))continue;const ds=Math.max(0,Math.hypot(m.cx-ex,m.cz-ez)-m.rad*0.6);if(ds>gd[0])continue;gl.uniform1f(u.uSway,(m.sway||0)*E.wind);
     const n0=m.ninst;m.ninst=Math.max(1,Math.round(n0*gd[1]*(1-0.65*ds/gd[0])));GL.draw(m);m.ninst=n0;}}
   gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);gl.uniform1f(u.uUseTex,0);gl.uniform1f(u.uDet,0);
