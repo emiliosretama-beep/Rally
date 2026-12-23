@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Construye dev-ambiente/index.html = la estable (../index.html, sólo se lee) + src/ambiente.js + estos enganches.
+Uso: python3 dev-ambiente/construir.py . Si la estable cambia y un enganche ya no encaja, se detiene y dice cuál."""
+import hashlib, pathlib, sys
+AQUI = pathlib.Path(__file__).resolve().parent
+src = (AQUI.parent / 'index.html').read_text(encoding='utf-8')
+print('estable', hashlib.sha256(src.encode()).hexdigest())
+mod = (AQUI / 'src' / 'ambiente.js').read_text(encoding='utf-8')
+n = 0
+def r(a, b, veces=1):
+    global src, n
+    k = src.count(a)
+    if k != veces: sys.exit(f'ENGANCHE ROTO ({k} veces, se esperaban {veces}): {a[:110]}')
+    src = src.replace(a, b); n += 1
+def tras(a, b): r(a, a + b)
+def antes(a, b): r(a, b + a)
+
+# --- sombreadores: todo apagado por defecto (con el ambiente original sale exactamente la misma imagen) ---
+r('float fogF(vec3 w){if(uFogConst>=0.0)return uFogConst;float d=distance(w,uEye);return smoothstep(uFogR.x,uFogR.y,d);}',
+  '''uniform vec3 uMist; // bruma baja: altura de la cima, grosor y densidad
+float fogF(vec3 w){if(uFogConst>=0.0)return uFogConst;float d=distance(w,uEye),f=smoothstep(uFogR.x,uFogR.y,d);
+ if(uMist.z>0.0)f=1.0-(1.0-f)*(1.0-uMist.z*clamp((uMist.x-w.y)/uMist.y,0.0,1.0)*(1.0-exp(-d*0.016)));return f;}''')
+r('''uniform mat4 uVP;uniform mat4 uModel;uniform float uInst;
+out vec3 vN;''', '''uniform mat4 uVP;uniform mat4 uModel;uniform float uInst;uniform float uFade;uniform float uCheer;uniform highp vec3 uEye;
+out vec3 vN;''')
+r('''void main(){vec3 p=aPos;vec3 n=aNor;
+ if(uInst>0.5){''', '''void main(){vec3 p=aPos;vec3 n=aNor;if(uFade>0.0)p*=1.0-smoothstep(uFade*0.7,uFade,distance(iPos,uEye)); // la hierba crece al acercarse
+ if(uInst>0.5){''')
+r('''
+  if(uSway>0.0)p.xz+=sway(aPos.y,iPos);}
+ vec4 w=''', '''
+  if(uSway>0.0)p.xz+=sway(aPos.y,iPos);if(uCheer>0.0)p.y+=max(0.0,sin(uTime*(4.0+fract(iPos.x)*3.0)+iPos.z*3.7))*uCheer*step(0.4,fract(iPos.x*7.3));}
+ vec4 w=''')
+r('uniform vec3 uHL;uniform vec3 uHD;uniform float uHI;uniform float uWet;uniform float uFlash;', 'uniform vec3 uHL;uniform vec3 uHD;uniform float uHI;uniform float uWet;uniform float uFlash;uniform float uSunP;')
+r('float sh=d>0.0?shadowF(n):1.0;', 'float sh=d>0.0?shadowF(n):1.0;if(uSunP>0.0)d=pow(d,uSunP);')
+r('uniform vec3 uCloudDark;uniform vec3 uFogSun;out vec4 o;', 'uniform vec3 uCloudDark;uniform vec3 uFogSun;uniform vec3 uBand;uniform float uBandK;uniform float uAur;out vec4 o;')
+antes(' // nubes: ruido fractal proyectado sobre un techo', ''' if(uBandK>0.0){c+=uBand*exp(-max(d.y,0.0)*7.0)*(0.2+0.8*pow(s,2.5))*uBandK;c=mix(c,vec3(1.35,1.18,0.92),smoothstep(0.9989,0.9994,s)*uBandK);} // franja encendida del horizonte y disco del sol
+ if(uAur>0.0&&d.y>0.03){vec2 q=d.xz/(d.y+0.3);float w=q.y*0.8+sin(q.x*1.3+uTime*0.06)*0.5,b1=exp(-pow(fract(w*0.42+fbm(q*0.7+uTime*0.015)*0.5)-0.5,2.0)*42.0),st2=0.55+0.45*vn(vec2(q.x*9.0+uTime*0.25,q.y*1.2));
+  c+=mix(vec3(0.08,0.75,0.42),vec3(0.45,0.2,0.7),smoothstep(0.15,0.6,d.y))*b1*st2*smoothstep(0.03,0.2,d.y)*(1.0-smoothstep(0.5,0.95,d.y))*0.6*uAur;} // aurora boreal
+''')
+r('uniform float uBloomK;uniform float uVig;uniform float uSat;uniform float uCon;uniform vec3 uTint;', 'uniform float uBloomK;uniform float uVig;uniform float uSat;uniform float uCon;uniform vec3 uTint;uniform vec3 uLo;uniform vec3 uHi;')
+r('c=mix(vec3(l),c,uSat);c=(c-0.5)*uCon+0.5;', 'c=mix(vec3(l),c,uSat);c=(c-0.5)*uCon+0.5;c+=uLo*(1.0-smoothstep(0.0,0.6,l))+uHi*smoothstep(0.35,1.0,l);')
+
+# --- el módulo, antes del juego ---
+antes('// ===== Juego 3D: estado, entrada, cámara, render, interfaz =====', mod + '\n')
+
+# --- mundo ---
+tras("const look=Object.assign({},LOOK[st.id],fx.look||{})", ";if(ambOn())ambLook(look,st,season,dc);const amb=!!look.amb")
+r("const W={st,trk,look,deco:dc,season,", "const W={st,trk,look,deco:dc,season,amb:ambOn(),")
+r("if(!g)g=groups[ck]={key,geoFn,d:[],cx:(gx+0.5)*CELL,cz:(gz+0.5)*CELL};g.d.push(",
+  "if(!g)g=groups[ck]={key,geoFn,d:[],cx:(gx+0.5)*CELL,cz:(gz+0.5)*CELL};\n    if(amb&&/^(pine|snowpine|tree_|birch_|euca|aleppo|upine|oak|cypress)/.test(key)){const q=0.5+0.5*Math.sin(x*12.9898+z*78.233);sy*=0.98+0.42*q;const v=Math.sin(x*3.1+z*5.7)*0.09;col=[col[0]*(1.06+v),col[1],col[2]*(0.94-v)];} // más altura (nunca más ancho: el choque es el mismo) y verdes variados\n    g.d.push(")
+r("v=sunVec(look.sunEl||51.4,-132.4)", "v=sunVec(look.sunEl||51.4,look.sunAz==null?-132.4:look.sunAz)")
+antes("  const SWAYK={pine:", "  if(amb)ambDecor(W,decor,D,add,groundCol);\n")
+r("const SWAYK={pine:0.18,", "const SWAYK={x_band:0.02,x_mata:0.04,pine:0.18,")
+r("m.noShadow=k==='patch';", "m.noShadow=k==='patch'||k.startsWith('x_')&&k!=='x_band';")
+# manchas de sombra (lejos y en calidad Baja): alargadas en la dirección contraria al sol
+r("for(let q=0;q<dec.length;q+=4){const x=dec[q],z=dec[q+1],r=dec[q+2],al=dec[q+3],b0=P.length/3;",
+  "const sl=Math.hypot(SD[0],SD[2])||1,sX=-SD[0]/sl,sZ=-SD[2]/sl;\n   for(let q=0;q<dec.length;q+=4){const x=dec[q],z=dec[q+1],r=dec[q+2],al=dec[q+3],b0=P.length/3;")
+r("px=x+uu*r,pz=z+vv*r;P.push(px,", "e=amb?r*(uu*1.9+0.9):0,px=amb?x+sX*e-sZ*vv*r*0.8:x+uu*r,pz=amb?z+sZ*e+sX*vv*r*0.8:z+vv*r;P.push(px,")
+r("W.fans=decor.fans;W.fanBody=GL.instOf(geoBody());W.fanHead=GL.instOf(geoHead());", "W.fans=W.xfans?decor.fans.concat(W.xfans):decor.fans;W.fanBody=GL.instOf(amb?geoFanAmb():geoBody());W.fanHead=GL.instOf(amb?geoHeadAmb():geoHead());")
+r("W.fanJ=decor.fans.map(f=>hex(f.c));W.fanSkin=decor.fans.map(", "W.fanJ=W.fans.map(f=>hex(f.c));W.fanSkin=W.fans.map(")
+r("W.fanData=new Float32Array(decor.fans.length*10);W.headData=new Float32Array(decor.fans.length*10);", "W.fanData=new Float32Array(W.fans.length*10);W.headData=new Float32Array(W.fans.length*10);")
+r("'leaves':null)),true);\n  return W;", "'leaves':null)),true);\n  if(amb)ambBuild(W);\n  return W;")
+r("function freeWorld(W){const f=m=>GL.free(m),gl=GL.gl;", "function freeWorld(W){const f=m=>GL.free(m),gl=GL.gl;ambFree(W);")
+r("if(!c.W||c.W.season!==s||!!c.W.rev!==rv){", "if(!c.W||c.W.season!==s||!!c.W.rev!==rv||c.W.amb!==ambOn()){")
+r("  if(n){e.grade.tint=[0.95,0.98,1.05];e.grade.sat=0.96;e.grade.con=1.07;e.grade.vig=0.42;e.grade.bloom=0.6;}\n  return e;",
+  "  if(n){e.grade.tint=[0.95,0.98,1.05];e.grade.sat=0.96;e.grade.con=1.07;e.grade.vig=0.42;e.grade.bloom=0.6;}\n  if(L.amb)ambEnv(e,L,dc,st,n,r);\n  return e;")
+r("for(const f of S.decor.fans){f.x=f.hx;f.y=f.hy;}", "for(const f of S.W.fans){f.x=f.hx;f.y=f.hy;}")
+r("  fansDodge(dt);\n  effects(inp,dt);", "  fansDodge(dt);ambDodge(dt);\n  effects(inp,dt);")
+tras("function addPart(x,y,z,vx,vy,vz,life,size,col,hard){", "if(!hard&&S.env.amb){const d=S.env.dust;col=[col[0]*d[0],col[1]*d[1],col[2]*d[2]];size*=1.3;life*=1.25;} // polvo más denso, del color de la luz\n  ")
+
+# --- pintado ---
+r("(E.sunK>0.15?Math.min(1,E.sunK)*0.74:0.5)", "(E.sunK>0.15?Math.min(1,E.sunK)*(E.shK||0.74):0.5)")
+r("gl.uniform3fv(u.uFogSun,E.fogSun);gl.uniform3fv(u.uSunDir,E.sunDir);\n}", "gl.uniform3fv(u.uFogSun,E.fogSun);gl.uniform3fv(u.uSunDir,E.sunDir);ambUni(u);\n}")
+r("if(u.uSunDir)gl.uniform3fv(u.uSunDir,E.sunDir);}", "if(u.uSunDir)gl.uniform3fv(u.uSunDir,E.sunDir);ambUni(u);}")
+r("gl.uniform3fv(sp.u.uFogSun,E.fogSun);GL.draw(GL.tri);", "gl.uniform3fv(sp.u.uFogSun,E.fogSun);ambSky(sp.u);GL.draw(GL.tri);")
+r("gl.uniform1f(u.uInst,1);GL.draw(W.mount);", "gl.uniform1f(u.uInst,1);if(W.ridges)ambRidges(u);else GL.draw(W.mount);")
+r("  GL.draw(W.fanBody);GL.draw(W.fanHead);\n  gl.uniform1f(u.uInst,0);gl.vertexAttrib3f(6,1,1,1);\n  drawMarshals(lp,dt,false);",
+  "  if(E.amb)gl.uniform1f(u.uCheer,0.16);GL.draw(W.fanBody);GL.draw(W.fanHead);if(E.amb)gl.uniform1f(u.uCheer,0);\n  gl.uniform1f(u.uInst,0);gl.vertexAttrib3f(6,1,1,1);\n  if(E.amb)ambDraw(u,vis);\n  drawMarshals(lp,dt,false);")
+r("  gl.depthMask(true);gl.disable(gl.BLEND);\n  Post.end(", "  if(E.air)ambAir(E);\n  gl.depthMask(true);gl.disable(gl.BLEND);\n  Post.end(")
+r("gl.uniform3fv(u.uTint,gr.tint);\n", "gl.uniform3fv(u.uTint,gr.tint);gl.uniform3fv(u.uLo,E.lo||[0,0,0]);gl.uniform3fv(u.uHi,E.hi||[0,0,0]);\n")
+r("  fov+=spdN*9;", "  fov+=spdN*(S.env.amb?12.5:9);") # algo más de sensación de velocidad
+r("updateHUD();drawMap(dt);\n  requestAnimationFrame(frame);", "updateHUD();drawMap(dt);AmbS.upd(dt);\n  requestAnimationFrame(frame);")
+
+# --- interruptor en Opciones y en Pausa, en los dos idiomas ---
+r('''      <p id="gfxNote" class="gfxNote"></p>\n''', '''      <p id="gfxNote" class="gfxNote"></p>
+      <div class="row"><span data-i18n="ambLbl">Ambiente</span><div class="seg" id="segAmb" role="group"><button data-v="new" data-i18n="ambNewS">Nuevo</button><button data-v="old" data-i18n="ambOldS">Original</button></div></div>\n''')
+r('''      <button id="restartBtn" class="btn2"''', '''      <button id="ambBtn" class="btn2">Ambiente</button>\n      <button id="restartBtn" class="btn2"''')
+r("season:'verano',steerSens:'normal',", "season:'verano',amb:'new',steerSens:'normal',")
+r("gGfx:'Gráficos',", "gGfx:'Gráficos',ambLbl:'Ambiente',ambNewS:'Nuevo',ambOldS:'Original',")
+r("gGfx:'Graphics',", "gGfx:'Graphics',ambLbl:'Ambience',ambNewS:'New',ambOldS:'Original',")
+r("padOn:'Mando conectado',", "padOn:'Mando conectado',ambLbl:'Ambiente',ambNew:'Ambiente nuevo',ambOld:'Ambiente original',ambNewS:'nuevo',ambOldS:'original',")
+r("padOn:'Gamepad connected',", "padOn:'Gamepad connected',ambLbl:'Ambience',ambNew:'New ambience',ambOld:'Original ambience',ambNewS:'new',ambOldS:'original',")
+tras("  $('gfxNote').textContent=t('gfxNote')[settings.gfx]||'';", "ambUI();")
+antes("$('pauseBtn').onclick=pauseGame;", "$('segAmb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ambSwitch(b.dataset.v);});\n$('ambBtn').onclick=()=>ambSwitch();\n")
+r("$('restartBtn').hidden=!!(S.rally||S.champ);", "ambUI();$('restartBtn').hidden=!!(S.rally||S.champ);")
+(AQUI / 'index.html').write_text(src, encoding='utf-8')
+print(f'{n} enganches; dev-ambiente/index.html', len(src.encode()), 'bytes')
