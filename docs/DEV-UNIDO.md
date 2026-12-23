@@ -24,6 +24,12 @@ La versión realista está en `respaldos/born-to-rally-DEV-realista.html`.
 - `controles()`: carpas grandes de salida, STOP e intermedias donde el terreno es llano, comisarios, fotógrafos, vallas, velas, conos y camionetas.
 - Es decorado: los choques son los de antes (la carpa azul del STOP y los postes de sus letreros).
 
+## Orilla del camino (23 de diciembre)
+
+Pedido por Emilio: hasta 1 m fuera del borde (medido al centro del carro) se corre igual que en el camino; entre 1 y 2 m el terreno frena
+poco a poco, y después como antes (`ORILLA`, `ORILLA_R` en `physicsStep`). Antes frenaba de golpe a los 32 cm. **Cambia la física:** se puede
+cortar más, así que los tiempos no son del todo comparables con los de la versión estable. `test/ref-base.json` y `PRG_REF` ya están recalculados.
+
 ## Premios de las libreas
 
 *De equipo* es de todos. Las demás se ganan (`LIB_NEED`): m medallas, s platas o mejor, g oros, c dificultad de campeonato ganada.
