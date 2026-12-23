@@ -87,6 +87,7 @@ r("gl.uniform3fv(u.uTint,gr.tint);\n", "gl.uniform3fv(u.uTint,gr.tint);gl.unifor
 r("  fov+=spdN*9;", "  fov+=spdN*(S.env.amb?12.5:9);") # algo más de sensación de velocidad
 r("updateHUD();drawMap(dt);\n  requestAnimationFrame(frame);", "updateHUD();drawMap(dt);AmbS.upd(dt);\n  requestAnimationFrame(frame);")
 
+r("*(1-E.cloud*0.5)*0.6;", "*(1-E.cloud*0.5)*(E.amb?0.2:0.6);") # con el sol bajo y de frente, los rayos tapaban la siguiente curva
 # --- interruptor en Opciones y en Pausa, en los dos idiomas ---
 r('''      <p id="gfxNote" class="gfxNote"></p>\n''', '''      <p id="gfxNote" class="gfxNote"></p>
       <div class="row"><span data-i18n="ambLbl">Ambiente</span><div class="seg" id="segAmb" role="group"><button data-v="new" data-i18n="ambNewS">Nuevo</button><button data-v="old" data-i18n="ambOldS">Original</button></div></div>\n''')
@@ -102,6 +103,10 @@ r("$('restartBtn').hidden=!!(S.rally||S.champ);", "ambUI();$('restartBtn').hidde
 r(" if(uGloss>0.0){vec3 Hs=", " float glo=min(uGloss,1.0);if(uGloss>1.5&&dot(n,V)<0.0){glo=0.0;b*=0.25;lt=amb*0.6;} // carros nuevos: el interior visto por detrás no brilla\n if(glo>0.0){vec3 Hs=")
 r("*1.4*sh*uGloss;", "*1.4*sh*glo;")
 r("sp+=env*(0.07+0.55*fr)*uGloss;}", "sp+=env*(0.07+0.55*fr)*glo;}")
+tras("#controls #bHand{height:44px;font-size:13px}}", '''
+/* DEV: a 360 px el pedal de gas se salía 24 px de la pantalla (también en la estable); aviso del ambiente en una línea */
+@media (max-width:383px) and (min-height:521px){#controls .pad.steer{width:76px;height:70px}#controls #bGas{width:74px;height:112px}#controls #bBrake{width:72px;height:84px}#controls #bHand{padding:0 14px 0 12px;font-size:13px}.swatch{width:32px;height:26px}}
+#toast.amb{font-size:27px;white-space:nowrap}''')
 # --- carros nuevos (sólo el aspecto; settings.carros='old' queda para las pruebas) ---
 antes('<script id="vo-data">', '<script id="carros-data">/* carros de ERAGames: generado por src/carros/empacar.py */const CARROS=' + carros + ';</script>\n')
 r("function buildCar(L,model){model=CAR_DEF[model]?model:'r2';", "function buildCar(L,model){model=CAR_DEF[model]?model:'r2';const nuevo=settings.carros!=='old',xa=CAR_DEF[model].cab.xa;")
@@ -118,5 +123,6 @@ r("liv:['Blanco y azul','Rojo','Amarillo','Verde']", "liv:['Blanco y azul','Rojo
 r("liv:['White and blue','Red','Yellow','Green']", "liv:['White and blue','Red','Yellow','Green','Team livery']")
 r("{id:'lino',name:'Lino 206',", "{id:'lino',name:'Lino 208',")
 r("livery:0,car:1,", "livery:4,car:1,")
+r('<title>Born to Rally</title>', '<title>Born to Rally · Ambiente DEV</title>\n<meta name="claude:search" content="Juego de rally en 3D contra el crono, versión de prueba con ambiente nuevo: cada uno de los 11 tramos tiene su propia hora y luz. Se maneja con botones táctiles, teclado o mando, con carros low-poly, copiloto y campeonato. En Pausa se compara el ambiente nuevo con el original. Rally racing game.">')
 (AQUI / 'index.html').write_text(src, encoding='utf-8')
 print(f'{n} enganches; dev-ambiente/index.html', len(src.encode()), 'bytes')

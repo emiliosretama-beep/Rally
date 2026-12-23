@@ -45,7 +45,7 @@ function ambLook(L,st,season,dc){const A=AMB[st.id];if(!A)return;L.hora=A;L.sunA
 function ambEnv(e,L,dc,st,n,r){const A=L.hora;if(!A)return;e.amb=true;e.snd=A.snd;e.mist=A.mist.slice();e.lo=[0,0,0];e.hi=[0,0,0];e.band=[0,0,0];e.bandK=0;e.aur=0;e.sunP=0;e.air=null;e.dust=[1,1,1];
   if(!n&&!r){Object.assign(e,{sunDir:sunVec(L.sunEl,L.sunAz),sunCol:L.aSun,ambSky:L.aSky.map(v=>v*1.14),ambGnd:L.aGnd.map(v=>v*1.2),sunP:0.9,shK:0.88,fogN:45,fogF:320,cloud:A.cloud,cloudCol:hex(A.cl),cloudDark:hex(A.cd),
       fogSun:L.aSun.map((v,i)=>v*[0.26,0.2,0.12][i]),band:L.aBand,bandK:1,lo:A.lo,hi:A.hi,air:A.air,dust:mix3([1,1,1],L.aSun.map(v=>v/L.aSun[1]),0.35),ptK:1.06});
-    e.grade={tint:[1,1,1],sat:1.05,con:1.07,vig:0.34,bloom:0.42};
+    e.grade={tint:[1,1,1],sat:1.05,con:1.07,vig:0.34,bloom:0.32};
     if(st.id==='asfalto')e.wind=1.8;}
   else{e.sunDir=sunVec(n?27:Math.max(30,L.sunEl),n?A.az-20:A.az);e.mist[2]*=r?0.9:0.7;
     if(r){e.fogN*=0.8;e.grade.con=1.06;e.lo=[-0.004,0,0.012];}
@@ -186,5 +186,5 @@ const AmbS={w:null,c:null,tB:1,tF:0,
 // ---------- Interruptor: cambia el ambiente en el momento, también en plena carrera (en pausa), sin tocar el coche ni el crono ----------
 function ambSwitch(v){v=v||(ambOn()?'old':'new');if((v!=='old')===ambOn())return;settings.amb=v;saveSettings();const c=getStage(S.si);
   if(S.mode==='menu')startAttract();else{worldFor(c);S.W=c.W;S.env=makeEnv(c.st,c.W);for(const f of S.W.xfans||[]){f.x=f.hx;f.y=f.hy;}S.W.updateFans();S.shOn=false;}
-  ambUI();toast(ambOn()?t('ambNew')+': '+ambName(STAGES[S.si].id):t('ambOld'));}
+  ambUI();toast(ambOn()?ambName(STAGES[S.si].id):t('ambOld'));$('toast').classList.add('amb');clearTimeout(ambSwitch.to);ambSwitch.to=setTimeout(()=>$('toast').classList.remove('amb'),1500);}
 function ambUI(){const s=$('segAmb');if(s)s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='old')!==ambOn())));const b=$('ambBtn');if(b)b.textContent=t('ambLbl')+': '+t(ambOn()?'ambNewS':'ambOldS');}

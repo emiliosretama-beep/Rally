@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Born to Rally</title>
+<title>Born to Rally · Ambiente DEV</title>
+<meta name="claude:search" content="Juego de rally en 3D contra el crono, versión de prueba con ambiente nuevo: cada uno de los 11 tramos tiene su propia hora y luz. Se maneja con botones táctiles, teclado o mando, con carros low-poly, copiloto y campeonato. En Pausa se compara el ambiente nuevo con el original. Rally racing game.">
 <meta name="description" content="Born to Rally: rally contra el crono en 3D en el navegador. Cinco tramos, cuatro estaciones, día y noche, lluvia y nieve, copiloto con voz, mando, teclado y pantalla táctil.">
 <meta name="theme-color" content="#0e0f12">
 <meta name="mobile-web-app-capable" content="yes">
@@ -612,6 +613,9 @@ body[data-mode="race"]:not(.pod) #dmgAlert{display:flex}
 #controls .pad.sh{clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);font-size:24px}
 #controls .pad.sh.on{background-color:var(--yel);color:#0e0f12}
 @media (max-height:520px){#controls .pad.steer{width:80px;height:64px}#controls #bGas{width:80px;height:104px}#controls #bBrake{width:78px;height:78px}#controls #bHand{height:44px;font-size:13px}}
+/* DEV: a 360 px el pedal de gas se salía 24 px de la pantalla (también en la estable); aviso del ambiente en una línea */
+@media (max-width:383px) and (min-height:521px){#controls .pad.steer{width:76px;height:70px}#controls #bGas{width:74px;height:112px}#controls #bBrake{width:72px;height:84px}#controls #bHand{padding:0 14px 0 12px;font-size:13px}.swatch{width:32px;height:26px}}
+#toast.amb{font-size:27px;white-space:nowrap}
 /* Tarjetas (pausa, meta): esquinas en ángulo y título con su raya roja, como las pantallas del menú */
 .overlay .card{border-radius:0}
 .overlay .card:not(.pod) h2{display:flex;align-items:center;gap:12px}
@@ -3492,7 +3496,7 @@ function ambLook(L,st,season,dc){const A=AMB[st.id];if(!A)return;L.hora=A;L.sunA
 function ambEnv(e,L,dc,st,n,r){const A=L.hora;if(!A)return;e.amb=true;e.snd=A.snd;e.mist=A.mist.slice();e.lo=[0,0,0];e.hi=[0,0,0];e.band=[0,0,0];e.bandK=0;e.aur=0;e.sunP=0;e.air=null;e.dust=[1,1,1];
   if(!n&&!r){Object.assign(e,{sunDir:sunVec(L.sunEl,L.sunAz),sunCol:L.aSun,ambSky:L.aSky.map(v=>v*1.14),ambGnd:L.aGnd.map(v=>v*1.2),sunP:0.9,shK:0.88,fogN:45,fogF:320,cloud:A.cloud,cloudCol:hex(A.cl),cloudDark:hex(A.cd),
       fogSun:L.aSun.map((v,i)=>v*[0.26,0.2,0.12][i]),band:L.aBand,bandK:1,lo:A.lo,hi:A.hi,air:A.air,dust:mix3([1,1,1],L.aSun.map(v=>v/L.aSun[1]),0.35),ptK:1.06});
-    e.grade={tint:[1,1,1],sat:1.05,con:1.07,vig:0.34,bloom:0.42};
+    e.grade={tint:[1,1,1],sat:1.05,con:1.07,vig:0.34,bloom:0.32};
     if(st.id==='asfalto')e.wind=1.8;}
   else{e.sunDir=sunVec(n?27:Math.max(30,L.sunEl),n?A.az-20:A.az);e.mist[2]*=r?0.9:0.7;
     if(r){e.fogN*=0.8;e.grade.con=1.06;e.lo=[-0.004,0,0.012];}
@@ -3633,7 +3637,7 @@ const AmbS={w:null,c:null,tB:1,tF:0,
 // ---------- Interruptor: cambia el ambiente en el momento, también en plena carrera (en pausa), sin tocar el coche ni el crono ----------
 function ambSwitch(v){v=v||(ambOn()?'old':'new');if((v!=='old')===ambOn())return;settings.amb=v;saveSettings();const c=getStage(S.si);
   if(S.mode==='menu')startAttract();else{worldFor(c);S.W=c.W;S.env=makeEnv(c.st,c.W);for(const f of S.W.xfans||[]){f.x=f.hx;f.y=f.hy;}S.W.updateFans();S.shOn=false;}
-  ambUI();toast(ambOn()?t('ambNew')+': '+ambName(STAGES[S.si].id):t('ambOld'));}
+  ambUI();toast(ambOn()?ambName(STAGES[S.si].id):t('ambOld'));$('toast').classList.add('amb');clearTimeout(ambSwitch.to);ambSwitch.to=setTimeout(()=>$('toast').classList.remove('amb'),1500);}
 function ambUI(){const s=$('segAmb');if(s)s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='old')!==ambOn())));const b=$('ambBtn');if(b)b.textContent=t('ambLbl')+': '+t(ambOn()?'ambNewS':'ambOldS');}
 
 // ===== CARROS NUEVOS (DEV): los tres GLB low-poly de ERAGames (src/carros/empacar.py) =====
@@ -4995,7 +4999,7 @@ const Post={ok:false,ms:null,res:null,L:[],w:0,h:0,G:null,hdr:false,prevVP:new F
   let godK=0;
   if(G.god&&dep&&this.g0&&E.sunK>0.2){const sd=E.sunDir,ey=S.cam.eye,x=ey[0]+sd[0]*1000,y=ey[1]+sd[1]*1000,z=ey[2]+sd[2]*1000,V_=VP;
     const cx=V_[0]*x+V_[4]*y+V_[8]*z+V_[12],cy=V_[1]*x+V_[5]*y+V_[9]*z+V_[13],cw=V_[3]*x+V_[7]*y+V_[11]*z+V_[15];
-    if(cw>0){const sx=cx/cw*0.5+0.5,sy=cy/cw*0.5+0.5,ex=Math.max(0,Math.abs(sx-0.5)-0.5,Math.abs(sy-0.5)-0.5);godK=E.sunK*(1-clamp(ex/0.65,0,1))*(1-E.cloud*0.5)*0.6;
+    if(cw>0){const sx=cx/cw*0.5+0.5,sy=cy/cw*0.5+0.5,ex=Math.max(0,Math.abs(sx-0.5)-0.5,Math.abs(sy-0.5)-0.5);godK=E.sunK*(1-clamp(ex/0.65,0,1))*(1-E.cloud*0.5)*(E.amb?0.2:0.6);
       if(godK>0.01){const pm=PG.ppGodMask;this.to(this.g0);gl.useProgram(pm.p);this.bindT(0,this.dt);gl.uniform1i(pm.u.uDepth,0);gl.uniform2f(pm.u.uSun,sx,sy);gl.uniform1f(pm.u.uAsp,w/h);GL.draw(GL.tri);
         const pg=PG.ppGodBlur;this.to(this.g1);gl.useProgram(pg.p);this.bindT(0,this.g0.t);gl.uniform1i(pg.u.uTex,0);gl.uniform2f(pg.u.uSun,sx,sy);GL.draw(GL.tri);}else godK=0;}}
   // resplandor

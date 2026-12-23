@@ -1,0 +1,44 @@
+# Born to Rally · Ambiente DEV
+
+Copia de Born to Rally con ambientación y carros nuevos. **La estable (`../index.html`) sólo se lee**: `construir.py` toma
+su código, le aplica unos enganches y escribe `dev-ambiente/index.html`. Si la estable cambia y algo no encaja, se detiene y dice qué.
+
+    python3 dev-ambiente/construir.py
+
+## Idea: "cada tramo, su hora"
+
+Mismo trazado, física, notas, tiempos y récords; cambia lo que se ve y se oye. Cada tramo tiene una hora y un aire propios:
+
+| Tramo | Ambiente | | Tramo | Ambiente |
+|---|---|---|---|---|
+| Bosque de pinos | Primera luz | | Col des Lacets | Cumbres rosas |
+| Valle helado | Hora azul | | Tallsjön | Polvo de diamante |
+| Puerto de montaña | Claro tras la tormenta | | Serra das Fragas | Niebla del Atlántico |
+| Dunas rojas | Último sol | | Harjuvaara | Sol de medianoche |
+| Colinas del norte | Tarde dorada | | Vallserena | Caliza al sol |
+| Riudecanyes | Calima de tarde | | | |
+
+Las estaciones, la noche y la lluvia modifican esa hora (aurora boreal en las noches del norte).
+
+- **Interruptor**: Opciones → Gráficos → *Ambiente* o el botón de **Pausa** (cambia en plena carrera sin mover el coche ni el crono).
+- **Lo nuevo**: sol bajo con sombras largas, bruma, cordilleras, hierba, matas, bosque de fondo, cinta y lonas del juego, banderas, más público,
+  polen/hielo/arena en el aire, polvo del color de la luz, sonido ambiente sintetizado y algo más de apertura de cámara a alta velocidad.
+- **Nada nuevo choca**: lo que está al alcance del coche es blando; los árboles añadidos empiezan a más de 36 m del borde, y el coche vuelve a la pista a 34.
+- **Calidad**: Baja pinta menos hierba y bosque; Media, Alta y Ultra, más.
+
+## Carros
+
+Los tres GLB low-poly de ERAGames con su librea (`src/carros/empacar.py CARPETA`): Hyundai → Rally 1, Škoda → Rally 2, Peugeot → Lino 208.
+Es sólo la carrocería: potencia, agarre, peso y choque no cambian. La decoración *De equipo* es la librea; los 4 colores de siempre siguen.
+
+## Origen
+
+Inspirado en cualidades generales observadas jugando a un juego de la competencia (sol bajo, sombras que cruzan el camino, vegetación pegada a la
+pista). No contiene código, modelos, texturas, sonidos, marcas ni pistas de otro juego. Todo lo del ambiente se genera con código propio.
+
+## Archivos y pruebas
+
+`src/ambiente.js` (ambiente), `src/carros.js` (carros), `construir.py` (enganches), `TERMINADO.md` (criterios), `fotos/` (antes y después).
+En `test/`: `pistas`, `original`, `condiciones`, `interfaz`, `fps` (`*.test.js`) y las cámaras `fotos.js` y `carros.js`.
+
+Pendiente: probar en iPhone/iPad de verdad (aquí no hay GPU: los FPS sólo se comparan entre versiones).
