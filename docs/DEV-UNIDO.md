@@ -16,6 +16,14 @@
 
 La versión realista está en `respaldos/born-to-rally-DEV-realista.html`.
 
+## Salida, meta y controles (23 de diciembre)
+
+- Arcos (`arcoGeo`, `arcoCanvas`): macizos y forrados con los patrocinadores inventados de los carros (`MARCAS`), sin letras ni cuadros. Oscuro en la salida, rojo en la meta.
+  Los letreros de reloj y de cuadros junto a la meta se quedan: así lo pidió Emilio.
+- Semáforo (`W.sem`, `semVe`): colgado del arco y en un poste con reloj; sigue la cuenta de siempre (3, 2, 1 y verde).
+- `controles()`: carpas grandes de salida, STOP e intermedias donde el terreno es llano, comisarios, fotógrafos, vallas, velas, conos y camionetas.
+- Es decorado: los choques son los de antes (la carpa azul del STOP y los postes de sus letreros).
+
 ## Premios de las libreas
 
 *De equipo* es de todos. Las demás se ganan (`LIB_NEED`): m medallas, s platas o mejor, g oros, c dificultad de campeonato ganada.
