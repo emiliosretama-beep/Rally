@@ -11,6 +11,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   require('fs').mkdirSync(OUT,{recursive:true});
   const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const p=await b.newPage({viewport:{width:844,height:390},deviceScaleFactor:2,hasTouch:true,isMobile:true});
+  await p.addInitScript(()=>localStorage.setItem('tramo3d:tutSeen','1')); // la invitación al tutorial (se prueba en etapa1.test.js) aparecía a media prueba según la velocidad de la máquina
   const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/supabase|ERR_FAILED|Failed to load resource/i.test(m.text()))errs.push(m.text());});
   await p.route(/supabase/,r=>r.abort());
   await p.goto(URL);await p.waitForFunction(()=>typeof S!=='undefined'&&S.mode==='menu'&&!!S.W,null,{timeout:30000});
