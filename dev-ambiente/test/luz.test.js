@@ -1,0 +1,6 @@
+// Cuánta imagen sale quemada (los tres canales ≥ 250) y brillo medio, por tramo y calidad. node luz.test.js [ids]
+const L=require('./lib');const ids=(process.argv[2]||L.IDS.join(',')).split(',');
+(async()=>{const R={};await Promise.all(['media','alta','ultra'].map(async gfx=>{const {b,p}=await L.open(L.DEV,{w:480,h:222,gfx});R[gfx]=await p.evaluate(ids=>{const o={};for(const id of ids){const si=STAGES.findIndex(q=>q.id===id);Object.assign(settings,{season:'verano',night:false,rain:false,rev:false});startRace(si);let q=0,m=0,n=0;const T=S.trk;
+   for(const f of [0.05,0.2,0.35,0.5,0.65,0.8,0.95]){S.car=init3D(newCar(T,Math.round(T.startI+(T.finishI-T.startI)*f)));placeCamera();for(let i=0;i<40;i++)updateCamera(0.1);render(1/60);const w=cv.width,h=cv.height,px=new Uint8Array(w*h*4),g=GL.gl;g.bindFramebuffer(g.FRAMEBUFFER,null);g.readPixels(0,0,w,h,6408,5121,px);
+     for(let i=0;i<px.length;i+=4){n++;m+=(px[i]*.3+px[i+1]*.59+px[i+2]*.11);if(Math.min(px[i],px[i+1],px[i+2])>=250)q++;}}o[id]=[q/n*100,m/n];}return o;},ids);await b.close();}));
+ let mx=0;for(const id of ids){console.log(id.padEnd(12),Object.keys(R).sort().map(g=>`${g}: quemado ${R[g][id][0].toFixed(1)} % brillo ${R[g][id][1].toFixed(0)}`).join('  |  '));mx=Math.max(mx,R.alta[id][0],R.ultra[id][0]);}console.log('peor caso en Alta/Ultra: '+mx.toFixed(1)+' %');})();
