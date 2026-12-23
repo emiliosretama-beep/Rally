@@ -50,6 +50,18 @@ Se ve la carrocería propia, con sus abolladuras, y el parabrisas se estrella co
 
 **Antes de vender:** los diseños se parecen a carros de Hyundai, Škoda y Peugeot. El LEEME de los modelos lo avisa: hace falta permiso o cambiarles rasgos.
 
+## Interfaz: portada → garaje → afuera → correr
+
+`src/portada.js`, `src/portada.css` y `src/garaje.js`. Los menús no llevan el carro de fondo:
+
+1. **Portada**: cámaras de TV sobre el tramo elegido (público, dron, grúa, a ras de suelo), sin carro. *Jugar*, Campeonato, Rally de 5 y, arriba, Tiempos, Controles y Opciones.
+2. **Garaje**: sala 3D propia. Se desliza o se tocan las flechas para cambiar de carro; pintura y relojes de potencia, agarre y agilidad. *Llevarme este* abre la puerta.
+3. **Afuera**: se desliza (o flechas, o la tira de números) para cambiar de tramo; estación, día/noche, clima e ida/regreso se ven al momento.
+4. *A correr*. En el Rally de 5 se eligen los cinco tramos y sale el resumen; en el campeonato, del garaje se pasa directo al primer tramo.
+
+Funciona con toque, teclado y mando, en español e inglés. `settings.ui='old'` (sin botón) deja el menú anterior: lo usa la batería oficial.
+`test/portada.test.js [0,1]` lo recorre entero en 4 tamaños; `menus.js` y `tomas.js` sacan fotos.
+
 ## Origen
 
 Inspirado en cualidades generales observadas jugando a un juego de la competencia (sol bajo, sombras que cruzan el camino, vegetación pegada a la

@@ -175,10 +175,10 @@ const AmbS={w:null,c:null,tB:1,tF:0,
   this.w=mk('bandpass',320,0.5);this.c=mk('bandpass',950,0.9);},
  tone(f0,f1,d,v,t0,type){const c=Snd.ctx,t=c.currentTime+t0,o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);
   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+d*0.25);g.gain.exponentialRampToValueAtTime(0.0001,t+d);let n=g;if(c.createStereoPanner){n=c.createStereoPanner();n.pan.value=Math.random()*1.6-0.8;g.connect(n);}o.connect(g);n.connect(Snd.master);o.start(t);o.stop(t+d+0.03);},
- upd(dt){const c=Snd.ctx;if(!c||c.state!=='running')return;const E=S.env,on=!!(E&&E.amb&&settings.sound&&S.mode!=='pause');if(on)this.ini();if(!this.w)return;const t=c.currentTime;
+ upd(dt){const c=Snd.ctx;if(!c||c.state!=='running')return;const E=S.env,on=!!(E&&E.amb&&settings.sound&&S.mode!=='pause'&&!garOn());if(on)this.ini();if(!this.w)return;const t=c.currentTime;
   const wind=on?(E.snd==='viento'?0.05:0.022)*(0.65+0.35*Math.sin(S.clock*0.5)+0.2*Math.sin(S.clock*1.3)):0;this.w.g.setTargetAtTime(Math.max(0,wind),t,0.4);this.w.f.setTargetAtTime(300+130*Math.sin(S.clock*0.37),t,0.5);
   // público: sube al acercarse
-  if((this.tF-=dt)<=0){this.tF=0.25;let near=0;if(on&&S.W&&S.mode!=='menu'){const X=S.car.x,Y=S.car.y;for(const f of S.W.fans){const d=Math.abs(f.x-X)+Math.abs(f.y-Y);if(d<520)near+=1-d/520;}}this.c.g.setTargetAtTime(Math.min(0.085,near*0.006),t,0.3);}
+  if((this.tF-=dt)<=0){this.tF=0.25;let near=0;if(on&&S.W&&(S.mode!=='menu'||uiNew())){const X=S.car.x,Y=S.car.y;for(const f of S.W.fans){const d=Math.abs(f.x-X)+Math.abs(f.y-Y);if(d<520)near+=1-d/520;}}this.c.g.setTargetAtTime(Math.min(0.085,near*0.006),t,0.3);}
   if(!on||(this.tB-=dt)>0)return;const day=!E.stars&&!E.rain,s=E.snd;this.tB=0.9+Math.random()*3;
   if(s==='grillo'&&!E.rain){for(let k=0;k<5;k++)this.tone(4300,4250,0.035,0.012,k*0.07,'triangle');this.tB=0.5+Math.random()*0.8;}
   else if(day&&(s==='bosque'||s==='lago')){const f=2300+Math.random()*1900,n=2+Math.floor(Math.random()*4);for(let k=0;k<n;k++)this.tone(f*(1+Math.random()*0.2),f*(0.8+Math.random()*0.5),0.07+Math.random()*0.06,0.02,k*0.13);
