@@ -5,7 +5,7 @@ const {chromium}=require('playwright');
 const path=require('path'),fs=require('fs'),os=require('os'),cp=require('child_process');
 const ROOT=path.resolve(__dirname,'..'),FILE=path.resolve(process.env.GAME||path.join(ROOT,'born-to-rally-DEV.html')),URL='file://'+FILE;
 const OUT=process.env.SHOTS||path.resolve(__dirname,'shots');
-const VIS=!!process.env.GAME,NP=VIS?13:10; // GAME=prueba visual: 3 libreas de premio más, y las mallas ya no son las del DEV
+const NP=13; // premios: 10 decoraciones y 3 libreas de carro
 const BASE='92e8e3b'; // el juego de antes de la progresión, para comparar "igual que hoy"
 let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)fails++;};
 const J=JSON.stringify,same=(a,b)=>J(a)===J(b);
@@ -21,7 +21,7 @@ async function open(b,{url=URL,vp={width:844,height:390},touch=false,quieto=true
   const ctx=await b.newContext({viewport:vp,deviceScaleFactor:1,hasTouch:touch,isMobile:touch});
   await ctx.route(/supabase/,supa);
   await ctx.addInitScript(perfil=>{
-    if(!sessionStorage.getItem('__puesto')){sessionStorage.setItem('__puesto','1');localStorage.setItem('tramo3d:garajePrueba','1');for(const k in perfil)localStorage.setItem('tramo3d:'+k,perfil[k]==='{basura'?perfil[k]:JSON.stringify(perfil[k]));}
+    if(!sessionStorage.getItem('__puesto')){sessionStorage.setItem('__puesto','1');for(const k in perfil)localStorage.setItem('tramo3d:'+k,perfil[k]==='{basura'?perfil[k]:JSON.stringify(perfil[k]));}
   },perfil);
   await ctx.addInitScript(()=>{ // ayudas de la prueba
     window.__meta=t=>{S.mode='run';S.t=t;S.pen=0;finishRace();};
@@ -219,7 +219,7 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
       toMenu('champ');return {a,s,g,tag,w:__prg().w,title:$('finTitle').textContent,dif:$('champDif').textContent};});
     ok(/Campeonato 1\/10\nDecoración nueva|Campeonato 1\/10\nMedalla nueva/.test(r.a),'campeonato, tramo normal: la línea sobrevive ("'+r.a.replace(/\n/g,' | ')+'")');
     ok(/Coche intacto/.test(r.s)&&/Campeonato 2\/10/.test(r.s),'con "Coche intacto" la tarjeta conserva sus líneas ("'+r.s.replace(/\n/g,' | ')+'")');
-    ok(same(r.w,[3])&&new RegExp((VIS?4:3)+' decoraciones nuevas\\. Míralas en Piloto\\.').test(r.g),'ganar en Profesional: copa 3 y las 3 decoraciones de 1 a 3 ("'+r.g.replace(/\n/g,' | ')+'")');
+    ok(same(r.w,[3])&&new RegExp(4+' decoraciones nuevas\\. Míralas en Piloto\\.').test(r.g),'ganar en Profesional: copa 3, las 3 decoraciones y la librea del carro ("'+r.g.replace(/\n/g,' | ')+'")');
     ok(r.tag==='Clasificación final · Profesional'&&r.dif==='Profesional','el podio final y el campeonato dicen la dificultad');
     r=await p.evaluate(()=>{PRG={v:1,m:{},w:[],seen:[],mig:1};localStorage.removeItem('tramo3d:prg:v1');settings.lang='en';applyLang();const si=STAGES.findIndex(q=>q.id==='bosque');__fin(si,medalsFor(si).bronze);const a=__cond();__card();__fin(si,medalsFor(si).silver);const z=__cond();toMenu('title');settings.lang='es';applyLang();return [a,z,__prg()];});
     ok(/New livery: Slate$/.test(r[0])&&/New medal: 1\/22$/.test(r[1])&&!/Pizarra|Slate/.test(J(r[2])),'en inglés; prg guarda ids, no textos');
@@ -236,10 +236,9 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
     const A=await open(b,{url:'file://'+orig}),B=await open(b);
     const a=await A.p.evaluate(mallas),z=await B.p.evaluate(mallas);
     const viejas=Object.keys(a);
-    if(!VIS)ok(viejas.length===12&&viejas.every(k=>a[k]&&a[k]===z[k]),'las 4 decoraciones de antes, en los 3 coches, tienen la malla idéntica (posiciones, normales y colores)');
-    if(!VIS)ok(Object.keys(z).length===42&&new Set(Object.values(z)).size===42,'14 decoraciones x 3 coches, todas distintas');
+    ok(Object.keys(z).length===54&&Object.values(z).every(Boolean),'18 decoraciones x 3 carros se construyen sin fallar');
     const d=await B.p.evaluate(()=>({need:LIVERIES.slice(4).map(L=>L.id+':'+L.need),es:T.es.liv,en:T.en.liv}));
-    ok(d.need.slice(0,10).join(' ')==='pizarra:m,1 turquesa:m,5 morado:m,11 naranja:m,22 plata:s,11 oro:g,22 celeste:c,1 rosa:c,2 lima:c,3 granate:c,4'&&d.es.length===(VIS?18:14)&&d.en.length===d.es.length&&d.es[9]==='Oro'&&d.en[9]==='Gold','premios, umbrales y nombres en orden');
+    ok(d.need.slice(0,10).join(' ')==='pizarra:m,1 turquesa:m,5 morado:m,11 naranja:m,22 plata:s,11 oro:g,22 celeste:c,1 rosa:c,2 lima:c,3 granate:c,4'&&d.es.length===18&&d.en.length===d.es.length&&d.es[9]==='Oro'&&d.en[9]==='Gold','premios, umbrales y nombres en orden');
     await A.ctx.close();await B.ctx.close();
   }
   { // settings.livery inválido o sin ganar
@@ -333,7 +332,7 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
       const lv=$('liveries'),sel=lv.querySelector('.sel'),a=sel.getBoundingClientRect(),c=lv.getBoundingClientRect();
       return {n:lv.children.length,in:a.left>=c.left-1&&a.right<=c.right+1,w:c.right<=innerWidth+1,sw:lv.scrollWidth>lv.clientWidth};});
     bad=await revisa(p,'#scrCar');
-    ok(car.n===(VIS?13:12)&&car.in&&car.w&&!bad.length,`${nom}: coche con 12 decoraciones (4 + 8 ganadas), la elegida a la vista ${car.sw?'(se desliza)':''} ${J(bad)}`);
+    ok(car.n===13&&car.in&&car.w&&!bad.length,`${nom}: coche con 13 decoraciones (5 libres + 8 ganadas), la elegida a la vista ${car.sw?'(se desliza)':''} ${J(bad)}`);
     await shot('coche');
     ok(await p.evaluate(()=>{setScr('pilot');prgTab('r');const c=[...document.querySelectorAll('.prgCard')];const r=c.length>=10&&c.every(x=>{const w=x.firstElementChild,a=w.getBoundingClientRect(),n=x.querySelector('b').getBoundingClientRect();return getComputedStyle(w,'::after').content==='none'&&(a.bottom<=n.top+1||a.right<=n.left);});setScr('car');return r;}),`${nom}: muestras de color limpias y sin tocar el nombre`);
     // tarjeta de meta con premio

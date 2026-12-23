@@ -3,7 +3,7 @@
 // TODA petición a Supabase se intercepta: la contesta la prueba o se corta. Ninguna llega al servidor real.
 const {chromium}=require('playwright');
 const path=require('path'),fs=require('fs');
-const FILE=path.resolve(__dirname,'..','born-to-rally-DEV.html');
+const FILE=path.resolve(process.env.GAME||path.resolve(__dirname,'..','born-to-rally-DEV.html'));
 const URL='file://'+FILE;
 const OUT=process.env.SHOTS||path.resolve(__dirname,'shots');
 let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)fails++;};
@@ -122,8 +122,8 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   await espera(p,()=>/Mundial|Récord/.test($('finRank').textContent));
   await p.evaluate(()=>{settings.car=0;settings.rain=false;settings.stage=0;$('finRank').click();});await cargada(p);
   s=await lb(p);let q=srv.de('rally3_top').map(x=>x.body).pop();
-  ok(q&&q.p_stage==='asfalto'&&q.p_car==='lino'&&q.p_wet===true&&q.p_limit===10,'pide asfalto, Lino 206, mojado ('+J(q&&[q.p_stage,q.p_car,q.p_wet])+')');
-  ok(/^TC3 · Puerto de montaña · Lino 206 · Mojado$/.test(s.title)&&/TC3\|Lino 206\|Mojado/.test(s.on),'título y filtros de esa pasada: '+s.title);
+  ok(q&&q.p_stage==='asfalto'&&q.p_car==='lino'&&q.p_wet===true&&q.p_limit===10,'pide asfalto, Lino 208, mojado ('+J(q&&[q.p_stage,q.p_car,q.p_wet])+')');
+  ok(/^TC3 · Puerto de montaña · Lino 208 · Mojado$/.test(s.title)&&/TC3\|Lino 208\|Mojado/.test(s.on),'título y filtros de esa pasada: '+s.title);
   ok(await p.evaluate(()=>settings.car===0&&!settings.rain&&settings.stage===0),'sin tocar los ajustes');
   ok(s.msg==='Aún no hay tiempos con este coche. ¡Sé el primero!','tabla vacía: '+s.msg);
 
@@ -145,7 +145,7 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
     const foco=await p.evaluate(([sel,k])=>document.activeElement===document.querySelectorAll(sel+' button')[k],[sel,k]);
     const bueno=x[campo]===v&&foco&&s.rows[1].nm===x.p_car+x.p_wet;if(!bueno)console.log('       ',sel,k,J(x),s.foco);bien=bien&&bueno;}
   ok(bien,'cada tramo, coche y piso pide su tabla y el foco se queda en el botón pulsado');
-  s=await lb(p);ok(s.on==='TC7|Lino 206|Seco','cambiar de tramo conserva coche y piso ('+s.on+')');
+  s=await lb(p);ok(s.on==='TC7|Lino 208|Seco','cambiar de tramo conserva coche y piso ('+s.on+')');
   ok(s.aj===aj,'los filtros no cambian los ajustes del juego');
   const n0=srv.de('rally3_top').length;await p.click('#lbCar button >> nth=2');await p.click('#lbTabs button >> nth=0');await lista(p,2);
   await p.click('#lbTabs button >> nth=6');await lista(p,2);
@@ -157,7 +157,7 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   srv.modo.rally3_top=async body=>{if(body.p_car==='r1'){await lenta;contestada=true;return top([fila(1,'VIEJA','r1','dia')]);}return top([fila(1,'NUEVA',body.p_car,'dia')]);};
   await p.evaluate(()=>__abrir());await p.click('#lbCar button >> nth=2');await lista(p,1);
   soltar();await until(()=>contestada);await sleep(700);s=await lb(p);
-  ok(s.rows.length===1&&s.rows[0].nm==='NUEVA'&&/Lino 206/.test(s.title),'se queda la del filtro actual ('+s.rows.map(r=>r.nm)+')');
+  ok(s.rows.length===1&&s.rows[0].nm==='NUEVA'&&/Lino 208/.test(s.title),'se queda la del filtro actual ('+s.rows.map(r=>r.nm)+')');
   delete srv.modo.rally3_top;
 
   console.log('6. Teclado');
@@ -167,7 +167,7 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   ok(await foco()==='lbTabs:TC1','el foco entra en la pestaña pulsada ('+await foco()+')');
   ok(await hasta('ArrowDown',/^lbCar:/),'flecha abajo llega al coche');
   ok(await hasta('ArrowRight',/^lbCar:Lino/),'flechas entre coches');await p.keyboard.press('Enter');await cargada(p);
-  s=await lb(p);ok(/Lino 206/.test(s.title)&&s.foco==='lbCar:Lino 206','Enter cambia de coche y el foco sigue en él ('+s.foco+')');
+  s=await lb(p);ok(/Lino 208/.test(s.title)&&s.foco==='lbCar:Lino 208','Enter cambia de coche y el foco sigue en él ('+s.foco+')');
   ok(await hasta('ArrowDown',/^lbWet:/),'flecha abajo llega al piso');
   ok((await foco()==='lbWet:Seco'||await hasta('ArrowLeft',/^lbWet:Seco/))&&await hasta('ArrowRight',/^lbWet:Mojado/),'flechas entre seco y mojado');await p.keyboard.press('Enter');await cargada(p);
   s=await lb(p);ok(/Mojado$/.test(s.title)&&s.foco==='lbWet:Mojado','Enter cambia el piso ('+s.title+')');
@@ -262,7 +262,7 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
     srv.log.length=0;await p.evaluate(()=>$('finRank').click());await lista(p,1);
     let s=await lb(p);
     ok(!s.car&&!s.wet&&s.all===null&&srv.log.map(x=>x.fn).join()==='rally_top'&&srv.log[0].body.p_board==='s2:bosque','sin filtros y lee con rally_top ('+srv.log.map(x=>x.fn)+')');
-    ok(s.title.startsWith('TC1 · Bosque de pinos')&&!/Seco|Mojado|Rally/.test(s.title)&&/^Lino 206 · /.test(s.rows[0].small),'título sin filtros y fila con el coche ('+s.rows[0].small+')');
+    ok(s.title.startsWith('TC1 · Bosque de pinos')&&!/Seco|Mojado|Rally/.test(s.title)&&/^Lino 208 · /.test(s.rows[0].small),'título sin filtros y fila con el coche ('+s.rows[0].small+')');
     delete srv.modo.rally_top;await p.click('#lbTabs button >> nth=1');await msgIs(p,'Aún no');
     ok((await lb(p)).msg==='Aún no hay tiempos. ¡Sé el primero!','vacía en v1: lbEmpty');
     await ctx.close();

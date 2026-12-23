@@ -1,10 +1,10 @@
 // Carros de ERA Garaje y sus libreas de premio.  GAME=archivo SHOTS=carpeta node test/garaje.test.js
-const {chromium}=require('playwright');const path=require('path');const F=path.resolve(process.env.GAME||__dirname+'/../dev-visual/born-to-rally-PRUEBA-VISUAL.html'),SH=process.env.SHOTS;
+const {chromium}=require('playwright');const path=require('path');const F=path.resolve(process.env.GAME||__dirname+'/../born-to-rally-DEV.html'),SH=process.env.SHOTS;
 let bad=0;const ok=(c,t)=>{console.log((c?'  OK    ':'  FALLA ')+t);if(!c)bad++;};
 (async()=>{const web=require('http').createServer((q,r)=>{r.setHeader('content-type','text/html; charset=utf-8');r.end(require('fs').readFileSync(F));});await new Promise(r=>web.listen(0,'127.0.0.1',r));const URL='http://127.0.0.1:'+web.address().port+'/';
 const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const abre=async(perfil,vp)=>{const ctx=await b.newContext({viewport:vp||{width:1000,height:600}});const p=await ctx.newPage();p.err=[];p.on('pageerror',e=>p.err.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/supabase|Failed/.test(m.text()))p.err.push(m.text());});await p.route(/supabase/,r=>r.abort());
-  await p.addInitScript(o=>{if(!localStorage.getItem('__ya')){localStorage.setItem('__ya',1);for(const k in o)localStorage.setItem('tramo3d:'+k,JSON.stringify(o[k]));}},Object.assign({tutSeen:1,garajePrueba:1,langEn:true},perfil));
+  await p.addInitScript(o=>{if(!localStorage.getItem('__ya')){localStorage.setItem('__ya',1);for(const k in o)localStorage.setItem('tramo3d:'+k,JSON.stringify(o[k]));}},Object.assign({tutSeen:1,langEn:true},perfil));
   await p.goto(URL);await p.waitForFunction(()=>typeof S!=='undefined'&&S.mode==='menu'&&!!S.W&&prgReady,null,{timeout:60000});await p.evaluate(()=>{window.requestAnimationFrame=()=>0;prgMigrate();});return p;};
 const gana=(car,dif)=>({v:3,seed:7,car,dif,i:10,res:Array(10).fill(0).map(()=>({t:1})),rt:Array(10).fill(0).map(()=>Array(9).fill(100))});
 const T=[];

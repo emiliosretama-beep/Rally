@@ -3,7 +3,7 @@
 // Bloquea Supabase: ninguna prueba envía tiempos ni llega a la clasificación real.
 const {chromium}=require('playwright');
 const path=require('path'),fs=require('fs');
-const URL='file://'+path.resolve(__dirname,'..','born-to-rally-DEV.html');
+const URL='file://'+path.resolve(process.env.GAME||path.resolve(__dirname,'..','born-to-rally-DEV.html'));
 const OUT=process.env.SHOTS||path.resolve(__dirname,'shots');
 const KEY='tramo3d:champ:v3';
 const CERO={f:0,b:0,l:0,r:0},TOPE={f:.5,b:.6,l:.5,r:.5};

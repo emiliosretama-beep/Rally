@@ -65,7 +65,7 @@ desconocido, el Rally clásico sigue funcionando y el SQL se puede ejecutar dos 
 
 ## Clasificación justa: por tramo, coche y clima (diciembre de 2026, versión DEV)
 
-Cada tramo de ida pasa a tener **6 tablas**: Rally 1, Rally 2 y Lino 206, cada uno en seco y en mojado (lluvia o nieve
+Cada tramo de ida pasa a tener **6 tablas**: Rally 1, Rally 2 y Lino, cada uno en seco y en mojado (lluvia o nieve
 cayendo). Son 66 en total. Va en un archivo aparte, `ranking/supabase-v3.sql`, que sólo **añade** dos tablas
 (`rally3_boards`, `rally3_scores`) y dos funciones (`rally3_submit`, `rally3_top`). No borra ni cambia nada de lo actual, y
 la versión publicada del juego sigue funcionando igual. El Rally clásico se queda en su tabla de siempre.

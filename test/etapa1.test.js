@@ -3,7 +3,7 @@
 // Bloquea Supabase: ninguna prueba envía tiempos ni llega a la clasificación real.
 const {chromium}=require('playwright');
 const path=require('path');
-const URL='file://'+path.resolve(__dirname,'..','born-to-rally-DEV.html');
+const URL='file://'+path.resolve(process.env.GAME||path.resolve(__dirname,'..','born-to-rally-DEV.html'));
 const BEST='tramo3d:best:v3:bosque';
 const WEIRD={car:2,night:true,rain:true,rev:true,season:'invierno',damage:true};
 let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)fails++;};
