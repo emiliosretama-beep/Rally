@@ -273,7 +273,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   const lang0=await p.evaluate(()=>settings.lang); // los textos del menú y del campeonato se comprueban en español
   await p.evaluate(()=>{settings.lang='es';applyLang();toMenu('title');});await p.waitForTimeout(200);
   const nav=await p.evaluate(()=>[...document.querySelectorAll('.mbtn')].filter(b=>!b.hidden).map(b=>b.querySelector('i').textContent+' '+b.querySelector('span').textContent));
-  ok(nav.join(',')==='01 Campeonato,02 Juego libre,03 Controles,04 Clasificación,05 Opciones','menú en orden: '+nav.join(' · '));
+  ok(nav.join(',')==='01 Campeonato,02 Reto semanal,03 Juego libre,04 Controles,05 Clasificación,06 Opciones','menú en orden: '+nav.join(' · '));
   ok(await p.evaluate(()=>{setScr('title');return $('btnChamp').classList.contains('primary')&&document.activeElement===$('btnChamp');}),'Campeonato es el botón principal y tiene el foco');
   const scrNow=()=>p.evaluate(()=>menuScr),clickBack=async()=>{await p.evaluate(()=>$(SCR[menuScr]).querySelector('.back').click());await p.waitForTimeout(120);};
   const condNow=()=>p.evaluate(()=>({id:STAGES[settings.stage].id,season:settings.season,night:!!settings.night,rain:!!settings.rain,step:($(SCR[menuScr]).querySelector('.step')||{}).textContent}));

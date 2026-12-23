@@ -425,6 +425,7 @@ body[data-mode="race"] #map{display:block}
 .repBtns{position:absolute;z-index:1;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;pointer-events:auto}
 .repBtns .btn2{width:auto;min-height:44px;padding:0 18px;margin:0;background:rgba(14,15,18,.78)}#repLento[aria-pressed="true"]{background:var(--yel);color:#0e0f12}
 #rep.quieto .repBtns{opacity:0;transition:opacity .4s}
+@media (orientation:portrait){.repMarca{top:calc(env(safe-area-inset-top,0px) + 46px)}}
 body.touch #map{width:104px;height:104px;bottom:calc(env(safe-area-inset-bottom,0px) + 108px)}
 body.nomap #map{display:none!important}
 #finSec{margin:14px 0 0;display:grid;gap:0}
