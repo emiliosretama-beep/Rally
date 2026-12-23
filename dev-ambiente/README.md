@@ -39,16 +39,16 @@ resplandor: `test/luz.test.js` mide 0 % quemado en los 11 tramos, con un brillo 
 
 ## Carros
 
-Los tres GLB low-poly de ERAGames con su librea (`src/carros/empacar.py CARPETA`): Hyundai → Rally 1, Škoda → Rally 2, Peugeot → Lino 208.
+Los tres GLB low-poly de ERAGames con su librea (`src/carros/empacar.py CARPETA`): Hyundai → Titán R1 (`r1`), Škoda → Nopal R2 (`r2`), Peugeot → Lino 208.
 En esos tres es sólo la carrocería: potencia, agarre, peso y choque no cambian. La decoración *De equipo* es la librea; los 4 colores de siempre siguen.
 
 ### Cuatro carros más
 
 | Carro | id | Modelo del zip | Clase | Carácter |
 |---|---|---|---|---|
-| Lince R1 | `lince` | Puma Rally1 | 4×4, 500 CV | menos potencia que el Rally 1, más agarre y freno |
-| Lanza R2 | `lanza` | Ypsilon Rally2 | 4×4, 290 CV | gira más rápido que el Rally 2 |
-| Fiera R3 | `fiera` | Fiesta Rally3 | 4×4, 235 CV | entre el Rally 2 y el Lino |
+| Lince R1 | `lince` | Puma Rally1 | 4×4, 500 CV | menos potencia que el Titán, más agarre y freno |
+| Lanza R2 | `lanza` | Ypsilon Rally2 | 4×4, 290 CV | gira más rápido que el Nopal |
+| Fiera R3 | `fiera` | Fiesta Rally3 | 4×4, 235 CV | entre el Nopal y el Lino |
 | Rayo R4 | `rayo` | Clio Rally4 | 4×2, 212 CV | más estable que el Lino |
 
 Van al final de `CARS` (índices 3-6), así los récords y campeonatos guardados no cambian; `CAR_ORD` da el orden del garaje. `test/equilibrio.test.js`
@@ -57,8 +57,8 @@ comprueba con el piloto automático que cada uno queda en su clase. **Clasificac
 
 ### Libreas
 
-`src/carros/empacar_libreas.py CARPETA` pasa las libreas extra a `libreas.json`: 4 para Rally 2, 3 para Lanza, 4 para Fiera, 4 para Lino y 5 para Rayo,
-cada una con su color de rines. En esos carros sustituyen a los cuatro colores lisos; Rally 1 y Lince los conservan hasta tener las suyas.
+`src/carros/empacar_libreas.py CARPETA` pasa las libreas extra a `libreas.json`: 4 para Nopal, 3 para Lanza, 4 para Fiera, 4 para Lino y 5 para Rayo,
+cada una con su color de rines. En esos carros sustituyen a los cuatro colores lisos; Titán y Lince los conservan hasta tener las suyas.
 La elegida se guarda por carro (`settings.libs`). Se llaman por patrocinador inventado y dorsal: **sin nombres de pilotos reales** (lo pide el LEEME).
 
 ## Cabinas
