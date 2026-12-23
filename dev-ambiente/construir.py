@@ -5,7 +5,8 @@ import hashlib, pathlib, sys
 AQUI = pathlib.Path(__file__).resolve().parent
 src = (AQUI.parent / 'index.html').read_text(encoding='utf-8')
 print('estable', hashlib.sha256(src.encode()).hexdigest())
-mod = (AQUI / 'src' / 'ambiente.js').read_text(encoding='utf-8') + (AQUI / 'src' / 'facetas.js').read_text(encoding='utf-8') + (AQUI / 'src' / 'carros.js').read_text(encoding='utf-8')
+mod = (AQUI / 'src' / 'ambiente.js').read_text(encoding='utf-8') + (AQUI / 'src' / 'facetas.js').read_text(encoding='utf-8') + (AQUI / 'src' / 'carros.js').read_text(encoding='utf-8') + (AQUI / 'src' / 'cabinas.js').read_text(encoding='utf-8')
+cabinas = (AQUI / 'src' / 'carros' / 'cabinas.json').read_text(encoding='utf-8')
 carros = (AQUI / 'src' / 'carros' / 'carros.json').read_text(encoding='utf-8')
 n = 0
 def r(a, b, veces=1):
@@ -35,9 +36,10 @@ r('''
 r('uniform vec3 uHL;uniform vec3 uHD;uniform float uHI;uniform float uWet;uniform float uFlash;', 'uniform vec3 uHL;uniform vec3 uHD;uniform float uHI;uniform float uWet;uniform float uFlash;uniform float uSunP;')
 r('float sh=d>0.0?shadowF(n):1.0;', 'float sh=d>0.0?shadowF(n):1.0;d*=1.0+uSunP-uSunP*d;')
 r('vC=aCol*iCol;vUV=aUV;gl_Position=uVP*w;}`;', 'vC=aCol*iCol;vCF=vC;vUV=aUV;gl_Position=uVP*w;}`;')
-r('uniform vec3 uSun;uniform vec3 uSunCol;uniform vec3 uSky;uniform vec3 uGnd;uniform sampler2D uTex;', 'flat in vec3 vCF;uniform float uFacet;uniform vec3 uSun;uniform vec3 uSunCol;uniform vec3 uSky;uniform vec3 uGnd;uniform sampler2D uTex;')
+r('uniform vec3 uSun;uniform vec3 uSunCol;uniform vec3 uSky;uniform vec3 uGnd;uniform sampler2D uTex;', 'flat in vec3 vCF;uniform float uFacet;uniform float uDos;uniform vec3 uSun;uniform vec3 uSunCol;uniform vec3 uSky;uniform vec3 uGnd;uniform sampler2D uTex;')
 r('void main(){vec3 n=normalize(vN);vec3 V=normalize(uEye-vW);float d=max(dot(n,uSun),0.0);', '''void main(){vec3 n=normalize(vN);vec3 V=normalize(uEye-vW);
  if(uFacet>0.0){vec3 g=normalize(cross(dFdx(vW),dFdy(vW)));if(g.y<0.0)g=-g;vec2 t=fract(vec2(vCF.r*917.0+vCF.b*431.0,vCF.g*713.0+vCF.r*293.0))-0.5;n=normalize(g+vec3(t.x,0.0,t.y)*uFacet);} // cada triángulo, un poco inclinado a su manera
+ if(uDos>0.5&&dot(n,V)<0.0)n=-n; // interior del carro: chapas de una sola cara
  float d=max(dot(n,uSun),0.0);''')
 r('vec3 b=mix(vC,uTint.rgb,uTint.a);', 'vec3 b=mix(uFacet>0.0?vCF:vC,uTint.rgb,uTint.a);')
 r('uniform vec3 uCloudDark;uniform vec3 uFogSun;out vec4 o;', 'uniform vec3 uCloudDark;uniform vec3 uFogSun;uniform vec3 uBand;uniform float uBandK;uniform float uAur;out vec4 o;')
@@ -54,6 +56,8 @@ r("uniform vec3 uLo;uniform vec3 uHi;", "uniform vec3 uLo;uniform vec3 uHi;unifo
 r("c=knee(c)*uTint;", "if(uSoft>0.0){float mx=max(c.r,max(c.g,c.b));if(mx>0.8){float t=0.8+0.23*(1.0-exp(-(mx-0.8)/0.45));c=mix(mix(c*t/mx,min(c,vec3(1.0)),0.4),vec3(t),0.4*smoothstep(1.7,3.2,mx));}}else c=knee(c);c*=uTint;")
 r("uThr,this.hdr?1.0:0.92)", "uThr,this.hdr?(E.amb?1.3:1.0):0.92)")
 r("gr.bloom*(this.hdr?1:0.8):0)", "gr.bloom*(this.hdr?(E.amb?0.55:1):0.8):0)")
+# sin 'discard' la GPU puede saltarse lo tapado (en iPhone, en todo lo opaco); el recorte ya lo hace el "alpha to coverage" del MSAA
+r("al=smoothstep(0.3,0.7,tx.a);if(al<0.02)discard;}}", "al=smoothstep(0.3,0.7,tx.a);}}")
 # --- el módulo, antes del juego ---
 antes('// ===== Juego 3D: estado, entrada, cámara, render, interfaz =====', mod + '\n')
 
@@ -91,7 +95,7 @@ r("  fansDodge(dt);\n  effects(inp,dt);", "  fansDodge(dt);ambDodge(dt);\n  effe
 tras("function addPart(x,y,z,vx,vy,vz,life,size,col,hard){", "if(!hard&&S.env.amb){const d=S.env.dust;col=[col[0]*d[0],col[1]*d[1],col[2]*d[2]];size*=1.3;life*=1.25;} // polvo más denso, del color de la luz\n  ")
 
 # --- pintado ---
-r("for(const m of W.inst){if(!vis(m.cx,m.cz,m.rad))continue;gl.uniform1f(u.uSway,(m.sway||0)*E.wind);", "const poco=E.amb&&gfxLevel()==='baja';for(const m of W.inst){if(!vis(m.cx,m.cz,m.rad))continue;if(poco&&m.far&&(m.key==='x_canto'||Math.hypot(m.cx-ex,m.cz-ez)>190))continue;gl.uniform1f(u.uSway,(m.sway||0)*E.wind);")
+r("for(const m of W.inst){if(!vis(m.cx,m.cz,m.rad))continue;gl.uniform1f(u.uSway,(m.sway||0)*E.wind);", "const poco=E.amb&&gfxLevel()==='baja';if(E.amb&&!(W.nOrd=((W.nOrd||0)+1)%20))W.inst.sort((a,b)=>Math.hypot(a.cx-ex,a.cz-ez)-Math.hypot(b.cx-ex,b.cz-ez));for(const m of W.inst){if(!vis(m.cx,m.cz,m.rad))continue;if(poco&&m.far&&(m.key==='x_canto'||Math.hypot(m.cx-ex,m.cz-ez)>190))continue;gl.uniform1f(u.uSway,(m.sway||0)*E.wind);")
 r("E=S.env;\n  updateCamera(dt);", "E=S.env;\n  updateCamera(dt);ambNear();")
 r("(E.sunK>0.15?Math.min(1,E.sunK)*0.74:0.5)", "(E.sunK>0.15?Math.min(1,E.sunK)*(E.shK||0.74):0.5)")
 r("gl.uniform3fv(u.uFogSun,E.fogSun);gl.uniform3fv(u.uSunDir,E.sunDir);\n}", "gl.uniform3fv(u.uFogSun,E.fogSun);gl.uniform3fv(u.uSunDir,E.sunDir);ambUni(u);\n}")
@@ -115,7 +119,7 @@ r("c.R*1.45+m.rad)continue;gl.uniform1f(u.uSway,(m.sway||0)*S.env.wind);GL.draw(
 r("gl.uniform1f(u.uSway,0);GL.draw(W.fanBody);GL.draw(W.fanHead);\n    gl.uniform1f(u.uInst,0);", "gl.uniform1f(u.uSway,0);if(!ci||!S.env.amb){GL.draw(W.fanBody);GL.draw(W.fanHead);}\n    gl.uniform1f(u.uInst,0);")
 r("gl.uniform1f(u.uUseTex,1);gl.bindTexture(gl.TEXTURE_2D,W.groundTex);", "gl.uniform1f(u.uFacet,W.fac?0.34:0);gl.uniform1f(u.uUseTex,1);gl.bindTexture(gl.TEXTURE_2D,W.groundTex);")
 r("  gl.uniform1f(u.uWet,E.wet*0.2);\n", "  gl.uniform1f(u.uFacet,0);gl.uniform1f(u.uWet,E.wet*0.2);\n")
-r("if(u.uATC)gl.uniform1f(u.uATC,0);gl.uniform1f(u.uTime,", "if(u.uATC)gl.uniform1f(u.uATC,0);gl.uniform1f(u.uFacet,0);gl.uniform1f(u.uTime,")
+r("if(u.uATC)gl.uniform1f(u.uATC,0);gl.uniform1f(u.uTime,", "if(u.uATC)gl.uniform1f(u.uATC,0);gl.uniform1f(u.uFacet,0);gl.uniform1f(u.uDos,0);gl.uniform1f(u.uTime,")
 # --- interruptor en Opciones y en Pausa, en los dos idiomas ---
 r('''      <p id="gfxNote" class="gfxNote"></p>\n''', '''      <p id="gfxNote" class="gfxNote"></p>
       <div class="row"><span data-i18n="ambLbl">Ambiente</span><div class="seg" id="segAmb" role="group"><button data-v="fac" data-i18n="ambFacS">Facetas</button><button data-v="new" data-i18n="ambNewS">Nuevo</button><button data-v="old" data-i18n="ambOldS">Original</button></div></div>\n      <p class="gfxNote" data-i18n="ambNote"></p>\n''')
@@ -136,14 +140,19 @@ tras("#controls #bHand{height:44px;font-size:13px}}", '''
 @media (max-width:383px) and (min-height:521px){#controls .pad.steer{width:76px;height:70px}#controls #bGas{width:74px;height:112px}#controls #bBrake{width:72px;height:84px}#controls #bHand{padding:0 14px 0 12px;font-size:13px}.swatch{width:32px;height:26px}}
 #toast.amb{font-size:27px;white-space:nowrap}''')
 # --- carros nuevos (sólo el aspecto; settings.carros='old' queda para las pruebas) ---
-antes('<script id="vo-data">', '<script id="carros-data">/* carros de ERAGames: generado por src/carros/empacar.py */const CARROS=' + carros + ';</script>\n')
-r("function buildCar(L,model){model=CAR_DEF[model]?model:'r2';", "function buildCar(L,model){model=CAR_DEF[model]?model:'r2';const nuevo=settings.carros!=='old',xa=CAR_DEF[model].cab.xa;")
-r("  const ck=new Geo();\n  for(let i=0;i<b.p.length;i+=9){", "  const ck=nuevo?carroCapo(model,xa):new Geo();\n  if(nuevo)for(const q of [ci])for(let i=0;i<q.u.length;i+=2){q.u[i]=0.5;q.u[i+1]=LIB_W;}\n  else for(let i=0;i<b.p.length;i+=9){")
+antes('<script id="vo-data">', '<script id="carros-data">/* carros de ERAGames: generado por src/carros/empacar.py */const CARROS=' + carros + ',CABINAS=' + cabinas + ';</script>\n')
+r("function buildCar(L,model){model=CAR_DEF[model]?model:'r2';", "function buildCar(L,model){model=CAR_DEF[model]?model:'r2';const nuevo=settings.carros!=='old';")
+r("  const ck=new Geo();\n  for(let i=0;i<b.p.length;i+=9){", "  const ck=new Geo();\n  if(!nuevo)for(let i=0;i<b.p.length;i+=9){")
 r("  return {body:makeDentable(b),clean:GL.fromGeo(b),wheel:GL.fromGeo(w),wl,wr,col:body,lights,", "  const base={body:makeDentable(b),clean:GL.fromGeo(b),wheel:GL.fromGeo(w),wl,wr,col:body,lights,")
 r("sw:[0.27*ckS[0],0.84*ckS[1],-0.36*ckS[2]]}};\n}", "sw:[0.27*ckS[0],0.84*ckS[1],-0.36*ckS[2]]}};\n  return nuevo?carroNuevo(L,model,base):base;\n}")
 r("if(carLivery!==k){carMesh=buildCar(", "if(carLivery!==k){carroFree(carMesh);carMesh=buildCar(")
-r("  GL.draw(C.mesh);GL.draw(C.ledOff);", "  carroTex(p,true);GL.draw(C.mesh);carroTex(p,false);GL.draw(C.ledOff);")
-r("if(p.u.uGloss)gl.uniform1f(p.u.uGloss,1);GL.draw(carMesh.body);if(p.u.uGloss)gl.uniform1f(p.u.uGloss,0);}", "if(p.u.uGloss)gl.uniform1f(p.u.uGloss,carMesh.nuevo?2:1);carroTex(p,true);GL.draw(carMesh.body);carroTex(p,false);if(p.u.uGloss)gl.uniform1f(p.u.uGloss,0);}")
+r("  GL.draw(C.mesh);GL.draw(C.ledOff);", "  GL.draw(C.mesh);GL.draw(C.ledOff);")
+r("function drawCockpit(p,c){\n", "function drawCockpit(p,c){if(carMesh.cab){cabDraw(p,c);return;}\n")
+r("cracks:crM,S:ckS,", "cracks:crM,crG:cr,S:ckS,")
+r("if(inCab){gl.uniform1f(u.uShK,0);drawCockpit(lp,car);", "if(cabOn()){}else if(inCab){gl.uniform1f(u.uShK,0);drawCockpit(lp,car);")
+# la cabina se pinta antes que el mundo: tapa media pantalla y así no se calcula lo que queda detrás
+r("  // montañas\n  M4.ident(TT);", "  if(cabOn()){if(E.stars||E.lightning){gl.uniform3fv(u.uSky,E.ambSky.map(v=>v*3+0.04));gl.uniform3fv(u.uGnd,E.ambSky.map(v=>v*1.5+0.02));}drawCockpit(lp,car);gl.uniform3fv(u.uSky,E.ambSky);gl.uniform3fv(u.uGnd,E.ambGnd);gl.uniform1f(u.uWet,0);gl.uniform1f(u.uUseTex,0);}\n  // montañas\n  M4.ident(TT);")
+r("if(p.u.uGloss)gl.uniform1f(p.u.uGloss,1);GL.draw(carMesh.body);if(p.u.uGloss)gl.uniform1f(p.u.uGloss,0);}", "if(p.u.uGloss)gl.uniform1f(p.u.uGloss,carMesh.nuevo?2:1);carroTex(p,true);{const m=carMesh.body,q=m.count;if(m.nv&&cabOn())m.count=m.nv;GL.draw(m);m.count=q;}carroTex(p,false);if(p.u.uGloss)gl.uniform1f(p.u.uGloss,0);}")
 r("for(const [wx,wz,fr] of carMesh.wl){", "for(const [wx,wz,fr,wm] of carMesh.wl){")
 r("GL.draw(carMesh.wheel);}\n}", "GL.draw(wm||carMesh.wheel);}\n}")
 r(" {name:'Verde',body:'#0f6b4f',s1:'#f2c230',s2:'#ffffff'},\n", " {name:'Verde',body:'#0f6b4f',s1:'#f2c230',s2:'#ffffff'},\n {name:'De equipo',body:'#14235a',s1:'#e9261f',s2:'#a4d61a',fab:true},\n")

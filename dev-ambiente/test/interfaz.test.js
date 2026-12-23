@@ -19,5 +19,8 @@ const L=require('./lib');const OUT=process.env.SHOTS||'/tmp/interfaz';L.fs.mkdir
  ok(dm.d&&dm.n.every(e=>e===0),`${T}: los golpes abollan los carros nuevos y las 5 decoraciones × 3 carros se pintan sin errores de WebGL`);
  await p.evaluate(()=>{settings.car=0;settings.livery=4;ensureCar();toMenu('title');setScr('car');});await p.waitForTimeout(900);await p.evaluate(()=>{for(let i=0;i<40;i++)updateCamera(0.1);render(1/60);});await p.screenshot({path:`${OUT}/coche-${w}.png`});
  {const q=await p.evaluate(()=>[...document.querySelectorAll('#scrCar .swatch')].map(e=>e.getBoundingClientRect().right));ok(q.length===5&&Math.max(...q)<=w,`${T}: las 5 decoraciones caben`);}
+ {const cb=await p.evaluate(()=>{const o=[];for(let c=0;c<3;c++){settings.car=c;settings.cam=3;startRace(0);let n=0;while(n++<120*9)tick(FIX);const v0=S.lastInp;render(1/60);const e=carMesh.cab.est;S.lastInp={gas:1,brake:1,hand:1};for(let i=0;i<30;i++){S.clock+=0.02;render(1/60);}
+   o.push({cab:!!carMesh.cab,mov:Object.keys(carMesh.cab.mov).length,ped:e.b>0.2&&e.g>0.2&&e.h>0.3,g:S.car.gearN===e.gear,dr:JSON.stringify(Array.from(GL.gl.getParameter(GL.gl.DEPTH_RANGE)))==='[0,1]',err:GL.gl.getError()});}settings.cam=0;toMenu('title');return o;});
+  ok(cb.every(q=>q.cab&&q.mov===6&&q.ped&&q.g&&q.dr&&!q.err),`${T}: las 3 cabinas se pintan; volante, palanca, freno de mano y 3 pedales se mueven y la marcha coincide con el HUD`);}
  ok(errs.length===0,`${T}: consola sin errores ${errs.slice(0,2).join(' ')}`);await b.close();}
  console.log(bad?bad+' FALLOS':'Interfaz correcta');process.exit(bad?1:0);})();

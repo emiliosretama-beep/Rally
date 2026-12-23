@@ -42,6 +42,14 @@ resplandor: `test/luz.test.js` mide 0 % quemado en los 11 tramos, con un brillo 
 Los tres GLB low-poly de ERAGames con su librea (`src/carros/empacar.py CARPETA`): Hyundai → Rally 1, Škoda → Rally 2, Peugeot → Lino 208.
 Es sólo la carrocería: potencia, agarre, peso y choque no cambian. La decoración *De equipo* es la librea; los 4 colores de siempre siguen.
 
+## Cabinas
+
+`src/cabinas.js` y `src/carros/empacar_cabinas.py CARPETA` (sólo guarda lo que el piloto ve desde su asiento). Con la cámara de cabina, cada carro
+tiene la suya: volante, palanca, freno de mano y pedales se mueven con los mandos, y las pantallas muestran marcha, velocidad, vueltas, tramo y crono.
+Se ve la carrocería propia, con sus abolladuras, y el parabrisas se estrella con el daño.
+
+**Antes de vender:** los diseños se parecen a carros de Hyundai, Škoda y Peugeot. El LEEME de los modelos lo avisa: hace falta permiso o cambiarles rasgos.
+
 ## Origen
 
 Inspirado en cualidades generales observadas jugando a un juego de la competencia (sol bajo, sombras que cruzan el camino, vegetación pegada a la
@@ -49,7 +57,7 @@ pista). No contiene código, modelos, texturas, sonidos, marcas ni pistas de otr
 
 ## Archivos y pruebas
 
-`src/ambiente.js` (ambiente), `src/carros.js` (carros), `src/facetas.js`, `construir.py` (enganches), `TERMINADO.md` (criterios), `fotos/` (antes y después).
+`src/ambiente.js` (ambiente), `src/carros.js` (carros), `src/facetas.js`, `src/cabinas.js`, `construir.py` (enganches), `TERMINADO.md` (criterios), `fotos/` (antes y después).
 En `test/`: `pistas`, `original`, `condiciones`, `interfaz`, `luz`, `fps` (`*.test.js`) y las cámaras `fotos.js` y `carros.js`.
 
 Pendiente: probar en iPhone/iPad de verdad (aquí no hay GPU: los FPS sólo se comparan entre versiones).
