@@ -26,6 +26,17 @@ Las estaciones, la noche y la lluvia modifican esa hora (aurora boreal en las no
 - **Nada nuevo choca**: lo que está al alcance del coche es blando; los árboles añadidos empiezan a más de 36 m del borde, y el coche vuelve a la pista a 34.
 - **Calidad**: Baja pinta menos hierba y bosque; Media, Alta y Ultra, más.
 
+## Facetas (tramo de prueba: Bosque de pinos)
+
+Tercer ambiente, `src/facetas.js`: suelo y camino de triángulos planos con tono propio, roderas y manchas, borde irregular, pinos por pisos, hierba
+grande y sol de lado. La técnica (low-poly facetado) está inspirada en el juego rival; los modelos, colores y señales son propios. El trazado y los
+choques no cambian. En los demás tramos, *Facetas* se ve como *Nuevo*.
+
+## Luz en Alta y Ultra
+
+Esas calidades guardan la luz sin tope (HDR) y el sol bajo quemaba hasta un 7,6 % de la imagen. Ahora se comprime conservando el color y hay menos
+resplandor: `test/luz.test.js` mide 0 % quemado en los 11 tramos, con un brillo parecido al de Media.
+
 ## Carros
 
 Los tres GLB low-poly de ERAGames con su librea (`src/carros/empacar.py CARPETA`): Hyundai → Rally 1, Škoda → Rally 2, Peugeot → Lino 208.
@@ -38,7 +49,7 @@ pista). No contiene código, modelos, texturas, sonidos, marcas ni pistas de otr
 
 ## Archivos y pruebas
 
-`src/ambiente.js` (ambiente), `src/carros.js` (carros), `construir.py` (enganches), `TERMINADO.md` (criterios), `fotos/` (antes y después).
-En `test/`: `pistas`, `original`, `condiciones`, `interfaz`, `fps` (`*.test.js`) y las cámaras `fotos.js` y `carros.js`.
+`src/ambiente.js` (ambiente), `src/carros.js` (carros), `src/facetas.js`, `construir.py` (enganches), `TERMINADO.md` (criterios), `fotos/` (antes y después).
+En `test/`: `pistas`, `original`, `condiciones`, `interfaz`, `luz`, `fps` (`*.test.js`) y las cámaras `fotos.js` y `carros.js`.
 
 Pendiente: probar en iPhone/iPad de verdad (aquí no hay GPU: los FPS sólo se comparan entre versiones).

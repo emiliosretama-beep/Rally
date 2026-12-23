@@ -28,11 +28,12 @@ const AMB={
  vallserena:{n:['Caliza al sol','Limestone light'],el:34,az:-112,zen:'#1f62b0',hor:'#dfe3d8',fog:'#cfd2c6',sun:[1.52,1.34,1.02],sky:[0.30,0.37,0.50],gnd:[0.32,0.29,0.23],band:[0.14,0.1,0.04],mist:[-10,20,0.35],
   g1:'#97864e',g2:'#7c8a44',mount:'#7c8a90',cloud:0.3,cl:'#ffffff',cd:'#a8b8cc',air:'polen',forest:'mata',grass:0.8,gc:'#bca85c',bush:['#5c6c38','#70763e','#4e6032'],lo:[-0.006,0,0.02],hi:[0.022,0.012,-0.014],snd:'grillo'}};
 const ambOn=()=>settings.amb!=='old';
-const ambName=id=>AMB[id]?AMB[id].n[settings.lang==='es'?0:1]:'';
+const ambMode=id=>!ambOn()?false:settings.amb==='fac'&&FAC[id]?'fac':'new';
+const ambName=id=>AMB[id]?(ambMode(id)==='fac'?FAC[id]:AMB[id]).n[settings.lang==='es'?0:1]:'';
 const mix3=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
 const toHex=c=>'#'+c.map(v=>Math.round(clamp(v,0,1)*255).toString(16).padStart(2,'0')).join('');
 // aspecto del tramo en su estación: la hora del tramo manda; la estación la enfría, la calienta o la nieva
-function ambLook(L,st,season,dc){const A=AMB[st.id];if(!A)return;L.hora=A;L.sunAz=A.az;L.sunEl=A.el;
+function ambLook(L,st,season,dc){const fac=ambMode(st.id)==='fac',A=fac?FAC[st.id]:AMB[st.id];if(!A)return;L.fac=fac;L.hora=A;L.sunAz=A.az;L.sunEl=A.el;
   const lock=seasonLocked(st.id),s=lock?'verano':season,base={zen:L.zen,hor:L.hor};
   let zen=hex(A.zen),hor=hex(A.hor),fog=hex(A.fog);L.aSun=A.sun.slice();L.aSky=A.sky.slice();L.aGnd=A.gnd.slice();L.aBand=A.band.slice();
   if(s==='verano'||s==='primavera'&&st.id==='portugal'){if(A.g1&&!dc.winter){L.ground=toHex(mix3(hex(L.ground),hex(A.g1),0.75));L.ground2=toHex(mix3(hex(L.ground2||L.ground),hex(A.g2),0.75));}}
@@ -97,8 +98,8 @@ function ambDecor(W,decor,D,add,groundCol){const st=W.st,L=W.look,A=L.hora,H=W.H
   const cells={},TC=36,gc=hex(A.gc),snow=!!dc.winter,dry=hex('#a8926a'),den=(snow?Math.min(0.3,A.grass):A.grass);
   const tuft=(x,z,s,h,c)=>{const k=Math.floor(x/TC)+'|'+Math.floor(z/TC);(cells[k]||(cells[k]={cx:(Math.floor(x/TC)+0.5)*TC,cz:(Math.floor(z/TC)+0.5)*TC,d:[]})).d.push([x,H(x,z)-0.03,z,rnd()*6.28,s,h,s,c[0],c[1],c[2]]);};
   for(let i=0;i<N;i++)for(const sd of [-1,1]){if(town(i))continue;const kd=kindAt(i,sd);if(kd===6)continue;const o0=hw+(kd?2.7:cd?1.9:2.5);
-    for(let q=0;q<3;q++){if(rnd()>den*0.86)continue;const off=o0+Math.pow(rnd(),1.6)*(q?9:15),[x,z]=at(i,off*sd);if(roadD(x,z,CS)<o0-0.15||wet(x,z)||inSolid(x,z,0.3))continue;
-      const nn=terrainNormal(H,x,z,1.5);if(nn[1]<0.8)continue;const g=groundCol(x,z,H(x,z),nn),big=rnd(),h=(0.22+big*0.34)*(st.id==='desierto'?0.9:1)*(off<o0+1.2?0.7:1);
+    for(let q=0;q<(A.gn||3);q++){if(rnd()>den*0.86)continue;const off=o0+Math.pow(rnd(),1.6)*(q?9:15),[x,z]=at(i,off*sd);if(roadD(x,z,CS)<o0-0.15||wet(x,z)||inSolid(x,z,0.3))continue;
+      const nn=terrainNormal(H,x,z,1.5);if(nn[1]<0.8)continue;const g=groundCol(x,z,H(x,z),nn),big=rnd(),h=(0.22+big*0.34)*(A.gh||1)*(st.id==='desierto'?0.9:1)*(off<o0+1.2?0.7:1);
       tuft(x,z,h*(0.8+rnd()*0.5),h,vj(snow?dry:mix3(g.map(v=>v*1.35),gc,0.45),0.3));}
     // matas bajas y piedras sueltas del arcén
     if(rnd()<0.05*Math.min(1,den+0.2)&&!snow&&A.bush){const [x,z]=at(i,(o0+1+rnd()*8)*sd),r=0.32+rnd()*0.42;if(roadD(x,z,CS)>o0+0.7&&!wet(x,z)&&!inSolid(x,z,0.8))add('x_mata',()=>geoShrubCD(false),x,z,rnd()*6,r,r*(0.7+rnd()*0.4),r,vj(hex(A.bush[Math.floor(rnd()*A.bush.length)]),0.3),-r*0.12);}
@@ -184,7 +185,7 @@ const AmbS={w:null,c:null,tB:1,tF:0,
     if(s==='lago'&&Math.random()<0.2)this.tone(620,480,0.7,0.022,0.6);}}};
 
 // ---------- Interruptor: cambia el ambiente en el momento, también en plena carrera (en pausa), sin tocar el coche ni el crono ----------
-function ambSwitch(v){v=v||(ambOn()?'old':'new');if((v!=='old')===ambOn())return;settings.amb=v;saveSettings();const c=getStage(S.si);
+function ambSwitch(v){const m=ambMode(STAGES[S.si].id);v=v||(m==='fac'?'new':m==='new'?'old':'fac');if(v===settings.amb)return;settings.amb=v;saveSettings();const c=getStage(S.si);
   if(S.mode==='menu')startAttract();else{worldFor(c);S.W=c.W;S.env=makeEnv(c.st,c.W);for(const f of S.W.xfans||[]){f.x=f.hx;f.y=f.hy;}S.W.updateFans();S.shOn=false;}
   ambUI();toast(ambOn()?ambName(STAGES[S.si].id):t('ambOld'));$('toast').classList.add('amb');clearTimeout(ambSwitch.to);ambSwitch.to=setTimeout(()=>$('toast').classList.remove('amb'),1500);}
-function ambUI(){const s=$('segAmb');if(s)s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='old')!==ambOn())));const b=$('ambBtn');if(b)b.textContent=t('ambLbl')+': '+t(ambOn()?'ambNewS':'ambOldS');}
+function ambUI(){const s=$('segAmb');if(s)s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===settings.amb)));const b=$('ambBtn');if(b)b.textContent=t('ambLbl')+': '+t({fac:'ambFacS',new:'ambNewS'}[S.st?ambMode(STAGES[S.si].id):'new']||'ambOldS');}
