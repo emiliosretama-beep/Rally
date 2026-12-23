@@ -129,6 +129,7 @@ import os
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'coche_parche.py'),encoding='utf8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'cabina_parche.py'),encoding='utf8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'movil_parche.py'),encoding='utf8').read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'invierno_parche.py'),encoding='utf8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'garaje_parche.py'),encoding='utf8').read())
 r("<title>Born to Rally</title>","<title>Born to Rally: prueba visual</title>")
 r("requestAnimationFrame(()=>requestAnimationFrame(boot));","""requestAnimationFrame(()=>requestAnimationFrame(boot));
