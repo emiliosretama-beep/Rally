@@ -6992,7 +6992,7 @@ $('catL').onclick=e=>{const b=e.target.closest('button');if(!b)return;const L=cl
 $('uiChamp').onclick=()=>{menuRally=false;menuChamp=true;setScr('champ');};
 $('uiWeek').onclick=()=>{menuRally=menuChamp=false;setScr('week');};
 $('uiRally').onclick=()=>{menuChamp=false;menuRally=true;freeK=0;freeList=[];freeLoad(freeDef(0));setScr('cat');};
-$('uiRank').onclick=()=>{lbBoard=STAGES[settings.stage].id;setScr('lb');};$('uiHelp').onclick=()=>setScr('help');$('uiPilot').onclick=prgOpen;$('uiOpts').onclick=()=>setScr('opts');
+$('uiRank').onclick=()=>{menuRally=false;$('btnLb').onclick();};$('uiHelp').onclick=()=>setScr('help');$('uiPilot').onclick=prgOpen;$('uiOpts').onclick=()=>setScr('opts');
 document.querySelectorAll('.uiBack').forEach(b=>b.onclick=uiBack);
 $('garPrev').onclick=()=>Gar.cambia(-1);$('garNext').onclick=()=>Gar.cambia(1);
 $('garGo').onclick=()=>{if(Gar.sw||Gar.out)return;$('scrGar').classList.add('sale');Gar.sale(()=>{$('scrGar').classList.remove('sale');if(menuChamp){champStartNew();return;}uiVelo(true,'#fff3d8');setScr('out');setTimeout(()=>{if(!attractTO)uiVelo(false);},70);});};
