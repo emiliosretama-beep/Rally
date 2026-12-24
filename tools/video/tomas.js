@@ -13,7 +13,7 @@ exports.T={
 '11_garaje':{garaje:['r1','lince','r2','lanza','fiera','lino','rayo'],dur:9.8},
 '12_coloso':{st:'bosque',car:'coloso',o:{season:'otono'},t0:35.2,dur:5,cam:'orbita',a0:2.5,a1:.9},
 '13_centella':{st:'montecarlo',car:'centella',t0:30,dur:5,cam:'orbita',a0:-.7,a1:-2.4},
-'14_saeta':{st:'asfalto',car:'saeta',t0:61,dur:5,cam:'orbita',a0:2.7,a1:1.2},
+'14_saeta':{st:'asfalto',car:'saeta',m0:2290,dur:5,cam:'orbita',a0:2.7,a1:1.2},
 '15_coyote':{st:'desierto',car:'coyote',t0:75,dur:5,cam:'orbita',a0:2.6,a1:1.0},
 '16_semaforo':{st:'finlandia',car:'lince',dur:6,salida:true},
 '17_publico':{st:'montecarlo',car:'lanza',dur:4.5,publico:true},
