@@ -1,0 +1,44 @@
+# Imágenes de Born to Rally: dónde va cada una
+
+Todo sale del juego real (`born-to-rally-DEV.html`, commit `103563f`). Sin IA. Sólo se ajustó color y contraste, y se añadieron logo y textos.
+**No publiques hasta que la versión nueva esté en itch.io:** los carros sucios y los tramos rehechos aún están sólo en la DEV.
+
+## itch/
+| Archivo | Dónde va |
+|---|---|
+| `portada-630x500.png` | Cover image |
+| `portada-1260x1000.png` | La misma al doble. Puedes subir ésta: misma proporción, más nítida |
+| `portada-animada.gif` | Cover animada (630x500, 1,5 MB). Opcional |
+| `cabecera-1920x640.jpg` | Edit theme → Banner |
+| `cabecera-960x320.jpg` | La misma, ligera |
+| `capturas/1` a `8` | Screenshots, en ese orden |
+
+La portada es la propuesta **A**. Las otras dos están en `propuestas/`.
+
+## instagram/
+| Archivo | Dónde va |
+|---|---|
+| `portada-reel.jpg` | Portada del reel (1080x1920). Logo y carro caen dentro del recorte 3:4 de la cuadrícula |
+| `foto-perfil.png` | Foto de perfil (1080x1080, probada en círculo a 110 px). `foto-perfil-320.png` es la ligera |
+| `post-1` a `post-6` | Publicaciones verticales (1080x1350) |
+| `carrusel/1` a `6` | Un solo carrusel, en ese orden |
+| `TEXTOS.md` | Texto en inglés para cada una |
+
+## fotos/ (sin texto añadido)
+- `horizontales/` 1920x1080 · `verticales/` 1080x1350 y una 1080x1920 · `carros/` los 11, uno por uno
+- `menus-y-juego/` pantallas reales: garaje, reto semanal, elegir tramo, campeonato y manejando
+
+## Tamaños
+- Instagram: 1080x1350 (4:5) para posts, cuadrícula en 3:4, reel 1080x1920. Son guías de 2026 (Buffer y Linearity); la ayuda oficial de Instagram no se pudo leer.
+- itch.io: portada 630x500 (mínimo 315x250) y tope de 3 MB por imagen, según foros y guías. itch.io bloqueó la lectura de su documentación; confírmalo en el formulario al subir. No hay medida oficial encontrada para la cabecera.
+- GIF: hay quejas de que itch.io a veces deja el GIF quieto al procesarlo. Mira la página después de subirlo; si falla, usa la portada PNG.
+
+## Cuidados
+- **Suciedad y golpes subidos a propósito.** En las fotos de lodo y nieve la suciedad está al máximo o casi; jugando se tarda alrededor de un minuto y medio. En las del choque, los golpes extra usan la función de daño del juego. El juego puede verse así, pero no siempre tan marcado.
+- **Rally Legend**: salen en grupo en el post 1 y en `capturas/5-categorias.jpg`, y uno por uno en `fotos/carros/`. Se parecen a clásicos reales: piénsalo antes de usar esas fotos sueltas.
+- En `fotos/menus-y-juego/reto.jpg` se ocultó la clasificación, que aún no está activa.
+- Nada dice "gratis" ni "ya disponible".
+
+## Rehacer una imagen
+En `taller/`: `python3 tomas.py`, `node foto.js tomas.json raw 4 3`, `node ui.js raw/ui`, y luego `node componer.js itch.js` (o `instagram.js`, `limpias.js`, `portadas.js`). El GIF: `node gif.js ../itch/portada-animada.gif`.
+La letra Saira Condensed es la del juego (licencia OFL).

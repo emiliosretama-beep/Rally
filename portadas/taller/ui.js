@@ -1,0 +1,10 @@
+// Capturas con la interfaz real del juego (menús y HUD), 1920x1080. Uso: node ui.js carpeta
+const {abre}=require('./foto.js'),fs=require('fs');const OUT=process.argv[2];fs.mkdirSync(OUT,{recursive:true});
+(async()=>{const T={
+ garaje:async p=>{await p.evaluate(()=>{settings.car=0;setScr('gar');});for(let i=0;i<4;i++){await p.waitForTimeout(500);await p.evaluate(()=>{Gar.th=2.3;render(1/30);});}},
+ categorias:async p=>{await p.evaluate(()=>{setScr('cat');render(1/30);});await p.waitForTimeout(900);},
+ reto:async p=>{await p.evaluate(()=>{settings.stage=0;settings.car=1;setScr('week');for(const e of [$('weekMsg'),$('weekList')])if(e){e.style.display='none';const h=e.previousElementSibling;if(h&&/^H|DT/.test(h.tagName))h.style.display='none';}render(1/30);});await p.waitForTimeout(900);},
+ campeonato:async p=>{await p.evaluate(()=>{setScr('champ');render(1/30);});await p.waitForTimeout(900);},
+ tramo:async p=>{await p.evaluate(()=>{setScr('out');for(let i=0;i<20;i++){tick(FIX);render(1/30);}});await p.waitForTimeout(900);},
+ hud:async p=>{for(const [n,st,car,m,o] of [['a','suecia','r1',640,{}],['c','nieve','r1',415,{}],['d','portugal','r2',1262,{season:'primavera'}],['e','desierto','r1',880,{}]]){await p.evaluate(([st,car,o])=>va(st,car,o),[st,car,o]);await p.waitForTimeout(1300);await p.evaluate(m=>{ensureCar();S.cd=.05;let n=0;while((S.mode==='countdown'||metro()<m)&&n++<30000){tick(FIX);if(metro()>m-90&&n%4===0)upd0(FIX*4);}for(let i=0;i<8;i++){tick(FIX);tick(FIX);render(1/60);updateHUD();drawMap(1/60);}},m);await p.waitForTimeout(500);await p.screenshot({path:`${OUT}/hud-${n}.png`});}return 1;}};
+ const Q=Object.keys(T).filter(k=>!process.argv[3]||process.argv[3].split(',').includes(k));await Promise.all([0,1].map(async()=>{while(Q.length){const k=Q.shift();const {b,p}=await abre(960,540,2);await p.addStyleTag({content:'*,*::before,*::after{animation:none!important;transition:none!important}'});try{if(!await T[k](p))await p.screenshot({path:`${OUT}/${k}.png`});console.log(k,'ok',p.errs.join('|').slice(0,200));}catch(e){console.log(k,'ERR',e.message.slice(0,200));}await b.close();}}));process.exit(0);})();
