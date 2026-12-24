@@ -49,6 +49,26 @@ cortar más, así que los tiempos no son del todo comparables con los de la vers
 - `PRG_REF` queda fija con los tiempos de antes y sólo juzga los récords `v3`. Su generador está en `respaldos/ref-medallas-v3.js`: no usarlo con el juego actual.
 - La clasificación online de antes tampoco es comparable: esta versión necesita tabla nueva.
 
+## Rally Legend (24 de diciembre)
+
+Quinta categoría, con nombres inventados. Los modelos salen de `rally_legend.zip` (repositorio Rea, commit f6d575d, sha256 57d9f5ff…9f377) con
+`tools/carros/legend_carros.py`, `legend_libreas.py` y `legend_cabinas.py`. Van en el bloque `legend-data` y al final de `CARS`.
+
+| Carro | id | Inspirado en | Potencia y peso | Tracción | Marchas | Punta |
+|---|---|---|---|---|---|---|
+| Coloso 85 | `coloso` | Audi Sport quattro S1 E2 | 476 CV, 1090 kg (Audi) | 4×4 | 6 | 235 km/h (146 mph) |
+| Centella 82 | `centella` | Lancia Rally 037 Evo 2 | 325 CV, 960 kg | trasera | 5 (ZF) | 220 km/h, la del 037 de calle |
+| Saeta 74 | `saeta` | Lancia Stratos Grupo 4 | 280 CV, 880 kg | trasera | 5 | 213 km/h |
+| Coyote 84 | `coyote` | Porsche 911 SC RS | 255 CV, 960 kg | trasera | 5 | 250 km/h, la del de calle |
+
+- Las fuentes no coinciden del todo (el S1 aparece entre 235 y 249 km/h; el Stratos, entre 265 y 320 CV). No hay ficha oficial de punta de ninguno.
+- `rwd`, `rearK` y `pR` dan el carácter: por debajo de `rearK` 1,05 trompean y se atoran en las horquillas de asfalto.
+- `cola` (grados): en las horquillas la trasera se abre a la vista, con humo, marcas y contravolante (`colaVe`, `colaPon`). Es sólo dibujo, pedido así por Emilio:
+  la trayectoria y los tiempos son los mismos. No se aplica desde la cabina.
+- Sonido en `MOT`: compresor (`comp`) en el Centella, cinco cilindros con turbo en el Coloso y seis cilindros en los otros dos. Todo sintetizado.
+- Las tres libreas extra de cada uno son premios. No entran a la clasificación online.
+- **Antes de vender:** los nombres son inventados, pero la forma recuerda a los originales. Hace falta permiso o cambiarles rasgos.
+
 ## Premios de las libreas
 
 *De equipo* es de todos. Las demás se ganan (`LIB_NEED`): m medallas, s platas o mejor, g oros, c dificultad de campeonato ganada.
