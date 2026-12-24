@@ -14,6 +14,11 @@ const css=`${[500,600,700,800,900].map(w=>`@font-face{font-family:Saira;font-wei
 .g{position:absolute;inset:0}`;
 exports.logo=(x,y,s,e='')=>`<div class="logo" style="left:${x}px;top:${y}px;font-size:${s}px;${e}"><small>Born to</small>Rally</div>`;
 exports.foto=(f,e='')=>`<img class="f" src="file://${path.resolve(f)}" style="${e}">`;
+// franja inclinada con un carro: [clave], en una caja x,y,w,h; d = cuánto se inclina; dx/k = ajuste de la foto
+exports.franjas=(R,L,x,y,w,h,{d=34,k=1,dx=0,oy=0}={})=>{const n=L.length,a=w/n,W=360*k,H=500*k;return L.map((c,i)=>{const l=x+i*a,iz=i?0:d*2,de=i<n-1?0:d*2;return `<div style="position:absolute;left:${l-d-iz}px;top:${y}px;width:${a+2*d+iz+de}px;height:${h}px;overflow:hidden;clip-path:polygon(${iz?0:2*d+4}px 0,100% 0,${de?'100%':`calc(100% - ${2*d}px)`} 100%,${iz?0:4}px 100%)"><img src="file://${R}z-${c}.png" style="position:absolute;width:${W}px;height:${H}px;left:${iz+d+a/2-W/2+dx}px;bottom:${-oy}px;filter:contrast(1.08) saturate(1.15) brightness(1.08)"></div>`;}).join('');};
+// placa con el nombre del carro, del color de su categoría
+const CL={titan:['Titán R1','#d9000d','#fff'],lince:['Lince R1','#d9000d','#fff'],nopal:['Nopal R2','#ffdd00','#101216'],lanza:['Lanza R2','#ffdd00','#101216'],fiera:['Fiera R3','#22a559','#fff'],lino:['Lino 208','#2f7df0','#fff'],rayo:['Rayo R4','#2f7df0','#fff']};
+exports.nombre=(k,s=26,e='right:30px;bottom:30px')=>`<div class=pl style="font-size:${s}px;background:${CL[k][1]};color:${CL[k][2]};${e}">${CL[k][0]}</div>`;
 if(require.main===module)(async()=>{let P=require(path.resolve(process.argv[2]));if(process.argv[3])P=P.filter(p=>process.argv[3].split(',').some(f=>p.out.includes(f)));
  const b=await chromium.launch();const tmp=fs.mkdtempSync(require('os').tmpdir()+'/comp');let n=0;const Q=[...P];
  await Promise.all([0,1,2].map(async()=>{while(Q.length){const p=Q.shift(),h=`${tmp}/${n++}.html`;fs.writeFileSync(h,`<!doctype html><meta charset=utf8><style>${css}</style><div class=p>${p.html}</div>`);

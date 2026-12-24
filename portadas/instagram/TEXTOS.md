@@ -28,6 +28,14 @@ There are distance signs next to this jump. You'll want to read them. Tallsjön,
 One stage, one car, one kind of weather. Same for everyone, new every week. What's your time?
 #indiegame #rally #weeklychallenge #racinggame #indiedev
 
+**post-7-primera-persona**
+Jump in. Every car has its own cockpit, wheel and dash.
+#indiegame #rally #cockpitview #racinggame #indiedev
+
+**carrusel-cabinas** (7 imágenes, en orden)
+7 cars from the inside. Which seat are you taking? 👇
+#indiegame #rally #cockpitview #racinggame #indiedev
+
 **carrusel** (6 imágenes, en orden)
 Gravel, snow, tarmac or sand? 11 stages, day or night. Tell us your favorite surface. 👇
 #indiegame #rally #racinggame #indiedev #lowpoly
