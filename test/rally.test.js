@@ -49,44 +49,41 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   await p.screenshot({path:path.join(OUT,'carrera.png')});
   ok(ran,'la carrera dibujada arranca y el crono avanza');
 
-  console.log('5. Clasificación: temporada 2 (sin tocar el servidor real: la respuesta es falsa)');
+  console.log('5. Clasificación: temporada nueva, 11 carros (sin tocar el servidor real: la respuesta es falsa)');
   const sent=[];
-  // las funciones nuevas (rally3_*) responden 404, como un servidor sin ranking/supabase-v3.sql: el juego usa las de siempre
-  const cors={'access-control-allow-origin':'*','access-control-allow-headers':'*'};
-  await p.route(/rest\/v1\/rpc\/rally3_/,r=>r.fulfill({status:r.request().method()==='OPTIONS'?204:404,headers:cors,contentType:'application/json',body:r.request().method()==='OPTIONS'?'':'{"code":"PGRST202"}'}));
-  await p.route(/rest\/v1\/rpc\/rally_(submit|top)/,r=>{const body=JSON.parse(r.request().postData()||'{}');sent.push(body);
+  await p.route(/rest\/v1\/rpc\/rally5_(submit|top)/,r=>{const body=JSON.parse(r.request().postData()||'{}');sent.push(body);
     r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(/submit/.test(r.request().url())?{rank:1,total:1,best_ms:body.p_time_ms,improved:true,name:'Test'}:{top:[],me:null,total:0})});});
   await p.evaluate(()=>{settings.car=1;settings.stage=0;playerInput=function(){return botInput(S.car,S.st,S.trk,1.4);};startRace();
     let n=0;while(S.mode!=='finish'&&n<120*400){tick(FIX);n++;}});
   await p.waitForTimeout(1500);
   const sub=sent.find(b=>b.p_time_ms);
-  ok(!!sub&&sub.p_board==='s2:bosque','al terminar el tramo envía el tiempo al tablero "s2:bosque" '+(sub?`(${sub.p_board}, ${sub.p_cp.length} puntos de control)`:'(no se envió nada)'));
+  ok(!!sub&&sub.p_stage==='bosque'&&sub.p_car==='r2','al terminar el tramo envía el tiempo a su tabla '+(sub?`(${sub.p_stage} ${sub.p_car}, ${sub.p_cp.length} puntos de control)`:'(no se envió nada)'));
   ok(!!sub&&sub.p_cp.length>=47&&sub.p_cp.length<=49,'manda los 48 puntos de control que espera el servidor');
-  // Rally completo: los 5 tramos originales seguidos (pulsando "Siguiente" en cada meta) y el total a 's2:rally'
+  // Rally completo: los 5 tramos originales seguidos (pulsando "Siguiente" en cada meta) y el total a la tabla del rally
   sent.length=0;
   const rally=await p.evaluate(()=>{settings.car=1;startRally();const done=[];
     for(let k=0;k<RALLY.length;k++){let n=0;while(S.mode!=='finish'&&n<120*400){tick(FIX);n++;}done.push(STAGES[S.si].id);if(k<RALLY.length-1)$('nextBtn').click();}
     return {done,title:$('finTitle').textContent,time:$('finTime').textContent};});
   await p.waitForTimeout(1500);
-  const rs=sent.find(b=>b.p_board==='s2:rally');
+  const rs=sent.find(b=>b.p_stage==='rally');
   ok(rally.done.join(',')==='bosque,nieve,asfalto,desierto,colinas','el Rally completo corre los 5 tramos originales en orden ('+rally.done.join(', ')+')');
-  ok(!!rs&&rs.p_cp.length===5&&Math.abs(rs.p_cp.reduce((a,b)=>a+b,0)-rs.p_time_ms)<=10,'envía el total a "s2:rally" con los 5 tiempos que suman el total '+(rs?`(${rally.time})`:'(no se envió)'));
-  // las tablas del servidor (ranking/supabase.sql) coinciden con los tramos del juego: una por tramo y sus puntos de control
-  const sqlRows={};for(const m of require('fs').readFileSync(path.resolve(__dirname,'..','ranking','supabase.sql'),'utf8').matchAll(/\('s2:([a-z0-9]+)',\s*(\d+),\s*(\d+|null)\)/g))sqlRows[m[1]]={min:+m[2],cp:m[3]==='null'?null:+m[3]};
+  ok(!!rs&&rs.p_cp.length===5&&Math.abs(rs.p_cp.reduce((a,b)=>a+b,0)-rs.p_time_ms)<=10,'envía el total del rally con los 5 tiempos que suman el total '+(rs?`(${rally.time})`:'(no se envió)'));
+  // las tablas del servidor (ranking/supabase-v5.sql) coinciden con los tramos del juego: una por tramo y sus puntos de control
+  const sqlRows={},sqlN={};for(const m of require('fs').readFileSync(path.resolve(__dirname,'..','ranking','supabase-v5.sql'),'utf8').matchAll(/\('([a-z]+)', '([a-z0-9]+)', (true|false), (\d+), (\d+|null),/g)){sqlRows[m[1]]={cp:m[5]==='null'?null:+m[5]};(sqlN[m[1]]=sqlN[m[1]]||new Set()).add(m[2]+m[3]);}
   const lbG=await p.evaluate(()=>{settings.lang='es';applyLang();lbBoard='montecarlo';setScr('lb');
     return {boards:LB_BOARDS.map(b=>b==='rally'?{b,cp:null}:{b,cp:Math.floor((getStage(STAGES.findIndex(q=>q.id===b)).trk.finishD-getStage(STAGES.findIndex(q=>q.id===b)).trk.startD)/CPD)}),
       tabs:[...$('lbTabs').children].map(x=>x.textContent).join(','),title:$('lbTitle').textContent};});
-  const lbBad=lbG.boards.filter(x=>!sqlRows[x.b]||sqlRows[x.b].cp!==x.cp).map(x=>x.b);
-  ok(lbBad.length===0&&lbG.boards.length===12,`el SQL del servidor tiene una tabla para cada uno de los ${lbG.boards.length-1} tramos y el rally, con sus puntos de control`+(lbBad.length?' — no cuadran: '+lbBad.join(', '):''));
+  const lbBad=lbG.boards.filter(x=>!sqlRows[x.b]||sqlRows[x.b].cp!==x.cp||sqlN[x.b].size!==22).map(x=>x.b);
+  ok(lbBad.length===0&&lbG.boards.length===12,`el SQL del servidor tiene tablas de los 11 carros, en seco y mojado, para los ${lbG.boards.length-1} tramos y el rally, con sus puntos de control`+(lbBad.length?' — no cuadran: '+lbBad.join(', '):''));
   ok(lbG.tabs==='TC1,TC2,TC3,TC4,TC5,TC6,TC7,TC8,TC9,TC10,TC11,Rally'&&/^TC7 · Col des Lacets/.test(lbG.title),`la pantalla de clasificación tiene las 12 pestañas (${lbG.tabs}) y "${lbG.title}"`);
   await p.screenshot({path:path.join(OUT,'clasificacion.png')});
   // mientras no se ejecute el SQL nuevo, el servidor no conoce las tablas nuevas: la tarjeta de meta no dice "tiempo no válido"
-  await p.unroute(/rest\/v1\/rpc\/rally_(submit|top)/);
-  await p.route(/rest\/v1\/rpc\/rally_(submit|top)/,r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({error:'board'})}));
+  await p.unroute(/rest\/v1\/rpc\/rally5_(submit|top)/);
+  await p.route(/rest\/v1\/rpc\/rally5_(submit|top)/,r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({error:'board'})}));
   await p.evaluate(()=>{settings.car=1;settings.rev=false;settings.season='invierno';startRace(STAGES.findIndex(q=>q.id==='montecarlo'));S.mode='run';S.t=90;S.pen=0;S.cpT=Array.from({length:51},(_,k)=>(k+1)*1.7);finishRace();});
   await p.waitForFunction(()=>$('finRank').hidden,null,{timeout:15000,polling:200}).catch(()=>{}); // sin tarjeta gráfica la respuesta tarda en procesarse
   ok(await p.evaluate(()=>$('finRank').hidden),'si el servidor aún no tiene la tabla de un tramo, la tarjeta de meta no enseña nada (en vez de "tiempo no válido")');
-  await p.unroute(/rest\/v1\/rpc\/rally_(submit|top)/);
+  await p.unroute(/rest\/v1\/rpc\/rally5_(submit|top)/);
   await p.evaluate(()=>toMenu('title'));
 
   console.log('6. Montecarlo: placas de hielo');
@@ -309,7 +306,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
     `resumen del rally: "${sum5.head}" (${sum5.rows.length} tramos; el 3.º: "${sum5.rows[2]}")`);
   await p.screenshot({path:path.join(OUT,'juego-libre-resumen.png')});
   const rSent=[];
-  await p.route(/rest\/v1\/rpc\/rally_(submit|top)/,r=>{const body=JSON.parse(r.request().postData()||'{}');rSent.push(body.p_board);
+  await p.route(/rest\/v1\/rpc\/rally5_(submit|top)/,r=>{const body=JSON.parse(r.request().postData()||'{}');rSent.push(body.p_stage);
     r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(/submit/.test(r.request().url())?{rank:3,total:9,best_ms:body.p_time_ms,improved:false,name:'Test'}:{top:[],me:null,total:0})});});
   await p.click('#sumGo');await p.waitForTimeout(200);
   // cada tramo se corre con sus condiciones (se acaba al momento con un tiempo inventado: aquí sólo importa el flujo)
@@ -320,8 +317,8 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   ok(got.join()===want.join(),'cada tramo del rally con sus condiciones y su sentido: '+got.join(' | '));
   ok(/1\/5/.test(legs[0].cond)&&/Siguiente/.test(legs[0].next||'')&&legs[4].next===null&&/Rally/.test(legs[4].title)&&legs[4].time===await p.evaluate(()=>fmt(95+96+97+98+99)),`meta del rally: "${legs[4].title}", total ${legs[4].time}`);
   await p.waitForTimeout(1200);
-  ok(!rSent.includes('s2:rally')&&!rSent.includes('s2:desierto')&&await p.evaluate(()=>Object.keys(localStorage).some(k=>/rallyc:v2:portugal\.primavera\.d,desierto\.verano\.n\.v/.test(k))),'un rally a tu gusto guarda su récord en el aparato y no va a la tabla online del Rally clásico ('+([...new Set(rSent)].join(', ')||'nada')+')');
-  await p.unroute(/rest\/v1\/rpc\/rally_(submit|top)/);
+  ok(!rSent.includes('rally')&&!rSent.includes('desierto')&&await p.evaluate(()=>Object.keys(localStorage).some(k=>/rallyc:v2:portugal\.primavera\.d,desierto\.verano\.n\.v/.test(k))),'un rally a tu gusto guarda su récord en el aparato y no va a la tabla online del Rally clásico ('+([...new Set(rSent)].join(', ')||'nada')+')');
+  await p.unroute(/rest\/v1\/rpc\/rally5_(submit|top)/);
   await p.evaluate(()=>toMenu('title'));
   ok(errs.length===0,'sin errores de consola en el juego libre '+(errs.length?JSON.stringify(errs.slice(0,3)):''));
 
@@ -337,7 +334,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   await p.click('#difList [data-v="4"]');await p.waitForTimeout(200); // Leyenda: los rivales de siempre
   ok(await p.evaluate(()=>menuScr==='car'&&/campeonato/i.test($('go').textContent)),'después pide elegir coche y el botón dice "'+await p.evaluate(()=>$('go').textContent)+'"');
   const champSent=[];
-  await p.route(/rest\/v1\/rpc\/rally_(submit|top)/,r=>{const body=JSON.parse(r.request().postData()||'{}');champSent.push(body.p_board);
+  await p.route(/rest\/v1\/rpc\/rally5_(submit|top)/,r=>{const body=JSON.parse(r.request().postData()||'{}');champSent.push(body.p_stage);
     r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(/submit/.test(r.request().url())?{rank:3,total:9,best_ms:body.p_time_ms,improved:false,name:'Test'}:{top:[],me:null,total:0})});});
   // sin daños: si el piloto automático se golpea, el juego ofrece la asistencia (eso lo prueba etapa2)
   await p.evaluate(()=>{window._dano=settings.damage;settings.damage=false;settings.car=1;playerInput=function(){return botInput(S.car,S.st,S.trk,1.4);};});
@@ -384,8 +381,8 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   ok(tot.sum===10*101,`se reparten 101 puntos por tramo (${tot.sum} en total); acabaste ${tot.me}.º con ${tot.pts} pts (líder: ${tot.top})`);
   await p.waitForTimeout(1200);
   const sentB=[...new Set(champSent.filter(b=>b))].sort().join(',');
-  ok(sentB==='s2:finlandia,s2:montecarlo,s2:portugal,s2:suecia,s2:vallserena'&&[c1,c2,...cs].every(c=>c.rank===!c.rev),'los tramos de ida van a su tabla online ('+sentB+'); los de regreso, no');
-  await p.unroute(/rest\/v1\/rpc\/rally_(submit|top)/);
+  ok(sentB==='finlandia,montecarlo,portugal,suecia,vallserena'&&[c1,c2,...cs].every(c=>c.rank===!c.rev),'los tramos de ida van a su tabla online ('+sentB+'); los de regreso, no');
+  await p.unroute(/rest\/v1\/rpc\/rally5_(submit|top)/);
   await p.click('#againBtn');await p.waitForTimeout(300);
   ok(await p.evaluate(()=>menuScr==='champ'&&/Empezar/.test($('champGo').textContent)),'"Nuevo campeonato" vuelve a la pantalla del campeonato');
   ok(errs.length===0,'sin errores de consola en el campeonato '+(errs.length?JSON.stringify(errs.slice(0,3)):''));

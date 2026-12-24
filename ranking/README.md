@@ -7,8 +7,33 @@ Cada jugador aparece una sola vez por tabla, con su mejor tiempo, el coche y las
 Mientras `LB_CFG` (en `index.html`) esté vacío, el juego funciona igual que antes: sin botón de
 clasificación y sin conexiones a internet.
 
-> **En pausa desde el 24 de diciembre de 2026** (`LB_PAUSA=true` en `index.html`). El ritmo nuevo hace los tiempos un 25 % más largos, así que no se
-> deben mezclar con los guardados. Falta el SQL de la temporada nueva; `supabase-v3.sql` tiene los límites viejos y sólo tres coches.
+## Temporada nueva: los 11 carros (diciembre de 2026) — ESTO ES LO QUE HAY QUE APLICAR
+
+Tablas nuevas y vacías para los 11 carros, en seco y en mojado, en los 11 tramos y el rally de cinco (264), más el reto semanal.
+En el juego se ven todos juntos, por categoría o por carro; cada piloto sale una vez, con su mejor tiempo.
+
+1. Supabase → **SQL Editor** → **New query** → pega todo `ranking/supabase-v5.sql` → **Run** (*Success*).
+2. Comprueba con esta consulta; debe responder **264**:
+
+   ```sql
+   select count(*) from public.rally5_boards;
+   ```
+
+3. Abre el juego, corre un tramo de ida y mira que la tarjeta de meta enseñe tu puesto.
+
+- Sólo necesita `supabase.sql`, que ya está aplicado. **No hacen falta** `supabase-v3.sql` ni `supabase-v4-reto.sql`: quedan sustituidos.
+- No borra ni cambia nada: los tiempos viejos siguen en sus tablas, pero el juego ya no las lee ni les manda nada. No se copian: el ritmo cambió.
+- Si el juego sale antes que el SQL no pasa nada: avisa de que la clasificación aún no está activa y guarda el récord en el aparato.
+- Las versiones ya publicadas siguen usando sus tablas de siempre hasta que subas la nueva.
+- Si cambias la física o un tramo: `node test/medir-limites.js > test/limites-v5.json && node ranking/generar-v5.js`, y vuelve a pegar el SQL.
+- Prueba: `node test/envios-reales.js envios.json`, `VOLCADO=reto.json node test/reto.test.js` y `bash test/sql-v5.test.sh envios.json reto.json`.
+
+Moderación (los nombres se guardan en `rally_players`):
+
+```sql
+delete from rally5_scores where player in (select id from rally_players where name = 'Tramposo');
+delete from rally5_weekly where player in (select id from rally_players where name = 'Tramposo');
+```
 
 ## Puesta en marcha (unos 10 minutos)
 
@@ -66,7 +91,7 @@ sólo invierno). El SQL se probó en un PostgreSQL 16 local encima de la base de
 los cinco tramos aceptan un tiempo válido, se rechazan un tiempo imposible, puntos de control de menos y un tablero
 desconocido, el Rally clásico sigue funcionando y el SQL se puede ejecutar dos veces seguidas.
 
-## Clasificación justa: por tramo, coche y clima (diciembre de 2026, versión DEV)
+## Clasificación justa: por tramo, coche y clima (sustituida por la temporada nueva)
 
 Cada tramo de ida pasa a tener **6 tablas**: Rally 1, Rally 2 y Lino, cada uno en seco y en mojado (lluvia o nieve
 cayendo). Son 66 en total. Va en un archivo aparte, `ranking/supabase-v3.sql`, que sólo **añade** dos tablas
@@ -105,7 +130,7 @@ drop function public.rally3_top(text, text, boolean, uuid, int);
 drop table public.rally3_scores, public.rally3_boards;
 ```
 
-## Reto semanal (diciembre de 2026, versión DEV)
+## Reto semanal (sustituido por la temporada nueva)
 
 Cada lunes a las 00:00 UTC cambian el tramo, el coche y el clima, iguales para todos. Va en `ranking/supabase-v4-reto.sql`, que
 sólo **añade** la tabla `rally4_weekly` y cuatro funciones `rally4_…`. No borra ni cambia nada de lo actual.

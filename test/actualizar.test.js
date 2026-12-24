@@ -16,9 +16,9 @@ cual=B;p=await abre();const d=await p.evaluate(()=>({m:prgCount().m,med:Object.e
 console.log('   nueva:',JSON.stringify({...d,ch:undefined}));
 ok(d.m>=2,'conserva las medallas ya ganadas: '+d.med);ok(d.vol===0.35&&d.sens==='low'&&d.car==='r2'&&d.lang==='es','conserva volumen, dirección, carro e idioma');ok(d.viejos===antes.best.length,'los récords viejos no se borran');
 ok(JSON.stringify(d.ch)===JSON.stringify(antes.ch),'el campeonato a medias sigue ahí');
-ok(!d.on&&d.btn&&d.ui,'la clasificación online está en pausa y no se ofrece en los menús');
+ok(d.on?!d.btn:d.btn&&d.ui,d.on?'la clasificación online está encendida':'la clasificación online está en pausa y no se ofrece en los menús');
 const h=await p.evaluate(()=>{const r={};try{toMenu('home');}catch(e){r.e=e.message;}const g=store.get('champ:v3',null);r.res=g&&(g.res||g.r||[]).length;return r;});console.log('   campeonato:',JSON.stringify(h),JSON.stringify(antes.ch).slice(0,600));
 const n1=await corre(p,'bosque',0),n2=await corre(p,'suecia',9);await p.evaluate(()=>{for(let i=0;i<200;i++)tick(FIX);});ok(n1[0]==='finish'&&n2[0]==='finish','se corre y se llega a la meta: '+n1[1]+' s y '+n2[1]+' s');
-const r2=await p.evaluate(()=>[$('finRank').hidden,Object.keys(localStorage).filter(k=>/best:v4/.test(k)).length]);ok(r2[0]&&r2[1]>=2,'la meta no enseña puesto online y guarda los récords nuevos aparte');
-await new Promise(r=>setTimeout(r,500));ok(!red.some(q=>q[0]==='nueva'),'la nueva no hace ninguna petición a internet '+JSON.stringify(red.filter(q=>q[0]==='nueva').slice(0,3)));ok(!errs.length,'sin errores '+errs.slice(0,3).join(' | '));
+const r2=await p.evaluate(()=>[$('finRank').hidden,Object.keys(localStorage).filter(k=>/best:v4/.test(k)).length]);ok((d.on||r2[0])&&r2[1]>=2,'guarda los récords nuevos aparte'+(d.on?'':' y la meta no enseña puesto online'));
+await new Promise(r=>setTimeout(r,500));ok(!red.some(q=>q[0]==='nueva'&&!(d.on&&/rpc\/rally5_/.test(q[1]))),'la nueva no manda nada a las tablas de antes '+JSON.stringify(red.filter(q=>q[0]==='nueva').slice(0,3)));ok(!errs.length,'sin errores '+errs.slice(0,3).join(' | '));
 await b.close();console.log(mal?mal+' fallos':'TODO OK');process.exit(mal?1:0);})();

@@ -38,7 +38,7 @@ En los menús se navega con las flechas o la cruceta; Enter o A acepta y Esc o B
 ## Versiones
 
 - `index.html`: la **estable**. Desde el 24 de diciembre de 2026 es la versión unida (detalles en `docs/DEV-UNIDO.md`).
-- `born-to-rally-DEV.html`: donde se trabaja. Hoy es idéntica a la estable; se pasa copiándola encima de `index.html` con permiso de Emilio.
+- `born-to-rally-DEV.html`: donde se trabaja; se pasa copiándola encima de `index.html` con permiso de Emilio. Lleva además la clasificación online de los 11 carros.
 - `respaldos/born-to-rally-ESTABLE-2026-11-15.html`: la estable anterior. Para volver a ella, cópiala encima de `index.html`.
 - **La clasificación online está en pausa** (`LB_PAUSA`): los tiempos nuevos no se comparan con los que hay en el servidor. Los récords, medallas
   y ajustes de quien ya jugaba se conservan (`node test/actualizar.test.js`).

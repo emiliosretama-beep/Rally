@@ -563,17 +563,18 @@ body[data-mode="race"]:not(.pod) #dmgAlert{display:flex}
 #lbTabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 #scrLb .seg button{min-width:0;min-height:44px;padding:4px 2px 2px}
 #scrLb .back,#lbNameIn,#lbNameOk{min-height:44px}
-#lbAll{margin:6px 0 0;font-size:15px;color:var(--muted);font-weight:600}
+#lbCls{display:grid;grid-template-columns:1.45fr repeat(4,minmax(0,1fr)) 1.6fr}#lbCar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}#lbCar[hidden]{display:none}
+@media (orientation:portrait){.lbCtl{min-height:max-content}}
 @media (orientation:landscape){
   .lbPanel{grid-template-columns:300px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0 18px;overflow:hidden}
   .lbCtl,.lbMain{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;align-self:stretch}
   .lbMain{padding:0 4px}
   #lbTabs{grid-template-columns:repeat(4,minmax(0,1fr));flex:none}
-  #lbCar,#lbWet{flex:none}
+  #lbCls,#lbCar,#lbWet{flex:none}
 }
 @media (orientation:landscape) and (max-height:520px){
   .lbPanel{grid-template-columns:260px minmax(0,1fr);gap:0 10px;padding:8px 12px 10px}
-  #lbTabs,#lbCar,#lbWet{padding:0;gap:0}
+  #lbTabs,#lbCls,#lbCar,#lbWet{padding:0;gap:0}.lbCtl{gap:4px}
 }
 @media (orientation:landscape) and (max-height:520px) and (max-width:740px){
   .lbPanel{grid-template-columns:232px minmax(0,1fr)}
@@ -1144,9 +1145,9 @@ body.touch #scrHelp .panel>[data-i18n="touchT"],body.touch #scrHelp .panel>[data
     <div class="panel lbPanel">
       <div class="lbCtl">
         <div class="seg" id="lbTabs" role="group" data-i18n-aria="mLb" aria-label="Clasificación"></div>
-        <div class="seg" id="lbCar" role="group" data-i18n-aria="lbCar" aria-label="Coche"><button data-v="0"></button><button data-v="1"></button><button data-v="2"></button></div>
+        <div class="seg" id="lbCls" role="group" data-i18n-aria="lbClsA" aria-label="Categoría"></div>
+        <div class="seg" id="lbCar" role="group" data-i18n-aria="lbCar" aria-label="Coche" hidden></div>
         <div class="seg" id="lbWet" role="group" data-i18n-aria="lbWet" aria-label="Piso"><button data-v="0"></button><button data-v="1"></button></div>
-        <p id="lbAll" hidden></p>
       </div>
       <div class="lbMain">
       <h3 id="lbTitle"></h3>
@@ -4392,7 +4393,7 @@ const CARS=[
  {id:'coyote',name:'Coyote 84',cls:'RallyLegend',rwd:true,bf:2,cola:13,cv:255,kg:960,power:0.9,top:250,dk:0.27,ak:0.741,maxSpeed:0.95,grip:0.945,offGrip:0.96,tyre:0.95,brake:0.97,steer:1.01,shift:0.18,snd:1,lw:14.2,inertia:208,rearK:1.09,pF:0.12,pR:0.75,dCap:0.82,ratios:[0.27,0.42,0.58,0.77,1]}
 ];
 const CAR_BASE={lince:'r1',lanza:'r2',fiera:'r2',rayo:'lino',centella:'r2',coloso:'r1',saeta:'lino',coyote:'r2'},CAR_ORD=[0,3,1,4,5,2,6,8,7,9,10]; // de qué carro toman la cabina de repuesto, y el orden en el garaje (de más a menos potente)
-const LB_CARS=['r1','r2','lino']; // los que acepta hoy el servidor de la clasificación (ranking/supabase.sql)
+const PRG_CARS=['r1','r2','lino']; // los tres de PRG_REF, en su orden
 const curCar=()=>CARS[settings.car]||CARS[1];
 const TOP_REF=690; // maxSpeed de los tramos de asfalto: ahí se alcanza la punta oficial
 function carStage(e,C){C=C||curCar();const o=Object.assign({},e);
@@ -4458,7 +4459,7 @@ function prgKey(k){if(!k.startsWith('best:v3:'))return null;const p=k.slice(8).s
   return {id,car,night:g[1]==='noche',rain:!!g[2],season:g[3]||(locked?'invierno':'verano'),rev:!!g[4]};}
 // pasos a segundos sumando como botTime: n*FIX difiere en el último decimal y puede cambiar un redondeo
 function prgRefSec(n){if(!Number.isInteger(n))return n*FIX;let t=0;for(let k=0;k<n;k++)t+=FIX;return t;}
-function prgRefMeds(q){const a=PRG_REF[q.id],si=seasonLocked(q.id)?0:SEASONS.indexOf(q.season),n=a&&a[((si*2+(q.rev?1:0))*2+(q.rain?1:0))*3+LB_CARS.indexOf(q.car)];
+function prgRefMeds(q){const a=PRG_REF[q.id],si=seasonLocked(q.id)?0:SEASONS.indexOf(q.season),n=a&&a[((si*2+(q.rev?1:0))*2+(q.rain?1:0))*3+PRG_CARS.indexOf(q.car)];
   return n?refTime(null,null,q.night?1.03:1,prgRefSec(n)):null;}
 // campeonato guardado de cualquier versión (v1: 5 tramos; v2 y v3: 10), terminado y ganado
 function prgChampWon(p,v,n){const num=Number.isFinite;return !!(p&&p.v===v&&p.i>=n&&Array.isArray(p.res)&&p.res.length===n&&Array.isArray(p.rt)&&p.rt.length===n&&
@@ -4511,14 +4512,14 @@ const T={
   next:'Siguiente tramo',backTo:'Volver al',race:'Correr',noTime:'Sin tiempo',jumps:'saltos',camera:'Cámara',cams:['cerca','lejos','capó','cabina'],medals:{gold:'Oro',silver:'Plata',bronze:'Bronce'},
   sayRecord:'¡Meta! ¡Y nuevo récord, vamos!',sayFinish:'¡Meta! Buen tramo, muy bien.',stDesc:{riudecanyes:'Salida junto al pantano, subida en horquillas, enlazadas rápidas entre viñas y el pueblo en lo alto.',vallserena:'Salida en la plaza del pueblo, bajada entre muros de piedra y bancales, el congost con su pared de roca, el puente de la riera y un final rápido.'},sayGo:'¡Vamos!',caution:'¡Ojo! ',vCo:'Copiloto del juego ★',vAuto:'Automática',voiceSample:'¡Vamos! Derecha 4 larga, 50. Izquierda 2 y horquilla derecha. Rasante.',chain:' y ',left:'izquierda',right:'derecha',hairpin:'Horquilla',long:'larga',jump:'Salto',bigJump:'¡Salto grande!',crest:'Rasante',grav:'con grava',crests:'rasantes',
   inM:'en',now:'ahora',cautionShort:'¡ojo! ',into:'y ',then:'luego ',toFinish:'Recta a meta',finishIn:'meta en',finishNow:'¡meta!',
-  day:'De día',night:'De noche',lbDefName:'Piloto',lbWorld:'Mundial',lbOf:'de',lbWR:'¡Récord mundial!',lbPb:'mejor marca',lbSending:'Clasificación: enviando tiempo…',lbDry:'Seco',lbRainy:'Mojado',lbAll:'Todos los coches y condiciones',lbNone:'Aún no hay tiempos con este coche. ¡Sé el primero!',lbOff:'Sin conexión con la clasificación',lbBad:'Este tiempo no cuenta para la clasificación',lbLoading:'Cargando…',lbEmpty:'Aún no hay tiempos. ¡Sé el primero!',lbNameBad:'Nombre no válido: de 2 a 14 letras o números.',lbNameOk:'Nombre guardado.',lbDrivers:'pilotos',withRain:' con lluvia',snowing:' nevando',sufNight:' de noche',plate:'TC',
+  day:'De día',night:'De noche',lbDefName:'Piloto',lbWorld:'Mundial',lbOf:'de',lbWR:'¡Récord mundial!',lbPb:'mejor marca',lbSending:'Clasificación: enviando tiempo…',lbDry:'Seco',lbRainy:'Mojado',lbNone:'Aún no hay tiempos con este coche. ¡Sé el primero!',lbOff:'Sin conexión con la clasificación',lbBad:'Este tiempo no cuenta para la clasificación',lbLoading:'Cargando…',lbEmpty:'Aún no hay tiempos. ¡Sé el primero!',lbNameBad:'Nombre no válido: de 2 a 14 letras o números.',lbNameOk:'Nombre guardado.',lbDrivers:'pilotos',withRain:' con lluvia',snowing:' nevando',sufNight:' de noche',plate:'TC',
   seasons:{primavera:'Primavera',verano:'Verano',otono:'Otoño',invierno:'Invierno'},rainB:'Lluvia',snowB:'Nieve',best:'Tu mejor tiempo',
   sDesc:{primavera:'Pasto verde y flores',verano:'Seco y soleado',otono:'Hojas en el camino',invierno:'Nieve: resbala mucho',
     desierto:{primavera:'Desierto en flor',verano:'Calor y polvo',otono:'Luz dorada',invierno:'Frío, cimas nevadas'},nieve:{invierno:'Nieve y hielo'},
     riudecanyes:{primavera:'Almendros en flor',verano:'Calor y tierra roja',otono:'Viñas doradas, como en octubre',invierno:'Frío: neumáticos sin temperatura'},
     vallserena:{primavera:'Almendros en flor y adelfas',verano:'Sol, asfalto liso y cigarras',otono:'Bancales dorados y luz baja',invierno:'Frío: neumáticos sin temperatura'},asfalto:{invierno:'Asfalto nevado'},bosque:{invierno:'Grava nevada'},colinas:{primavera:'Abedules y flores',verano:'Rápido y con saltos',otono:'Abedules dorados',invierno:'Saltos en la nieve'}},
   names:{riudecanyes:'Riudecanyes',vallserena:'Vallserena',bosque:'Bosque de pinos',nieve:'Valle helado',asfalto:'Puerto de montaña',desierto:'Dunas rojas',colinas:'Colinas del norte'},surf:{Grava:'Grava',Nieve:'Nieve',Asfalto:'Asfalto',Arena:'Arena'},
-  padOn:'Mando conectado',lbNoCar:'Este carro todavía no entra en la clasificación online. Tu tiempo se guarda aquí.',ambLbl:'Ambiente',ambNew:'Ambiente nuevo',ambOld:'Modo rendimiento',ambFacS:'nuevo',ambNewS:'normal',ambOldS:'rendimiento',glBack:'Gráficos restaurados',gfxAuto:'Calidad ajustada a',
+  padOn:'Mando conectado',lbSoon:'La clasificación nueva todavía no está activa. Tu tiempo se guarda aquí.',lbTodos:'Todos los carros',lbTodosC:'Todos',ambLbl:'Ambiente',ambNew:'Ambiente nuevo',ambOld:'Modo rendimiento',ambFacS:'nuevo',ambNewS:'normal',ambOldS:'rendimiento',glBack:'Gráficos restaurados',gfxAuto:'Calidad ajustada a',
   gfxNote:{baja:'Para móviles antiguos: sin sombras ni efectos.',media:'Recomendada en móvil y tableta.',alta:'Recomendada en ordenador: sombras nítidas, resplandor y rayos de sol.',ultra:'Para ordenadores potentes: sombras aún más nítidas y oclusión ambiental.'},rally:'Rally',rallyTotal:'Total del rally',rallyDone:'Rally completado',rallyRecord:'Nuevo récord de rally',rallyAgain:'Repetir rally',
   nextSt:'Siguiente:',quitRally:'Abandonar rally',menu:'Menú principal',sayRally:'¡Meta! Rally completado. ¡Enhorabuena, campeón!',rallyFull:'Rally completo',stagesW:'tramos',
   rallyNote:'Todos los tramos seguidos, sin repetir. El Valle helado siempre se corre en invierno.',bestRally:'Tu mejor rally',startRally:'Empezar rally',sector:'Sector',avgSpd:'Velocidad media',topSpd:'Velocidad máxima',carD:['El más rápido: mucha potencia y agarre. Para expertos.','Equilibrado y fácil de controlar.','Ligero y ágil, tracción delantera: agarra menos. Exige precisión.','Menos potencia que el Titán, pero más agarre y mejor freno.','Gira muy rápido y se cruza con ganas.','4x4 con menos potencia: perdona errores.','Tracción delantera, más estable que el Lino.'],liv:['Blanco y azul','Rojo','Amarillo','Verde','De equipo'],voiceLang:'es-ES',dec:',',pw:'CV'},
@@ -4526,14 +4527,14 @@ const T={
   next:'Next stage',backTo:'Back to',race:'Race',noTime:'No time yet',jumps:'jumps',camera:'Camera',cams:['close','far','hood','cockpit'],medals:{gold:'Gold',silver:'Silver',bronze:'Bronze'},
   sayRecord:'Finish! And that is a new record, come on!',sayFinish:'Finish! Good stage, well done.',stDesc:{riudecanyes:'Start by the reservoir, a hairpin climb, fast linked corners through the vineyards and the hilltop village.',vallserena:'Start in the village square, a descent between stone walls and terraces, the rocky gorge, the bridge over the dry riverbed and a fast finish.'},sayGo:'Go!',caution:'Caution! ',vCo:'Game co-driver ★',vAuto:'Automatic',voiceSample:'Go! Right 4 long, 50. Left 2 into hairpin right. Crest.',chain:', into ',left:'left',right:'right',hairpin:'Hairpin',long:'long',jump:'Jump',bigJump:'Big jump!',crest:'Crest',grav:'gravel inside',crests:'crests',
   inM:'in',now:'now',cautionShort:'caution! ',into:'into ',then:'then ',toFinish:'Straight to finish',finishIn:'finish in',finishNow:'finish!',
-  day:'Day',night:'Night',lbDefName:'Driver',lbWorld:'World',lbOf:'of',lbWR:'World record!',lbPb:'personal best',lbSending:'Leaderboard: sending time…',lbDry:'Dry',lbRainy:'Wet',lbAll:'All cars and conditions',lbNone:'No times with this car yet. Be the first!',lbOff:'Can\'t reach the leaderboard',lbBad:'This time doesn\'t count for the leaderboard',lbLoading:'Loading…',lbEmpty:'No times yet. Be the first!',lbNameBad:'Invalid name: 2 to 14 letters or numbers.',lbNameOk:'Name saved.',lbDrivers:'drivers',withRain:', rain',snowing:', snowfall',sufNight:' at night',plate:'SS',
+  day:'Day',night:'Night',lbDefName:'Driver',lbWorld:'World',lbOf:'of',lbWR:'World record!',lbPb:'personal best',lbSending:'Leaderboard: sending time…',lbDry:'Dry',lbRainy:'Wet',lbNone:'No times with this car yet. Be the first!',lbOff:'Can\'t reach the leaderboard',lbBad:'This time doesn\'t count for the leaderboard',lbLoading:'Loading…',lbEmpty:'No times yet. Be the first!',lbNameBad:'Invalid name: 2 to 14 letters or numbers.',lbNameOk:'Name saved.',lbDrivers:'drivers',withRain:', rain',snowing:', snowfall',sufNight:' at night',plate:'SS',
   seasons:{primavera:'Spring',verano:'Summer',otono:'Autumn',invierno:'Winter'},rainB:'Rain',snowB:'Snow',best:'Your best time',
   sDesc:{primavera:'Green grass and flowers',verano:'Dry and sunny',otono:'Leaves on the road',invierno:'Snow: very slippery',
     desierto:{primavera:'Desert in bloom',verano:'Heat and dust',otono:'Golden light',invierno:'Cold, snowy peaks'},nieve:{invierno:'Snow and ice'},
     riudecanyes:{primavera:'Almond trees in bloom',verano:'Heat and red earth',otono:'Golden vines, like in October',invierno:'Cold: tyres never warm up'},
     vallserena:{primavera:'Almond blossom and oleanders',verano:'Sun, smooth tarmac and cicadas',otono:'Golden terraces, low light',invierno:'Cold: tyres never warm up'},asfalto:{invierno:'Snowy tarmac'},bosque:{invierno:'Snowy gravel'},colinas:{primavera:'Birches and flowers',verano:'Fast, with big jumps',otono:'Golden birches',invierno:'Jumps in the snow'}},
   names:{riudecanyes:'Riudecanyes',vallserena:'Vallserena',bosque:'Pine Forest',nieve:'Frozen Valley',asfalto:'Mountain Pass',desierto:'Red Dunes',colinas:'Northern Hills'},surf:{Grava:'Gravel',Nieve:'Snow',Asfalto:'Tarmac',Arena:'Sand'},
-  padOn:'Gamepad connected',lbNoCar:'This car is not on the online leaderboard yet. Your time is saved here.',ambLbl:'Ambience',ambNew:'New ambience',ambOld:'Performance mode',ambFacS:'new',ambNewS:'normal',ambOldS:'performance',glBack:'Graphics restored',gfxAuto:'Quality lowered to',
+  padOn:'Gamepad connected',lbSoon:'The new leaderboard is not active yet. Your time is saved here.',lbTodos:'All cars',lbTodosC:'All',ambLbl:'Ambience',ambNew:'New ambience',ambOld:'Performance mode',ambFacS:'new',ambNewS:'normal',ambOldS:'performance',glBack:'Graphics restored',gfxAuto:'Quality lowered to',
   gfxNote:{baja:'For older phones: no shadows or effects.',media:'Recommended on phones and tablets.',alta:'Recommended on computers: sharp shadows, bloom and sun rays.',ultra:'For powerful computers: even sharper shadows and ambient occlusion.'},rally:'Rally',rallyTotal:'Rally total',rallyDone:'Rally complete',rallyRecord:'New rally record',rallyAgain:'Restart rally',
   nextSt:'Next:',quitRally:'Retire from rally',menu:'Main menu',sayRally:'Finish! Rally complete. Congratulations, champion!',rallyFull:'Full rally',stagesW:'stages',
   rallyNote:'All stages back to back, no retries. The Frozen Valley is always run in winter.',bestRally:'Your best rally',startRally:'Start rally',sector:'Sector',avgSpd:'Average speed',topSpd:'Top speed',carD:['The fastest: huge power and grip. For experts.','Balanced and easy to control.','Light and nimble, front-wheel drive: less grip. Demands precision.','Less power than the Titán, but more grip and better brakes.','Turns in fast and loves to slide.','4WD with less power: forgives mistakes.','Front-wheel drive, steadier than the Lino.'],liv:['White and blue','Red','Yellow','Green','Team livery'],voiceLang:'en-US',dec:'.',pw:'hp'}
@@ -4583,7 +4584,7 @@ Object.assign(HTML_T.es,{mFree:'Juego libre',fmSingle:'Tramo único',fmSingleS:'
   fmRally:'Crear rally',fmRallyS:'5 tramos',fmRallyD:'5 tramos seguidos; eliges cada uno y sus condiciones.',sumT:'Resumen'});
 Object.assign(HTML_T.en,{mFree:'Free play',fmSingle:'Single stage',fmSingleS:'1 stage',fmSingleD:'One stage with the season, time of day and weather you want.',
   fmRally:'Build a rally',fmRallyS:'5 stages',fmRallyD:'5 stages back to back; you pick each one and its conditions.',sumT:'Summary'});
-Object.assign(HTML_T.es,{lbCar:'Coche',lbWet:'Piso'});Object.assign(HTML_T.en,{lbCar:'Car',lbWet:'Surface'});
+Object.assign(HTML_T.es,{lbCar:'Coche',lbWet:'Piso',lbClsA:'Categoría'});Object.assign(HTML_T.en,{lbCar:'Car',lbWet:'Surface',lbClsA:'Class'});
 Object.assign(HTML_T.es,{dirF:'Ida',dirR:'Regreso',aDir:'Sentido'});Object.assign(HTML_T.en,{dirF:'Forward',dirR:'Reverse',aDir:'Direction'});
 Object.assign(T.es,{dirFwd:'Ida',dirRev:'Regreso'});Object.assign(T.en,{dirFwd:'Forward',dirRev:'Reverse'});
 Object.assign(T.es,{stageW:'Tramo',sumCar:'Coche',dryW:'Seco',rallyCl:'Rally clásico',rallyCu:'Rally a tu gusto'});
@@ -5402,7 +5403,7 @@ const ord=n=>t('ord')(n);
 function champCond(C){if(!CH_OV)CH_OV={season:settings.season,night:settings.night,rain:settings.rain,rev:!!settings.rev};settings.season=C.season;settings.night=C.night;settings.rain=C.rain;settings.rev=!!C.rev;}
 function champRestore(){if(CH_OV){Object.assign(settings,CH_OV);CH_OV=null;}}
 // ===== Reto semanal: cada lunes (00:00 UTC) cambian el tramo, el coche y el clima, iguales para todos =====
-// TIENE QUE SER IGUAL que rally4_challenge() de ranking/supabase-v4-reto.sql
+// TIENE QUE SER IGUAL que rally5_challenge() de ranking/supabase-v5.sql
 const RETO_ST=['bosque','suecia','portugal','asfalto','finlandia','desierto','montecarlo','vallserena','colinas','nieve','riudecanyes'],SEMANA=6048e5;
 const semanaDe=ms=>Math.floor((ms/864e5+3)/7),finSemana=w=>((w+1)*7-3)*864e5;
 const retoDe=w=>({w,stage:RETO_ST[w%11],car:['r2','r1','lino'][w%3],season:['verano','otono','invierno','primavera'][w%4],night:w%5===3,rain:w%7===2||w%7===5,rev:false});
@@ -5674,7 +5675,7 @@ function navFocus(dir,root){
   const rc=navRect(cur),cx=(rc.left+rc.right)/2,cy=(rc.top+rc.bottom)/2;let best=null,bs=Infinity;
   for(const el of els){if(el===cur)continue;const r=navRect(el),dx=(r.left+r.right)/2-cx,dy=(r.top+r.bottom)/2-cy;
     const main=dir==='up'?-dy:dir==='down'?dy:dir==='left'?-dx:dx,side=dir==='up'||dir==='down'?Math.abs(dx):Math.abs(dy);
-    if(main<=4)continue;const s=main+side*2.2;if(s<bs){bs=s;best=el;}}
+    if(main<=4)continue;const s=(main+side*2.2)*(side<4&&/left|right/.test(dir)&&cur.closest('.seg')&&cur.closest('.seg')===el.closest('.seg')?0.4:1);if(s<bs){bs=s;best=el;}}
   if(best){best.focus();Snd.ui('move');}
 }
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#menu button,.card button'))Snd.ui('ok');});
@@ -6688,41 +6689,28 @@ $('freeModes').addEventListener('click',e=>{const b=e.target.closest('.mode');if
 // ---------- Clasificación online (Supabase; ver ranking/README.md) ----------
 // URL del proyecto y clave pública (anon o publishable). Si están vacías el juego funciona igual, sin clasificación.
 const LB_CFG={url:'https://oujhzdfzktcprfrfibhb.supabase.co',key:'sb_publishable_e19W_xlpbEFiyIbaZj9PSQ_5637zbeR'};
-// Temporada 2: física nueva (la de Costa Daurada) en todos los tramos; los tiempos de la temporada 1 quedan guardados en el servidor
-const LB_SEASON='s2:';
-// v:3 = tabla por tramo, coche y piso (ranking/supabase-v3.sql). Si el servidor aún no tiene esas funciones (404),
-// v pasa a 1 para lo que queda de sesión y los tramos van por las de siempre. El rally clásico usa siempre las de siempre.
-// En pausa desde el 24 de diciembre de 2026: con el ritmo nuevo los tiempos no se comparan con los que ya hay en el servidor.
-// Cambiar a false cuando exista la tabla de la temporada nueva (ranking/README.md). En pausa no se manda ni se pide nada
-const LB_PAUSA=true;
-const LB={on:!LB_PAUSA&&/^https:\/\//.test(LB_CFG.url)&&!!LB_CFG.key,v:3,cache:{},
-  old(){this.v=1;this.cache={};},
+// Temporada nueva (ranking/supabase-v5.sql): una tabla por tramo, carro y piso, y se leen por carro, por categoría o todas juntas.
+// Si el servidor aún no la tiene (404) no se manda nada más en la sesión: los tiempos de ahora no se comparan con los de las tablas de antes.
+// Interruptor: con true no se manda ni se pide nada y los menús no enseñan la clasificación
+const LB_PAUSA=false;
+const LB={on:!LB_PAUSA&&/^https:\/\//.test(LB_CFG.url)&&!!LB_CFG.key,lista:true,cache:{},
   id(){let v=store.get('lbId',null);if(!v){v=crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:r&3|8).toString(16);});store.set('lbId',v);}return v;},
   name(){let n=store.get('lbName','');if(!n){n=t('lbDefName')+' '+(1000+Math.floor(Math.random()*9000));store.set('lbName',n);}return n;},
   async call(fn,args){const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),8000);
     try{const h={'Content-Type':'application/json',apikey:LB_CFG.key};if(!/^sb_/.test(LB_CFG.key))h.Authorization='Bearer '+LB_CFG.key; // las claves antiguas (JWT) van también en Authorization
       const r=await fetch(LB_CFG.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args),signal:ctl.signal});
       if(!r.ok)throw Object.assign(new Error('HTTP '+r.status),{status:r.status});return await r.json();}finally{clearTimeout(to);}},
-  submit(stage,ms,cp,cnd){
-    // todo se lee antes de enviar: mientras responde el servidor el jugador puede cambiar de coche, clima o nombre
-    const p_player=this.id(),p_name=this.name(),car=curCar().id,wet=!!settings.rain;
-    const old=()=>this.call('rally_submit',{p_player,p_name,p_board:LB_SEASON+stage,p_time_ms:ms,p_car:car,p_cond:cnd,p_cp:cp});
-    const drop=()=>{delete this.cache[stage];delete this.cache[stage+'|'+car+'|'+wet];};drop();
-    const res=this.v===3&&stage!=='rally'?this.call('rally3_submit',{p_player,p_name,p_stage:stage,p_car:car,p_wet:wet,p_time_ms:ms,p_cond:cnd,p_cp:cp})
-      .catch(e=>{if(e.status!==404)throw e;this.old();return old();}):old();
-    return res.finally(drop);},
-  top(stage,car,wet){const v3=this.v===3&&stage!=='rally',key=v3?stage+'|'+car+'|'+wet:stage;
-    const c=this.cache[key];if(c&&performance.now()-c.at<20000)return Promise.resolve(c.data);
-    const keep=d=>{this.cache[key]={at:performance.now(),data:d};return d;},p_player=this.id();
-    if(!v3)return this.call('rally_top',{p_board:LB_SEASON+stage,p_player,p_limit:10}).then(keep);
-    return this.call('rally3_top',{p_stage:stage,p_car:car,p_wet:wet,p_player,p_limit:10})
-      .then(keep,e=>{if(e.status!==404)throw e;this.old();return this.top(stage);});},
-  // Reto semanal: rally4_submit guarda la pasada en el reto y en la tabla normal. Sin esa función en el servidor (404) va sólo a la normal.
-  week4:true,
-  week(w,ms,cp,cnd){const stage=retoDe(w).stage,car=curCar().id;this.cache={};if(!this.week4)return this.submit(stage,ms,cp,cnd).then(()=>null);
-    return this.call('rally4_submit',{p_player:this.id(),p_name:this.name(),p_week:w,p_time_ms:ms,p_cp:cp}).catch(e=>{if(e.status!==404)throw e;this.week4=false;return this.submit(stage,ms,cp,cnd).then(()=>null);}).finally(()=>{this.cache={};});},
-  weekTop(w){const c=this.cache['w'+w];if(c&&performance.now()-c.at<20000)return Promise.resolve(c.data);if(!this.week4)return Promise.resolve(null);
-    return this.call('rally4_top',{p_week:w,p_player:this.id(),p_limit:10}).then(d=>{this.cache['w'+w]={at:performance.now(),data:d};return d;},e=>{if(e.status!==404)throw e;this.week4=false;return null;});},
+  async pide(fn,args){if(!this.lista)throw Object.assign(new Error('sin tabla'),{status:404});try{return await this.call(fn,args);}catch(e){if(e.status===404)this.lista=false;throw e;}},
+  // los datos se leen antes de enviar: mientras responde el servidor el jugador puede cambiar de carro, clima o nombre
+  submit(stage,ms,cp,cnd){this.cache={};
+    return this.pide('rally5_submit',{p_player:this.id(),p_name:this.name(),p_stage:stage,p_car:curCar().id,p_wet:!!settings.rain,p_time_ms:ms,p_cond:cnd,p_cp:cp}).finally(()=>{this.cache={};});},
+  // cars: ids de los carros que cuentan, o null para todos
+  top(stage,cars,wet){const key=stage+'|'+(cars||['*']).join()+'|'+wet,c=this.cache[key];if(c&&performance.now()-c.at<20000)return Promise.resolve(c.data);
+    return this.pide('rally5_top',{p_stage:stage,p_cars:cars,p_wet:wet,p_player:this.id(),p_limit:10}).then(d=>{this.cache[key]={at:performance.now(),data:d};return d;});},
+  // Reto semanal: el servidor guarda la pasada en el reto y en la tabla normal del tramo
+  week(w,ms,cp){this.cache={};return this.pide('rally5_week_submit',{p_player:this.id(),p_name:this.name(),p_week:w,p_time_ms:ms,p_cp:cp}).finally(()=>{this.cache={};});},
+  weekTop(w){const c=this.cache['w'+w];if(c&&performance.now()-c.at<20000)return Promise.resolve(c.data);
+    return this.pide('rally5_week_top',{p_week:w,p_player:this.id(),p_limit:10}).then(d=>{this.cache['w'+w]={at:performance.now(),data:d};return d;},e=>{if(e.status!==404)throw e;return null;});},
   rename(n){this.cache={};return this.call('rally_rename',{p_player:this.id(),p_name:n});}
 };
 const LB_BOARDS=[...FREE.filter(hasBoard).map(i=>STAGES[i].id),'rally'];
@@ -6738,13 +6726,13 @@ function lbCondTxt(board,c){c=String(c||'');let sea,night,rain;
 let finTok=0;
 function lbFinish(total){
   const el=$('finRank');if(!LB.on){el.hidden=true;return;}
-  if(!LB_CARS.includes(curCar().id)){++finTok;el.hidden=false;el.className='';el.dataset.board=S.st.id;el.textContent=t('lbNoCar');return;} // el servidor lo rechazaría como tiempo no válido
+  const falla=e=>{if(tok===finTok)el.textContent=t(e&&e.status===404?'lbSoon':'lbOff');};
   const R=S.rally,ms=x=>Math.round(x*1000),tok=++finTok;
   const C=curCar(),wet=!!settings.rain; // los de esta pasada: los de la tabla que abre el botón
   if(S.week){const w=S.week.w;el.hidden=false;el.className='';el.dataset.board='week';el.textContent=t('lbSending');
-    LB.week(w,ms(total),S.cpT.map(ms),cond(S.st.id)).then(r=>{if(tok!==finTok)return;if(!r){el.hidden=true;return;}
+    LB.week(w,ms(total),S.cpT.map(ms)).then(r=>{if(tok!==finTok)return;
       if(r.rank){const wr=r.improved&&r.rank===1;el.className=wr?'wr':'';el.innerHTML=(wr?t('weekWR'):`${HTML_T[settings.lang].mWeek}: <b>${lbRank(r.rank)}</b> ${t('lbOf')} ${r.total}`+(r.improved?' · '+t('lbPb'):''))+' ›';}
-      else el.textContent=(r.error==='week'?t('weekOver'):r.error==='name'?t('lbNameBad'):t('lbBad'))+' ›';}).catch(()=>{if(tok===finTok)el.textContent=t('lbOff');});return;}
+      else el.textContent=(r.error==='week'?t('weekOver'):r.error==='name'?t('lbNameBad'):t('lbBad'))+' ›';}).catch(falla);return;}
   let board=S.st.id,res=LB.submit(board,ms(total),S.cpT.map(ms),cond(board));
   if(R&&R.classic&&R.i>=R.list.length-1&&R.res.length===R.list.length){const times=R.res.map(r=>ms(r.t)); // sólo el rally clásico tiene tabla online
     res.catch(()=>{});board='rally';res=LB.submit('rally',times.reduce((a,b)=>a+b,0),times,rallyCond());}
@@ -6752,48 +6740,55 @@ function lbFinish(total){
   res.then(r=>{if(tok!==finTok)return;
     if(r&&r.rank){const wr=r.improved&&r.rank===1;el.className=wr?'wr':'';
       el.innerHTML=(wr?t('lbWR'):`${t('lbWorld')}: <b>${lbRank(r.rank)}</b> ${t('lbOf')} ${r.total}`+(r.improved?' · '+t('lbPb'):''))
-        +(LB.v===3&&board!=='rally'?`<span class="lbx"> · ${C.name} · ${t(wet?'lbRainy':'lbDry')}</span>`:'')+' ›';rankFit();}
+        +`<span class="lbx"> · ${C.name} · ${t(wet?'lbRainy':'lbDry')}</span>`+' ›';rankFit();}
     else if(r&&r.error==='board')el.hidden=true; // la tabla de ese tramo aún no existe en el servidor (ver ranking/README.md)
     else el.textContent=(r&&r.error==='name'?t('lbNameBad'):t('lbBad'))+' ›';
-  }).catch(()=>{if(tok===finTok)el.textContent=t('lbOff');});
+  }).catch(falla);
 }
 // El coche y el piso del puesto solo se ven si todo cabe en una línea (se mide al llegar la respuesta y al enseñar la tarjeta)
 function rankFit(){const el=$('finRank'),x=el.querySelector('.lbx');if(!x||!el.offsetWidth)return;
   x.hidden=false;el.style.whiteSpace='nowrap';const one=el.offsetHeight;el.style.whiteSpace='';x.hidden=el.offsetHeight>one;} // one: alto de una sola línea
 addEventListener('resize',rankFit);
-let lbBoard=null,lbCar=null,lbWet=false,lbTok=0; // filtros de la pantalla: no cambian los ajustes del juego
+let lbBoard=null,lbCls='',lbCar=-1,lbWet=false,lbTok=0,lbYa=false; // filtros de la pantalla: no cambian los ajustes del juego
 function lbShow(note){
   if(!LB_BOARDS.includes(lbBoard))lbBoard=hasBoard(settings.stage)?STAGES[settings.stage].id:LB_BOARDS[0];
-  if(!CARS[lbCar]||!LB_CARS.includes(CARS[lbCar].id)){lbCar=LB_CARS.includes(curCar().id)?CARS.indexOf(curCar()):1;lbWet=!!settings.rain;}
+  if(!lbYa){lbYa=true;lbDe(CARS.indexOf(curCar()),!!settings.rain);}
   const tc=b=>plate(STAGES.findIndex(q=>q.id===b));
   const tabs=$('lbTabs'),focus=document.activeElement,inSeg=$('scrLb').contains(focus)&&!!focus.closest('.seg');
   if(!tabs.children.length)tabs.innerHTML=LB_BOARDS.map(b=>`<button data-v="${b}"></button>`).join('');
   [...tabs.children].forEach((el,k)=>{const b=LB_BOARDS[k];el.textContent=b==='rally'?t('rally'):tc(b);el.setAttribute('aria-pressed',String(b===lbBoard));});
-  const v3=LB.v===3&&lbBoard!=='rally',board=lbBoard,car=CARS[lbCar].id,wet=lbWet;
-  $('lbCar').hidden=$('lbWet').hidden=!v3;$('lbAll').hidden=lbBoard!=='rally';$('lbAll').textContent=t('lbAll');
-  [...$('lbCar').children].forEach((el,k)=>{el.textContent=CARS[k].name;el.setAttribute('aria-pressed',String(k===lbCar));});
+  // categoría ('' = todas) y, dentro, un carro (-1 = todos los de la categoría)
+  const deCls=lbCls?claseCarros(lbCls):[],uno=lbCar>=0||deCls.length===1,board=lbBoard,wet=lbWet,cars=lbCar>=0?[CARS[lbCar].id]:lbCls?deCls.map(i=>CARS[i].id):null;
+  const quien=lbCar>=0?CARS[lbCar].name:deCls.length===1?CARS[deCls[0]].name:lbCls?ut('clsL')[CLASES.indexOf(lbCls)]:t('lbTodos');
+  if(!$('lbCls').children.length)$('lbCls').innerHTML=['',...CLASES].map(c=>`<button data-v="${c}"></button>`).join('');
+  [...$('lbCls').children].forEach((el,k)=>{const c=el.dataset.v;el.textContent=k?k<5?'R'+k:'Legend':t('lbTodosC');el.setAttribute('aria-label',k?ut('clsL')[k-1]:t('lbTodos'));el.setAttribute('aria-pressed',String(c===lbCls));});
+  if($('lbCar').dataset.c!==lbCls){$('lbCar').dataset.c=lbCls;$('lbCar').innerHTML=deCls.map(i=>`<button data-v="${i}"></button>`).join('');}
+  $('lbCar').hidden=deCls.length<2;
+  [...$('lbCar').children].forEach(el=>{const i=+el.dataset.v;el.textContent=lbCls==='RallyLegend'?CARS[i].name.replace(/ \d+$/,''):CARS[i].name;el.setAttribute('aria-pressed',String(i===lbCar));});
   [...$('lbWet').children].forEach((el,k)=>{el.textContent=t(k?'lbRainy':'lbDry');el.setAttribute('aria-pressed',String(!!k===lbWet));});
   if(inSeg&&focus.closest('[hidden]'))tabs.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
-  const title=board==='rally'?t('rallyFull'):tc(board)+' · '+stName(board)+(v3?' · '+CARS[lbCar].name+' · '+t(wet?'lbRainy':'lbDry'):'');
+  const title=(board==='rally'?t('rallyFull'):tc(board)+' · '+stName(board))+' · '+quien+' · '+t(wet?'lbRainy':'lbDry');
   $('lbTitle').textContent=title;$('lbList').innerHTML='';$('lbMsg').textContent=t('lbLoading');if(!note)$('scrLb').querySelector('.lbMain').scrollTop=0;
   if(document.activeElement!==$('lbNameIn'))$('lbNameIn').value=LB.name();
-  const tok=++lbTok,lost=()=>v3&&LB.v!==3; // el servidor no tiene la clasificación nueva: se pinta otra vez sin filtros
-  LB.top(board,car,wet).then(d=>{if(tok!==lbTok)return;if(lost()){lbShow(note);return;}
-    const row=r=>`<li class="${r.me?'me':''}"><span class="rk p${r.rank}">${r.rank}</span><span class="nm">${esc(r.name)}<small>${v3?'':esc((CARS.find(c=>c.id===r.car)||{}).name||'')+' · '}${esc(lbCondTxt(board,r.cond))}</small></span><span class="tm">${fmt(r.time_ms/1000)}</span></li>`;
+  const tok=++lbTok;
+  LB.top(board,cars,wet).then(d=>{if(tok!==lbTok)return;
+    const row=r=>`<li class="${r.me?'me':''}"><span class="rk p${r.rank}">${r.rank}</span><span class="nm">${esc(r.name)}<small>${uno?'':esc((CARS.find(c=>c.id===r.car)||{}).name||'')+' · '}${esc(lbCondTxt(board,r.cond))}</small></span><span class="tm">${fmt(r.time_ms/1000)}</span></li>`;
     const top=d.top||[];
     $('lbList').innerHTML=top.map(row).join('')+(d.me&&d.me.rank>top.length?'<li class="gap" aria-hidden="true">⋮</li>'+row(d.me):'');
     $('lbTitle').innerHTML=esc(title)+(d.total?`<span>${d.total} ${t('lbDrivers')}</span>`:'');
-    $('lbMsg').textContent=note||(top.length?'':t(v3?'lbNone':'lbEmpty'));
-  }).catch(()=>{if(tok!==lbTok)return;if(lost()){lbShow(note);return;}$('lbMsg').textContent=t('lbOff');});
+    $('lbMsg').textContent=note||(top.length?'':t(uno?'lbNone':'lbEmpty'));
+  }).catch(e=>{if(tok===lbTok)$('lbMsg').textContent=t(e.status===404?'lbSoon':'lbOff');});
 }
-function lbOpen(board,car,wet){lbBoard=board;lbCar=car;lbWet=wet;toMenu('lb');}
+function lbDe(car,wet){lbCar=car;lbCls=claseDe(car);lbWet=wet;lbYa=true;if(claseCarros(lbCls).length===1)lbCar=-1;} // los filtros de una pasada
+function lbOpen(board,car,wet){lbBoard=board;lbDe(car,wet);toMenu('lb');}
 $('btnLb').hidden=!LB.on;
 [...document.querySelectorAll('.mbtn')].filter(b=>!b.hidden).forEach((b,k)=>{b.querySelector('i').textContent=String(k+1).padStart(2,'0');});
-$('btnLb').onclick=()=>{lbBoard=menuRally?'rally':STAGES[settings.stage].id;lbCar=CARS.indexOf(curCar());lbWet=!!settings.rain;setScr('lb');};
+$('btnLb').onclick=()=>{lbBoard=menuRally?'rally':STAGES[settings.stage].id;lbDe(CARS.indexOf(curCar()),!!settings.rain);setScr('lb');};
 $('finRank').onclick=()=>{const d=$('finRank').dataset;if(d.board==='week'){toMenu('week');return;}lbOpen(d.board,+d.car,d.wet==='1');};
 $('lbTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===lbBoard)return;lbBoard=b.dataset.v;lbShow();$('lbTabs').querySelector(`[data-v="${lbBoard}"]`).focus({preventScroll:true});});
-for(const [id,set] of [['lbCar',v=>{if(v===lbCar)return false;lbCar=v;return true;}],['lbWet',v=>{if(!!v===lbWet)return false;lbWet=!!v;return true;}]])
-  $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!set(+b.dataset.v))return;lbShow();b.focus({preventScroll:true});});
+// La categoría enseña a todos sus carros juntos; un carro, sólo los suyos; pulsar otra vez el carro vuelve a su categoría
+for(const [id,set] of [['lbCls',v=>{if(v===lbCls&&lbCar<0)return false;lbCls=v;lbCar=-1;return true;}],['lbCar',v=>{lbCar=+v===lbCar?-1:+v;return true;}],['lbWet',v=>{if(v==='1'===lbWet)return false;lbWet=v==='1';return true;}]])
+  $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!set(b.dataset.v))return;lbShow();b.focus({preventScroll:true});});
 $('lbNameOk').onclick=()=>{
   const n=$('lbNameIn').value.replace(/\s+/g,' ').trim(),msg=$('lbMsg');
   if(!/^[A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ _.\-]{2,14}$/.test(n)){msg.textContent=t('lbNameBad');return;}
@@ -6907,9 +6902,9 @@ const garOn=()=>sinCarro()&&menuScr==='gar';
 const CLASES=['Rally1','Rally2','Rally3','Rally4','RallyLegend'],claseDe=i=>CARS[i].cls||{r1:'Rally1',r2:'Rally2',lino:'Rally4'}[CARS[i].id],claseCarros=c=>CAR_ORD.filter(i=>claseDe(i)===c);
 const uiMap=s=>({title:'home',free:'home',car:'cat',stage:'out',cond:'out'})[s]||s;
 const UT={es:{play:'Jugar',playS:'Elige carro y tramo',champ:'Campeonato',champN:'5 países · 10 tramos',champC:'Vas en',rally:'Rally de 5',rallyS:'Cinco tramos seguidos',rank:'Tiempos',help:'Controles',opts:'Opciones',gar:'Garaje',take:'Llevarme este',takeC:'Empezar campeonato',prevC:'Carro anterior',nextC:'Carro siguiente',prevS:'Tramo anterior',nextS:'Tramo siguiente',
-  pow:'Potencia',grip:'Agarre',agil:'Agilidad',run:'¡A correr!',nextT:'Siguiente tramo',sum:'Ver resumen',of:'Tramo',day:'Día',night:'Noche',dry:'Seco',rain:'Lluvia',snow:'Nieve',go:'Ida',back:'Regreso',best:'Tu mejor tiempo',none:'Sin tiempo todavía',seas:'Estación',time:'Hora del día',wx:'Clima',dir:'Sentido',atras:'Atrás',paint:'Pintura',lock:'Aquí siempre es invierno',swipe:'Desliza para cambiar',cat:'Elige categoría',catN:['La más rápida: para expertos','Rápida y equilibrada','La más fácil para empezar','Ligera, tracción delantera','Clásicos salvajes'],rwd:'Tracción trasera',mix:'Trasera y 4×4',cats:'Categorías',all:'Todos los tramos'},
+  pow:'Potencia',grip:'Agarre',agil:'Agilidad',run:'¡A correr!',nextT:'Siguiente tramo',sum:'Ver resumen',of:'Tramo',day:'Día',night:'Noche',dry:'Seco',rain:'Lluvia',snow:'Nieve',go:'Ida',back:'Regreso',best:'Tu mejor tiempo',none:'Sin tiempo todavía',seas:'Estación',time:'Hora del día',wx:'Clima',dir:'Sentido',atras:'Atrás',paint:'Pintura',lock:'Aquí siempre es invierno',swipe:'Desliza para cambiar',cat:'Elige categoría',catN:['La más rápida: para expertos','Rápida y equilibrada','La más fácil para empezar','Ligera, tracción delantera','Clásicos salvajes'],rwd:'Tracción trasera',mix:'Trasera y 4×4',clsL:['Rally 1','Rally 2','Rally 3','Rally 4','Rally Legend'],cats:'Categorías',all:'Todos los tramos'},
  en:{play:'Play',playS:'Pick your car and stage',champ:'Championship',champN:'5 countries · 10 stages',champC:'Up next:',rally:'5-stage rally',rallyS:'Five stages in a row',rank:'Times',help:'Controls',opts:'Options',gar:'Garage',take:'Take this one',takeC:'Start championship',prevC:'Previous car',nextC:'Next car',prevS:'Previous stage',nextS:'Next stage',
-  pow:'Power',grip:'Grip',agil:'Agility',run:'Let’s race!',nextT:'Next stage',sum:'See summary',of:'Stage',day:'Day',night:'Night',dry:'Dry',rain:'Rain',snow:'Snow',go:'Forward',back:'Reverse',best:'Your best time',none:'No time yet',seas:'Season',time:'Time of day',wx:'Weather',dir:'Direction',atras:'Back',paint:'Paint',lock:'It is always winter here',swipe:'Swipe to change',cat:'Choose a class',catN:['The fastest: for experts','Fast and balanced','Easiest to start with','Light, front-wheel drive','Wild classics'],rwd:'Rear-wheel drive',mix:'RWD and 4×4',cats:'Classes',all:'All stages'}};
+  pow:'Power',grip:'Grip',agil:'Agility',run:'Let’s race!',nextT:'Next stage',sum:'See summary',of:'Stage',day:'Day',night:'Night',dry:'Dry',rain:'Rain',snow:'Snow',go:'Forward',back:'Reverse',best:'Your best time',none:'No time yet',seas:'Season',time:'Time of day',wx:'Weather',dir:'Direction',atras:'Back',paint:'Paint',lock:'It is always winter here',swipe:'Swipe to change',cat:'Choose a class',catN:['The fastest: for experts','Fast and balanced','Easiest to start with','Light, front-wheel drive','Wild classics'],rwd:'Rear-wheel drive',mix:'RWD and 4×4',clsL:['Rally 1','Rally 2','Rally 3','Rally 4','Rally Legend'],cats:'Classes',all:'All stages'}};
 const ut=k=>UT[settings.lang==='es'?'es':'en'][k];
 
 // ---------- Cámaras de televisión: tomas del tramo elegido, sin carro ----------
