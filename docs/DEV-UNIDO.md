@@ -1,7 +1,7 @@
 # Born to Rally (versión unida, 23 de diciembre de 2026)
 
 **Pasada a la estable (`index.html`) el 24 de diciembre de 2026.** La anterior está en `respaldos/born-to-rally-ESTABLE-2026-11-15.html`.
-La clasificación online queda en pausa (`LB_PAUSA=true`) hasta tener la tabla de la temporada nueva; las copias de prueba la encienden.
+La clasificación online de los 11 carros ya está en las dos versiones.
 
 `born-to-rally-DEV.html` es la fuente: se edita directamente. Sale de juntar:
 
@@ -72,7 +72,7 @@ Quinta categoría, con nombres inventados. Los modelos salen de `rally_legend.zi
 - Las tres libreas extra de cada uno son premios. No entran a la clasificación online.
 - **Antes de vender:** los nombres son inventados, pero la forma recuerda a los originales. Hace falta permiso o cambiarles rasgos.
 
-## Clasificación online de los 11 carros (DEV)
+## Clasificación online de los 11 carros
 
 `LB` usa sólo las funciones `rally5_*` de `ranking/supabase-v5.sql`. Si el servidor no las tiene (404), avisa y no manda nada más en la sesión; nunca
 escribe en las tablas de antes. Filtros: tramo, categoría (`lbCls`), carro (`lbCar`; pulsarlo otra vez vuelve a su categoría) y piso. `LB_PAUSA=true` la apaga entera.
