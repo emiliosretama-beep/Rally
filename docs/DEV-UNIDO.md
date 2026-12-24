@@ -39,7 +39,7 @@ cortar más, así que los tiempos no son del todo comparables con los de la vers
 - En reversa el volante ya no se invierte. El piloto automático levanta antes de los saltos.
 - Ambientes: `fac` se llama Nuevo; `new`, Normal; `old`, Rendimiento (sin nubes, brillos ni rayos y con sombras ligeras: `GFX_R`).
 - Sin barra de avance al manejar.
-- Los límites de `ranking/supabase-v3.sql` están medidos con las velocidades viejas: hay que volver a medirlos (`test/medir-limites.js`) antes de aplicarlo.
+- Los límites de `ranking/supabase-v3.sql` están medidos con las velocidades viejas. Con las nuevas, el piloto automático queda entre 24 y 30 % por encima del límite (antes, más): no rechaza tiempos normales, pero conviene volver a medirlos (`test/medir-limites.js`).
 
 ## Premios de las libreas
 
