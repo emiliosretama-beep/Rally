@@ -125,6 +125,22 @@ Los cuatro son inventados y hechos a mano (`tools/tramos/defs4.js`). Referencias
 - Sin nombres de marcas ni de otros juegos en el código del juego.
 - Pruebas nuevas: `node test/sin-frenar.test.js` (11 tramos × 3 carros a fondo, y 96 golpes contra la nieve) y `node test/tactil.test.js` (botones en 12 pantallas y su editor). `actualizar.test.js` ahora cuenta récords de cualquier versión.
 
+## Col des Lacets rehecho: túneles y noche con bengalas (24 de diciembre, DEV)
+
+- **Trazado** (`tools/tramos/defs5.js`, 2,7 km, récords `@2`): pueblo, cuatro horquillas en seco, balcón tallado en la roca con un túnel corto (41 m), el túnel grande (292 m), el col nevado y una bajada con dos horquillas.
+  `seco:[a,b]` separa la cara sur (pasto seco, `H.norte` cerca de 0) de la cara norte (nieve).
+- **Túneles** (`tuneles:[[inicio, fin, alto de la montaña, media anchura, alto del risco]]`): cada uno tiene que ser **un solo arco** `['A',…]`. La montaña es terreno de verdad (`makeHeightCD`), la carretera la cruza por un tubo
+  (`tunMallas`: tapa, bóveda, bocas, lámparas) y dentro sólo se choca con la pared (`kind` 6). `H.tunAt(x,z)` dice dónde cae un punto. `defs5.js` avisa si la montaña tapa otro trozo de carretera.
+- **Luz:** la calcula el sombreador por posición (`tunF`). Ese código, entre `/*T<*/` y `/*>T*/`, sólo se compila en los tramos con túnel (`GL.litDe`): ponerlo en todos alargaba el arranque casi 1 s en las pruebas.
+- Dentro: faros encendidos, eco del motor, sin lluvia ni nieve, y la cámara (también la de la repetición) no se sale del tubo (`tunCam`).
+- **Campeonato:** la primera pasada es de día y la segunda, de regreso y **de noche**. Con `rojas:1`, de noche la afición lleva bengalas rojas; una parte las lanza a la orilla cuando se acerca el carro. Iluminan la nieve y la gente
+  (al carro le llega menos, para que se lea la librea). Hay topes según la calidad.
+- La nota "Túnel" sale sólo en la tarjeta: la voz grabada no tiene esa palabra.
+- **Hielo:** un comentario se comía el código que pinta las placas (`iceCanvas`), desde noviembre. Ya se ven, también en Tallsjön y Valle helado, y acaban en punta.
+- Prueba nueva: `node test/tunel.test.js`.
+- Inspiración: el tramo nocturno de 2024 con bengalas rojas (onboard de Evans en YouTube), el aviso de la FIA de 2026 sobre bengalas y niebla (DirtFish) y las carreteras talladas de Combe Laval. La idea de entrar en seco y salir a lo
+  resbaladizo viene de un extracto de Motorsport.com sobre 2021 que no se pudo abrir para comprobarlo.
+
 ## Premios de las libreas
 
 *De equipo* es de todos. Las demás se ganan (`LIB_NEED`): m medallas, s platas o mejor, g oros, c dificultad de campeonato ganada.

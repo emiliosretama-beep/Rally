@@ -90,8 +90,8 @@ repiten tramos al revés). Los tramos clásicos salen del calendario (siguen en 
 
 | Ronda | País | Tramo | Condiciones |
 |---|---|---|---|
-| 1 | Montecarlo | Col des Lacets, ida | invierno, de noche |
-| 2 | Montecarlo | Col des Lacets, regreso | invierno, de día |
+| 1 | Montecarlo | Col des Lacets, ida | invierno, de día |
+| 2 | Montecarlo | Col des Lacets, regreso | invierno, de noche, con bengalas rojas |
 | 3-4 | Suecia | Tallsjön, ida y regreso | invierno |
 | 5-6 | Portugal | Serra das Fragas, ida y regreso | primavera |
 | 7-8 | Finlandia | Harjuvaara, ida y regreso | verano |
