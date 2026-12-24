@@ -1,4 +1,4 @@
-// Mide con el piloto automático los límites de la clasificación por coche y clima (ranking/supabase-v5.sql; lo escribe ranking/generar-v5.js).
+// Mide con el piloto automático los límites de la clasificación por coche y clima (ranking/supabase-v6.sql; lo escribe ranking/generar-v6.js).
 // Uso: node test/medir-limites.js [archivo.html]   → JSON con, por tablero, el mejor tiempo del bot, los puntos de control
 // y el tramo de 40 m y la ventana de 10 puntos (400 m) más rápidos.
 const {chromium}=require('playwright');const path=require('path');

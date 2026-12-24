@@ -7,7 +7,17 @@ Cada jugador aparece una sola vez por tabla, con su mejor tiempo, el coche y las
 Mientras `LB_CFG` (en `index.html`) esté vacío, el juego funciona igual que antes: sin botón de
 clasificación y sin conexiones a internet.
 
-## Temporada nueva: los 11 carros (diciembre de 2026) — ESTO ES LO QUE HAY QUE APLICAR
+## Temporada con los tramos rehechos (`supabase-v6.sql`, para la versión DEV del 24 de diciembre)
+
+Igual que la de abajo, con tablas `rally6_*` vacías, los límites de los tres tramos nuevos y dos datos más al llegar a la meta: quién va delante y a cuántos rebasas.
+
+1. Supabase → **SQL Editor** → **New query** → pega todo `ranking/supabase-v6.sql` → **Run** (*Success*).
+2. `select count(*) from public.rally6_boards;` debe responder **264**.
+
+**Si todavía no aplicaste la v5 y vas a subir ya esta versión, aplica sólo la v6.** La v5 es para la versión que está hoy en `index.html`. Pueden convivir y ninguna borra nada.
+Se genera con `node test/medir-limites.js > test/limites-v6.json && node ranking/generar-v6.js` y se prueba con `test/sql-v6.test.sh`.
+
+## Temporada de los 11 carros (`supabase-v5.sql`, para la versión de `index.html`)
 
 Tablas nuevas y vacías para los 11 carros, en seco y en mojado, en los 11 tramos y el rally de cinco (264), más el reto semanal.
 En el juego se ven todos juntos, por categoría o por carro; cada piloto sale una vez, con su mejor tiempo.

@@ -78,6 +78,24 @@ Quinta categoría, con nombres inventados. Los modelos salen de `rally_legend.zi
 escribe en las tablas de antes. Filtros: tramo, categoría (`lbCls`), carro (`lbCar`; pulsarlo otra vez vuelve a su categoría) y piso. `LB_PAUSA=true` la apaga entera.
 Pasos para activarla: `ranking/README.md`.
 
+## Suciedad, meta corta, Retar y tres tramos nuevos (24 de diciembre, DEV)
+
+- **Suciedad** (`S.mud`, `sucia`, `sucioVe`, `mudF` en el shader): crece al correr según el piso (lodo, arena, nieve o polvo), más fuera del camino y con lluvia. Empieza por abajo y
+  en la zaga. En la repetición vuelve a empezar limpio. No cambia la física.
+- **Meta** (`metaCorte`, `metaTick`, `metaCam`): el comisario espera 2 m después del arco. Al cruzar hay un corte de cámara y el carro entra derrapando y se para a su lado: es una
+  puesta en escena de 2 s (pararlo de verdad a 150 km/h pediría 200 m). El tiempo ya está cerrado. `STOP_M`: del arco al centro del carro; `STOP_V`: la distancia de antes, para el regreso.
+- **Panel de meta**: carro a la vista, a quién rebasas, quién sigue (`ahead` y `passed` del servidor) y cuánto falta para la medalla (`metaPanel`, `metaRiv`).
+- **Retar** (`retoCod`, `retoLee`, `duelRun`): código de texto con tramo, carro, clima, tiempo y nombre; no necesita servidor. Se pega en Reto semanal. `JUEGO_URL` está vacío: poner la
+  página de itch.io para que vaya en el mensaje. `RT_V` se sube si cambia un trazado.
+- **Tramos rehechos**, los tres hechos a mano y con las cuatro estaciones:
+  - **Harjuvaara** (3,1 km, antes 2,0): grava gris y ancha entre muros de bosque, en olas, con la casa amarilla y un salto de casi 50 m, lago, granja, campos y un trozo estrecho.
+    Referencias: Škoda Storyboard, Autosport, Crash.net, DirtFish, Wikipedia y las portadas de los videos a bordo de Ouninpohja (WRC). El trazado es inventado.
+  - **Bosque de pinos** (2,4 km): revirado, tres horquillas, cresta con salto, bajada fuerte, aserradero y puente.
+  - **Colinas del norte** (2,6 km): lomas, barranco, muros de piedra, molinos, salto de 54 m y montaña rusa.
+  - Piezas nuevas en `genDecorCD`: `tunel`, `muros`, `logs`, color por casa en `farms`, zonas `slope`, `moor` y `gorge`.
+- Los récords de esos tres tramos y del rally clásico van aparte (`TR_V`, `rally:v5`). Las medallas ya ganadas se conservan. Las lecciones del tutorial se movieron al trazado nuevo.
+- **La clasificación necesita `ranking/supabase-v6.sql`** (tablas `rally6_*`). La estable sigue con `rally5_*`.
+
 ## Premios de las libreas
 
 *De equipo* es de todos. Las demás se ganan (`LIB_NEED`): m medallas, s platas o mejor, g oros, c dificultad de campeonato ganada.

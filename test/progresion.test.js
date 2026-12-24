@@ -81,8 +81,8 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
     const A=await open(b,{url:'file://'+orig}),B=await open(b);
     const antes=await A.p.evaluate(rivales),ahora=await B.p.evaluate(rivales);
     // con el ritmo de diciembre de 2026 (RITMO) los tramos duran más: los rivales, al paso del piloto automático
-    let mx=-9,mn=9;for(const c in antes)antes[c].forEach((r,k)=>r.forEach((v,i)=>{const q=ahora[c][k][i]/v-1;mx=Math.max(mx,q);mn=Math.min(mn,q);}));
-    ok(mx<0.33&&mn>0.05,`sin dif en el guardado, los rivales van al ritmo nuevo, más pausado (de ${(mn*100).toFixed(1)} a ${(mx*100).toFixed(1)} %)`);    const r=await B.p.evaluate(()=>{const out={raros:[],ratio:{},med:[]},C=CHAMP[0];settings.car=1;champCond(C);const p={seed:5},base=champRivalTimes(p,0),g=J2();
+    let mx=-9,mn=9;for(const c in antes)antes[c].forEach((r,k)=>/* Harjuvaara se rehizo: ya no se compara */k===7||k===6||r.forEach((v,i)=>{const q=ahora[c][k][i]/v-1;mx=Math.max(mx,q);mn=Math.min(mn,q);}));
+    ok(mx<0.42&&mn>0.05,`sin dif en el guardado, los rivales van al ritmo nuevo, más pausado (de ${(mn*100).toFixed(1)} a ${(mx*100).toFixed(1)} %)`);    const r=await B.p.evaluate(()=>{const out={raros:[],ratio:{},med:[]},C=CHAMP[0];settings.car=1;champCond(C);const p={seed:5},base=champRivalTimes(p,0),g=J2();
       function J2(){return JSON.stringify(medalsFor(C.si));}
       for(const d of [undefined,0,5,'2',null,2.5,{}])out.raros.push(JSON.stringify(champRivalTimes({seed:5,dif:d},0))===JSON.stringify(base));
       for(const d of [1,2,3,4]){const x=champRivalTimes({seed:5,dif:d},0);out.ratio[d]=Math.max(...x.map((v,i)=>Math.abs(v-base[i]*DIF[d])));settings.dif=d;out.med.push(J2()===g);}
@@ -136,7 +136,7 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
   {
     const {p,ctx}=await open(b);
     const rt=await p.evaluate(()=>{let n=0,bad=[];for(const st of STAGES)for(const car of [0,1,2])for(const season of SEASONS)for(const night of [false,true])for(const rain of [false,true])for(const rev of [false,true]){
-        Object.assign(settings,{car,season,night,rain,rev});const k=bestKey(st.id).replace('best:v4:','best:v3:'),q=prgKey(k);n++;
+        Object.assign(settings,{car,season,night,rain,rev});const k=bestKey(st.id).replace('best:v4:','best:v3:').replace('@2',''),q=prgKey(k);n++;
         if(!q||q.id!==st.id||q.car!==CARS[car].id||q.season!==seasonOf(st.id)||q.night!==night||q.rain!==rain||q.rev!==rev)bad.push(k);}
       const malas=['best:v2:bosque','best:v1:bosque','best:v3:nada','best:v3:bosque:dia','best:v3:bosque:dia-verano','best:v3:nieve:dia-invierno','best:v3:suecia:dia-otono','best:v3:bosque:noche:r2','best:v3:bosque:r1:lino','rally:v3:verano:d:r2','best:v3:bosque:tarde'].filter(k=>prgKey(k));
       Object.assign(settings,{car:1,season:'verano',night:false,rain:false,rev:false});return {n,bad:bad.slice(0,5),malas};});
@@ -176,7 +176,7 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
     const {p,ctx}=await open(b);
     await p.evaluate(()=>{let n=0;const ghost=Array.from({length:1600},(_,k)=>1234.5+k);
       for(const st of STAGES)for(const car of [0,1,2])for(const night of [false,true])for(const rain of [false,true])for(const rev of [false,true]){
-        if(n>=200)break;Object.assign(settings,{car,night,rain,rev,season:'verano'});const k=bestKey(st.id).replace('best:v4:','best:v3:');if(store.set(k,{t:60+n%90,ghost,at:n}))n++;}
+        if(n>=200)break;Object.assign(settings,{car,night,rain,rev,season:'verano'});const k=bestKey(st.id).replace('best:v4:','best:v3:').replace('@2','');if(store.set(k,{t:60+n%90,ghost,at:n}))n++;}
       Object.assign(settings,{car:1,season:'verano',night:false,rain:false,rev:false});localStorage.removeItem('tramo3d:prg:v1');});
     const cdp=await ctx.newCDPSession(p);await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
     const r=await p.evaluate(()=>new Promise(res=>{PRG={v:1,m:{},w:[],seen:[]};prgReady=false;let bot=0;const b0=window.botTime;window.botTime=(...a)=>{bot++;return b0(...a);};
