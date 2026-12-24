@@ -7,6 +7,9 @@ Cada jugador aparece una sola vez por tabla, con su mejor tiempo, el coche y las
 Mientras `LB_CFG` (en `index.html`) esté vacío, el juego funciona igual que antes: sin botón de
 clasificación y sin conexiones a internet.
 
+> **En pausa desde el 24 de diciembre de 2026** (`LB_PAUSA=true` en `index.html`). El ritmo nuevo hace los tiempos un 25 % más largos, así que no se
+> deben mezclar con los guardados. Falta el SQL de la temporada nueva; `supabase-v3.sql` tiene los límites viejos y sólo tres coches.
+
 ## Puesta en marcha (unos 10 minutos)
 
 1. Entra en <https://supabase.com>, pulsa **Start your project** e inicia sesión con GitHub.

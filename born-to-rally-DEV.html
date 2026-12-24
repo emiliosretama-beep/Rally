@@ -6692,7 +6692,10 @@ const LB_CFG={url:'https://oujhzdfzktcprfrfibhb.supabase.co',key:'sb_publishable
 const LB_SEASON='s2:';
 // v:3 = tabla por tramo, coche y piso (ranking/supabase-v3.sql). Si el servidor aún no tiene esas funciones (404),
 // v pasa a 1 para lo que queda de sesión y los tramos van por las de siempre. El rally clásico usa siempre las de siempre.
-const LB={on:/^https:\/\//.test(LB_CFG.url)&&!!LB_CFG.key,v:3,cache:{},
+// En pausa desde el 24 de diciembre de 2026: con el ritmo nuevo los tiempos no se comparan con los que ya hay en el servidor.
+// Cambiar a false cuando exista la tabla de la temporada nueva (ranking/README.md). En pausa no se manda ni se pide nada
+const LB_PAUSA=true;
+const LB={on:!LB_PAUSA&&/^https:\/\//.test(LB_CFG.url)&&!!LB_CFG.key,v:3,cache:{},
   old(){this.v=1;this.cache={};},
   id(){let v=store.get('lbId',null);if(!v){v=crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:r&3|8).toString(16);});store.set('lbId',v);}return v;},
   name(){let n=store.get('lbName','');if(!n){n=t('lbDefName')+' '+(1000+Math.floor(Math.random()*9000));store.set('lbName',n);}return n;},

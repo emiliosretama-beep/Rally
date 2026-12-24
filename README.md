@@ -10,7 +10,7 @@ sistema de respaldo), sin librerías ni recursos externos: hasta las fuentes van
   Cada uno se puede correr **de ida o de regreso**. El campeonato usa sólo los cinco de los países.
 - **Condiciones**: 4 estaciones, día o noche, seco o lluvia/nieve. Cada combinación cambia
   el agarre y el aspecto del tramo.
-- **3 coches** (Rally 1, Rally 2 y Lino 206) y 4 decoraciones.
+- **11 coches en 5 categorías** (Rally 1, 2, 3, 4 y Rally Legend), con cabina propia, y libreas que se ganan jugando.
 - **Modos**: **Campeonato** (10 tramos en 5 países, con rivales y puntos) y **Juego libre**: tramo único o un rally de
   5 tramos hecho a tu gusto.
 - Copiloto con notas de ritmo en pantalla y por voz, coche fantasma, daños, medallas.
@@ -35,9 +35,17 @@ Abre `index.html` en Chrome, Edge, Firefox o Safari recientes (hace falta WebGL 
 
 En los menús se navega con las flechas o la cruceta; Enter o A acepta y Esc o B vuelve atrás.
 
+## Versiones
+
+- `index.html`: la **estable**. Desde el 24 de diciembre de 2026 es la versión unida (detalles en `docs/DEV-UNIDO.md`).
+- `born-to-rally-DEV.html`: donde se trabaja. Hoy es idéntica a la estable; se pasa copiándola encima de `index.html` con permiso de Emilio.
+- `respaldos/born-to-rally-ESTABLE-2026-11-15.html`: la estable anterior. Para volver a ella, cópiala encima de `index.html`.
+- **La clasificación online está en pausa** (`LB_PAUSA`): los tiempos nuevos no se comparan con los que hay en el servidor. Los récords, medallas
+  y ajustes de quien ya jugaba se conservan (`node test/actualizar.test.js`).
+
 ## Novedades de esta versión
 
-**Notas del copiloto a tiempo (DEV, diciembre de 2026: sólo en `born-to-rally-DEV.html`)**
+**Notas del copiloto a tiempo (diciembre de 2026)**
 - Cada nota se planifica por tiempo (`paceNotes`): cuenta lo que dura la frase, la frenada y las notas que vienen detrás. Si el
   copiloto va justo, acorta la frase y no dice la distancia. Se ajusta con `NOTE_REACT` (segundos de margen).
 - La ficha amarilla pasa a la siguiente nota al entrar en la curva, si ya toca prepararse (`noteShow`, `NOTE_SHOW`).
@@ -45,7 +53,7 @@ En los menús se navega con las flechas o la cruceta; Enter o A acepta y Esc o B
 - La cámara del menú y del podio se aparta de muros y vallas para no tapar el coche (`camFree`, `node test/camara-menu.test.js`).
 - Prueba: `node test/medir-notas.js` y `node test/medir-notas.js born-to-rally-DEV.html en`.
 
-**Progresión (DEV, diciembre de 2026: sólo en `born-to-rally-DEV.html`)**
+**Progresión (diciembre de 2026)**
 - **Cuatro dificultades en el campeonato** (Debutante, Amateur, Profesional y Leyenda). Sólo cambia el ritmo de los rivales (`DIF`);
   Leyenda es el de siempre. Un campeonato empezado antes sigue en Leyenda.
 - **Las medallas cuentan**: 22 (11 tramos, ida y regreso; vale la mejor con cualquier coche y clima). Los récords que ya estaban
@@ -55,7 +63,7 @@ En los menús se navega con las flechas o la cruceta; Enter o A acepta y Esc o B
 - Si cambian la física, un tramo o un coche: `node test/ref-medallas.js` comprueba la tabla `PRG_REF`, con la que se cuentan los récords viejos.
 - Diseño en `docs/DISENO-PROGRESION.md`. Prueba: `node test/progresion.test.js`.
 
-**Tramo guiado, asistencia y clasificación justa (DEV, diciembre de 2026: sólo en `born-to-rally-DEV.html`)**
+**Tramo guiado, asistencia y clasificación justa (diciembre de 2026)**
 - **Aprende a correr**: cinco avisos en Bosque de pinos con cámara lenta, y textos distintos para táctil, teclado y mando. Se ofrece
   una vez a quien no tiene récords, se repite desde Controles y se puede saltar siempre. No guarda tiempos ni cambia ajustes.
 - **Daño entre tramos y asistencia** (sólo campeonato): el daño pasa al tramo siguiente, con tope. Al cambiar de país hay 30 minutos

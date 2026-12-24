@@ -1,4 +1,7 @@
-# Born to Rally DEV (versión unida, 23 de diciembre de 2026)
+# Born to Rally (versión unida, 23 de diciembre de 2026)
+
+**Pasada a la estable (`index.html`) el 24 de diciembre de 2026.** La anterior está en `respaldos/born-to-rally-ESTABLE-2026-11-15.html`.
+La clasificación online queda en pausa (`LB_PAUSA=true`) hasta tener la tabla de la temporada nueva; las copias de prueba la encienden.
 
 `born-to-rally-DEV.html` es la fuente: se edita directamente. Sale de juntar:
 
