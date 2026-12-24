@@ -3,7 +3,7 @@ import json,os;c=dict;P=c(season='primavera');O=c(season='otono');J=[]
 H=c(w=960,h=540);V=c(w=540,h=675);R=c(w=540,h=960);Q=c(w=630,h=500);B=c(w=960,h=320)
 def t(id,z,st,car,m,e,g,f,**k): J.append(c(id=id,st=st,car=car,m=m,cams=[c(e=e,t=g,f=f)],**z,**k))
 # portadas
-t('A',Q,'portugal','lanza',1326,[4.7,2.6,-.45],[.2,.1,1.75],.86,o=P,mud=.5)
+t('A',Q,'portugal','r2',1326,[4.7,2.6,-.45],[.2,.1,1.75],.86,o=P,mud=.5)
 t('Bt',Q,'portugal','lince',1000,[5,0,.9],[0,0,1.75],.86,o=P,mud=1)
 t('Bn',Q,'nieve','lince',1900,[5,0,.9],[0,0,1.75],.86,mud=1,limpia=1)
 t('C',Q,'nieve','lino',1400,[4.6,2.2,.5],[.1,0,1.75],.84,o=c(night=True))
@@ -42,4 +42,11 @@ for k,st,m,o,mu in [('r1','desierto',1100,{},.3),('r2','portugal',1000,P,.5),('l
 for st,o,m,L in [('desierto',{},1100,'r1a lincea'),('portugal',P,1000,'r2a lanzaa'),('bosque',O,1500,'fieraa'),('asfalto',{},1300,'linob rayob'),('colinas',{},1200,'colosoa centellaa saetaa coyotea')]:
   for k in L.split(): t('c-'+k[:-1],c(w=480,h=270,x=.75),st,k[:-1],m,[5.0,3.4 if k[-1]=='a' else -3.4,1.0],[.2,0,.62],.56,o=o,limpia=1,mud=0)
 t('ancha-fiera',c(w=540,h=104,x=1.5),'bosque','fiera',1500,[5.0,3.4,1.0],[.2,-.5,.62],.34,o=O,limpia=1,mud=0)
+# libreas: todas las de cada carro (libreas.json las nombra)
+for a in J:
+  if a['id']=='A': J.append(dict(a,id='lib-salto',cams=[dict(a['cams'][0],n=str(i),lib=i) for i in range(5)]))
+LIB=dict(r1=15,lince=15,r2=5,lanza=4,fiera=5,lino=5,rayo=6,centella=4,coloso=4,saeta=4,coyote=4)
+for a in list(J):
+  k=a['id'][2:]
+  if a['id'].startswith('c-'): J.append(dict(a,id='lib-'+k,x=.5,cams=[dict(a['cams'][0],n=str(i),lib=i) for i in range(LIB[k])]))
 json.dump(J,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'tomas.json'),'w'),separators=(',',':'))

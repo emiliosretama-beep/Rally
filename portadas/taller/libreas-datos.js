@@ -1,0 +1,2 @@
+// Lee del juego el nombre y la condición de cada librea → libreas.json
+const {abre}=require('./foto.js'),fs=require('fs');(async()=>{const {b,p}=await abre(300,200,.3);const d=await p.evaluate(()=>{settings.lang='es';return CARS.map(c=>({id:c.id,n:c.name,L:libLista(c.id).map(L=>[libNombre(L),L.need?prgCond(L):'Desde el inicio'])}));});fs.writeFileSync(__dirname+'/libreas.json',JSON.stringify(d));console.log(d.reduce((a,c)=>a+c.L.length,0));process.exit(0);})();

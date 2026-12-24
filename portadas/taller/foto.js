@@ -26,7 +26,7 @@ if(require.main===module)(async()=>{
     if(j.danos){const c=S.car,f=[Math.cos(c.a),Math.sin(c.a)];hitDamage(c,f[0],f[1],900);hitDamage(c,f[0]*.85-f[1]*.5,f[1]*.85+f[0]*.5,900);hitDamage(c,f[0]*.8+f[1]*.6,f[1]*.8-f[0]*.6,800);S.mode='run';}
     if(j.limpia)S.parts.length=0;QC=j.cams[0];render(1/60);return [metro()|0,(Math.hypot(S.car.vx,S.car.vy)*PX2KMH)|0,S.parts.length,+(S.car.h-S.W.H(S.car.x*K,S.car.y*K)).toFixed(2)];},j);
    await p.waitForTimeout(400);
-   for(const q of j.cams){const u=await p.evaluate(([j,q])=>{QC=q;const m0=S.mud,mu=q.mud??j.mud;if(mu!=null){S.mud=mu;S.mudC=j.mudC||sucioCol(S.st);}for(let i=0;i<(PR>1?3:2);i++)render(1/600);S.mud=m0;return cv.toDataURL('image/png');},[j,q]);
+   for(const q of j.cams){if(q.lib!=null){await p.evaluate(([j,q])=>{for(const L of libLista(j.car))delete L.need;settings.libs=Object.assign({},settings.libs,{[j.car]:q.lib});ensureCar();render(1/600);},[j,q]);await p.waitForTimeout(700);await p.evaluate(()=>ensureCar());}const u=await p.evaluate(([j,q])=>{QC=q;const m0=S.mud,mu=q.mud??j.mud;if(mu!=null){S.mud=mu;S.mudC=j.mudC||sucioCol(S.st);}for(let i=0;i<(PR>1?3:2);i++)render(1/600);S.mud=m0;return cv.toDataURL('image/png');},[j,q]);
     fs.writeFileSync(`${OUT}/${j.id}${q.n?'-'+q.n:''}.png`,Buffer.from(u.split(',')[1],'base64'));}
    console.log(j.id,'m,kmh,part,alto',inf.join(' '),((Date.now()-t)/1000).toFixed(0)+'s',p.errs.slice(0,2).join('|'));}}catch(e){console.log(a.id,'ERR',e.message.slice(0,300));tam='';if(pg)await pg.b.close().catch(()=>0);pg=null;}}
   if(pg)await pg.b.close();}));})();

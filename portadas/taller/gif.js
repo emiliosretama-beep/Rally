@@ -2,7 +2,7 @@
 const {abre}=require('./foto.js'),fs=require('fs'),os=require('os'),{execFileSync}=require('child_process');const OUT=process.argv[2],N=+process.argv[3]||30,CO=+process.argv[4]||256;
 (async()=>{const d=fs.mkdtempSync(os.tmpdir()+'/gif');const {b,p}=await abre(630,500,2);
  // el mismo salto, un carro distinto cada pocos cuadros
- const L=['lanza','r2','lince','r1','lino','fiera'],C=Math.round(N/L.length);let n=0;
+ const L=['r2','lanza','lince','r1','lino','fiera'],C=Math.round(N/L.length);let n=0;
  for(const [q,k] of L.entries()){await p.evaluate(k=>va('portugal',k,{season:'primavera'}),k);await p.waitForTimeout(1300);await p.evaluate(m=>{ensureCar();S.cd=.05;while(S.mode==='countdown'||metro()<m)tick(FIX);},1318+q*2);
   for(let i=0;i<C;i++,n++){const u=await p.evaluate(k=>{QC={e:[4.7,2.6-.4*k,-.45],t:[.2,.1,1.92],f:.86};for(let j=0;j<4;j++)tick(FIX);S.mud=.4;S.mudC=sucioCol(S.st);render(1/600);render(1/600);return cv.toDataURL('image/png');},n/N);fs.writeFileSync(`${d}/f${String(n).padStart(2,'0')}.png`,Buffer.from(u.split(',')[1],'base64'));}}
  await b.close();

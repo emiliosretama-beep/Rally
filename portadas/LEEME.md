@@ -13,8 +13,8 @@ Todo sale del juego real (`born-to-rally-DEV.html`, commit `103563f`). Sin IA. S
 | `cabecera-960x320.jpg` | La misma, ligera |
 | `capturas/01` a `10` | Screenshots, en ese orden |
 
-La portada es la propuesta **D** (varios carros). A, B y C están en `propuestas/`, cada una con un carro distinto.
-Las franjas de la portada, la cabecera y el reel son un montaje de fotos: en el juego no corren varios carros a la vez.
+La portada es la **A**, el salto del Nopal R2, elegida por Emilio. B, C y D están en `propuestas/`.
+Las franjas de la cabecera, la portada D y el reel son un montaje de fotos: en el juego no corren varios carros a la vez.
 
 ## instagram/
 | Archivo | Dónde va |
@@ -31,6 +31,9 @@ Las franjas de la portada, la cabecera y el reel son un montaje de fotos: en el 
 - `primera-persona/` la cabina de los 7 carros modernos, horizontal y vertical
 - `menus-y-juego/` pantallas reales: garaje, reto semanal, elegir tramo, campeonato y manejando
 
+## libreas/
+Las 71 libreas del juego, con nombre y cómo se gana cada una. Son para consultar, no para publicar.
+
 ## Tamaños
 - Instagram: 1080x1350 (4:5) para posts, cuadrícula en 3:4, reel 1080x1920. Son guías de 2026 (Buffer y Linearity); la ayuda oficial de Instagram no se pudo leer.
 - itch.io: portada 630x500 (mínimo 315x250) y tope de 3 MB por imagen, según foros y guías. itch.io bloqueó la lectura de su documentación; confírmalo en el formulario al subir. No hay medida oficial encontrada para la cabecera.
@@ -43,5 +46,5 @@ Las franjas de la portada, la cabecera y el reel son un montaje de fotos: en el 
 - Nada dice "gratis" ni "ya disponible".
 
 ## Rehacer una imagen
-En `taller/`: `python3 tomas.py`, `node foto.js tomas.json raw 4 3`, `node ui.js raw/ui`, `VERT=1 node ui.js raw/ui cab0,cab1,cab2`, y luego `node componer.js itch.js` (o `instagram.js`, `limpias.js`, `portadas.js`). El PDF: `node pdf.js ../born-to-rally-imagenes.pdf`. El GIF: `node gif.js ../itch/portada-animada.gif`.
+En `taller/`: `python3 tomas.py`, `node foto.js tomas.json raw 4 3`, `node ui.js raw/ui`, `VERT=1 node ui.js raw/ui cab0,cab1,cab2`, y luego `node componer.js itch.js` (o `instagram.js`, `limpias.js`, `portadas.js`). Las libreas: `node libreas-datos.js` y `node componer.js libreas.js`. El PDF: `node pdf.js ../born-to-rally-imagenes.pdf`. El GIF: `node gif.js ../itch/portada-animada.gif`.
 La letra Saira Condensed es la del juego (licencia OFL).
