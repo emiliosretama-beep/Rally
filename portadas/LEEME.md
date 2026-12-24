@@ -1,6 +1,6 @@
 # Imágenes de Born to Rally: dónde va cada una
 
-Todo sale del juego real (`born-to-rally-DEV.html`, commit `103563f`). Sin IA. Sólo se ajustó color y contraste, y se añadieron logo y textos.
+Todo sale del juego real (`born-to-rally-DEV.html`, commit `103563f`; las de Montecarlo, del `5d8a301`, con el tramo rehecho). Sin IA. Sólo se ajustó color y contraste, y se añadieron logo y textos.
 **No publiques hasta que la versión nueva esté en itch.io:** los carros sucios y los tramos rehechos aún están sólo en la DEV.
 
 ## itch/
@@ -11,7 +11,7 @@ Todo sale del juego real (`born-to-rally-DEV.html`, commit `103563f`). Sin IA. S
 | `portada-animada.gif` | Cover animada (630x500, 1,7 MB): el mismo salto con 6 carros. Opcional |
 | `cabecera-1920x640.jpg` | Edit theme → Banner |
 | `cabecera-960x320.jpg` | La misma, ligera |
-| `capturas/01` a `10` | Screenshots, en ese orden |
+| `capturas/01` a `11` | Screenshots, en ese orden |
 
 La portada es la **A**, el salto del Nopal R2 con la librea ERAGames 20, elegida por Emilio. B, C y D están en `propuestas/`.
 Las franjas de la cabecera, la portada D y el reel son un montaje de fotos: en el juego no corren varios carros a la vez.
@@ -33,6 +33,9 @@ Las franjas de la cabecera, la portada D y el reel son un montaje de fotos: en e
 
 ## libreas/
 Las 71 libreas del juego, con nombre y cómo se gana cada una. Son para consultar, no para publicar.
+
+## ACTUALIZACION.md
+Texto para anunciar la actualización: devlog de itch.io y versión corta para redes, en inglés y español.
 
 ## Tamaños
 - Instagram: 1080x1350 (4:5) para posts, cuadrícula en 3:4, reel 1080x1920. Son guías de 2026 (Buffer y Linearity); la ayuda oficial de Instagram no se pudo leer.
