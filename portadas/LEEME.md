@@ -13,7 +13,7 @@ Todo sale del juego real (`born-to-rally-DEV.html`, commit `103563f`). Sin IA. S
 | `cabecera-960x320.jpg` | La misma, ligera |
 | `capturas/01` a `10` | Screenshots, en ese orden |
 
-La portada es la **A**, el salto del Nopal R2, elegida por Emilio. B, C y D están en `propuestas/`.
+La portada es la **A**, el salto del Nopal R2 con la librea ERAGames 20, elegida por Emilio. B, C y D están en `propuestas/`.
 Las franjas de la cabecera, la portada D y el reel son un montaje de fotos: en el juego no corren varios carros a la vez.
 
 ## instagram/

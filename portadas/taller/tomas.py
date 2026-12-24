@@ -42,6 +42,7 @@ for k,st,m,o,mu in [('r1','desierto',1100,{},.3),('r2','portugal',1000,P,.5),('l
 for st,o,m,L in [('desierto',{},1100,'r1a lincea'),('portugal',P,1000,'r2a lanzaa'),('bosque',O,1500,'fieraa'),('asfalto',{},1300,'linob rayob'),('colinas',{},1200,'colosoa centellaa saetaa coyotea')]:
   for k in L.split(): t('c-'+k[:-1],c(w=480,h=270,x=.75),st,k[:-1],m,[5.0,3.4 if k[-1]=='a' else -3.4,1.0],[.2,0,.62],.56,o=o,limpia=1,mud=0)
 t('ancha-fiera',c(w=540,h=104,x=1.5),'bosque','fiera',1500,[5.0,3.4,1.0],[.2,-.5,.62],.34,o=O,limpia=1,mud=0)
+next(a for a in J if a['id']=='A')['cams'][0]['lib']=2  # portada oficial: Nopal R2 con la librea ERAGames 20
 # libreas: todas las de cada carro (libreas.json las nombra)
 for a in J:
   if a['id']=='A': J.append(dict(a,id='lib-salto',cams=[dict(a['cams'][0],n=str(i),lib=i) for i in range(5)]))

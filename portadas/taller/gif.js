@@ -3,7 +3,7 @@ const {abre}=require('./foto.js'),fs=require('fs'),os=require('os'),{execFileSyn
 (async()=>{const d=fs.mkdtempSync(os.tmpdir()+'/gif');const {b,p}=await abre(630,500,2);
  // el mismo salto, un carro distinto cada pocos cuadros
  const L=['r2','lanza','lince','r1','lino','fiera'],C=Math.round(N/L.length);let n=0;
- for(const [q,k] of L.entries()){await p.evaluate(k=>va('portugal',k,{season:'primavera'}),k);await p.waitForTimeout(1300);await p.evaluate(m=>{ensureCar();S.cd=.05;while(S.mode==='countdown'||metro()<m)tick(FIX);},1318+q*2);
+ for(const [q,k] of L.entries()){await p.evaluate(k=>{if(k==='r2'){for(const L of libLista(k))delete L.need;settings.libs={r2:2};}va('portugal',k,{season:'primavera'});},k);await p.waitForTimeout(1300);await p.evaluate(m=>{ensureCar();S.cd=.05;while(S.mode==='countdown'||metro()<m)tick(FIX);},1318+q*2);
   for(let i=0;i<C;i++,n++){const u=await p.evaluate(k=>{QC={e:[4.7,2.6-.4*k,-.45],t:[.2,.1,1.92],f:.86};for(let j=0;j<4;j++)tick(FIX);S.mud=.4;S.mudC=sucioCol(S.st);render(1/600);render(1/600);return cv.toDataURL('image/png');},n/N);fs.writeFileSync(`${d}/f${String(n).padStart(2,'0')}.png`,Buffer.from(u.split(',')[1],'base64'));}}
  await b.close();
  fs.writeFileSync(d+'/logo.js',`const {logo}=require('${__dirname}/componer.js');module.exports=[{out:'${d}/logo.png',w:630,h:500,x:1,html:'<style>html,body{background:transparent!important}</style>'+logo(38,20,234)}]`);
