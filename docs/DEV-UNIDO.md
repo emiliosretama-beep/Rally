@@ -63,7 +63,7 @@ Quinta categoría, con nombres inventados. Los modelos salen de `rally_legend.zi
 
 - Las fuentes no coinciden del todo (el S1 aparece entre 235 y 249 km/h; el Stratos, entre 265 y 320 CV). No hay ficha oficial de punta de ninguno.
 - `rwd`, `rearK` y `pR` dan el carácter: por debajo de `rearK` 1,05 trompean y se atoran en las horquillas de asfalto.
-- `cola` (grados): en las horquillas la trasera se abre a la vista, con humo, marcas y contravolante (`colaVe`, `colaPon`). Es sólo dibujo, pedido así por Emilio:
+- `cola` (grados): los de tracción trasera abren la cola a la vista en todas las curvas, con humo, marcas y contravolante (`colaVe`, `colaPon`): unos 4° en las abiertas y 11° de tope en las horquillas. El Coloso (4×4), sólo en las horquillas. Es sólo dibujo, pedido así por Emilio:
   la trayectoria y los tiempos son los mismos. No se aplica desde la cabina.
 - Sonido en `MOT`: compresor (`comp`) en el Centella, cinco cilindros con turbo en el Coloso y seis cilindros en los otros dos. Todo sintetizado.
 - Las tres libreas extra de cada uno son premios. No entran a la clasificación online.
