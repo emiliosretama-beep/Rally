@@ -80,9 +80,9 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
   {
     const A=await open(b,{url:'file://'+orig}),B=await open(b);
     const antes=await A.p.evaluate(rivales),ahora=await B.p.evaluate(rivales);
-    // con la orilla y las velocidades de verdad (diciembre de 2026) el piloto automático va más rápido: los rivales, al mismo ritmo que él
-    let mx=0,mn=0;for(const c in antes)antes[c].forEach((r,k)=>r.forEach((v,i)=>{const q=ahora[c][k][i]/v-1;mx=Math.max(mx,q);mn=Math.min(mn,q);}));
-    ok(mx<0.03&&mn>-0.15,`sin dif en el guardado, los rivales van como antes o algo más rápido (de ${(mn*100).toFixed(1)} a ${(mx*100).toFixed(1)} %)`);    const r=await B.p.evaluate(()=>{const out={raros:[],ratio:{},med:[]},C=CHAMP[0];settings.car=1;champCond(C);const p={seed:5},base=champRivalTimes(p,0),g=J2();
+    // con el ritmo de diciembre de 2026 (RITMO) los tramos duran más: los rivales, al paso del piloto automático
+    let mx=-9,mn=9;for(const c in antes)antes[c].forEach((r,k)=>r.forEach((v,i)=>{const q=ahora[c][k][i]/v-1;mx=Math.max(mx,q);mn=Math.min(mn,q);}));
+    ok(mx<0.33&&mn>0.05,`sin dif en el guardado, los rivales van al ritmo nuevo, más pausado (de ${(mn*100).toFixed(1)} a ${(mx*100).toFixed(1)} %)`);    const r=await B.p.evaluate(()=>{const out={raros:[],ratio:{},med:[]},C=CHAMP[0];settings.car=1;champCond(C);const p={seed:5},base=champRivalTimes(p,0),g=J2();
       function J2(){return JSON.stringify(medalsFor(C.si));}
       for(const d of [undefined,0,5,'2',null,2.5,{}])out.raros.push(JSON.stringify(champRivalTimes({seed:5,dif:d},0))===JSON.stringify(base));
       for(const d of [1,2,3,4]){const x=champRivalTimes({seed:5,dif:d},0);out.ratio[d]=Math.max(...x.map((v,i)=>Math.abs(v-base[i]*DIF[d])));settings.dif=d;out.med.push(J2()===g);}
@@ -135,26 +135,29 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
   console.log('3. Claves de récord y migración');
   {
     const {p,ctx}=await open(b);
-    const rt=await p.evaluate(()=>{let n=0,bad=[];for(const st of STAGES)for(let car=0;car<CARS.length;car++)for(const season of SEASONS)for(const night of [false,true])for(const rain of [false,true])for(const rev of [false,true]){
-        Object.assign(settings,{car,season,night,rain,rev});const k=bestKey(st.id),q=prgKey(k);n++;
+    const rt=await p.evaluate(()=>{let n=0,bad=[];for(const st of STAGES)for(const car of [0,1,2])for(const season of SEASONS)for(const night of [false,true])for(const rain of [false,true])for(const rev of [false,true]){
+        Object.assign(settings,{car,season,night,rain,rev});const k=bestKey(st.id).replace('best:v4:','best:v3:'),q=prgKey(k);n++;
         if(!q||q.id!==st.id||q.car!==CARS[car].id||q.season!==seasonOf(st.id)||q.night!==night||q.rain!==rain||q.rev!==rev)bad.push(k);}
       const malas=['best:v2:bosque','best:v1:bosque','best:v3:nada','best:v3:bosque:dia','best:v3:bosque:dia-verano','best:v3:nieve:dia-invierno','best:v3:suecia:dia-otono','best:v3:bosque:noche:r2','best:v3:bosque:r1:lino','rally:v3:verano:d:r2','best:v3:bosque:tarde'].filter(k=>prgKey(k));
       Object.assign(settings,{car:1,season:'verano',night:false,rain:false,rev:false});return {n,bad:bad.slice(0,5),malas};});
     ok(!rt.bad.length,`ida y vuelta bestKey → prgKey en las ${rt.n} combinaciones ${J(rt.bad)}`);
     ok(!rt.malas.length,'claves que el juego no genera no se leen '+J(rt.malas));
-    // muestra de 36: récords justo en cada umbral y justo por encima, frente a medalOf en vivo
-    const m=await p.evaluate(()=>{const ids=STAGES.map(q=>q.id),out=[],recs={};
-      for(let n=0;n<77;n++){const si=n%ids.length,id=ids[si],o={car:n%7,season:SEASONS[(n>>1)%4],night:!!(n%5<2),rain:!!(n%7<3),rev:!!(n%4<2)};Object.assign(settings,o);
+    // muestra de récords viejos justo en cada umbral y justo por encima: la medalla que da el juego de entonces, frente a la de la tabla fija
+    const V=await open(b,{url:'file://'+orig});
+    const m=await V.p.evaluate(()=>{const ids=STAGES.map(q=>q.id),out=[],recs={};
+      for(let n=0;n<77;n++){const si=n%ids.length,id=ids[si],o={car:n%3,season:SEASONS[(n>>1)%4],night:!!(n%5<2),rain:!!(n%7<3),rev:!!(n%4<2)};Object.assign(settings,o);
         const k=bestKey(id);if(recs[k]!==undefined)continue;const meds=medalsFor(si),t=[meds.gold,meds.gold+0.01,meds.silver,meds.silver+0.01,meds.bronze,meds.bronze+0.01][(n+(n/6|0))%6];
         recs[k]=t;out.push({k,slot:id+(o.rev?'~r':''),med:{gold:3,silver:2,bronze:1}[medalOf(si,t)]||0,car:o.car,night:o.night,rain:o.rain,rev:o.rev,season:seasonOf(id)});}
-      Object.assign(settings,{car:1,season:'verano',night:false,rain:false,rev:false});
+      return {out,recs};});
+    await V.ctx.close();
+    Object.assign(m,await p.evaluate(({out,recs})=>{
       // cada récord por separado, para que el máximo de una casilla no tape un fallo
       for(const r of out){const q=prgKey(r.k),x=medalFor(recs[r.k],prgRefMeds(q));r.ref={gold:3,silver:2,bronze:1}[x]||0;store.set(r.k,{t:recs[r.k],at:1});}
       store.set('best:v2:bosque',{t:1});store.set('best:v3:bosque:dia-lluvia-primavera',{t:'x'});localStorage.removeItem('tramo3d:prg:v1');
-      const want={};for(const r of out)if(r.med>(want[r.slot]||0))want[r.slot]=r.med;return {out,want};});
+      const want={};for(const r of out)if(r.med>(want[r.slot]||0))want[r.slot]=r.med;return {out,want};},m));
     const malas=m.out.filter(r=>r.med!==r.ref),uniq=k=>new Set(m.out.map(r=>r[k])).size;
-    ok(m.out.length>=20&&!malas.length&&uniq('car')===7&&uniq('season')===4&&uniq('night')===2&&uniq('rain')===2&&uniq('rev')===2&&uniq('med')===4,
-      `${m.out.length} récords (7 coches, 4 estaciones, noche, lluvia, regreso; 0 a 3) dan la misma medalla que en vivo ${J(malas.slice(0,3))}`);
+    ok(m.out.length>=20&&!malas.length&&uniq('car')===3&&uniq('season')===4&&uniq('night')===2&&uniq('rain')===2&&uniq('rev')===2&&uniq('med')===4,
+      `${m.out.length} récords de antes (3 coches, 4 estaciones, noche, lluvia, regreso; 0 a 3) dan la medalla que daba el juego de entonces ${J(malas.slice(0,3))}`);
     await reload(p);
     let g=await p.evaluate(()=>__prg());
     ok(g&&g.mig===1&&same(Object.entries(g.m).sort(),Object.entries(m.want).sort()),'al recargar, la migración deja las casillas esperadas ('+Object.keys(g.m).length+') y mig=1');
@@ -173,7 +176,7 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
     const {p,ctx}=await open(b);
     await p.evaluate(()=>{let n=0;const ghost=Array.from({length:1600},(_,k)=>1234.5+k);
       for(const st of STAGES)for(const car of [0,1,2])for(const night of [false,true])for(const rain of [false,true])for(const rev of [false,true]){
-        if(n>=200)break;Object.assign(settings,{car,night,rain,rev,season:'verano'});const k=bestKey(st.id);if(store.set(k,{t:60+n%90,ghost,at:n}))n++;}
+        if(n>=200)break;Object.assign(settings,{car,night,rain,rev,season:'verano'});const k=bestKey(st.id).replace('best:v4:','best:v3:');if(store.set(k,{t:60+n%90,ghost,at:n}))n++;}
       Object.assign(settings,{car:1,season:'verano',night:false,rain:false,rev:false});localStorage.removeItem('tramo3d:prg:v1');});
     const cdp=await ctx.newCDPSession(p);await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
     const r=await p.evaluate(()=>new Promise(res=>{PRG={v:1,m:{},w:[],seen:[]};prgReady=false;let bot=0;const b0=window.botTime;window.botTime=(...a)=>{bot++;return b0(...a);};

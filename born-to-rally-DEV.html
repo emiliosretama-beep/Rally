@@ -1876,8 +1876,12 @@ const LON_SURF={Grava:1.6,Nieve:1.6,Arena:1.6};
 const lonK=(st,off)=>off?1:(LON_SURF[st.surface]||1); // (el asfalto agarra mucho, pero no tanto de lado como de frenada: LAT 0.58)
 // Orilla: hasta ORILLA px (1,5 m) fuera del camino el carro corre igual que en él, para poder cortar o abrirse en las curvas.
 // A partir de ahí el terreno frena, y no de golpe: entra poco a poco en los ORILLA_R px (1 m) siguientes
+// Ritmo: el mundo pasa a 0,8 de lo que marca el velocímetro. El carro acelera, frena y gira igual, sólo que un 20 % más despacio: los tramos duran más
+// y en pantalla se siguen viendo los 200 km/h. vx, vy y vf van en la escala del velocímetro; lo que avanza de verdad es eso por RITMO
+const RITMO=0.8;
 const ORILLA=18.75,ORILLA_R=12.5;
 function physicsStep(car,inp,st,trk,dt){
+  const dr=dt;dt*=RITMO; // dr: tiempo de verdad, para lo que hacen las manos del piloto (volante, freno de mano y cambio)
   const P=PHYS;
   const r=nearestTrack(trk,car.x,car.y,car.ti,30);car.ti=r[0];car.td=r[1];
   car.off=car.td>st.roadW/2+4; // pisa fuera: polvo, sonido y suspensión
@@ -1906,7 +1910,7 @@ function physicsStep(car,inp,st,trk,dt){
   const back=Math.abs(tgt)<Math.abs(car.steer)||Math.sign(tgt)!==Math.sign(car.steer);
   // con teclado o táctil el volante gira poco a poco, y más despacio cuanto más rápido vas; con stick analógico sigue a la mano más deprisa
   const rate=(back?SV.back/(1+spd0/P.rB):SV.up/(1+spd0/P.rU))*(inp.analog?2:1);
-  car.steer+=clamp(tgt-car.steer,-rate*dt,rate*dt);
+  car.steer+=clamp(tgt-car.steer,-rate*dr,rate*dr);
   const se=Math.sign(car.steer)*Math.pow(Math.abs(car.steer),SV.exp);   // al centro responde más suave
   // Agarre longitudinal disponible (tracción y frenada) según la superficie: la potencia que no cabe se convierte en patinaje
   const capT=grip0*P.trac*mz(lonK(st,air),1)*(st.tyre||1)*(SV.g||1);
@@ -1921,11 +1925,11 @@ function physicsStep(car,inp,st,trk,dt){
   }
   else if(gN<R.length&&vpos>top(gN)*0.93){gN++;if(inp.gas>0)car.shiftT=st.shift||0.1;}
   else if(gN>1&&vpos<top(gN-1)*0.62)gN--;
-  car.gearN=gN;car.shiftT=Math.max(0,(car.shiftT||0)-dt);
+  car.gearN=gN;car.shiftT=Math.max(0,(car.shiftT||0)-dr);
   const rpm=Math.max(0.3,Math.min(1.04,vpos/top(gN)));car.rpm=rpm;
   const torque=0.75+0.9*rpm-0.85*rpm*rpm; // pico a media vuelta
   const hb=!!inp.hand&&!air;
-  car.hbK=SV.hb>0?clamp((car.hbK||0)+(hb?dt/SV.hb:-dt*7),0,1):(hb?1:0);const hbK=car.hbK;   // el freno de mano entra poco a poco
+  car.hbK=SV.hb>0?clamp((car.hbK||0)+(hb?dr/SV.hb:-dr*7),0,1):(hb?1:0);const hbK=car.hbK;   // el freno de mano entra poco a poco
   if(!air){
   if(inp.gas>0&&car.shiftT<=0){
     // con el freno de mano tirado el motor apenas empuja (como si se pisara el embrague): así también gira con el acelerador automático
@@ -2050,7 +2054,7 @@ function botInput(car,st,trk,k){
   // horquilla: al entrar, volante a fondo y freno de mano hasta que el coche mira hacia la salida; luego gas
   if(hp){
     const inside=car.ti>=hp.s-Math.round(BOT_HB.s/SP)&&car.ti<hp.s+(hp.e-hp.s)*0.6;
-    if(!car.botHbDone&&inside&&err>BOT_HB.e+Math.abs(car.av||0)*BOT_HB.w&&spd>50&&car.botHbT<BOT_HB.t){hand=1;gas=0;brake=0;steer=hp.dir;car.botHbT+=FIX;}
+    if(!car.botHbDone&&inside&&err>BOT_HB.e+Math.abs(car.av||0)*BOT_HB.w&&spd>50&&car.botHbT<BOT_HB.t){hand=1;gas=0;brake=0;steer=hp.dir;car.botHbT+=FIX*RITMO;}
     else if(car.botHbT>0)car.botHbDone=true;
   }
   return {steer,gas,brake,hand};
@@ -4411,7 +4415,7 @@ if(![1,2,3,4].includes(settings.dif))settings.dif=1;
 const PRG_KEY='prg:v1',PRG_SLOTS=new Set(STAGES.flatMap(q=>[q.id,q.id+'~r'])),PRG_MED={bronze:1,silver:2,gold:3},PRG_SLOT_N=STAGES.length*2;
 // Tiempos del piloto automático (en pasos de 1/120 s) para juzgar los récords viejos sin calcular nada en el aparato.
 // Por tramo: [estación][ida, regreso][seco, lluvia][r1, r2, lino]. Lo genera y comprueba test/ref-medallas.js; no editar a mano
-/*PRG_REF*/const PRG_REF={bosque:[10574,11416,12368,10570,11418,11884,12337,11800,12769,13936,11790,12789,13210,13882,9821,10651,11577,9821,10665,11102,11525,10908,11798,12913,10895,11812,12270,12860,10388,11238,12147,10380,11253,11663,12127,11571,12523,13650,11566,12538,12983,13588,9658,10490,11372,9661,10484,10920,11329,10719,11595,12658,10716,11611,12061,12616,10714,11569,12564,10708,11577,12034,12534,11983,12951,14153,11977,12973,13414,14097,9935,10783,11753,9933,10797,11231,11696,11063,11957,13116,11051,11966,12445,13071,11424,12318,13428,11398,12330,12776,13389,11781,12751,13888,11774,12766,13193,13857,10593,11483,12525,10587,11488,11960,12482,10930,11837,12931,10920,11847,12319,12879],nieve:[11576,12511,13657,11560,12527,13001,13622,11957,12936,14169,11943,12943,13395,14110,10865,11778,12908,10866,11774,12240,12838,11190,12136,13334,11196,12140,12619,13247],asfalto:[11291,12242,13238,11286,12237,12725,13186,13862,15013,16586,13828,15012,15551,16524,10926,11720,12564,10866,11748,12167,12528,13034,14029,15496,13012,14070,14573,15446,11161,12109,13067,11152,12104,12584,13024,13668,14798,16305,13646,14794,15339,16237,10833,11604,12415,10741,11621,12032,12372,12876,13851,15260,12844,13888,14391,15201,11734,12697,13758,11720,12692,13221,13706,14549,15752,17517,14516,15741,16309,17469,11284,12129,13058,11250,12168,12596,13013,13615,14660,16320,13578,14679,15217,16257,11848,12866,13983,11857,12858,13411,13933,12184,13248,14422,12197,13251,13784,14371,11310,12222,13266,11288,12208,12727,13217,11626,12568,13657,11607,12571,13074,13602],desierto:[12475,13494,14781,12460,13477,14025,14714,13224,14280,15791,13199,14295,14811,15696,11889,12867,14132,11883,12856,13380,14073,12575,13560,14990,12549,13591,14076,14858,12602,13599,14913,12571,13612,14130,14845,13353,14420,15949,13327,14426,14927,15859,11998,12970,14252,11982,12955,13487,14199,12677,13683,15139,12660,13694,14179,14997,12602,13599,14913,12571,13612,14130,14845,13353,14420,15949,13327,14426,14927,15859,11998,12970,14252,11982,12955,13487,14199,12677,13683,15139,12660,13694,14179,14997,12367,13368,14629,12357,13361,13915,14582,13103,14156,15609,13082,14169,14652,15537,11803,12767,14013,11797,12750,13289,13939,12471,13452,14838,12453,13454,13985,14770],colinas:[10559,11414,12462,10543,11420,11891,12418,11840,12802,14127,11827,12827,13271,14055,10235,11071,12078,10241,11068,11485,12056,11469,12410,13696,11458,12432,12846,13626,10370,11230,12245,10361,11223,11667,12198,11609,12566,13793,11604,12590,13022,13749,10052,10881,11841,10047,10862,11276,11819,11254,12177,13408,11250,12195,12617,13351,10760,11644,12724,10740,11649,12097,12682,12078,13055,14444,12056,13072,13556,14356,10449,11293,12338,10443,11304,11695,12302,11701,12660,13990,11683,12679,13106,13914,11433,12374,13589,11421,12382,12843,13527,11836,12777,14092,11825,12808,13282,14029,11116,12020,13175,11100,12022,12416,13127,11503,12393,13673,11486,12400,12853,13615],riudecanyes:[9582,10423,11266,9603,10421,10907,11210,12148,12919,14377,12004,13199,13347,14311,9151,9970,10797,9173,9962,10450,10742,11554,12423,13785,11454,12531,12819,13717,9517,10364,11190,9547,10369,10845,11133,12025,12737,14149,11984,13043,13201,14147,9098,9915,10730,9120,9913,10393,10668,11446,12272,13600,11332,12389,12652,13558,9612,10450,11306,9632,10451,10943,11255,12218,12970,14423,12087,13218,13400,14394,9175,9999,10831,9196,9995,10478,10781,11562,12478,13873,11518,12592,12902,13794,9825,10684,11635,9831,10679,11170,11636,12553,13534,15071,12434,13579,14011,14988,9365,10212,11146,9375,10200,10688,11159,11912,12941,14460,11783,12920,13373,14382],finlandia:[6070,6508,7095,6088,6476,6857,7052,6325,6810,7427,6339,6790,7149,7389,5925,6366,6947,5943,6335,6712,6904,6568,7082,7355,6553,7104,6993,7351,6070,6508,7095,6088,6476,6857,7052,6325,6810,7427,6339,6790,7149,7389,5925,6366,6947,5943,6335,6712,6904,6568,7082,7355,6553,7104,6993,7351,6103,6545,7140,6122,6515,6894,7097,6387,6878,7501,6400,6858,7211,7463,5958,6400,6987,5975,6372,6747,6946,6645,7173,7866,6643,7176,7104,7810,6158,6612,7216,6176,6585,6960,7171,6498,6980,7627,6507,6961,7319,7588,6020,6468,7062,6038,6441,6812,7021,6782,7313,8136,6780,7284,7593,8046],portugal:[7690,8289,8985,7718,8305,8675,8946,8135,8804,9648,8163,8779,9226,9615,7290,7879,8574,7341,7901,8257,8517,7757,8433,9218,7746,8420,8795,9211,7690,8289,8985,7718,8305,8675,8946,8135,8804,9648,8163,8779,9226,9615,7290,7879,8574,7341,7901,8257,8517,7757,8433,9218,7746,8420,8795,9211,7723,8323,9042,7764,8340,8725,9003,8221,8926,9798,8228,8904,9315,9796,7314,7928,8637,7368,7935,8311,8568,7891,8578,9468,7841,8568,8895,9514,7757,8383,9118,7801,8382,8779,9055,8330,9060,10031,8327,9036,9443,10024,7352,7987,8692,7404,7977,8368,8631,7992,8726,9737,7947,8685,9022,9753],suecia:[7347,7887,8611,7349,7853,8310,8585,7499,8049,8794,7490,8022,8482,8794,7061,7591,8311,7072,7571,8017,8272,7188,7734,8466,7194,7716,8160,8429],montecarlo:[10045,10995,11881,9940,10850,11441,11917,13259,14339,16411,12990,14412,14846,16320,8008,8870,9567,7986,8844,9185,9554,10279,11169,12533,10253,11252,11576,12445],vallserena:[9505,10248,11130,9503,10245,10761,11082,11241,12195,13281,11246,12185,12696,13296,9017,9747,10571,9014,9743,10217,10527,10585,11492,12558,10587,11482,11982,12599,9439,10172,11048,9437,10172,10686,11004,11154,12089,13166,11155,12081,12591,13148,8958,9680,10495,8956,9679,10143,10450,10490,11398,12439,10490,11380,11885,12472,9532,10285,11172,9537,10282,10800,11124,11298,12249,13343,11289,12242,12751,13370,9047,9781,10607,9046,9777,10249,10565,10630,11544,12644,10631,11530,12032,12676,9756,10552,11448,9760,10551,11010,11400,11654,12689,13943,11650,12614,13197,13924,9250,9990,10870,9251,9978,10472,10819,10957,11936,13186,10955,11864,12433,13114]};/*FIN_PRG_REF*/
+/*PRG_REF*/const PRG_REF={bosque:[10624,11497,12561,11867,12874,14316,9909,10739,11772,11007,11952,13323,10434,11304,12311,11637,12623,13958,9735,10584,11554,10809,11740,13035,10754,11661,12771,12051,13062,14579,10023,10881,11949,11175,12127,13532,11493,12455,13727,11873,12882,14312,10694,11634,12862,11043,12015,13396],nieve:[11626,12604,13933,12010,13038,14459,10955,11881,13135,11290,12252,13603],asfalto:[11335,12288,13376,13969,15190,17250,11024,11780,12795,13153,14233,16182,11202,12152,13223,13743,14953,16910,10920,11657,12627,12962,14028,15887,11776,12741,13938,14720,15984,18251,11333,12192,13295,13778,14950,17095,11927,12971,14252,12278,13379,14800,11390,12361,13625,11721,12732,14094],desierto:[12629,13737,15281,13395,14567,16307,12068,13175,14614,12751,13905,15571,12744,13852,15421,13521,14704,16478,12183,13269,14757,12861,14027,15690,12744,13852,15421,13521,14704,16478,12183,13269,14757,12861,14027,15690,12518,13619,15139,13273,14428,16145,11974,13071,14474,12636,13775,15413],colinas:[10628,11562,12726,11931,12950,14495,10346,11217,12351,11587,12607,14051,10435,11361,12485,11702,12718,14183,10157,11030,12131,11361,12371,13734,10859,11786,12980,12183,13229,14838,10549,11450,12595,11808,12860,14417,11555,12562,13975,11950,12990,14536,11241,12199,13540,11620,12644,14116],riudecanyes:[9616,10437,11412,12298,13254,14972,9226,10055,10999,11747,12729,14459,9548,10380,11334,12212,13118,14802,9165,9999,10934,11640,12609,14316,9654,10471,11450,12342,13318,15053,9250,10067,11031,11791,12795,14532,9867,10731,11743,12721,13826,15718,9463,10312,11305,12128,13270,15147],finlandia:[6699,7081,7769,6809,7255,7988,6584,6964,7640,6694,7159,7968,6699,7081,7769,6809,7255,7988,6584,6964,7640,6694,7159,7968,6713,7101,7797,6836,7303,8050,6598,6984,7668,6732,7206,8040,6738,7139,7843,7081,7664,8536,6623,7020,7712,6789,7283,8164],portugal:[7893,8581,9451,8333,9107,10075,7561,8212,9077,7957,8669,9762,7893,8581,9451,8333,9107,10075,7561,8212,9077,7957,8669,9762,7923,8620,9509,8402,9188,10204,7593,8254,9147,8053,8775,9947,7946,8669,9583,8494,9305,10438,7631,8292,9219,8159,8889,10294],suecia:[7845,8405,9223,7958,8558,9382,7650,8146,8923,7737,8258,9044],montecarlo:[10067,11198,12271,13578,14846,17150,8211,8969,9820,10498,11381,13065],vallserena:[9564,10414,11325,11320,12330,13617,9112,9910,10807,10701,11760,13030,9498,10351,11250,11227,12222,13484,9057,9853,10739,10612,11587,12807,9588,10449,11360,11368,12451,13689,9139,9942,10836,10758,11848,13114,9823,10715,11640,11750,12903,14441,9344,10180,11086,11100,12206,13661]};/*FIN_PRG_REF*/
 function prgClean(o){const r={v:1,m:{},w:[],seen:[]};if(!o||typeof o!=='object'||o.v!==1)return r;
   if(o.m&&typeof o.m==='object')for(const k in o.m)if(PRG_SLOTS.has(k)&&[1,2,3].includes(o.m[k]))r.m[k]=o.m[k];
   if(Array.isArray(o.w))r.w=[1,2,3,4].filter(d=>o.w.includes(d));
@@ -4438,15 +4442,16 @@ function prgNotice(before,medal){const nw=prgOwned().filter(x=>!before.includes(
   if(!tx)return;const e=document.createElement('span');e.className='prgL';e.textContent=tx;$('finCond').append('\n',e);}
 // decoración inexistente o sin ganar: la de siempre (sólo cuando la migración ha terminado)
 function prgFixLivery(){if(!prgReady)return;const L=LIVERIES[settings.livery];if(L&&prgHas(L))return;settings.livery=0;saveSettings();if(carMesh)ensureCar();}
-// inversa exacta de bestKey/cond: 'best:v3:id[:condiciones][:coche]'
+// récords de antes de diciembre de 2026 ('best:v3:id[:condiciones][:coche]', tres carros), que se juzgan con los tiempos de entonces (PRG_REF, ya fija);
+// los de ahora (v4) dan su medalla al llegar a la meta
 function prgKey(k){if(!k.startsWith('best:v3:'))return null;const p=k.slice(8).split(':'),id=p.shift();if(!STAGES.some(q=>q.id===id))return null;
-  const car=p.length&&p[p.length-1]!=='r2'&&CARS.some(c=>c.id===p[p.length-1])?p.pop():'r2';if(p.length>1||p[0]==='dia')return null;
+  const car=p.length&&(p[p.length-1]==='r1'||p[p.length-1]==='lino')?p.pop():'r2';if(p.length>1||p[0]==='dia')return null;
   const g=/^(dia|noche)(-lluvia)?(?:-(primavera|verano|otono|invierno))?(-regreso)?$/.exec(p.length?p[0]:'dia');if(!g)return null;
   const locked=seasonLocked(id);if(g[3]&&(locked||g[3]==='verano'))return null; // la estación por defecto no va en la clave
   return {id,car,night:g[1]==='noche',rain:!!g[2],season:g[3]||(locked?'invierno':'verano'),rev:!!g[4]};}
 // pasos a segundos sumando como botTime: n*FIX difiere en el último decimal y puede cambiar un redondeo
 function prgRefSec(n){if(!Number.isInteger(n))return n*FIX;let t=0;for(let k=0;k<n;k++)t+=FIX;return t;}
-function prgRefMeds(q){const a=PRG_REF[q.id],si=seasonLocked(q.id)?0:SEASONS.indexOf(q.season),n=a&&a[((si*2+(q.rev?1:0))*2+(q.rain?1:0))*CARS.length+CARS.findIndex(c=>c.id===q.car)];
+function prgRefMeds(q){const a=PRG_REF[q.id],si=seasonLocked(q.id)?0:SEASONS.indexOf(q.season),n=a&&a[((si*2+(q.rev?1:0))*2+(q.rain?1:0))*3+LB_CARS.indexOf(q.car)];
   return n?refTime(null,null,q.night?1.03:1,prgRefSec(n)):null;}
 // campeonato guardado de cualquier versión (v1: 5 tramos; v2 y v3: 10), terminado y ganado
 function prgChampWon(p,v,n){const num=Number.isFinite;return !!(p&&p.v===v&&p.i>=n&&Array.isArray(p.res)&&p.res.length===n&&Array.isArray(p.rt)&&p.rt.length===n&&
@@ -4666,7 +4671,7 @@ const seasonTag=id=>{const s=seasonOf(id);return s===(seasonLocked(id)?'invierno
 const isSnowing=id=>id==='nieve'||(seasonOf(id)==='invierno'&&id!=='desierto'&&!(STAGES.find(q=>q.id===id)||{}).cd); // en la costa no nieva: llueve // en invierno la lluvia es nevada
 const cond=id=>(settings.night?'noche':'dia')+(settings.rain?'-lluvia':'')+seasonTag(id)+(settings.rev?'-regreso':'');
 // 'v3': récords con la conducción nueva (agarre real de asfalto, freno de mano en las horquillas); los de antes eran de otra física y no se comparan
-const bestKey=id=>'best:v3:'+id+(cond(id)==='dia'?'':':'+cond(id))+(curCar().id==='r2'?'':':'+curCar().id);
+const bestKey=id=>'best:v4:'+id+(cond(id)==='dia'?'':':'+cond(id))+(curCar().id==='r2'?'':':'+curCar().id);
 function condLabel(id){const r=settings.rain?(isSnowing(id)?t('snowing'):t('withRain')):'';return t('seasons')[seasonOf(id)]+' · '+(settings.night?t('night'):t('day'))+r+(settings.rev?' · '+t('dirRev'):'');}
 const WET={Grava:{grip:0.78,offGrip:0.8,offDrag:1.15,brake:0.9},Nieve:{grip:0.93,offGrip:0.95,offDrag:1,brake:1},Asfalto:{grip:0.62,offGrip:0.8,offDrag:1.1,brake:0.8},Arena:{grip:0.88,offGrip:0.9,offDrag:1.1,brake:0.95}};
 const saveSettings=()=>store.set('settings',CH_OV?Object.assign({},settings,CH_OV):settings); // en el campeonato se guardan las condiciones del jugador, no las del país
@@ -5216,7 +5221,7 @@ const stepH=(a,b,lbl)=>(lbl?`<small>${lbl}</small>`:'')+a+'<em>/'+b+'</em>';
 const snowsAt=(id,sea)=>id==='nieve'||((seasonLocked(id)?'invierno':sea)==='invierno'&&id!=='desierto'&&!(STAGES.find(q=>q.id===id)||{}).cd);
 // rally clásico: los 5 tramos de siempre en orden, con las mismas condiciones (es el que va a la clasificación online)
 const isClassic=L=>L.length===RALLY.length&&L.every((x,k)=>x.si===RALLY[k]&&!x.rev&&x.season===L[0].season&&x.night===L[0].night&&x.rain===L[0].rain);
-const rallyKeyOf=L=>isClassic(L)?rallyKey():'rallyc:v1:'+L.map(x=>{const id=STAGES[x.si].id;return id+'.'+(seasonLocked(id)?'invierno':x.season)+'.'+(x.night?'n':'d')+(x.rain?'r':'')+(x.rev?'.v':'');}).join(',')+':'+curCar().id;
+const rallyKeyOf=L=>isClassic(L)?rallyKey():'rallyc:v2:'+L.map(x=>{const id=STAGES[x.si].id;return id+'.'+(seasonLocked(id)?'invierno':x.season)+'.'+(x.night?'n':'d')+(x.rain?'r':'')+(x.rev?'.v':'');}).join(',')+':'+curCar().id;
 // Elegir tramos o estaciones seguidos ya no encadena construcciones del mundo (cada una bloquea el juego un momento):
 // el fondo 3D del menú se rehace 0,2 s después del último cambio, una sola vez
 var attractTO=null; // var: sin zona muerta si algo la usa antes de esta línea
@@ -5241,7 +5246,7 @@ const hasBoard=i=>!!STAGES[i];
 const RALLY=FREE.filter(i=>!STAGES[i].cd);
 if(!FREE.includes(settings.stage))settings.stage=FREE[0]; // un ajuste guardado podía apuntar a un tramo del campeonato
 const nextFree=i=>FREE[(FREE.indexOf(i)+1)%FREE.length];
-const rallyKey=()=>'rally:v3:'+(SEASONS.includes(settings.season)?settings.season:'verano')+':'+(settings.night?'n':'d')+(settings.rain?'r':'')+':'+curCar().id;
+const rallyKey=()=>'rally:v4:'+(SEASONS.includes(settings.season)?settings.season:'verano')+':'+(settings.night?'n':'d')+(settings.rain?'r':'')+':'+curCar().id;
 function rallyMedals(){const o={gold:0,silver:0,bronze:0};for(const i of RALLY){const m=medalsFor(i);for(const k in o)o[k]+=m[k];}return o;}
 function rallyMedalsCached(){for(const i of RALLY){const c=getStage(i);if(!c.med[medKey(c.st.id)])return null;}return rallyMedals();}
 const medalFor=(t,m)=>t<=m.gold?'gold':t<=m.silver?'silver':t<=m.bronze?'bronze':null;
@@ -5390,8 +5395,8 @@ const RETO_ST=['bosque','suecia','portugal','asfalto','finlandia','desierto','mo
 const semanaDe=ms=>Math.floor((ms/864e5+3)/7),finSemana=w=>((w+1)*7-3)*864e5;
 const retoDe=w=>({w,stage:RETO_ST[w%11],car:['r2','r1','lino'][w%3],season:['verano','otono','invierno','primavera'][w%4],night:w%5===3,rain:w%7===2||w%7===5,rev:false});
 // récord local: {w: semana, t: mejor tiempo, n: intentos, racha: semanas seguidas terminando el reto}
-function retoMio(w){const q=store.get('reto:v1',null);return q&&typeof q==='object'&&q.w===w&&q.t>0?q:null;}
-function retoGuarda(w,total){const q=store.get('reto:v1',null)||{},igual=q.w===w,sig={w,t:igual&&q.t>0?Math.min(q.t,total):total,n:(igual?q.n|0:0)+1,racha:igual?q.racha||1:q.w===w-1?(q.racha||0)+1:1},mejor=!igual||total<q.t;store.set('reto:v1',sig);return mejor;}
+function retoMio(w){const q=store.get('reto:v1',null);return q&&typeof q==='object'&&q.w===w&&q.v===2&&q.t>0?q:null;}
+function retoGuarda(w,total){const q=store.get('reto:v1',null)||{},igual=q.w===w&&q.v===2,sig={v:2,w,t:igual&&q.t>0?Math.min(q.t,total):total,n:(igual?q.n|0:0)+1,racha:q.w===w?q.racha||1:q.w===w-1?(q.racha||0)+1:1},mejor=!igual||total<q.t;store.set('reto:v1',sig);return mejor;}
 const retoRacha=()=>{const q=store.get('reto:v1',null),w=semanaDe(Date.now());return q&&(q.w===w||q.w===w-1)?q.racha|0:0;};
 function retoFalta(w){const m=Math.max(0,Math.ceil((finSemana(w)-Date.now())/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?d+' d '+h+' h':h?h+' h '+m%60+' min':m+' min';}
 // Pone las condiciones del reto un momento para leer etiquetas o medallas y las deja como estaban
@@ -5807,7 +5812,7 @@ function tick(dt){
     else inp.brake=(car.vf||0)>16?1:0;
     // la tarjeta de meta sale cuando el coche ya se ha parado (o como mucho a los 14 s, por si se queda atascado)
     if(!S.finShown&&S.finT>1.2&&$('skipBtn').hidden)$('skipBtn').hidden=false;
-    if(!S.finShown&&S.finT>1.2&&(S.finSkip||S.finT>1.5&&(car.vf||0)<6||S.finT>14)){S.finShown=true;$('skipBtn').hidden=true;if(S.podQ&&S.podQ.length)podShow();else{show('finish');primaryOf('finish').focus({preventScroll:true});}}}
+    if(!S.finShown&&S.finT>1.2&&(S.finSkip||S.finT>1.5&&(car.vf||0)<6||S.finT>18)){S.finShown=true;$('skipBtn').hidden=true;if(S.podQ&&S.podQ.length)podShow();else{show('finish');primaryOf('finish').focus({preventScroll:true});}}}
   S.lastInp=inp;
   const H=S.W.H,X=car.x*K,Z=car.y*K,fx=Math.cos(car.a),fz=Math.sin(car.a);
   car.slope=car.air?0:(H(X+fx*1.2,Z+fz*1.2)-H(X-fx*1.2,Z-fz*1.2))/2.4;
@@ -5822,7 +5827,7 @@ function tick(dt){
   const vfm=(car.vf||0)*K,lat=car.av*vfm,lon=((car.vf||0)-vf0)/dt*K;
   const rt=clamp(-lat*0.011,-0.1,0.1),pt=car.air?clamp(car.vh*0.025,-0.25,0.15):clamp(lon*0.004,-0.06,0.05);
   car.roll+=(rt-car.roll)*Math.min(1,dt*7);car.pitch+=(pt-car.pitch)*Math.min(1,dt*(car.air?2.5:7));
-  car.spin+=vfm*dt/0.34;
+  car.spin+=vfm*RITMO*dt/0.34;
   if(!car.air){const tn=terrainNormal(H,car.x*K,car.y*K,1.6),k=Math.min(1,dt*10),n=car.nrm;
     n[0]+=(tn[0]-n[0])*k;n[1]+=(tn[1]-n[1])*k;n[2]+=(tn[2]-n[2])*k;const l=Math.hypot(n[0],n[1],n[2]);n[0]/=l;n[1]/=l;n[2]/=l;}
   fansDodge(dt);ambDodge(dt);
@@ -5857,7 +5862,7 @@ function tick(dt){
 // el suelo no puede acelerar el coche hacia arriba más de VG_ACC m/s², y fuera de la carretera nunca le da más de VG_OFF m/s.
 const VG_ACC=40,VG_OFF=2.5;
 function vertical(car,dt){
-  const g=groundLevel(car),hs=Math.hypot(car.vx,car.vy)*PX2M;
+  const g=groundLevel(car),hs=Math.hypot(car.vx,car.vy)*PX2M*RITMO;
   let vg=(g-car.prevG)/dt;
   const cap=Math.min(Math.max(car.vgF||0,0)+VG_ACC*dt,car.off?VG_OFF:0.25*hs+1);
   if(vg>cap)vg=cap;car.vgF=vg;
@@ -6059,10 +6064,10 @@ const Skid={cap:7000,n:0,head:0,m:null,pos:null,uv:null,
 const NOTE_REACT=1.4,NOTE_MAX=5.5,NOTE_R=[0,115,155,200,265,345,470]; // NOTE_MAX: como mucho, segundos de adelanto; NOTE_R: radio típico (px) de cada número
 function sayDur(ks,txt){const B=VO.on()&&VO.ready(ks)&&VO.buf[settings.lang];if(!B)return 0.2+txt.length*0.06;
   return ks.reduce((a,k,i)=>a+(k==='chain'&&B['y'+ks[i+1]]?0:B[k].duration+0.04),0);} // en español "y derecha 3" es un solo clip
-function noteAct(n,d,v){let q=n.s-d; // segundos hasta tener que actuar
-  if(n.sev){const vc2=latGrip(S.st)*(n.hair?95:NOTE_R[n.sev]);if(v*v>vc2)q-=(v*v-vc2)/(2*brakeGrip(S.st)*0.75);}
+function noteAct(n,d,v){const u=v/RITMO;let q=n.s-d; // segundos hasta tener que actuar
+  if(n.sev){const vc2=latGrip(S.st)*(n.hair?95:NOTE_R[n.sev]);if(u*u>vc2)q-=(u*u-vc2)/(2*brakeGrip(S.st)*0.75);}
   return q/v;}
-const noteSpd=spd=>Math.max(spd,S.noteV,90)*(S.tut?S.tutK:1);
+const noteSpd=spd=>Math.max(spd,S.noteV,90)*RITMO*(S.tut?S.tutK:1); // lo que avanza de verdad por segundo
 // Nota de la ficha amarilla: la curva actual, pero en cuanto entras en ella pasa a la siguiente si ya toca prepararse (NOTE_SHOW segundos antes de actuar)
 const NOTE_SHOW=2.2;
 function noteShow(d){const notes=S.trk.notes,N=notes.length,v=noteSpd(Math.hypot(S.car.vx,S.car.vy));let i=Math.max(S.noteI,S.showI);

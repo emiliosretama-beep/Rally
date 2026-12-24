@@ -28,7 +28,7 @@ La versión realista está en `respaldos/born-to-rally-DEV-realista.html`.
 
 Pedido por Emilio: hasta 1,5 m fuera del borde (medido al centro del carro) se corre igual que en el camino; entre 1,5 y 2,5 m el terreno frena
 poco a poco, y después como antes (`ORILLA`, `ORILLA_R` en `physicsStep`). Antes frenaba de golpe a los 32 cm. **Cambia la física:** se puede
-cortar más, así que los tiempos no son del todo comparables con los de la versión estable. `test/ref-base.json` y `PRG_REF` ya están recalculados.
+cortar más, así que los tiempos no son del todo comparables con los de la versión estable. `test/ref-base.json` está recalculado.
 
 ## Velocidades, caja, reversa y ambientes (24 de diciembre)
 
@@ -40,6 +40,14 @@ cortar más, así que los tiempos no son del todo comparables con los de la vers
 - Ambientes: `fac` se llama Nuevo; `new`, Normal; `old`, Rendimiento (sin nubes, brillos ni rayos y con sombras ligeras: `GFX_R`).
 - Sin barra de avance al manejar.
 - Los límites de `ranking/supabase-v3.sql` están medidos con las velocidades viejas. Con las nuevas, el piloto automático queda entre 24 y 30 % por encima del límite (antes, más): no rechaza tiempos normales, pero conviene volver a medirlos (`test/medir-limites.js`).
+
+## Ritmo (24 de diciembre)
+
+- `RITMO=0.8`: el carro se mueve un 20 % más despacio de lo que marca el velocímetro, que sigue llegando a 180-201 km/h. Los tramos duran un 25 % más.
+  `vx`, `vy` y `vf` van en la escala del velocímetro; lo que avanza por segundo es eso por `RITMO`. Volante, freno de mano y cambio responden igual de rápido.
+- Los récords anteriores ya no se podrían batir: los nuevos se guardan como `best:v4`, `rally:v4` y `rallyc:v2`, y el reto semanal con `v:2`. Las medallas se conservan.
+- `PRG_REF` queda fija con los tiempos de antes y sólo juzga los récords `v3`. Su generador está en `respaldos/ref-medallas-v3.js`: no usarlo con el juego actual.
+- La clasificación online de antes tampoco es comparable: esta versión necesita tabla nueva.
 
 ## Premios de las libreas
 
