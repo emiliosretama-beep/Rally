@@ -110,6 +110,21 @@ Los cuatro son inventados y hechos a mano (`tools/tramos/defs4.js`). Referencias
   curva (`chev`) y postes anticorte (`postes`). Tiene las cuatro estaciones y en invierno se nieva.
 - Récords aparte (`TR_V` '@2', `rally:v6`, reto semanal `v:4`). Las medallas ganadas se conservan. `test/tramos.test.js` los prueba. **Hay que volver a pegar `ranking/supabase-v6.sql`**.
 
+## Errores de la auditoría (24 de diciembre, DEV)
+
+- **Sin frenar ya no hay oro.** Los bancos de nieve frenan según la velocidad con la que se entra *de lado*. Apoyarse cuesta poco: a 100 km/h y 20° se sigue a unos 66 km/h y a los 2 s se va a 95. A 30° o más
+  el carro se hunde hasta 3,2 s (`car.hund`: gas al 20 %) y la reversa lo saca al momento. Los muros y los objetos quitan más velocidad en golpes fuertes. En Tallsjön las cuatro curvas lentas son más cerradas.
+- **Medallas:** `ORO_K` y `BRONCE_K` (en `medalsFor`) ajustan el oro de Vallserena, Tallsjön y Valle helado y el bronce de Harjuvaara. Los rivales del campeonato usan el tiempo del piloto (`riv`), no el oro ajustado.
+- **Tramos suavizados (récords `@3`):** Harjuvaara (3,4 km, más ancho, saltos en recta), Serra das Fragas (más recta antes de cada horquilla), Colinas del norte (la curva tras el salto grande) y Tallsjön.
+- **Botones táctiles:** de 320 px en adelante caben y no se tocan, también con cambio manual. La zona de las flechas ya no invade el freno. Opciones → *Botones en pantalla* los mueve y cambia de tamaño (0,7 a 1,8),
+  por separado en vertical y en horizontal (`settings.tl`, fracciones de pantalla).
+- **"Volver a la pista"** aparece también si el carro lleva 2,5 s casi parado dentro del camino con un pedal pisado.
+- **Menús:** las pantallas antiguas usan la forma del garaje y de la salida; el campeonato enseña las 10 rondas en un celular acostado; al elegir tramo se ven el trazado y la dificultad (`DIF_T`, 1 a 5, medida con
+  jugadores simulados); el aviso del reto va en la ficha del tramo, no encima de la cuenta regresiva; "carro" en todos los textos.
+- `JUEGO_URL` sale de `document.referrer` si el juego se abre desde itch.io (por política del navegador puede ser sólo la portada del autor, no la página del juego; sin probar en itch.io). Si no, el reto se comparte sólo con el código.
+- Sin nombres de marcas ni de otros juegos en el código del juego.
+- Pruebas nuevas: `node test/sin-frenar.test.js` (11 tramos × 3 carros a fondo, y 96 golpes contra la nieve) y `node test/tactil.test.js` (botones en 12 pantallas y su editor). `actualizar.test.js` ahora cuenta récords de cualquier versión.
+
 ## Premios de las libreas
 
 *De equipo* es de todos. Las demás se ganan (`LIB_NEED`): m medallas, s platas o mejor, g oros, c dificultad de campeonato ganada.

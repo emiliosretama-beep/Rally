@@ -13,19 +13,19 @@ T.CO=[['#lomas'],['S',112],['A',30,60],['S',84],['A',-42,44],['S',66],['A',28,56
  ['#barranco'],['S',48],['A',48,36],['S',44],['A',-66,24],['S',32],['A',48,28],['S',28],['A',-36,36],['S',34],
  ['#valle'],['A',82,14],['S',84],['A',-38,42],['S',72],['A',32,48],['S',40],
  ['#cuesta'],['A',-54,28],['S',72],['A',46,34],['S',52],['A',-32,44],['S',40],
- ['#molinos'],['S',150],['A',-24,90],['S',70],['A',58,30],['S',20],['A',-38,36],
+ ['#molinos'],['S',156],['A',-24,130],['S',62],['A',58,32],['S',20],['A',-38,36],
  ['#tornillo'],['S',50],['A',-140,12],['S',56],['A',68,22],['S',34],['A',-56,25],['S',40],['A',42,32],['S',46],
  ['#rusa'],['S',122],['A',26,70],['#ola2'],['S',138],['A',-36,54],['#ola3'],['S',164],['A',24,80],['S',62],['A',-30,56],['S',140]];
 const len=L=>{let s=0;const M={};for(const q of L){if(q[0][0]==='#')M[q[0].slice(1)]=Math.round(s);else s+=q[0]==='S'?q[1]:Math.abs(q[1])*Math.PI/180*q[2];}M.fin=Math.round(s);return M;};
 const F=len(T.FI),B=len(T.BO),C=len(T.CO);
 const dif={
-FI:{layout:'FI_LAYOUT',M:F,prof:[[0,138],[60,139.5],[130,133.5],[200,137.8],[262,132],[332,137.6],[400,130],[462,135],[F.casa+20,136],[F.casa+110,135],[F.casa+165,137.5],[F.casa+200,138],[F.casa+265,124],[F.lago,119],[F.lago+60,113],[F.lago+120,107.5],[F.lago+190,105.6],[F.lago+300,105],[F.lago+400,105.6],[F.lago+450,107.5],[F.lago+505,112],[F.granja,115.5],[F.granja+70,120],[F.granja+130,121.5],[F.campo,126.5],[F.campo+70,129],[F.campo+125,130.5],[F.campo+190,120],[F.campo+260,115.5],[F.estrecho-10,118.5],[F.estrecho+45,123.5],[F.estrecho+105,118],[F.estrecho+175,125],[F.estrecho+245,120],[F.estrecho+315,128],[F.estrecho+385,125],[F.olas,131],[F.olas+70,125.5],[F.olas+150,133.5],[F.olas+232,125],[F.olas+325,131.5],[F.olas+410,120.5],[F.olas+470,119.5],[F.olas+532,124],[F.olas+620,112.5],[F.olas+690,114],[F.olas+770,109],[F.fin,108],[F.fin+240,108]],
- crests:[[202,.6,15],[463,.8,14],[F.estrecho+45,.7,13],[F.estrecho+175,.8,13],[F.estrecho+315,.8,13],[F.olas+150,.8,15],[F.olas+690,.7,14]],
- kicks:[[333,1.1,10],[F.casa+203,2.1,11],[F.campo+128,2.1,12],[F.olas+326,1.4,10],[F.olas+533,1.4,10]],
+FI:{layout:'FI_LAYOUT',M:F,prof:[[0,138],[60,139.5],[130,133.5],[200,137.8],[262,132],[332,134],[384,137],[448,131],[512,135],[F.casa+20,136],[F.casa+110,135],[F.casa+190,137.4],[F.casa+234,138],[F.casa+302,124.5],[F.lago,119],[F.lago+60,113],[F.lago+120,107.5],[F.lago+190,105.6],[F.lago+300,105],[F.lago+400,105.6],[F.lago+450,107.5],[F.lago+505,112],[F.granja,115.5],[F.granja+70,120],[F.granja+130,121.5],[F.campo,126.5],[F.campo+48,130],[F.campo+88,131],[F.campo+158,121],[F.campo+235,117],[F.campo+330,115.5],[F.estrecho-10,118.5],[F.estrecho+45,123.5],[F.estrecho+105,118],[F.estrecho+175,125],[F.estrecho+245,120],[F.estrecho+315,128],[F.estrecho+385,125],[F.olas,131],[F.olas+70,125.5],[F.olas+150,133.5],[F.olas+232,125],[F.olas+325,131.5],[F.olas+410,120.5],[F.olas+480,119.5],[F.olas+552,124],[F.olas+632,113],[F.olas+690,114],[F.olas+770,109],[F.fin,108],[F.fin+240,108]],
+ crests:[[182,.6,15],[514,.7,14],[F.estrecho+45,.7,13],[F.estrecho+175,.8,13],[F.estrecho+315,.8,13],[F.olas+150,.8,15],[F.olas+690,.7,14]],
+ kicks:[[388,.9,11],[F.casa+237,1.75,12],[F.campo+92,1.7,12],[F.olas+326,1.4,10],[F.olas+555,1.2,11]],
  flat:[[F.lago+170,F.lago+410]],lakeW:[F.lago+60,F.lago+470,-1,103.4],village:[F.granja+30,30,0,40],
- farms:[[F.casa+172,-14,.35,.35],[F.granja+8,-24,.1,.8],[F.granja+72,26,.1,.6],[F.campo+40,-52,.8,.1],[F.campo+230,50,.1,.35]],bales:[[F.granja+70,F.campo+290]],
- crowds:[[30,16,40],[F.casa+190,70,60,20],[F.granja+40,40,50,14],[F.campo+130,120,90,26],[F.olas+325,40,40,14],[F.fin-36,14,40]],
- tunel:[[20,F.casa+45],[F.casa+230,F.lago+40],[F.estrecho-10,F.fin-60]],zones:[[0,'forest'],[F.lago,'lake'],[F.granja-20,'farm'],[F.campo-10,'field'],[F.estrecho-30,'forest2']]},
+ farms:[[F.casa+204,-14,.35,.35],[F.granja+8,-24,.1,.8],[F.granja+72,26,.1,.6],[F.campo+40,-52,.8,.1],[F.campo+230,50,.1,.35]],bales:[[F.granja+70,F.campo+290]],
+ crowds:[[30,16,40],[F.casa+226,70,60,20],[F.granja+40,40,50,14],[F.campo+100,120,90,26],[F.olas+325,40,40,14],[F.fin-36,14,40]],
+ tunel:[[20,F.casa+45],[F.casa+270,F.lago+40],[F.estrecho-10,F.fin-60]],zones:[[0,'forest'],[F.lago,'lake'],[F.granja-20,'farm'],[F.campo-10,'field'],[F.estrecho-30,'forest2']]},
 BO:{layout:'BO_LAYOUT',M:B,prof:[[0,106],[60,106],[125,100.5],[190,99.5],[255,93],[320,92],[385,88],[B.subida,87],[B.subida+38,90.5],[B.horq1+14,99],[B.horq1+80,108],[B.horq1+150,117],[B.cresta-40,124],[B.cresta+20,127],[B.salto1-12,126.5],[B.salto1+52,129.5],[B.salto1+110,124],[B.bajada2,118],[B.bajada2+60,110],[B.bajada2+115,107.5],[B.bajada2+180,99],[B.bajada2+240,96],[B.bajada2+300,87],[B.bajada2+350,80.5],[B.aserradero+4,73.5],[B.aserradero+40,72],[B.aserradero+110,71.5],[B.puente,71],[B.puente+60,70],[B.final-10,71],[B.final+50,75],[B.final+110,81.5],[B.horq2+10,89],[B.horq2+80,96],[B.salto2-40,97.5],[B.salto2+36,100],[B.salto2+105,91],[B.salto2+180,87],[B.salto2+260,81],[B.fin-80,79],[B.fin,78],[B.fin+240,78]],
  crests:[[62,.8,14],[190,.6,13],[B.bajada2+112,.7,13],[B.bajada2+238,.7,13]],kicks:[[B.salto1+54,2.0,11],[B.salto2+37,1.7,10]],
  flat:[[B.aserradero+20,B.puente+20]],river:{s:B.puente+72,w:9,depth:5.4,ang:.25,len:220},village:[B.aserradero+50,34,0,46],

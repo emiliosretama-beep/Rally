@@ -124,7 +124,7 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   ok(q&&q.p_stage==='asfalto'&&J(q.p_cars)==='["lino"]'&&q.p_wet===true&&q.p_limit===10,'pide asfalto, Lino 208, mojado ('+J(q&&[q.p_stage,q.p_cars,q.p_wet])+')');
   ok(/^TC3 · Puerto de montaña · Lino 208 · Mojado$/.test(s.title)&&/TC3\|R4\|Lino 208\|Mojado/.test(s.on),'título y filtros de esa pasada: '+s.title);
   ok(await p.evaluate(()=>settings.car===0&&!settings.rain&&settings.stage===0),'sin tocar los ajustes');
-  ok(s.msg==='Aún no hay tiempos con este coche. ¡Sé el primero!','tabla vacía: '+s.msg);
+  ok(s.msg==='Aún no hay tiempos con este carro. ¡Sé el primero!','tabla vacía: '+s.msg);
 
   console.log('4. Lectura con cada filtro');
   await p.evaluate(()=>{LB.cache={};settings.stage=0;settings.car=1;settings.rain=false;});
@@ -182,7 +182,7 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   await p.click('#lbTabs button >> nth=11');await p.click('#lbCls button >> nth=0');await cargada(p);s=await lb(p);
   ok(/All cars · Dry$/.test(s.title)&&s.msg==='No times yet. Be the first!','rally: '+s.title);
   await p.evaluate(()=>{settings.lang='es';applyLang();toMenu('title');});
-  ok(await p.evaluate(()=>$('lbCar').getAttribute('aria-label')==='Coche'&&$('lbWet').getAttribute('aria-label')==='Piso'),'y en español Coche y Piso');
+  ok(await p.evaluate(()=>$('lbCar').getAttribute('aria-label')==='Carro'&&$('lbWet').getAttribute('aria-label')==='Piso'),'y en español Carro y Piso');
 
   console.log('8. Error 500 y sin conexión: no se reintenta ni se cambia de versión');
   for(const [nombre,modo] of [['500',()=>({status:500,body:{}})],['abort',()=>'abort']]){

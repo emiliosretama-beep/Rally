@@ -150,7 +150,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
     [settings.season,settings.night,settings.car]=keep;toMenu('title');
     return {km:(trk.finishD-trk.startD)*PX2M/1000,jumps:trk.notes.filter(n=>n.jump).length,big:trk.notes.some(n=>n.jump&&n.big),water:!!W.water,under,inLake,reset,kmh,air,hits,
       bales:d.items.filter(o=>o.t==='bale').length,farms:d.houses.length,champ:CHAMP.find(C=>C.c==='fi').id};});
-  ok(fi.champ==='finlandia'&&fi.km>3&&fi.km<3.3,`Finlandia en el campeonato: Harjuvaara, ${fi.km.toFixed(2)} km`);
+  ok(fi.champ==='finlandia'&&fi.km>3.3&&fi.km<3.6,`Finlandia en el campeonato: Harjuvaara, ${fi.km.toFixed(2)} km`);
   ok(fi.kmh/0.8>120&&fi.hits===0,`el tramo más rápido: el piloto automático va a ${Math.round(fi.kmh/0.8)} km/h de media en el velocímetro, sin golpes`);
   ok(fi.jumps===5&&fi.big&&fi.air>3,`5 saltos (dos grandes) y ${fi.air.toFixed(1)} s en el aire en todo el tramo`);
   ok(fi.water&&fi.under===0,'un lago de verdad junto a la carretera, que nunca queda bajo el agua');
@@ -160,7 +160,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   console.log('6e. Daños: la dirección tocada');
   const dg=await p.evaluate(()=>{const si=STAGES.findIndex(q=>q.id==='portugal'),keep=[settings.season,settings.car,settings.damage,settings.lang];settings.season='primavera';settings.car=1;settings.damage=true;settings.lang='es';
     // recto, sin tocar la dirección, a 100 km/h durante 2 s, con un daño dado en el lado derecho: cuánto se desvía (m, + = derecha)
-    const run=r=>{startRace(si);const trk=S.trk,i0=Math.round(760/PX2M/SP),a=trk.as[i0];S.car=init3D(newCar(S.trk,i0));S.mode='run';S.cd=0;S.dmg.r=r;S.dmg.l=0;
+    const run=r=>{startRace(si);const trk=S.trk,i0=Math.round(778/PX2M/SP),a=trk.as[i0];S.car=init3D(newCar(S.trk,i0));S.mode='run';S.cd=0;S.dmg.r=r;S.dmg.l=0;
       const v=100/PX2KMH;S.car.vx=Math.cos(a)*v;S.car.vy=Math.sin(a)*v;S.car.vf=v;playerInput=function(){return {steer:0,gas:1,brake:0,hand:0};};const x0=S.car.x,y0=S.car.y;
       for(let q=0;q<240;q++)tick(FIX);return ((S.car.x-x0)*-Math.sin(a)+(S.car.y-y0)*Math.cos(a))*PX2M;};
     const res={none:run(0),light:run(0.15),heavy:run(0.6)};
@@ -259,7 +259,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   for(const r of rr.res)ok(r.done&&r.card&&r.rev&&r.resets===0&&r.hits<=1&&Math.abs(r.stop)<6,`regreso de ${r.id}: meta en ${r.t}s (oro ${r.gold}s), ${r.hits} golpes, sin reinicios, parado en el STOP (${r.stop} m)`);
   ok(rr.res.every(r=>r.cond&&!r.rank)&&rr.subs===0,'la tarjeta de meta dice "Regreso" y el regreso no va a la clasificación online (envíos: '+rr.subs+')');
   ok(await p.evaluate(()=>{const k=[settings.rev,settings.season,settings.night,settings.rain,settings.car];Object.assign(settings,{season:'verano',night:false,rain:false,car:1}); // verano, de día, seco, Rally 2: la clave de siempre
-    settings.rev=false;const a=bestKey('portugal');settings.rev=true;const b=bestKey('portugal');[settings.rev,settings.season,settings.night,settings.rain,settings.car]=k;return a==='best:v4:portugal@2'&&b!==a&&/regreso/.test(b);}),'los récords y el fantasma del regreso se guardan aparte (los de la ida no cambian de nombre)');
+    settings.rev=false;const a=bestKey('portugal');settings.rev=true;const b=bestKey('portugal');[settings.rev,settings.season,settings.night,settings.rain,settings.car]=k;return a==='best:v4:portugal@3'&&b!==a&&/regreso/.test(b);}),'los récords y el fantasma del regreso se guardan aparte (los de la ida no cambian de nombre)');
   const rc=await p.evaluate(()=>{const keep=[settings.stage,settings.season,settings.night,settings.rain,settings.rev],bad=[];let n=0;settings.rev=true;
     for(const i of FREE)for(const [sea,night,rain] of [['verano',false,false],['otono',true,true],['invierno',false,true],['primavera',true,false]]){if(seasonLocked(STAGES[i].id)&&sea!=='invierno')continue;
       settings.season=sea;settings.night=night;settings.rain=rain;n++;try{startRace(i);render(1/60);if(!S.trk.rev||!S.W.rev)throw new Error('no es el regreso');}catch(e){bad.push(STAGES[i].id+' '+sea+': '+e.message);}}
@@ -317,7 +317,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   ok(got.join()===want.join(),'cada tramo del rally con sus condiciones y su sentido: '+got.join(' | '));
   ok(/1\/5/.test(legs[0].cond)&&/Siguiente/.test(legs[0].next||'')&&legs[4].next===null&&/Rally/.test(legs[4].title)&&legs[4].time===await p.evaluate(()=>fmt(95+96+97+98+99)),`meta del rally: "${legs[4].title}", total ${legs[4].time}`);
   await p.waitForTimeout(1200);
-  ok(!rSent.includes('rally')&&!rSent.includes('desierto')&&await p.evaluate(()=>Object.keys(localStorage).some(k=>/rallyc:v2:portugal@2\.primavera\.d,desierto\.verano\.n\.v/.test(k))),'un rally a tu gusto guarda su récord en el aparato y no va a la tabla online del Rally clásico ('+([...new Set(rSent)].join(', ')||'nada')+')');
+  ok(!rSent.includes('rally')&&!rSent.includes('desierto')&&await p.evaluate(()=>Object.keys(localStorage).some(k=>/rallyc:v2:portugal@3\.primavera\.d,desierto\.verano\.n\.v/.test(k))),'un rally a tu gusto guarda su récord en el aparato y no va a la tabla online del Rally clásico ('+([...new Set(rSent)].join(', ')||'nada')+')');
   await p.unroute(/rest\/v1\/rpc\/rally6_(submit|top)/);
   await p.evaluate(()=>toMenu('title'));
   ok(errs.length===0,'sin errores de consola en el juego libre '+(errs.length?JSON.stringify(errs.slice(0,3)):''));

@@ -928,6 +928,40 @@ body.touch #scrHelp .panel>[data-i18n="touchT"],body.touch #scrHelp .panel>[data
 @media (min-height:521px) and (max-width:1240px) and (orientation:landscape){.garDock{column-gap:14px}#garName{font-size:48px}#garDials{gap:4px}#garDials div,#garDials svg{width:62px}#garLiv{gap:5px}#garGo{padding:0 16px 0 12px;font-size:21px;gap:8px}}
 @media (max-width:840px) and (orientation:landscape){.garDock{column-gap:8px}#garDials div,#garDials svg{width:50px}#garDials{gap:2px}#garLiv{gap:3px}#garGo{padding:0 12px 0 8px;font-size:17px;gap:6px}#garGo .ic{width:22px;height:22px}}@media (min-width:801px) and (max-width:840px) and (orientation:landscape){#garName{font-size:34px}#garSpec,#garTag{font-size:14px}}
 @media (max-width:760px) and (orientation:landscape){.uiStart{gap:10px}.uiModes{gap:6px}#uiPlay>i{width:70px;height:70px}#uiPlay>i::after{left:27px;top:18px;border-width:17px 0 17px 27px}#uiPlay b{font-size:34px}#uiPlay small{display:none}#uiRally{padding:8px 13px;min-width:0}.uiModes b{font-size:16px!important}.ruta i{width:9px;height:9px;margin-right:10px}.ruta i:not(:last-child)::after{left:9px;top:3.5px;width:10px}#uiRally small{display:none}#uiChamp,#uiWeek,#uiRally{min-height:66px}}
+/* ===== Botones táctiles en vertical: todo cabe y nada se toca, de 320 px en adelante, también con cambio manual ===== */
+@media (orientation:portrait) and (max-width:540px){#controls{--u:min(calc((100vw - 28px - 24px - 18px)/100),4.1px)}.cluster.left{gap:8px}.pedals{gap:10px}.hrow{gap:8px}
+ #controls .pad.steer{width:calc(var(--u)*23.5);height:max(64px,calc(var(--u)*20))}#controls #bBrake{width:calc(var(--u)*25);height:88px}#controls #bGas{width:calc(var(--u)*28);height:116px}
+ #controls #bHand{padding:0 14px 0 12px}#controls .hrow:has(.sh:not([hidden])) #bHand{font-size:0;gap:0;padding:0 16px}}
+/* editor de botones */
+body.tlEd #controls{display:flex!important;z-index:61}body.tlEd #hud,body.tlEd #map,body.tlEd #menu{visibility:hidden}
+body.tlEd #controls .pad{outline:2px dashed rgba(255,255,255,.55);outline-offset:3px;cursor:grab}body.tlEd #controls .pad.sel{outline:3px solid var(--yel)}
+#tlEd{position:fixed;inset:0;z-index:60;background:rgba(8,9,12,.55);color:#fff;touch-action:none}#tlEd[hidden]{display:none}
+#tlEd>div{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:rgba(14,15,18,.92);border-radius:14px;padding:12px 14px;text-align:center}
+#tlEd p{margin:0 0 10px;font-size:16px;font-weight:600}#tlEd nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#tlEd button{min-width:48px;height:46px;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font-size:17px;font-weight:800;padding:0 14px}#tlEd #tlOk{background:var(--yel);color:#0e0f12}#tlEd button:disabled{opacity:.4}
+#optTl{display:none}body.touch #optTl{display:flex}
+/* ===== Las pantallas de antes, con la misma forma que el garaje y la salida ===== */
+#menu .back{width:46px;height:46px;border-radius:50%;clip-path:none;padding:0 3px 0 0;display:grid;place-items:center;background:rgba(14,15,18,.62);flex:none}#menu .back span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#menu .back b{color:#fff;font-size:0;width:12px;height:12px;border:solid #fff;border-width:0 0 3px 3px;transform:translateX(3px) rotate(45deg)}#menu .back:active{background:#fff}#menu .back:active b{border-color:#0e0f12}
+#menu .topbar h2::before{display:none}#menu .topbar h2{letter-spacing:0}
+#menu .panel{clip-path:none;border-top:0;border-radius:16px}#menu .panel h3{letter-spacing:.02em;text-transform:none;font-size:17px}
+#menu .seg{border-radius:24px;padding:4px;background:rgba(0,0,0,.4)}#menu .seg button{border-radius:20px;letter-spacing:0;text-transform:none}#menu .seg button[aria-pressed="true"]{transform:none}
+#menu .sw{border-radius:14px;transform:none}#menu .sw::after{border-radius:50%}
+#menu .scr .cta{clip-path:none;border-radius:10px;letter-spacing:0}#menu .scr .btn2{clip-path:none;border-radius:10px;letter-spacing:.01em;text-transform:none}
+#menu #difList button{clip-path:none;border-radius:14px}#menu #weekGo{border-radius:14px}#weekEnd,#difStep{text-shadow:0 1px 4px rgba(0,0,0,.9)}
+@media (max-height:520px) and (orientation:landscape){#menu #scrLb .seg{padding:0;border-radius:22px}#menu #scrLb .panel{margin-top:4px;padding-top:4px;padding-bottom:4px}#menu #scrLb{padding-bottom:4px}}
+body.touch #menu #scrOpts .seg button{min-height:44px;min-width:44px}
+/* campeonato: letra legible y las diez rondas a la vista */
+.champPanel .cc{font-size:13px;letter-spacing:.02em;border-radius:4px}#champCal small,#champTab small{font-size:13.5px}.champBtns{width:min(860px,100%);pointer-events:auto}
+@media (max-height:520px) and (orientation:landscape){#scrChamp .champBtns{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:22px;width:auto;margin:0}#champDif{margin-left:14px}#menu #scrChamp .champBtns .cta{font-size:17px;height:46px;padding:0 104px 0 16px;min-width:0}#menu #scrChamp .cta::after{right:66px;font-size:22px}#scrChamp .champBtns .btn2{height:46px;padding:0 34px 0 16px;font-size:15px}#scrChamp .champPanel{margin-top:8px;padding:2px 16px 8px;width:100%;max-height:none}
+ #scrChamp .panel h3{margin:5px 0 3px;font-size:15px}#champCal{max-height:none;overflow:visible}#champCal,#champTab{gap:1px;margin-top:2px}#champCal li,#champTab li{padding:0 8px;min-height:23px;font-size:14.5px;line-height:1.15}#champCal li.l1:not(:first-child){margin-top:1px}#champCal small,#champTab small{font-size:13px}#champCal.more{-webkit-mask-image:none;mask-image:none}}
+/* elegir tramo: dibujo del trazado y dificultad */
+#outMap{position:absolute;left:calc(var(--sl) + 84px);top:calc(var(--st) + 70px);width:170px;height:112px;pointer-events:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}#outMap svg{width:100%;height:100%;overflow:visible}
+.dif{display:inline-flex;gap:4px;vertical-align:2px;margin-left:7px}.dif i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3)}.dif i.on{background:var(--yel)}#outDif{font-size:16px;font-weight:600;margin-top:2px!important}
+@media (max-height:520px) and (orientation:landscape){#outMap{left:calc(var(--sl) + 76px);top:calc(var(--st) + 58px);width:132px;height:92px}#outDif{font-size:14.5px}}
+#outGo b{white-space:nowrap}@media (max-width:740px) and (orientation:landscape){#outGo i{display:none}#outGo{padding:0 16px;font-size:20px}#champDif{display:none}}
+@media (orientation:portrait){#outMap{position:relative;left:auto;top:auto;width:min(62vw,320px);height:min(24vh,200px);margin:14px auto 0}}
+#intro em{display:block;font-style:normal;font-weight:800;font-size:19px;color:#fff;margin-top:3px}#intro em:empty{display:none}
 </style>
 </head>
 <body data-mode="menu">
@@ -1110,7 +1144,7 @@ body.touch #scrHelp .panel>[data-i18n="touchT"],body.touch #scrHelp .panel>[data
 
   <!-- ===== Paso 2: coche ===== -->
   <section id="scrCar" class="scr" hidden>
-    <div class="topbar"><button class="back" data-i18n-aria="back" aria-label="Atrás"><b>‹</b> <span data-i18n="back">Atrás</span></button><h2><span data-i18n="pickCar">Elige tu coche</span></h2><span class="step">3<em>/4</em></span></div>
+    <div class="topbar"><button class="back" data-i18n-aria="back" aria-label="Atrás"><b>‹</b> <span data-i18n="back">Atrás</span></button><h2><span data-i18n="pickCar">Elige tu carro</span></h2><span class="step">3<em>/4</em></span></div>
     <div class="dock">
       <div id="segCar" class="cars" role="group"><button data-v="0"></button><button data-v="1"></button><button data-v="2"></button></div>
       <div class="dockRow">
@@ -1136,17 +1170,17 @@ body.touch #scrHelp .panel>[data-i18n="touchT"],body.touch #scrHelp .panel>[data
   <section id="scrChamp" class="scr" hidden>
     <div class="topbar"><button class="back" data-i18n-aria="back" aria-label="Atrás" data-back="title"><b>‹</b> <span data-i18n="back">Atrás</span></button><h2><span data-i18n="mChamp">Campeonato</span></h2><span id="champDif"></span></div>
     <div class="panel champPanel">
-      <div><h3 data-i18n="chCal">Calendario</h3><ol id="champCal"></ol>
-        <div class="champBtns"><button id="champNew" class="btn2" data-i18n="chNew">Nuevo campeonato</button><button id="champGo" class="cta">Empezar</button></div></div>
+      <div><h3 data-i18n="chCal">Calendario</h3><ol id="champCal"></ol></div>
       <div><h3 data-i18n="chTab">Clasificación general</h3><ol id="champTab"></ol></div>
     </div>
+    <div class="champBtns"><button id="champNew" class="btn2" data-i18n="chNew">Nuevo campeonato</button><button id="champGo" class="cta">Empezar</button></div>
   </section>
 
   <!-- ===== Reto semanal ===== -->
   <section id="scrWeek" class="scr" hidden>
     <div class="topbar"><button class="back" data-i18n-aria="back" aria-label="Atrás"><b>‹</b> <span data-i18n="back">Atrás</span></button><h2><span data-i18n="mWeek">Reto semanal</span></h2><span id="weekEnd"></span></div>
     <div class="panel weekPanel">
-      <div class="weekA"><div id="weekPic"><b id="weekName"></b><span id="weekCond"></span></div><p id="weekTxt" data-i18n="weekTxt">Mismo tramo, coche y clima para todos. Corre las veces que quieras: cuenta tu mejor tiempo.</p>
+      <div class="weekA"><div id="weekPic"><b id="weekName"></b><span id="weekCond"></span></div><p id="weekTxt" data-i18n="weekTxt">Mismo tramo, carro y clima para todos. Corre las veces que quieras: cuenta tu mejor tiempo.</p>
         <dl id="weekMine"></dl><button id="weekGo" class="cta" data-i18n="weekGo">Correr</button></div>
       <div class="weekB"><h3 id="weekTit"></h3><ol id="weekList" class="lbL"></ol><p id="weekMsg" aria-live="polite"></p>
         <div class="duelIn"><h3 data-i18n="duelIn">¿Te retaron?</h3><div class="lbName"><input id="duelTx" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" data-i18n-aria="duelPh" aria-label="Pega aquí el código" placeholder="BTR-…"><button id="duelGo" data-i18n="duelGo">Aceptar</button></div><p id="duelMsg" aria-live="polite"></p></div></div>
@@ -1183,9 +1217,10 @@ body.touch #scrHelp .panel>[data-i18n="touchT"],body.touch #scrHelp .panel>[data
       <div class="row"><span data-i18n="steerLbl">Dirección</span><div class="seg" id="segSteer" role="group"><button data-v="soft" data-i18n="sSoft">Suave</button><button data-v="normal" data-i18n="sNorm">Normal</button><button data-v="fast" data-i18n="sFast">Rápida</button></div></div>
       <label class="opt"><span data-i18n="oAuto">Acelerador automático</span><input type="checkbox" id="opt_autoGas"><span class="sw"></span></label>
       <label class="opt"><span data-i18n="oManual">Cambio manual</span><input type="checkbox" id="opt_manual"><span class="sw"></span></label>
-      <label class="opt"><span data-i18n="oGhost">Coche fantasma</span><input type="checkbox" id="opt_ghost"><span class="sw"></span></label>
+      <div class="row" id="optTl"><span data-i18n="tlLbl">Botones en pantalla</span><button id="tlBtn" type="button" class="btn2" data-i18n="tlBtn">Mover y agrandar</button></div>
+      <label class="opt"><span data-i18n="oGhost">Carro fantasma</span><input type="checkbox" id="opt_ghost"><span class="sw"></span></label>
       <label class="opt"><span data-i18n="oMap">Minimapa</span><input type="checkbox" id="opt_map"><span class="sw"></span></label>
-      <label class="opt"><span data-i18n="oDamage">Daños del coche</span><input type="checkbox" id="opt_damage"><span class="sw"></span></label>
+      <label class="opt"><span data-i18n="oDamage">Daños del carro</span><input type="checkbox" id="opt_damage"><span class="sw"></span></label>
       <label class="opt"><span data-i18n="oShake">Temblor de cámara</span><input type="checkbox" id="opt_shake"><span class="sw"></span></label>
       <h3 data-i18n="gGfx">Gráficos</h3>
       <div class="row"><span data-i18n="gfxLbl">Calidad</span><div class="seg" id="segGfx" role="group"><button data-v="baja" data-i18n="qLow">Baja</button><button data-v="media" data-i18n="qMed">Media</button><button data-v="alta" data-i18n="qHigh">Alta</button><button data-v="ultra" data-i18n="qUltra">Ultra</button></div></div>
@@ -1235,7 +1270,7 @@ body.touch #scrHelp .panel>[data-i18n="touchT"],body.touch #scrHelp .panel>[data
       <h3 data-i18n="touchT">Pantalla táctil</h3>
       <p class="touchP" data-i18n="touchP">Flechas abajo a la izquierda para girar. Gas, freno y freno de mano abajo a la derecha. Con el acelerador automático activado solo tienes que frenar y girar.</p>
       <h3 data-i18n="tipT">Conducir en asfalto</h3>
-      <p class="touchP" data-i18n="tipP">Frena antes de la curva, en recta: si entras pasado, el morro se va. Con gas a fondo el coche gira menos; soltar el gas a media curva lo ayuda a cerrar. En las horquillas: frena, gira y tira del freno de mano un momento; suéltalo y acelera.</p>
+      <p class="touchP" data-i18n="tipP">Frena antes de la curva, en recta: si entras pasado, el morro se va. Con gas a fondo el carro gira menos; soltar el gas a media curva lo ayuda a cerrar. En las horquillas: frena, gira y tira del freno de mano un momento; suéltalo y acelera.</p>
     </div>
   </section>
 </div>
@@ -1275,10 +1310,11 @@ body.touch #scrHelp .panel>[data-i18n="touchT"],body.touch #scrHelp .panel>[data
     <div class="pedals"><div class="pad pedal" id="bBrake"><span data-i18n="brake">Freno</span></div><div class="pad pedal" id="bGas"><span data-i18n="gas">Gas</span></div></div>
   </div>
 </div>
+<div id="tlEd" hidden role="dialog" aria-modal="true"><div><p id="tlTx" data-i18n="tlTx"></p><nav><button id="tlMenos" aria-label="−">−</button><button id="tlMas" aria-label="+">+</button><button id="tlRe" data-i18n="tlRe"></button><button id="tlOk" data-i18n="tlOk"></button></nav></div></div>
 <button id="resetBtn" hidden data-i18n="backTrack">Volver a la pista (+5 s)</button>
 <div id="cd" hidden></div>
 <button id="skipBtn" class="btn2" data-i18n="skipFin" hidden>Ver resultado</button>
-<div id="intro" hidden><span class="plate"></span><b></b><small></small></div>
+<div id="intro" hidden><span class="plate"></span><b></b><small></small><em></em></div>
 <canvas id="map" aria-hidden="true"></canvas>
 <div id="toast"></div>
 <div id="dmgAlert" role="alert" aria-live="assertive"><svg class="daCar" viewBox="0 0 40 64" aria-hidden="true">
@@ -1457,11 +1493,11 @@ const MC_LAYOUT=[
 const SE_LAYOUT=[
  // bosque
  ['S',120],['A',-22,110],['S',80],['A',28,80],['A',-32,70],['S',60],['A',24,90],['S',70], // granja
- ['S',60],['A',84,14],['S',76],['A',-26,60],['S',40],['A',34,50], // cresta
+ ['S',60],['A',90,10],['S',80],['A',-26,60],['S',40],['A',34,50], // cresta
  ['S',190],['A',30,90],['S',60],['A',-44,50],['S',40], // bajada
- ['A',48,34],['S',44],['A',-62,28],['S',40],['A',38,44],['S',30], // lago
+ ['A',48,34],['S',48],['A',-84,13],['S',46],['A',38,44],['S',30], // lago
  ['S',130],['A',-20,130],['S',150],['A',26,110],['S',60], // estrecho
- ['A',-70,24],['S',36],['A',56,30],['S',34],['A',-44,40],['A',40,40],['S',50],['A',-96,16],['S',50], // olas
+ ['A',-82,13],['S',44],['A',56,30],['S',34],['A',-44,40],['A',40,40],['S',50],['A',-104,11],['S',50], // olas
  ['S',80],['A',24,100],['S',120],['A',-28,90],['S',150],['A',22,120],['S',90],['A',-20,130],['S',150],
 ];
 // ===== Valle helado (nuestro): baja en horquillas del monte a una aldea de madera, cruza el río y el lago helados y vuelve a subir por el bosque =====
@@ -1493,11 +1529,11 @@ const AS_LAYOUT=[
 // con el público en la ladera, un trozo estrecho y retorcido y la bajada final en olas =====
 const FI_LAYOUT=[
  // bosque
- ['S',110],['A',-20,120],['S',70],['A',26,90],['A',-30,80],['S',60],['A',18,140],['S',90], // casa
- ['S',150],['A',12,160],['S',130], // lago
- ['A',-38,75],['S',60],['A',-34,110],['S',80],['A',-46,150],['S',70],['A',34,100],['S',40], // granja
- ['S',60],['A',86,13],['S',60],['A',-24,90],['A',30,60], // campo
- ['S',150],['A',-16,150],['S',110],['A',44,60], // estrecho
+ ['S',110],['A',-20,120],['S',82],['A',26,115],['S',16],['A',-30,105],['S',104],['A',18,140],['S',90], // casa
+ ['S',150],['A',12,160],['S',172], // lago
+ ['A',-38,95],['S',60],['A',-34,110],['S',80],['A',-46,150],['S',70],['A',34,100],['S',40], // granja
+ ['S',60],['A',86,14],['S',60],['A',-24,100],['S',30],['A',30,85], // campo
+ ['S',208],['A',-16,150],['S',134],['A',44,84], // estrecho
  ['S',30],['A',-62,30],['S',24],['A',54,34],['S',30],['A',-78,22],['S',36],['A',44,40],['A',-36,45],['S',40],['A',92,18],['S',44],['A',-50,36], // olas
  ['S',90],['A',22,110],['S',130],['A',-26,100],['S',160],['A',30,80],['S',135],['A',-18,150],['S',180],
 ];
@@ -1525,23 +1561,23 @@ const CO_LAYOUT=[
  ['S',48],['A',48,36],['S',44],['A',-66,24],['S',32],['A',48,28],['S',28],['A',-36,36],['S',34], // valle
  ['A',82,14],['S',84],['A',-38,42],['S',72],['A',32,48],['S',40], // cuesta
  ['A',-54,28],['S',72],['A',46,34],['S',52],['A',-32,44],['S',40], // molinos
- ['S',150],['A',-24,90],['S',70],['A',58,30],['S',20],['A',-38,36], // tornillo
+ ['S',156],['A',-24,130],['S',62],['A',58,32],['S',20],['A',-38,36], // tornillo
  ['S',50],['A',-140,12],['S',56],['A',68,22],['S',34],['A',-56,25],['S',40],['A',42,32],['S',46], // rusa
  ['S',122],['A',26,70], // 
  ['S',138],['A',-36,54], // 
  ['S',164],['A',24,80],['S',62],['A',-30,56],['S',140],
 ];
-// ===== Portugal: Serra das Fragas (inventado, con el carácter del Rally de Portugal y el manejo en grava de Dirt Rally 2.0): grava suelta y
+// ===== Portugal: Serra das Fragas (inventado, con el carácter del Rally de Portugal): grava suelta y
 // polvo, una aldea de granito a la salida, subida entre eucaliptos, la cima con tojo y molinos de viento, un salto grande con la ladera llena
 // de público, bajada entre pinos y un final técnico entre muros de granito =====
 const PT_LAYOUT=[
  // aldea
  ['S',70],['A',-14,90],['S',60],['A',84,16], // eucaliptos
- ['S',60],['A',-38,60],['S',40],['A',46,44],['S',40],['A',-58,32],['S',36],['A',30,60],['S',30],['A',-150,10.5],['S',56],['A',40,46],['S',40], // cruce
+ ['S',60],['A',-38,60],['S',40],['A',46,44],['S',40],['A',-58,32],['S',36],['A',30,60],['S',52],['A',-150,12],['S',56],['A',40,46],['S',40], // cruce
  ['S',50],['A',78,15],['S',100],['A',-84,14],['S',60], // sierra
- ['A',30,70],['S',60],['A',-44,44],['S',50],['A',36,60],['S',90], // pedra
+ ['A',30,70],['S',60],['A',-44,58],['S',50],['A',36,66],['S',90], // pedra
  ['S',190],['A',-20,90],['S',50], // pinar
- ['A',52,34],['S',40],['A',-66,24],['S',36],['A',44,36],['S',30],['A',158,10.5],['S',56],['A',-48,34],['S',40],['A',34,50],['S',36], // muros
+ ['A',52,34],['S',40],['A',-66,24],['S',36],['A',44,40],['S',56],['A',156,12.5],['S',56],['A',-48,34],['S',40],['A',34,50],['S',36], // muros
  ['A',-72,20],['S',30],['A',62,24],['S',40],['A',-36,46],['S',60],['A',28,70],['S',70],['A',-24,90],['S',130],
 ];
 const STAGES=[
@@ -1605,17 +1641,17 @@ const STAGES=[
  {id:'colinas',plate:'TC5',name:'Colinas del norte',surface:'Grava',seed:31337,nieva:true,cd:true,flora:'boreal',gravelRoad:true,layout:CO_LAYOUT,a0:0,length:0,lake:false,runout:240,loose:[0.6,0.10],rMin:108,rMax:380,deco:'costa',ruts:false,centerLine:false,hills:0,jumpH:0,jumpP:-1,climb:0,cutP:0.35,noArmco:true,
   roadW:100,grip:4.1,drag:0.29,offGrip:2.8,offDrag:2.0,accel:440,maxSpeed:650,brake:890,density:0.42,scrub:1300,pineP:0.45,flag:['#ffffff','#2e6fb0'],
   wood:['#c9c2b2','#b8b0a0','#d6d0c2','#a8a090'],rockC:['#8b8a86','#a09f9a'],plazaR:16,pave:'#9a917c',
-  prof:[[0,118],[72,119],[150,110.5],[222,119],[300,111],[372,119.5],[405,118.5],[465,110],[535,103],[595,95],[645,87],[700,79],[740,77],[805,76.5],[885,78],[956,81],[1036,92],[1106,101],[1161,110],[1213,119],[1258,124],[1300,127.5],[1363,118],[1438,119],[1530,121],[1600,114.5],[1670,106],[1740,98],[1810,90],[1844,85.5],[1925,93.5],[1994,85],[2089,93.5],[2163,85],[2205,88.5],[2277,96],[2360,87.5],[2430,90.5],[2515,86],[2624,86],[2864,86]],
-  crests:[[74,0.8,15],[224,0.8,15],[374,0.8,15],[533,0.7,13],[1106,0.6,13],[1925,0.8,15],[2430,0.6,14]],
-  kicks:[[1302,2.2,12],[2090,1.3,11],[2278,1.7,11]],
+  prof:[[0,118],[72,119],[150,110.5],[222,119],[300,111],[372,119.5],[405,118.5],[465,110],[535,103],[595,95],[645,87],[700,79],[740,77],[805,76.5],[885,78],[956,81],[1036,92],[1106,101],[1161,110],[1213,119],[1258,124],[1300,127.5],[1363,118],[1438,119],[1547,121],[1617,114.5],[1687,106],[1757,98],[1827,90],[1861,85.5],[1942,93.5],[2011,85],[2106,93.5],[2180,85],[2222,88.5],[2294,96],[2377,87.5],[2447,90.5],[2532,86],[2640,86],[2880,86]],
+  crests:[[74,0.8,15],[224,0.8,15],[374,0.8,15],[533,0.7,13],[1106,0.6,13],[1942,0.8,15],[2447,0.6,14]],
+  kicks:[[1302,2.2,12],[2107,1.3,11],[2295,1.7,11]],
   flat:[[735,865]],
   village:[767,34,0,44],
   farms:[[745,-24,0.3,0.6],[855,28,0.6,0.1],[150,60,0.3,0.1]],
   bales:[[60,405],[725,966]],
-  muros:[[40,385,1,3.4],[170,345,-1,4.2],[725,1026,-1,3.2],[805,996,1,3.6],[1889,2185,1,3.8]],
-  turbines:[1086,1600,1],
-  crowds:[[30,16,40],[705,36,40,12],[1300,120,90,26],[1610,30,40,12],[2277,50,50,16],[2588,14,40]],
-  zones:[[0,'moor'],[425,'gorge'],[685,'farm'],[966,'moor'],[1540,'gorge'],[1849,'moor']],
+  muros:[[40,385,1,3.4],[170,345,-1,4.2],[725,1026,-1,3.2],[805,996,1,3.6],[1906,2202,1,3.8]],
+  turbines:[1086,1617,1],
+  crowds:[[30,16,40],[705,36,40,12],[1300,120,90,26],[1627,30,40,12],[2294,50,50,16],[2604,14,40]],
+  zones:[[0,'moor'],[425,'gorge'],[685,'farm'],[966,'moor'],[1557,'gorge'],[1866,'moor']],
   col:{ground:'#4f7d34',speck:['#46722e','#5a8a3a','#638f40','#3f6a2a'],edge:'#8a6a48',road:'#a8865c',rut:'rgba(110,80,52,0.5)',dust:[196,160,116],mark:'rgba(80,56,36,0.32)'}},
  // ---- Tramos hechos a mano (vienen de Born to Rally: Costa Daurada) ----
  {id:'riudecanyes',plate:'TC6',name:'Riudecanyes',surface:'Asfalto',seed:15102026,cd:true,layout:CD_LAYOUT,length:0,thumb:'linear-gradient(90deg,#3d6f7a 0 14%,#6f6a42 30%,#7d5a3a 62%,#9a6a45)',
@@ -1630,19 +1666,19 @@ const STAGES=[
  // España en el campeonato (champ: país); no sale en el modo libre
  // Finlandia en el campeonato (verano): grava muy rápida, rasantes y saltos, un lago, una granja roja y pacas en los campos
  {id:'finlandia',plate:'TC4',champ:'fi',name:'Harjuvaara',surface:'Grava',seed:1082026,cd:true,flora:'boreal',gravelRoad:true,layout:FI_LAYOUT,a0:0,length:0,lake:false,runout:240,loose:[0.6,0.10],rMin:108,rMax:380,deco:'costa',ruts:false,centerLine:false,hills:0,jumpH:0,jumpP:-1,climb:0,cutP:0.35,noArmco:true,
-  thumb:'linear-gradient(90deg,#2f5a34 0 22%,#a8957a 40%,#2f5f78 58%,#8b2a20 76%,#7a9446)',roadW:90,grip:4.3,drag:0.28,offGrip:2.6,offDrag:2.2,accel:440,maxSpeed:650,brake:900,flag:['#ffffff','#002f6c'],density:0.62,scrub:420,pineP:0.6,
+  thumb:'linear-gradient(90deg,#2f5a34 0 22%,#a8957a 40%,#2f5f78 58%,#8b2a20 76%,#7a9446)',roadW:112,grande:1.7,grip:4.3,drag:0.28,offGrip:2.6,offDrag:2.2,accel:440,maxSpeed:650,brake:900,flag:['#ffffff','#002f6c'],density:0.62,scrub:420,pineP:0.6,
   wood:['#8b2a20','#e0b02c','#7f2620','#9a3424'],rockC:['#8f8d88','#a3a19c'],plazaR:14,pave:'#9a9078',
-  prof:[[0,138],[60,139.5],[130,133.5],[200,137.8],[262,132],[332,137.6],[400,130],[462,135],[519,136],[609,135],[664,137.5],[699,138],[764,124],[812,119],[872,113],[932,107.5],[1002,105.6],[1112,105],[1212,105.6],[1262,107.5],[1317,112],[1357,115.5],[1427,120],[1487,121.5],[1566,126.5],[1636,129],[1691,130.5],[1756,120],[1826,115.5],[1903,118.5],[1958,123.5],[2018,118],[2088,125],[2158,120],[2228,128],[2298,125],[2331,131],[2401,125.5],[2481,133.5],[2563,125],[2656,131.5],[2741,120.5],[2801,119.5],[2863,124],[2951,112.5],[3021,114],[3101,109],[3203,108],[3443,108]],
-  crests:[[202,0.6,15],[463,0.8,14],[1958,0.7,13],[2088,0.8,13],[2228,0.8,13],[2481,0.8,15],[3021,0.7,14]],
-  kicks:[[333,1.1,10],[702,2.1,11],[1694,2.1,12],[2657,1.4,10],[2864,1.4,10]],
-  flat:[[982,1222]],
-  lakeW:[872,1282,-1,103.4],
-  village:[1387,30,0,40],
-  farms:[[671,-14,0.35,0.35],[1365,-24,0.1,0.8],[1429,26,0.1,0.6],[1606,-52,0.8,0.1],[1796,50,0.1,0.35]],
-  bales:[[1427,1856]],
-  crowds:[[30,16,40],[689,70,60,20],[1397,40,50,14],[1696,120,90,26],[2656,40,40,14],[3167,14,40]],
-  tunel:[[20,544],[729,852],[1903,3143]],
-  zones:[[0,'forest'],[812,'lake'],[1337,'farm'],[1556,'field'],[1883,'forest2']],
+  prof:[[0,138],[60,139.5],[130,133.5],[200,137.8],[262,132],[332,134],[384,137],[448,131],[512,135],[615,136],[705,135],[785,137.4],[829,138],[897,124.5],[951,119],[1011,113],[1071,107.5],[1141,105.6],[1251,105],[1351,105.6],[1401,107.5],[1456,112],[1509,115.5],[1579,120],[1639,121.5],[1766,126.5],[1814,130],[1854,131],[1924,121],[2001,117],[2096,115.5],[2204,118.5],[2259,123.5],[2319,118],[2389,125],[2459,120],[2529,128],[2599,125],[2632,131],[2702,125.5],[2782,133.5],[2864,125],[2957,131.5],[3042,120.5],[3112,119.5],[3184,124],[3264,113],[3322,114],[3402,109],[3504,108],[3744,108]],
+  crests:[[182,0.6,15],[514,0.7,14],[2259,0.7,13],[2389,0.8,13],[2529,0.8,13],[2782,0.8,15],[3322,0.7,14]],
+  kicks:[[388,0.9,11],[832,1.75,12],[1858,1.7,12],[2958,1.4,10],[3187,1.2,11]],
+  flat:[[1121,1361]],
+  lakeW:[1011,1421,-1,103.4],
+  village:[1539,30,0,40],
+  farms:[[799,-14,0.35,0.35],[1517,-24,0.1,0.8],[1581,26,0.1,0.6],[1806,-52,0.8,0.1],[1996,50,0.1,0.35]],
+  bales:[[1579,2056]],
+  crowds:[[30,16,40],[821,70,60,20],[1549,40,50,14],[1866,120,90,26],[2957,40,40,14],[3468,14,40]],
+  tunel:[[20,640],[865,991],[2204,3444]],
+  zones:[[0,'forest'],[951,'lake'],[1489,'farm'],[1756,'field'],[2184,'forest2']],
   col:{ground:'#5d7d3a',speck:['#56733a','#668442','#4e6a34','#72904a'],edge:'#8a7a5a',road:'#aca79d',rut:'rgba(90,76,58,0.45)',dust:[205,200,190],mark:'rgba(80,66,48,0.3)',cut:'#968a74'}},
  // Portugal en el campeonato (primavera): grava suelta fuera de la trazada, polvo, eucaliptos, molinos y un salto grande con público
  {id:'portugal',plate:'TC3',champ:'pt',name:'Serra das Fragas',surface:'Grava',seed:20052026,cd:true,flora:'luso',gravelRoad:true,thumb:'linear-gradient(90deg,#9c9a92 0 16%,#5f7d5a 36%,#c2a983 60%,#d8b62a 78%,#6f7a3e)',
@@ -1650,39 +1686,39 @@ const STAGES=[
   layout:PT_LAYOUT,a0:0,length:0,lake:false,runout:240,rMin:108,rMax:380,deco:'costa',ruts:false,hills:0,jumpH:0,jumpP:-1,climb:0,loose:[0.45,0.2],roadW:86,grip:4.0,drag:0.30,offGrip:2.4,offDrag:2.4,accel:430,maxSpeed:620,brake:880,flag:['#046a38','#da291c'],centerLine:false,cutP:0.6,density:0.7,scrub:900,pineP:0.6,noArmco:true,
   stone:['#8e8c86','#9a9890','#a6a39a','#85837d','#b0ada4'],stoneW:['#9a9890','#a6a39a','#8e8c86','#b0ada4','#9f9b92','#a9a69e'],render:['#ecebe6','#e6e4dc','#f0eee8','#e2ddd0','#ebe8df'],
   church:'#e9e6de',rockC:['#9c9a94','#b3afa6'],plazaR:26,pave:'#a39d90',
-  prof:[[0,100],[150,101],[215,104],[305,112],[395,120],[485,129],[575,138],[650,146],[716,149],[766,151],[846,152],[901,154],[977,158],[1057,155],[1137,160],[1217,160.5],[1295,162],[1337,164],[1385,158.5],[1455,152],[1516,147],[1586,138],[1666,130],[1746,121],[1826,113],[1906,106],[1958,103],[2038,102],[2108,104.5],[2188,100],[2268,101],[2400,98],[2640,98]],
-  crests:[[979,0.9,15],[1139,0.8,14],[2110,0.9,15]],
-  flat:[[0,160],[736,856]],
-  kicks:[[1339,2.2,11]],
-  side:[[195,475,1,0.34],[575,696,-1,0.2],[947,1225,-1,0.14],[1285,1425,-1,0.3],[1526,1866,-1,0.3]],
-  tar:[[730,862]],
-  armco:[[736,856]],
+  prof:[[0,100],[150,101],[215,104],[305,112],[395,120],[485,129],[575,138],[650,146],[742,149],[792,151],[872,152],[927,154],[1003,158],[1083,155],[1163,160],[1243,160.5],[1336,162],[1378,164],[1426,158.5],[1496,152],[1557,147],[1627,138],[1707,130],[1787,121],[1867,113],[1947,106],[2032,103],[2112,102],[2182,104.5],[2262,100],[2342,101],[2474,98],[2714,98]],
+  crests:[[1005,0.9,15],[1165,0.8,14],[2184,0.9,15]],
+  flat:[[0,160],[762,882]],
+  kicks:[[1380,2.2,11]],
+  side:[[195,475,1,0.34],[575,722,-1,0.2],[973,1266,-1,0.14],[1326,1466,-1,0.3],[1567,1907,-1,0.3]],
+  tar:[[756,888]],
+  armco:[[762,882]],
   village:[78,24,0,50],
   town:[-12,150],
   plaza:[60,96,-1],
-  dryWalls:[[1938,2340]],
-  turbines:[927,1415,-1],
-  tojo:[[195,706],[866,1566],[1918,2038]],
-  bolos:[[856,1526],[1918,2320]],
-  crowds:[[20,18,40],[78,10,30],[525,30,30,12],[796,60,80,14],[1353,170,100,34,0.82],[1756,34,40,12],[2380,14,40]],
-  zones:[[0,'town'],[160,'euca'],[656,'moor'],[1496,'pinhal'],[1908,'campo']],
+  dryWalls:[[2012,2414]],
+  turbines:[953,1456,-1],
+  tojo:[[195,732],[892,1607],[1992,2112]],
+  bolos:[[882,1567],[1992,2394]],
+  crowds:[[20,18,40],[78,10,30],[525,30,30,12],[822,60,80,14],[1394,170,100,34,0.82],[1797,34,40,12],[2454,14,40]],
+  zones:[[0,'town'],[160,'euca'],[682,'moor'],[1537,'pinhal'],[1982,'campo']],
   col:{ground:'#6f7a3e',speck:['#66713a','#7a8445','#5e6a34','#8a8a4a'],edge:'#a68c66',road:'#c6ad86',rut:'rgba(120,94,64,0.4)',dust:[226,206,174],mark:'rgba(104,80,54,0.3)',cut:'#b8a282'}},
  // Suecia en el campeonato (sólo invierno): nieve compacta, bancos de nieve, saltos y un lago helado
  {id:'suecia',plate:'TC2',champ:'se',name:'Tallsjön',surface:'Nieve',seed:7022026,cd:true,flora:'nordic',snowRoad:true,banks:true,bankH:1,frost:0.86,thumb:'linear-gradient(90deg,#f2f5f9 0 20%,#2f4a34 40%,#d3dfeb 62%,#8b2a20 80%,#f2f5f9)',
   layout:SE_LAYOUT,a0:0,length:0,lake:false,runout:240,rMin:108,rMax:380,deco:'costa',ruts:false,hills:0,jumpH:0,jumpP:-1,climb:0,roadW:74,grip:3.3,drag:0.24,offGrip:1.8,offDrag:3.2,accel:400,maxSpeed:600,brake:760,flag:['#006aa7','#fecc00'],centerLine:false,cutP:0.0001,density:0.7,scrub:420,pineP:0.68,
   wood:['#8b2a20','#93301f','#7f2620','#9a3424'],plazaR:14,pave:'#e8edf3',
-  prof:[[0,40],[70,41],[140,37],[215,41.5],[300,37.5],[380,42],[455,39.5],[518,39.5],[568,40],[628,41],[688,43.5],[742,46],[802,49.5],[837,51],[892,45.5],[962,41],[1042,39],[1117,37],[1177,33],[1247,27],[1302,23],[1359,21.2],[1439,21],[1619,21],[1719,21.2],[1774,22.5],[1844,27],[1914,31.5],[1984,36],[2054,40],[2128,41],[2208,37],[2283,42],[2368,37],[2458,41.5],[2538,36],[2628,39],[2708,35],[2836,34],[3076,34]],
-  crests:[[72,0.8,14],[217,0.8,14],[382,0.8,14],[1986,0.6,13],[2460,0.8,14],[2630,0.7,14]],
-  flat:[[1349,1729]],
-  kicks:[[839,2.2,11],[2285,1.4,10]],
-  lakeIce:[1339,1729,78],
-  ice:[[1389,1509,0.35],[1589,1689,0.3]],
-  tablas:[839],
+  prof:[[0,40],[70,41],[140,37],[215,41.5],[300,37.5],[380,42],[455,39.5],[518,39.5],[568,40],[628,41],[688,43.5],[741,46],[801,49.5],[836,51],[891,45.5],[961,41],[1041,39],[1116,37],[1176,33],[1246,27],[1301,23],[1357,21.2],[1437,21],[1617,21],[1717,21.2],[1772,22.5],[1842,27],[1912,31.5],[1982,36],[2052,40],[2117,41],[2197,37],[2272,42],[2357,37],[2447,41.5],[2527,36],[2617,39],[2697,35],[2824,34],[3064,34]],
+  crests:[[72,0.8,14],[217,0.8,14],[382,0.8,14],[1984,0.6,13],[2449,0.8,14],[2619,0.7,14]],
+  flat:[[1347,1727]],
+  kicks:[[838,2.2,11],[2274,1.4,10]],
+  lakeIce:[1337,1727,78],
+  ice:[[1387,1507,0.35],[1587,1687,0.3]],
+  tablas:[838],
   village:[558,24,0,42],
-  farms:[[534,-29,0.1,0.6],[606,25,0.4,0.9],[2016,-26,0.6,0.1]],
-  tunel:[[20,458],[1067,1267],[1774,2776]],
-  crowds:[[30,16,40],[558,30,40,12],[854,120,70,16],[1519,24,120],[2016,24,30,12],[2285,30,40,14],[2800,14,40]],
-  zones:[[0,'forest'],[468,'farm'],[712,'jumps'],[1117,'forest'],[1319,'lake'],[1744,'forest2']],
+  farms:[[534,-29,0.1,0.6],[606,25,0.4,0.9],[2014,-26,0.6,0.1]],
+  tunel:[[20,458],[1066,1266],[1772,2764]],
+  crowds:[[30,16,40],[558,30,40,12],[853,120,70,16],[1517,24,120],[2014,24,30,12],[2274,30,40,14],[2788,14,40]],
+  zones:[[0,'forest'],[468,'farm'],[711,'jumps'],[1116,'forest'],[1317,'lake'],[1742,'forest2']],
   col:{ground:'#f2f5f9',speck:['#e6ecf3','#ffffff','#dbe3ec','#f7f9fc'],edge:'#ffffff',road:'#e1e7ee',rut:'rgba(132,150,176,0.55)',dust:[246,249,253],mark:'rgba(110,130,160,0.35)',cut:'#c9d4e1'}},
  // Montecarlo en el campeonato (sólo invierno, con placas de hielo en la sombra)
  {id:'montecarlo',plate:'TC1',champ:'mc',name:'Col des Lacets',surface:'Asfalto',seed:19012026,cd:true,flora:'alpes',thumb:'linear-gradient(90deg,#dfe6ee 0 18%,#8d96a0 40%,#3e4a3c 62%,#e8edf2)',layout:MC_LAYOUT,a0:0,length:0,lake:false,
@@ -1940,7 +1976,7 @@ function genTrack(st){
         for(let i=Math.max(0,i0-8);i<=Math.min(N-1,i1+8);i++){const v=k*smoothstep(i0-8,i0+4,i)*(1-smoothstep(i1-4,i1+8,i));if(v>A[i])A[i]=v;}}
       return A;};
     trk.ice=patch(st.ice);trk.snow=patch(st.snow);trk.wet=patch(st.wet);}
-  trk.notes=buildNotes(trk,corners,(st.kicks||[]).map(([cs,ch])=>[ix(cs),ch]),st.ice?{ice:rng(st.ice),snow:rng(st.snow)}:{});
+  trk.notes=buildNotes(trk,corners,(st.kicks||[]).map(([cs,ch])=>[ix(cs),ch,ch>=(st.grande||1.8)]),st.ice?{ice:rng(st.ice),snow:rng(st.snow)}:{});
   return trk;
 }
 // Notas del copiloto de un trazado, en su sentido de marcha (la ida y el regreso usan la misma): curvas, saltos, rasantes y placas
@@ -1961,7 +1997,7 @@ function buildNotes(trk,corners,kicks,patches){
     prevE=c.e;
   }
   for(const j of trk.jumps)notes.push({s:j.i*SP-120,e:j.i*SP+30,dir:0,sev:0,ang:0,hair:false,jump:true,text:'Salto',caution:false,into:false});
-  for(const [i,ch] of kicks){const big=ch>=1.8;notes.push({s:i*SP-140,e:i*SP+20,dir:0,sev:0,ang:0,hair:false,jump:true,big,text:big?'Salto grande':'Salto',caution:big,into:false});}
+  for(const [i,,big] of kicks){notes.push({s:i*SP-140,e:i*SP+20,dir:0,sev:0,ang:0,hair:false,jump:true,big,text:big?'Salto grande':'Salto',caution:big,into:false});}
   for(const i of trk.crests)notes.push({s:i*SP-150,e:i*SP+20,dir:0,sev:0,ang:0,hair:false,crest:true,text:'Rasante',caution:false,into:false});
   for(const tag of ['ice','snow'])for(const [i0,i1] of (patches[tag]||[])){
     const n=notes.find(q=>!q.jump&&!q.crest&&!q.iceOnly&&!q.snowOnly&&q.s<=i1*SP&&q.e>=i0*SP);
@@ -2023,7 +2059,7 @@ function physicsStep(car,inp,st,trk,dt){
   if(trk.cut&&!off&&!air){const cw=trk.cut[car.ti];if(cw){const a=trk.as[car.ti],lat=((car.x-trk.xs[car.ti])*-Math.sin(a)+(car.y-trk.ys[car.ti])*Math.cos(a))*PX2M;
     const ins=cw>0?lat:-lat;if(ins>st.roadW*PX2M/2-Math.abs(cw)-0.75){cutK=0.8;car.onCut=true;}}}
   car.onIce=car.onSnow=false;if(trk.ice&&!off&&!air){const gl=surfLoss(trk,car.ti);if(gl){cutK*=1-gl;car.onIce=trk.ice[car.ti]>0.4;car.onSnow=trk.snow[car.ti]>0.4;}}
-  // grava suelta (Portugal, como en Dirt Rally): la trazada limpia está en el centro; hacia el borde hay piedra suelta y el coche agarra menos
+  // grava suelta (Portugal): la trazada limpia está en el centro; hacia el borde hay piedra suelta y el coche agarra menos
   car.onTar=!!(trk.tar&&trk.tar[car.ti]&&!car.off);if(car.onTar&&!off&&!air)cutK*=1.3;
   car.onLoose=false;if(st.loose&&!car.onTar&&!off&&!air){const q=car.td/(st.roadW/2)-st.loose[0];if(q>0){const u=Math.min(1,q/(1-st.loose[0]));cutK*=1-st.loose[1]*u;car.onLoose=u>0.25;}}
   const grip0=air?0.25*cutK:mz(st.grip*cutK,st.offGrip),drag=air?0.04:mz(st.drag,st.offDrag);
@@ -2069,13 +2105,14 @@ function physicsStep(car,inp,st,trk,dt){
     if(rpm>=1.0)a*=Math.max(0,(1.04-rpm)/0.04); // corte de revoluciones
     // tracción: un 4x4 usa las cuatro ruedas; un tracción delantera sólo las de delante (y al acelerar el peso se va atrás)
     const cap=capT*(st.dCap||1);
+    if(car.hund>0){car.hund-=dt;a*=0.2;} // atascado en la nieve del banco
     if(a>cap){car.wspin=Math.min(1.5,(a-cap)/cap);a=cap;}
     along=a/capT;vf+=a*dt;axw=a;
   }
   vf-=(car.slope||0)*122*dt; // pendiente (antes del freno motor: parado y sin gas no se arrastra)
   // Freno motor: más fuerte en marchas cortas
   if(!inp.gas&&!inp.brake&&vf>0){const eb=14+0.05*vf+28*rpm*(0.4/R[gN-1]);vf-=Math.min(vf,eb*dt);axw=-eb;}
-  if(inp.brake>0){
+  if(inp.brake>0){if(car.hund>0&&vf<30)car.hund=0; // en reversa se sale de la nieve
     // a fondo frena casi al límite del agarre (sin bloquear); girando frena algo menos (como un ABS en curva):
     // así, frenando y girando a la vez el peso carga el morro y el coche entra en la curva en vez de irse recto
     if(vf>15){const capB=capT*P.brk*(1-0.25*Math.abs(car.steer)),b=Math.min(st.brake*inp.brake,capB);vf-=b*dt;along=Math.max(along,b/capT);braking=true;axw=-b;}
@@ -2701,7 +2738,7 @@ function roadCanvasSnow(st,col){const rnd=mulberry32(st.seed+3);col=col||st.col;
     for(let i=0;i<8;i++){const y=rnd()*h;g.fillStyle='rgba(150,170,196,0.25)';g.beginPath();g.ellipse((0.42+rnd()*0.16)*w,y,4+rnd()*8,12+rnd()*30,0,0,7);g.fill();}
     const e=g.createLinearGradient(0,0,w,0);e.addColorStop(0,'rgba(255,255,255,0.7)');e.addColorStop(0.08,'rgba(255,255,255,0)');e.addColorStop(0.92,'rgba(255,255,255,0)');e.addColorStop(1,'rgba(255,255,255,0.7)');g.fillStyle=e;g.fillRect(0,0,w,h);
   });}
-// Grava portuguesa (como en Dirt Rally): tierra clara, la trazada limpia y más oscura en el centro (con dos roderas) y piedra suelta y grava
+// Grava portuguesa: tierra clara, la trazada limpia y más oscura en el centro (con dos roderas) y piedra suelta y grava
 // gruesa hacia los bordes, justo donde el coche agarra menos (st.loose)
 function roadCanvasGravel(st,col){const rnd=mulberry32(st.seed+3);col=col||st.col;const L=st.loose?st.loose[0]:0.45,c0=0.5-L/2,c1=0.5+L/2;
   return canvasTex(256,512,(g,w,h)=>{g.fillStyle=col.road;g.fillRect(0,0,w,h);
@@ -4553,8 +4590,8 @@ const LIVERIES=[
 // Multiplicadores sobre los parámetros del tramo (Rally 2 = referencia, igual que antes).
 // Rally 1 y Rally 2 son 4x4; el Lino 206 es tracción delantera (pF/pR: cuánto agarre lateral de cada eje se come el acelerador; dCap: tracción)
 const SPEED_K=0.75; // velocidad general del juego (más bajo = más lento)
-// top: velocidad máxima en asfalto (km/h), la de los carros reales en que se inspiran: Rally1, 201 (ficha de Toyota) y unos 200 (Hyundai);
-// Rally2, unos 200 (Škoda); Rally3, 185 (Ford, 115 mph). De los Rally4 no hay dato publicado: 180 es una estimación. En grava y nieve, algo menos.
+// top: velocidad máxima en asfalto (km/h), la de los carros reales en que se inspiran: Rally1, unos 200;
+// Rally2, unos 200; Rally3, 185. De los Rally4 no hay dato publicado: 180 es una estimación. En grava y nieve, algo menos.
 // Los siete llevan caja secuencial de cinco marchas, como los de verdad. dk y ak: resistencia al aire y empuje para llegar a esa punta arrancando como antes; maxSpeed: la escala de antes
 const CARS=[
  {id:'r1',name:'Titán R1',turbo:true,bf:4,cv:520,kg:1260,power:1.32,top:200,dk:0.614,ak:0.93,maxSpeed:0.99,grip:1.06,offGrip:1.05,tyre:1.08,brake:1.1,steer:1.0,shift:0.05,snd:1.12,lw:16,inertia:250,rearK:1.08,pF:0.42,pR:0.45,dCap:1,ratios:[0.32,0.47,0.63,0.8,1]},
@@ -4690,7 +4727,7 @@ const T={
   next:'Siguiente tramo',backTo:'Volver al',race:'Correr',noTime:'Sin tiempo',jumps:'saltos',camera:'Cámara',cams:['cerca','lejos','capó','cabina'],medals:{gold:'Oro',silver:'Plata',bronze:'Bronce'},
   sayRecord:'¡Meta! ¡Y nuevo récord, vamos!',sayFinish:'¡Meta! Buen tramo, muy bien.',stDesc:{riudecanyes:'Salida junto al pantano, subida en horquillas, enlazadas rápidas entre viñas y el pueblo en lo alto.',vallserena:'Salida en la plaza del pueblo, bajada entre muros de piedra y bancales, el congost con su pared de roca, el puente de la riera y un final rápido.'},sayGo:'¡Vamos!',caution:'¡Ojo! ',vCo:'Copiloto del juego ★',vAuto:'Automática',voiceSample:'¡Vamos! Derecha 4 larga, 50. Izquierda 2 y horquilla derecha. Rasante.',chain:' y ',left:'izquierda',right:'derecha',hairpin:'Horquilla',long:'larga',jump:'Salto',bigJump:'¡Salto grande!',crest:'Rasante',grav:'con grava',crests:'rasantes',
   inM:'en',now:'ahora',cautionShort:'¡ojo! ',into:'y ',then:'luego ',toFinish:'Recta a meta',finishIn:'meta en',finishNow:'¡meta!',
-  day:'De día',night:'De noche',lbDefName:'Piloto',lbWorld:'Mundial',lbOf:'de',lbWR:'¡Récord mundial!',lbPb:'mejor marca',lbSending:'Clasificación: enviando tiempo…',lbDry:'Seco',lbRainy:'Mojado',lbNone:'Aún no hay tiempos con este coche. ¡Sé el primero!',lbOff:'Sin conexión con la clasificación',lbBad:'Este tiempo no cuenta para la clasificación',lbLoading:'Cargando…',lbEmpty:'Aún no hay tiempos. ¡Sé el primero!',lbNameBad:'Nombre no válido: de 2 a 14 letras o números.',lbNameOk:'Nombre guardado.',lbDrivers:'pilotos',withRain:' con lluvia',snowing:' nevando',sufNight:' de noche',plate:'TC',
+  day:'De día',night:'De noche',lbDefName:'Piloto',lbWorld:'Mundial',lbOf:'de',lbWR:'¡Récord mundial!',lbPb:'mejor marca',lbSending:'Clasificación: enviando tiempo…',lbDry:'Seco',lbRainy:'Mojado',lbNone:'Aún no hay tiempos con este carro. ¡Sé el primero!',lbOff:'Sin conexión con la clasificación',lbBad:'Este tiempo no cuenta para la clasificación',lbLoading:'Cargando…',lbEmpty:'Aún no hay tiempos. ¡Sé el primero!',lbNameBad:'Nombre no válido: de 2 a 14 letras o números.',lbNameOk:'Nombre guardado.',lbDrivers:'pilotos',withRain:' con lluvia',snowing:' nevando',sufNight:' de noche',plate:'TC',
   seasons:{primavera:'Primavera',verano:'Verano',otono:'Otoño',invierno:'Invierno'},rainB:'Lluvia',snowB:'Nieve',best:'Tu mejor tiempo',
   sDesc:{primavera:'Pasto verde y flores',verano:'Seco y soleado',otono:'Hojas en el camino',invierno:'Nieve: resbala mucho',
     desierto:{primavera:'Desierto en flor',verano:'Calor y polvo',otono:'Luz dorada',invierno:'Frío, cimas nevadas'},nieve:{invierno:'Nieve y hielo'},
@@ -4718,21 +4755,21 @@ const T={
   rallyNote:'All stages back to back, no retries. The Frozen Valley is always run in winter.',bestRally:'Your best rally',startRally:'Start rally',sector:'Sector',avgSpd:'Average speed',topSpd:'Top speed',carD:['The fastest: huge power and grip. For experts.','Balanced and easy to control.','Light and nimble, front-wheel drive: less grip. Demands precision.','Less power than the Titán, but more grip and better brakes.','Turns in fast and loves to slide.','4WD with less power: forgives mistakes.','Front-wheel drive, steadier than the Lino.'],liv:['White and blue','Red','Yellow','Green','Team livery'],voiceLang:'en-US',dec:'.',pw:'hp'}
 };
 const HTML_T={
- es:{tagline:'Contra el crono, en 3D',pick:'Elige un tramo',dayB:'Día',nightB:'Noche',dryB:'Seco',rainB:'Lluvia',hint:'Gira el móvil para ver más carretera.',yourCar:'Decoración',model:'Coche',
+ es:{tlLbl:'Botones en pantalla',tlBtn:'Mover y agrandar',tlTx:'Arrastra cada botón. Toca uno y usa − o + para cambiar su tamaño.',tlRe:'Como estaban',tlOk:'Listo',tagline:'Contra el crono, en 3D',pick:'Elige un tramo',dayB:'Día',nightB:'Noche',dryB:'Seco',rainB:'Lluvia',hint:'Gira el móvil para ver más carretera.',yourCar:'Decoración',model:'Carro',
   oVoice:'Voz del copiloto',vSel:'Voz',vTest:'Probar',oSound:'Sonido',oAuto:'Acelerador automático',oManual:'Cambio manual',oMap:'Minimapa',oMblur:'Desenfoque de movimiento',oVol:'Volumen',oMus:'Música',oVVol:'Volumen de la voz',
-  hShift:'Bajar / subir marcha (cambio manual)',hFs:'Pantalla completa',aFs:'Pantalla completa',hFin:'En meta: repetir, siguiente, menú',padT:'Mando',kStick:'Stick izq.',hPedals:'Acelerar / frenar',oGhost:'Coche fantasma',oDamage:'Daños del coche',oShake:'Temblor de cámara',steerLbl:'Dirección',sSoft:'Suave',sNorm:'Normal',sFast:'Rápida',lang:'Idioma',
+  hShift:'Bajar / subir marcha (cambio manual)',hFs:'Pantalla completa',aFs:'Pantalla completa',hFin:'En meta: repetir, siguiente, menú',padT:'Mando',kStick:'Stick izq.',hPedals:'Acelerar / frenar',oGhost:'Carro fantasma',oDamage:'Daños del carro',oShake:'Temblor de cámara',steerLbl:'Dirección',sSoft:'Suave',sNorm:'Normal',sFast:'Rápida',lang:'Idioma',
   keys:'Teclado: flechas o WASD para conducir, espacio para el freno de mano, R para volver a la pista, C para cambiar de cámara y P para pausar.',
   paused:'Pausa',resume:'Continuar',backTrack:'Volver a la pista (+5 s)',restart:'Reiniciar tramo',quit:'Salir al menú',retry:'Repetir tramo',choose:'Elegir tramo',
   hand:'Freno de mano',brake:'Freno',gas:'Gas',noglT:'No se puede mostrar el 3D',lostT:'Recuperando el 3D…',lostP:'El dispositivo liberó los gráficos. El juego se recargará solo; tus récords y ajustes están guardados.',reloadB:'Recargar',noglP:'Este navegador no tiene WebGL 2 activado. Ábrelo en una versión reciente de Chrome, Safari o Firefox.',
   aPause:'Pausa',aCam:'Cambiar cámara',aPick:'Elegir tramo',aTime:'Hora del día',aWeather:'Clima',aSeason:'Estación',pickCond:'Condiciones',winterOnly:'Este tramo solo se corre en invierno.',
   gGfx:'Gráficos',ambLbl:'Ambiente',ambFacS:'Nuevo',ambNewS:'Normal',ambOldS:'Rendimiento',ambNote:'Nuevo: sol de lado y sombras frías. Normal: cada tramo con su propia hora. Rendimiento: más sencillo, con menos público y detalles, para que corra más fluido.',gfxLbl:'Calidad',qLow:'Baja',qMed:'Media',qHigh:'Alta',qUltra:'Ultra',
-  mStart:'Iniciar',mRally:'Rally completo',mOpts:'Opciones',mHelp:'Controles',mLb:'Clasificación',lbYou:'Tu nombre en la clasificación',lbSave:'Guardar',navHint:'↑ ↓ elegir · Enter aceptar',back:'Atrás',next:'Siguiente',pickCar:'Elige tu coche',
+  mStart:'Iniciar',mRally:'Rally completo',mOpts:'Opciones',mHelp:'Controles',mLb:'Clasificación',lbYou:'Tu nombre en la clasificación',lbSave:'Guardar',navHint:'↑ ↓ elegir · Enter aceptar',back:'Atrás',next:'Siguiente',pickCar:'Elige tu carro',
   gLang:'Idioma',gDrive:'Conducción',gSound:'Sonido',kbd:'Teclado',kSpace:'Espacio',hSteer:'Girar',hGas:'Acelerar',hBrake:'Frenar',hHand:'Freno de mano',
   hReset:'Volver a la pista (+5 s)',hCam:'Cambiar cámara',hPause:'Pausa',touchT:'Pantalla táctil',
   touchP:'Flechas abajo a la izquierda para girar. Gas, freno y freno de mano abajo a la derecha. Con el acelerador automático solo tienes que frenar y girar.',
-  tipT:'Conducir en asfalto',tipP:'Frena antes de la curva, en recta: si entras pasado, el morro se va. Con gas a fondo el coche gira menos; soltar el gas a media curva lo ayuda a cerrar. En las horquillas: frena, gira y tira del freno de mano un momento; suéltalo y acelera.',
+  tipT:'Conducir en asfalto',tipP:'Frena antes de la curva, en recta: si entras pasado, el morro se va. Con gas a fondo el carro gira menos; soltar el gas a media curva lo ayuda a cerrar. En las horquillas: frena, gira y tira del freno de mano un momento; suéltalo y acelera.',
   stPow:'Potencia',stGrip:'Agarre',stAgil:'Agilidad',tags:['Experto','Equilibrado','Ágil','Preciso','Nervioso','Noble','Estable','Ligero','Brutal','Juguetón','Con carácter']},
- en:{tagline:'Against the clock, in 3D',pick:'Choose a stage',dayB:'Day',nightB:'Night',dryB:'Dry',rainB:'Rain',hint:'Turn your phone sideways to see more road.',yourCar:'Livery',model:'Car',
+ en:{tlLbl:'On-screen buttons',tlBtn:'Move and resize',tlTx:'Drag any button. Tap one and use − or + to resize it.',tlRe:'Reset',tlOk:'Done',tagline:'Against the clock, in 3D',pick:'Choose a stage',dayB:'Day',nightB:'Night',dryB:'Dry',rainB:'Rain',hint:'Turn your phone sideways to see more road.',yourCar:'Livery',model:'Car',
   oVoice:'Co-driver voice',vSel:'Voice',vTest:'Test',oSound:'Sound',oAuto:'Auto throttle',oManual:'Manual gearbox',oMap:'Minimap',oMblur:'Motion blur',oVol:'Volume',oMus:'Music',oVVol:'Voice volume',
   hShift:'Shift down / up (manual gearbox)',hFs:'Fullscreen',aFs:'Fullscreen',hFin:'At the finish: retry, next, menu',padT:'Gamepad',kStick:'Left stick',hPedals:'Throttle / brake',oGhost:'Ghost car',oDamage:'Car damage',oShake:'Camera shake',steerLbl:'Steering',sSoft:'Soft',sNorm:'Normal',sFast:'Fast',lang:'Language',
   keys:'Keyboard: arrows or WASD to drive, Space for the handbrake, R to get back on track, C to change camera and P to pause.',
@@ -4762,10 +4799,10 @@ Object.assign(HTML_T.es,{mFree:'Juego libre',fmSingle:'Tramo único',fmSingleS:'
   fmRally:'Crear rally',fmRallyS:'5 tramos',fmRallyD:'5 tramos seguidos; eliges cada uno y sus condiciones.',sumT:'Resumen'});
 Object.assign(HTML_T.en,{mFree:'Free play',fmSingle:'Single stage',fmSingleS:'1 stage',fmSingleD:'One stage with the season, time of day and weather you want.',
   fmRally:'Build a rally',fmRallyS:'5 stages',fmRallyD:'5 stages back to back; you pick each one and its conditions.',sumT:'Summary'});
-Object.assign(HTML_T.es,{lbCar:'Coche',lbWet:'Piso',lbClsA:'Categoría'});Object.assign(HTML_T.en,{lbCar:'Car',lbWet:'Surface',lbClsA:'Class'});
+Object.assign(HTML_T.es,{lbCar:'Carro',lbWet:'Piso',lbClsA:'Categoría'});Object.assign(HTML_T.en,{lbCar:'Car',lbWet:'Surface',lbClsA:'Class'});
 Object.assign(HTML_T.es,{dirF:'Ida',dirR:'Regreso',aDir:'Sentido'});Object.assign(HTML_T.en,{dirF:'Forward',dirR:'Reverse',aDir:'Direction'});
 Object.assign(T.es,{dirFwd:'Ida',dirRev:'Regreso'});Object.assign(T.en,{dirFwd:'Forward',dirRev:'Reverse'});
-Object.assign(T.es,{stageW:'Tramo',sumCar:'Coche',dryW:'Seco',rallyCl:'Rally clásico',rallyCu:'Rally a tu gusto'});
+Object.assign(T.es,{stageW:'Tramo',sumCar:'Carro',dryW:'Seco',rallyCl:'Rally clásico',rallyCu:'Rally a tu gusto'});
 Object.assign(T.en,{stageW:'Stage',sumCar:'Car',dryW:'Dry',rallyCl:'Classic rally',rallyCu:'Custom rally'});
 Object.assign(T.es,{ice:'¡Hielo!',withIce:'con hielo',snow:'¡Nieve!',withSnow:'con nieve'});Object.assign(T.en,{ice:'Ice!',withIce:'on ice',snow:'Snow!',withSnow:'on snow'});
 Object.assign(T.es.names,{montecarlo:'Col des Lacets',suecia:'Tallsjön',portugal:'Serra das Fragas',finlandia:'Harjuvaara'});Object.assign(T.en.names,{montecarlo:'Col des Lacets',suecia:'Tallsjön',portugal:'Serra das Fragas',finlandia:'Harjuvaara'});
@@ -4790,7 +4827,7 @@ Object.assign(T.es,{repCamT:'Cámara',repHeli:'Helicóptero',repSeg:'Seguimiento
 Object.assign(HTML_T.es,{repVer:'Ver repetición',repTag:'Repetición',repLen:'Cámara lenta',repSal:'Salir'});Object.assign(HTML_T.en,{repVer:'Watch replay',repTag:'Replay',repLen:'Slow motion',repSal:'Exit'});
 Object.assign(T.es,{weekEnds:'Termina en',weekBest:'Tu mejor tiempo',weekRun:'Racha',weekOne:'semana',weekMany:'semanas',weekTop:'Los más rápidos',weekFirst:'Nadie ha corrido todavía. ¡Sé el primero!',weekLocal:'La clasificación del reto todavía no está activa. Tu tiempo se guarda en este dispositivo.',weekNew:'Nuevo',weekWR:'¡Primero del reto!',weekOver:'Ese reto ya terminó',weekSee:'Ver clasificación',weekDone:'Reto completado'});
 Object.assign(T.en,{weekEnds:'Ends in',weekBest:'Your best time',weekRun:'Streak',weekOne:'week',weekMany:'weeks',weekTop:'Fastest',weekFirst:'Nobody has raced yet. Be the first!',weekLocal:'The challenge leaderboard is not active yet. Your time is saved on this device.',weekNew:'New',weekWR:'Challenge leader!',weekOver:'That challenge has ended',weekSee:'See leaderboard',weekDone:'Challenge complete'});
-Object.assign(HTML_T.es,{oFps:'Mostrar FPS',mWeek:'Reto semanal',weekGo:'Correr',weekTxt:'Mismo tramo, coche y clima para todos. Corre las veces que quieras: cuenta tu mejor tiempo.'});
+Object.assign(HTML_T.es,{oFps:'Mostrar FPS',mWeek:'Reto semanal',weekGo:'Correr',weekTxt:'Mismo tramo, carro y clima para todos. Corre las veces que quieras: cuenta tu mejor tiempo.'});
 Object.assign(HTML_T.en,{oFps:'Show FPS',mWeek:'Weekly challenge',weekGo:'Race',weekTxt:'Same stage, car and weather for everyone. Race as often as you like: your best time counts.'});
 const t=k=>T[settings.lang][k];
 const plate=i=>{const k=FREE.indexOf(i);return t('plate')+((k<0?i:k)+1);}; // TC según el orden del modo libre (FREE se define más abajo; sólo se usa después)
@@ -4803,7 +4840,7 @@ Object.assign(HTML_T.es,{skipFin:'Ver resultado',rallySure:'Perderás el rally: 
 // Etapa 1: tutorial (docs/DISENO-ETAPAS.md, 1.7). Las claves con data-i18n van también en HTML_T
 Object.assign(T.es,{tutName:'Aprende a correr',tutAskT:'¿Primera vez?',tutAskP:'Un tramo corto y guiado. Puedes saltarlo cuando quieras.',tutYes:'Enséñame',tutNo:'Ahora no',tutReplay:'Repetir el tutorial',tutSkip:'Saltar',tutEnd:'Terminar',tutQuit:'Salir del tutorial',tutOk:'¡Eso!',
  tutDriveH:'Acelera y gira',tutDriveT:'Mantén Gas y gira con las flechas.',tutDriveK:'Acelera con ↑ o W. Gira con ← → o A D.',tutDriveP:'Acelera con RT. Gira con el stick izquierdo.',
- tutAutoT:'El coche acelera solo. Gira con las flechas.',tutAutoK:'El coche acelera solo. Gira con ← → o A D.',tutAutoP:'El coche acelera solo. Gira con el stick izquierdo.',
+ tutAutoT:'El carro acelera solo. Gira con las flechas.',tutAutoK:'El carro acelera solo. Gira con ← → o A D.',tutAutoP:'El carro acelera solo. Gira con el stick izquierdo.',
  tutShiftT:'Cambias tú: toca + para subir de marcha.',tutShiftK:'Cambias tú: E sube y Q baja de marcha.',tutShiftP:'Cambias tú: RB sube y LB baja de marcha.',
  tutNoteH:'Escucha al copiloto',tutNote:'1 es muy cerrada y 6 casi recta. La flecha marca el lado.',
  tutBrakeH:'Frena antes',tutBrakeT:'Toca Freno ahora, en recta. Luego gira.',tutBrakeK:'Frena ahora con ↓ o S, en recta. Luego gira.',tutBrakeP:'Frena ahora con LT, en recta. Luego gira.',
@@ -4824,18 +4861,20 @@ Object.assign(T.en,{tutName:'Learn to rally',tutAskT:'First time?',tutAskP:'A sh
 Object.assign(HTML_T.es,{tutReplay:'Repetir el tutorial',tutSkip:'Saltar',tutAskT:'¿Primera vez?',tutAskP:'Un tramo corto y guiado. Puedes saltarlo cuando quieras.',tutYes:'Enséñame',tutNo:'Ahora no'});
 Object.assign(HTML_T.en,{tutReplay:'Replay tutorial',tutSkip:'Skip',tutAskT:'First time?',tutAskP:'A short guided stage. Skip it any time.',tutYes:'Show me',tutNo:'Not now'});
 // Etapa 2: asistencia del campeonato (docs/DISENO-ETAPAS.md, 2.5)
-Object.assign(T.es,{svTitle:'Asistencia',svSub:'30 minutos. Elige qué reparar.',svLeft:'Minutos libres',svEng:'Motor',svEngH:'Dañado: corre menos',svSteer:'Dirección',svSteerH:'Dañada: el coche tira de lado',svSteerL:'Tocada: agarra un poco menos',
+Object.assign(T.es,{svTitle:'Asistencia',svSub:'30 minutos. Elige qué reparar.',svLeft:'Minutos libres',svEng:'Motor',svEngH:'Dañado: corre menos',svSteer:'Dirección',svSteerH:'Dañada: el carro tira de lado',svSteerL:'Tocada: agarra un poco menos',
  svRear:'Trasera',svRearH:'Dañada: pierde fuerza',svOk:'Como nuevo',svMin:'min',svNoTime:'No alcanza el tiempo',svOut:'Salir al tramo',svSure:'¿Salir así? Toca otra vez',svSureK:'¿Salir así? Pulsa otra vez',
- svLater:'Guardar y salir',svGo:'Ir a la asistencia',svClean:'Coche intacto. No hace falta asistencia.'});
+ svLater:'Guardar y salir',svGo:'Ir a la asistencia',svClean:'Carro intacto. No hace falta asistencia.'});
 Object.assign(T.en,{svTitle:'Service',svSub:'30 minutes. Choose what to fix.',svLeft:'Minutes left',svEng:'Engine',svEngH:'Damaged: less speed',svSteer:'Steering',svSteerH:'Damaged: the car pulls',svSteerL:'Knocked: slightly less grip',
  svRear:'Rear',svRearH:'Damaged: less power',svOk:'Good as new',svMin:'min',svNoTime:'Not enough time',svOut:'Drive out',svSure:'Leave it like this? Tap again',svSureK:'Leave it like this? Press again',
  svLater:'Save and quit',svGo:'Go to service',svClean:'Car is fine. No service needed.'});
 // Progresión (docs/DISENO-PROGRESION.md, 6)
 Object.assign(T.es.stDesc,{finlandia:'Grava ancha y rapidísima entre muros de bosque: baja y sube en olas, esconde lo que viene detrás de cada cresta y vuela en la casa amarilla. Lago, granja, campos y un trozo estrecho.',bosque:'Bajada enlazada entre pinos, subida en horquillas a la cresta, un salto con vistas y una bajada larga y fuerte hasta el aserradero y el puente.',colinas:'Lomas peladas que suben y bajan sin parar: un barranco, un valle con muros de piedra, la cuesta de los molinos, un salto enorme y una montaña rusa hasta la meta.'});
 Object.assign(T.es.stDesc,{suecia:'Nieve compacta y muy rápida por un bosque blanco de escarcha, entre bancos de nieve: una granja de madera roja, un salto larguísimo con sus tablas de distancia y el cruce de un lago helado.',nieve:'Baja en horquillas desde el monte hasta una aldea de madera de colores, cruza el río y el lago helados y vuelve a subir por el bosque hasta un buen salto.',portugal:'Tierra clara y suelta: sale de una aldea de granito, sube entre eucaliptos y tojo en flor, pisa un trozo de asfalto, pasa bajo los molinos y salta frente a una ladera llena de público.',asfalto:'Viñas en ladera, un pueblo de piedra, horquillas entre muros, la garganta con su pretil, el puerto lleno de gente, un hayedo cuesta abajo y un final a fondo.'});
+Object.assign(T.es,{difT:'Dificultad'});
 Object.assign(T.es,{nextC:'Siguiente',retarTx:'Te reto en Born to Rally',retarT:'Mi tiempo',retarC:'Código (pégalo en Reto semanal)',retarOk:'Reto copiado',retarNo:'No se pudo copiar. Tu código:',duelW:'¡Le ganaste a {n}!',duelWd:'Le sacas {d} s a {n}',duelL:'{n} te gana',duelLd:'{n} te saca {d} s. ¡Otra vez!',duelBad:'Ese código no es válido',duelVs:'Reto de {n}',finFalta:'Te faltan {d} s para {m}',finOro:'Oro conseguido: baja aún más el tiempo',rivAhead:'<b>{n}</b> te saca {d} s',rivPass:'Rebasas a <b>{n}</b>',rivPassN:'Rebasas a <b>{n}</b> y a {k} más',rivTop:'Nadie te gana aquí'});
 Object.assign(T.en.stDesc,{finlandia:'Wide, flat-out gravel between walls of forest: it rolls in waves, hides what comes after every crest and takes off at the yellow house. A lake, a farm, open fields and one tight section.',bosque:'Flowing descent through the pines, hairpins up to the ridge, a jump with a view and a long steep drop to the sawmill and the bridge.',colinas:'Bare hills that never stop rising and falling: a gully, a valley with stone walls, the windmill climb, one huge jump and a rollercoaster to the finish.'});
 Object.assign(T.en.stDesc,{suecia:'Fast packed snow through a frost-white forest, between snowbanks: a red wooden farm, one very long jump with its distance boards and a frozen lake crossing.',nieve:'Hairpins down from the hills to a village of painted wood, across the frozen river and lake, and back up through the forest to a proper jump.',portugal:'Pale, loose dirt: it leaves a granite village, climbs through eucalyptus and flowering gorse, touches tarmac, runs under the wind turbines and jumps in front of a hillside packed with fans.',asfalto:'Hillside vineyards, a stone village, hairpins between walls, a gorge with its parapet, a crowded summit, a steep beech forest and a flat-out finish.'});
+Object.assign(T.en,{difT:'Difficulty'});
 Object.assign(T.en,{nextC:'Next',retarTx:'I challenge you in Born to Rally',retarT:'My time',retarC:'Code (paste it in Weekly challenge)',retarOk:'Challenge copied',retarNo:'Could not copy. Your code:',duelW:'You beat {n}!',duelWd:'You are {d} s ahead of {n}',duelL:'{n} beats you',duelLd:'{n} is {d} s ahead. Try again!',duelBad:'That code is not valid',duelVs:'{n}’s challenge',finFalta:'{d} s to go for {m}',finOro:'Gold done: now go even faster',rivAhead:'<b>{n}</b> is {d} s ahead',rivPass:'You passed <b>{n}</b>',rivPassN:'You passed <b>{n}</b> and {k} more',rivTop:'Nobody beats you here'});
 Object.assign(HTML_T.es,{retar:'Retar',repCor:'Repetición',finDet:'Detalles',duelIn:'¿Te retaron?',duelPh:'Pega aquí el código',duelGo:'Aceptar'});Object.assign(HTML_T.en,{retar:'Challenge',repCor:'Replay',finDet:'Details',duelIn:'Got a challenge?',duelPh:'Paste the code here',duelGo:'Accept'});
 Object.assign(T.es,{prgPilot:'Piloto',prgDiffT:'Dificultad',prgD1:'Debutante',prgD1S:'Rivales tranquilos',prgD2:'Amateur',prgD2S:'Para ritmo de plata',prgD3:'Profesional',prgD3S:'Casi sin errores',prgD4:'Leyenda',prgD4S:'Para ritmo de oro',
@@ -4865,7 +4904,7 @@ const isSnowing=id=>id==='nieve'||(seasonOf(id)==='invierno'&&id!=='desierto'&&(
 const cond=id=>(settings.night?'noche':'dia')+(settings.rain?'-lluvia':'')+seasonTag(id)+(settings.rev?'-regreso':'');
 // 'v3': récords con la conducción nueva (agarre real de asfalto, freno de mano en las horquillas); los de antes eran de otra física y no se comparan
 // tramos rehechos: su récord va aparte del que tenía el trazado anterior
-const TR_V={bosque:'@2',colinas:'@2',finlandia:'@2',nieve:'@2',asfalto:'@2',suecia:'@2',portugal:'@2'};
+const TR_V={bosque:'@2',colinas:'@3',finlandia:'@3',nieve:'@2',asfalto:'@2',suecia:'@3',portugal:'@3'};
 const bestKey=id=>'best:v4:'+id+(TR_V[id]||'')+(cond(id)==='dia'?'':':'+cond(id))+(curCar().id==='r2'?'':':'+curCar().id);
 function condLabel(id){const r=settings.rain?(isSnowing(id)?t('snowing'):t('withRain')):'';return t('seasons')[seasonOf(id)]+' · '+(settings.night?t('night'):t('day'))+r+(settings.rev?' · '+t('dirRev'):'');}
 const WET={Grava:{grip:0.78,offGrip:0.8,offDrag:1.15,brake:0.9},Nieve:{grip:0.93,offGrip:0.95,offDrag:1,brake:1},Asfalto:{grip:0.62,offGrip:0.8,offDrag:1.1,brake:0.8},Arena:{grip:0.88,offGrip:0.9,offDrag:1.1,brake:0.95}};
@@ -5221,7 +5260,7 @@ function revOf(c){if(c._rev)return c._rev;
   T.crests=f.crests.map(i=>M-i).reverse();
   if(f._H)T._H=f._H;
   const ix=m=>Math.round(m/PX2M/SP),rv=L=>(L||[]).map(([a,b])=>[M-ix(b),M-ix(a)]).reverse();
-  T.notes=buildNotes(T,T.corners,(st.kicks||[]).map(([cs,ch])=>[M-ix(cs),ch]).reverse(),st.ice?{ice:rv(st.ice),snow:rv(st.snow)}:{});
+  T.notes=buildNotes(T,T.corners,(st.kicks||[]).map(([cs,ch])=>[M-ix(cs),ch,ch>=(st.grande||1.8)]).reverse(),st.ice?{ice:rv(st.ice),snow:rv(st.snow)}:{});
   // qué hay junto a la carretera (índice y lado del regreso; u>0 a la derecha del coche)
   const wall=(j,u,set)=>{if(!dec.kind)return null;const sd=u>0?0:1;let w=null;for(let q=-6;q<=6;q+=2){const i=clamp(M-j+q,0,(dec.kind.length>>1)-1),k=dec.kind[i*2+sd];if(set.includes(k)){const b=+dec.bar[i*2+sd]||hw+1.6;if(!w||b<w.b)w={k,b};}}return w;};
   const openFor=(j,u)=>{if(!dec.kind)return true;const sd=u>0?0:1;for(let q=-10;q<=18;q+=2){const i=clamp(M-j+q,0,(dec.kind.length>>1)-1);if(!REV_TENT.includes(dec.kind[i*2+sd]))return false;}return true;};
@@ -5280,10 +5319,14 @@ function effStage(c){const id=c.st.id,k=cond(id);if(!c.eff[k]){const st=c.st,e=O
 // escalado con la proporción típica de ese coche (medida en todos los tramos y condiciones).
 const CAR_REF_K={r1:0.92,r2:1,lino:1.08,lince:0.93,lanza:1,fiera:1.04,rayo:1.08,centella:1,coloso:0.93,saeta:1.02,coyote:1.03};
 const medKey=id=>cond(id)+':'+curCar().id;
+// tramos rápidos en los que el piloto de referencia es demasiado prudente: oro más exigente (y algo la plata); el bronce no cambia
+const ORO_K={vallserena:0.97,suecia:0.977,nieve:0.98};
+// en Harjuvaara se va a fondo casi siempre y cada error pesa más: bronce algo más amplio
+const BRONCE_K={finlandia:1.08};
 function medalsFor(i){const c=getStage(i),k=medKey(c.st.id);if(!c.med[k]){const e=effStage(c),C=curCar(),f=settings.night?1.03:1;
   let t=botTime(carStage(e,C),drvTrk(c));
   if(t==null)t=(botTime(carStage(e,CARS[1]),drvTrk(c))||400)*(CAR_REF_K[C.id]||1);
-  (c.prof||(c.prof={}))[k]={t,cp:BOTCP};c.med[k]=refTime(null,null,f,t);}return c.med[k];}
+  (c.prof||(c.prof={}))[k]={t,cp:BOTCP};const m=refTime(null,null,f,t),g=ORO_K[c.st.id];Object.defineProperty(m,'riv',{value:m.gold/1.03});/* los rivales no cambian con el oro */if(g){const q=v=>Math.round(v*2)/2;m.gold=q(t*1.03*f*g);m.silver=q(t*1.16*f*(1+g)/2);}if(BRONCE_K[c.st.id])m.bronze=Math.round(t*1.33*f*BRONCE_K[c.st.id]*2)/2;c.med[k]=m;}return c.med[k];}
 function mixHex(a,b,t){const A=hex(a),B=hex(b);return A.map((v,i)=>v+(B[i]-v)*t);}
 function makeEnv(st,W){
   const L=W.look,dc=W.deco||{},n=settings.night,r=settings.rain,snowfall=r&&isSnowing(st.id);
@@ -5666,7 +5709,7 @@ $('svOut').onclick=e=>{if(!SV)return;const {now,rem,left}=svState(),b=$('svOut')
 $('svLater').onclick=()=>{svClose();menuChamp=true;toMenu('champ');}; // no guarda nada: p.sv sigue
 const champCondLabel=C=>t('seasons')[seasonLocked(C.id)?'invierno':C.season]+' · '+(C.night?t('night'):t('day'));
 // tiempos de los rivales en el país k, con el coche y las condiciones de ese país ya puestos (las medallas dependen de ambos)
-function champRivalTimes(p,k){const C=CHAMP[k],b=medalsFor(C.si).gold/1.03,surf=effStage(getStage(C.si)).surface,rnd=mulberry32((p.seed^(k+1)*7919)>>>0);
+function champRivalTimes(p,k){const C=CHAMP[k],b=medalsFor(C.si).riv,surf=effStage(getStage(C.si)).surface,rnd=mulberry32((p.seed^(k+1)*7919)>>>0);
   return RIVALS.map(([,,pace,fav])=>{let f=pace+(fav===surf?-0.02:0)+rnd()*0.035-0.012;if(rnd()<0.06)f+=0.05+rnd()*0.07; // a veces un rival se equivoca
     return Math.round(b*f*DIF[champDif(p)]*100)/100;});}
 // ===== Rivales en vivo: tu puesto en el tramo y a quién persigues =====
@@ -5737,7 +5780,7 @@ function renderChamp(){const p=champLoad(),done=!!p&&p.i>=CHAMP.length,st=p?cham
   $('champCal').innerHTML=CHAMP.map((C,k)=>{const r=p&&p.res[k],cur=!done&&k===(p?p.i:0);
     return `<li class="l${C.leg}${r?' done':''}${cur?' cur':''}"><span class="cc">${C.c.toUpperCase()}${C.leg}</span><span><b>${t('countries')[C.c]}</b><small>${champStName(C)} · ${champCondLabel(C)}</small></span>`+
       `<span>${r?`<b>${ord(champStagePos(p,k))}</b><small>${fmt(r.t)}</small>`:'<small>–</small>'}</span></li>`;}).join('');
-  $('champTab').innerHTML=st.map((r,j)=>`<li class="${r.me?'me':''}"><span class="cc">${j+1}</span><span><b>${r.name}</b>${r.cc?`<small>${r.cc}</small>`:''}</span><b>${r.pts} ${t('chPts')}</b></li>`).join('');
+  $('champTab').innerHTML=st.map((r,j)=>`<li class="${r.me?'me':''}"><span class="cc">${p&&p.res.length?j+1:'–'}</span><span><b>${r.name}</b>${r.cc?`<small>${r.cc}</small>`:''}</span><b>${r.pts} ${t('chPts')}</b></li>`).join('');
   if(!p||done)$('champGo').textContent=t('chStart');else $('champGo').innerHTML=t('chCont').replace(/:$/,'')+'<span class="cn">: '+t('countries')[CHAMP[p.i].c]+'</span>'; // en el iPhone pequeño, sólo "Continuar"
   $('champDif').textContent=p?t('prgD'+champDif(p)):'';
   {const L=$('champCal'),cur=L.querySelector('.cur');requestAnimationFrame(()=>{if(cur&&L.scrollHeight>L.clientHeight){const a=cur.getBoundingClientRect(),b=L.getBoundingClientRect();L.scrollTop=Math.max(0,L.scrollTop+a.top-b.top-(L.clientHeight-a.height)/2);}champMore();});}
@@ -5755,7 +5798,7 @@ function startRace(i){
   if(S.tut){S.best=null;S.ghostPlay=null;S.tut=tutNew();S.tutK=1;}
   clearTimeout(attractTO);attractTO=null;S.mode='countdown';document.body.dataset.mode='race';
   $('skipBtn').hidden=true;hide('menu');hide('finish');hide('pause');hide('podium');svClose();daClear();S.podQ=null;S.podCam=false;document.body.classList.remove('pod');$('resetBtn').hidden=true;$('split').className='';$('split').textContent='';
-  $('cd').textContent='';$('cd').hidden=false;paceKey='';$('tut').hidden=true;$('tutSkip').hidden=!S.tut;$('tutSkip').textContent=t('tutSkip');$('quitBtn').textContent=S.tut?t('tutQuit'):HTML_T[settings.lang].quit;showIntro();
+  tlAplica();$('cd').textContent='';$('cd').hidden=false;paceKey='';$('tut').hidden=true;$('tutSkip').hidden=!S.tut;$('tutSkip').textContent=t('tutSkip');$('quitBtn').textContent=S.tut?t('tutQuit'):HTML_T[settings.lang].quit;showIntro();
   setupProgress();
 }
 // Corte de meta: el carro aparece 13 m antes de donde lo espera el comisario, entra cruzado y frena hasta pararse a su lado
@@ -5773,7 +5816,7 @@ function metaCam(dt,land){const F=S.finCam,c=S.car,trk=S.trk,cam=S.cam,H=S.W.H,i
   const fx=tx-cam.eye[0],fz=tz-cam.eye[2],l=Math.hypot(fx,fz)||1,of=land?(1.55+1.0*Math.max(0,(Math.cos(c.a)*fz-Math.sin(c.a)*fx)/l))*k:0;cam.tgt=[tx+fz/l*of,gy+(land?0.85:-1.75),tz-fx/l*of];cam.up=[0,1,0];cam.y=c.h;cam.a=c.a;const fv=(land?47:74)*Math.PI/180;cam.fov=fv;F.nuevo=false;}
 // ===== Retar: un código que se manda por donde sea, sin servidor. Lleva tramo, carro, clima, tiempo y nombre =====
 const RT_A='0123456789ABCDEFGHJKMNPQRSTVWXYZ',RT_N='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÁÉÍÓÚÜÑáéíóúüñ _.-',RT_V=1; // RT_V cambia si cambia el trazado de algún tramo
-const JUEGO_URL=''; // página del juego (la de itch.io): si está, va en el mensaje del reto
+const JUEGO_URL=(/^https:\/\/[\w-]+\.itch\.io\/[\w-]*/.exec(document.referrer||'')||[''])[0]; // en itch.io la da el propio navegador; // página del juego (la de itch.io): si está, va en el mensaje del reto
 const retoCk=b=>{let h=7;for(const c of b)h=(h*31+(c==='1'?2:1))%1021;return h;};
 function retoCod(d){let b='';const p=(v,n)=>{b+=(v>>>0).toString(2).padStart(n,'0').slice(-n);},nm=[...d.name].filter(c=>RT_N.includes(c)).slice(0,14);
   p(RT_V,3);p(STAGES.findIndex(q=>q.id===d.stage),5);p(CARS.findIndex(c=>c.id===d.car),5);p(SEASONS.indexOf(d.season),2);p(d.night?1:0,1);p(d.rain?1:0,1);p(d.rev?1:0,1);p(Math.min(d.ms,2097151),21);p(nm.length,4);for(const c of nm)p(RT_N.indexOf(c),7);
@@ -5788,7 +5831,7 @@ function retar(){const st=S.st.id,season=seasonOf(st),ms=Math.round(S.finishTota
     if(ok)toast(t('retarOk'));else{const L=$('finRiv');L.hidden=false;L.innerHTML=`<li class="md" style="user-select:text;-webkit-user-select:text">${esc(t('retarNo'))} <b>${cod}</b></li>`;}};
   if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({text:tx}).catch(e=>{if(e&&e.name!=='AbortError')copia();});else copia();}
 function duelRun(d){S.rally=null;S.tut=null;S.champ=null;if(CH_OV)champRestore();const car=settings.car;champCond(d);CH_OV.car=car;settings.car=CARS.findIndex(c=>c.id===d.car);const i=STAGES.findIndex(q=>q.id===d.stage);startRace(i);S.duelo=d;
-  medalsFor(i);const c=getStage(i),pf=c.prof&&c.prof[medKey(c.st.id)];if(pf&&pf.cp.length)S.riv={T:[d.ms/1000],pf,w:[[0,0,1]],pos:0,to:0,duel:d.name};toast(t('duelVs').replace('{n}',d.name)+': '+fmt(d.ms/1000));}
+  medalsFor(i);const c=getStage(i),pf=c.prof&&c.prof[medKey(c.st.id)];if(pf&&pf.cp.length)S.riv={T:[d.ms/1000],pf,w:[[0,0,1]],pos:0,to:0,duel:d.name};$('intro').querySelector('em').textContent=t('duelVs').replace('{n}',d.name)+': '+fmt(d.ms/1000);}
 const segs=x=>fmtD(Math.abs(x)).replace(/^[^0-9]+/,'');
 // Lo que pica a repetir: a quién rebasas, quién sigue y cuánto falta para la medalla de arriba
 function metaPanel(total,med,meds){const L=[],d=S.duelo;if(d){const x=total-d.ms/1000,w=x<0,n=esc(d.name);$('finTitle').textContent=t(w?'duelW':'duelL').replace('{n}',d.name);L.push(`<li class="${w?'':'dn'}">${t(w?'duelWd':'duelLd').replace('{n}',n).replace('{d}',segs(x))}</li>`);}
@@ -5928,12 +5971,33 @@ addEventListener('keyup',e=>{const k=KEYMAP[e.code];if(k)keys[k]=false;
   if(e.key==='Meta')releaseAll();});
 const touch={l:0,r:0,gas:0,brake:0,hand:0};
 const ptrs=new Map();
+// ---------- Botones a gusto del jugador: posición y tamaño, por separado en vertical y en horizontal ----------
+const TL_K=[['bL','l'],['bR','r'],['bGas','gas'],['bBrake','brake'],['bHand','hand']],TL_ID=['bL','bR','bGas','bBrake','bHand','bUp','bDn'];
+const tlLado=()=>innerWidth<innerHeight?'v':'h',tlCur=()=>{const q=settings.tl&&settings.tl[tlLado()];return q&&Object.keys(q).length?q:null;};
+// guardado como fracción de la pantalla; al aplicarlo nunca se deja un botón fuera
+function tlAplica(){const q=tlCur()||{};for(const id of TL_ID){const e=$(id),o=q[id];e.style.scale=o?String(o.s):'';e.style.translate=o?`${o.x*innerWidth}px ${o.y*innerHeight}px`:'';if(!o)continue;const b=e.getBoundingClientRect();if(!b.width)continue;
+  const dx=b.left<4?4-b.left:b.right>innerWidth-4?innerWidth-4-b.right:0,dy=b.top<4?4-b.top:b.bottom>innerHeight-4?innerHeight-4-b.bottom:0;if(dx||dy)e.style.translate=`${o.x*innerWidth+dx}px ${o.y*innerHeight+dy}px`;}}
+const Tl={on:false,sel:null,arr:null,
+ abre(){this.on=true;this.sel=null;$('tlEd').hidden=false;document.body.classList.add('tlEd');tlAplica();this.ui();$('tlOk').focus({preventScroll:true});},
+ cierra(){this.on=false;$('tlEd').hidden=true;document.body.classList.remove('tlEd');for(const id of TL_ID)$(id).classList.remove('sel');saveSettings();},
+ dato(id){const T=settings.tl||(settings.tl={}),L=T[tlLado()]||(T[tlLado()]={});return L[id]||(L[id]={x:0,y:0,s:1});},
+ ui(){for(const id of TL_ID)$(id).classList.toggle('sel',id===this.sel);$('tlMenos').disabled=$('tlMas').disabled=!this.sel;$('tlRe').disabled=!tlCur();},
+ talla(d){if(!this.sel)return;const o=this.dato(this.sel);o.s=Math.round(clamp(o.s+d,0.7,1.8)*100)/100;tlAplica();this.ui();},
+ baja(e){const b=e.target.closest&&e.target.closest('#controls .pad');if(!b)return;e.preventDefault();e.stopPropagation();this.sel=b.id;const o=this.dato(b.id);this.arr={p:e.pointerId,x:e.clientX,y:e.clientY,ox:o.x,oy:o.y,id:b.id};this.ui();},
+ mueve(e){const a=this.arr;if(!a||a.p!==e.pointerId)return;e.preventDefault();e.stopPropagation();const o=this.dato(a.id);o.x=a.ox+(e.clientX-a.x)/innerWidth;o.y=a.oy+(e.clientY-a.y)/innerHeight;tlAplica();},
+ suelta(e){const a=this.arr;if(!a||a.p!==e.pointerId)return;this.arr=null;const el=$(a.id),o=this.dato(a.id),m=/(-?[\d.]+)px(?: (-?[\d.]+)px)?/.exec(el.style.translate);if(m){o.x=+m[1]/innerWidth;o.y=+(m[2]||0)/innerHeight;}}};
+addEventListener('pointerdown',e=>{if(Tl.on)Tl.baja(e);},{capture:true});addEventListener('pointermove',e=>{if(Tl.on)Tl.mueve(e);},{capture:true});for(const n of ['pointerup','pointercancel'])addEventListener(n,e=>{if(Tl.on)Tl.suelta(e);},{capture:true});
+$('tlBtn').onclick=()=>Tl.abre();$('tlOk').onclick=()=>Tl.cierra();$('tlMenos').onclick=()=>Tl.talla(-0.1);$('tlMas').onclick=()=>Tl.talla(0.1);$('tlRe').onclick=()=>{if(settings.tl)delete settings.tl[tlLado()];Tl.sel=null;tlAplica();Tl.ui();};
+addEventListener('resize',()=>{Tl.arr=null;tlAplica();if(Tl.on)Tl.ui();});addEventListener('keydown',e=>{if(Tl.on&&e.key==='Escape'){e.stopPropagation();Tl.cierra();}},{capture:true});
 function updTouch(){
   touch.l=touch.r=touch.gas=touch.brake=touch.hand=0;
   const rL=$('bL').getBoundingClientRect(),rR=$('bR').getBoundingClientRect();
-  const mid=(rL.right+rR.left)/2,top=Math.min(rL.top,rR.top)-30,leftEdge=rR.right+30;
+  const propio=tlCur(),rB=$('bBrake').getBoundingClientRect(),mid=(rL.right+rR.left)/2,top=Math.min(rL.top,rR.top)-30,leftEdge=Math.min(rR.right+30,rB.left>rR.left?(rR.right+rB.left)/2:1e9); // sin invadir el freno
   const inR=(el,p,pad)=>{const r=$(el).getBoundingClientRect();return p.x>=r.left-pad&&p.x<=r.right+pad&&p.y>=r.top-pad&&p.y<=r.bottom+pad;};
   for(const p of ptrs.values()){
+    if(propio){ // botones movidos por el jugador: cuenta el más cercano al dedo
+      let mj=null,md=26;for(const [id,k] of TL_K){const e=$(id);if(e.hidden)continue;const b=e.getBoundingClientRect();if(!b.width)continue;const d=Math.hypot(Math.max(b.left-p.x,0,p.x-b.right),Math.max(b.top-p.y,0,p.y-b.bottom));if(d<md){md=d;mj=k;}}
+      if(mj)touch[mj]=1;continue;}
     if(p.x<=leftEdge&&p.y>=top){if(p.x<mid)touch.l=1;else touch.r=1;continue;}
     if(inR('bHand',p,8))touch.hand=1;
     else if(!$('bGas').hidden&&inR('bGas',p,10))touch.gas=1;
@@ -6087,7 +6151,8 @@ function tick(dt){
   if(d>=trk.finishD){finishRace();return;}
   const spd=Math.hypot(car.vx,car.vy);S.vmax=Math.max(S.vmax,car.vf||0);
   if(car.td>st.roadW/2&&spd<35)S.stuckT+=dt;else S.stuckT=Math.max(0,S.stuckT-dt*2);
-  if(S.stuckT>1.2)$('resetBtn').hidden=false;else if(S.stuckT<0.6&&!(S.tut&&S.tut.L&&S.tut.L.key==='5x'))$('resetBtn').hidden=true;
+  S.quietoT=spd<22&&S.mode==='run'&&S.t>2&&(S.lastInp.gas>0||S.lastInp.brake>0)?(S.quietoT||0)+dt:0; // parado dentro del camino aunque pise a fondo
+  if(S.stuckT>1.2||S.quietoT>2.5)$('resetBtn').hidden=false;else if(S.stuckT<0.6&&!(S.tut&&S.tut.L&&S.tut.L.key==='5x'))$('resetBtn').hidden=true;
   if(car.td>st.roadW/2+430)resetToTrack();
   {const HW=S.W&&S.W.H;if(HW&&HW.LW&&car.td>st.roadW/2+40&&!car.air){const X=car.x*K,Z=car.y*K; // Finlandia: si el coche acaba en el lago, chapuzón y a la carretera
     if(HW.LW(X,Z)>0.3&&car.h<HW.waterH-0.3){for(let q=0;q<26;q++)addPart(X,HW.waterH+0.2,Z,(Math.random()-0.5)*6,2+Math.random()*4,(Math.random()-0.5)*6,0.8+Math.random()*0.6,0.3+Math.random()*0.4,[0.85,0.92,1],0);resetToTrack();}}}
@@ -6154,14 +6219,17 @@ function collideBar(car){
   car.x+=nx*push;car.y+=ny*push;
   const vn=car.vx*nx+car.vy*ny;if(vn>=0)return;
   const imp=-vn,kk=S.decor.kind[i*2+sd],wall=kk>=2&&kk!==7; // muros, pretiles, piedra seca y fachadas
-  if(kk===7){ // banco de nieve: el coche se apoya y la nieve lo devuelve a la carretera sin rebote, frenándolo un poco (como en Dirt Rally)
-    car.vx-=vn*nx;car.vy-=vn*ny;const fr=1-Math.min(0.03,imp/4000);car.vx*=fr;car.vy*=fr;car.av*=0.85;car.hitT=0.1;
+  if(kk===7){ // banco de nieve: el coche se apoya y la nieve lo devuelve a la carretera sin rebote, frenándolo un poco
+    car.vx-=vn*nx;car.vy-=vn*ny;const v=Math.hypot(car.vx,car.vy)||1,fr=Math.max(0.15,1-Math.min(0.03,imp/4000)-(Math.max(0,imp-10)*0.3+Math.max(0,imp-105)*4)/v);car.vx*=fr;car.vy*=fr;car.av*=0.85;car.hitT=0.1;
+    // apoyarse en el banco sale barato (100 km/h a 20°: se pierden unos 20); entrar de lado hunde el coche en la nieve y tarda en salir: usarlo de riel para no frenar no compensa
+    if(imp>125&&!(car.hund>0)&&(car.vf||0)>0&&Math.hypot(v,imp)>170)car.hund=Math.min(3.2,Math.max(car.hund||0,(0.8+(imp-125)/30)*1.0));
     if((car.vf||0)>30)car.a+=angNorm(Math.atan2(car.vy,car.vx)-car.a)*0.12; // la nieve endereza el coche a lo largo del banco
+    else if((car.vf||0)>-5&&S.lastInp&&S.lastInp.gas>0){const d=angNorm(a-car.a);car.a+=clamp(Math.abs(d)<2?d:0,-1,1)*0.03;car.x+=nx*0.25;car.y+=ny*0.25;} // casi parado contra el banco: la nieve cede y el morro vuelve hacia el camino
     if(imp>12)for(let q=0,nq=2+Math.round(imp/40);q<nq;q++)addPart((car.x-nx*10)*K,car.h+0.4,(car.y-ny*10)*K,(Math.random()-0.5)*3+car.vx*K*0.3,1+Math.random()*2,(Math.random()-0.5)*3+car.vy*K*0.3,0.6+Math.random()*0.6,0.2+Math.random()*0.3,[0.96,0.97,1],0);
     if(imp>160&&S.mode==='run'){S.shake=Math.max(S.shake,Math.min(0.5,imp/600));Snd.crash(Math.min(0.5,imp/800));if(imp>260){S.hits++;if(settings.damage)hitDamage(car,-nx,-ny,imp*0.4);}}
     return;}
   car.vh=Math.min(car.vh,0.5);car.vgF=Math.min(car.vgF||0,0.5);car.hitT=0.2; // el golpe es de lado: nunca lanza el coche hacia arriba
-  car.vx-=(wall?1.3:1.22)*vn*nx;car.vy-=(wall?1.3:1.22)*vn*ny;const fr=Math.max(0.55,1-imp/900*(wall?1.4:1));car.vx*=fr;car.vy*=fr;
+  car.vx-=(wall?1.3:1.22)*vn*nx;car.vy-=(wall?1.3:1.22)*vn*ny;const fr=Math.max(0.25,1-imp/900*(wall?1.4:1)-Math.max(0,imp-50)/900*7.0*(wall?1:0.7)-Math.max(0,imp-12)*1.3*(wall?1:0.6)/(Math.hypot(car.vx,car.vy)||1));/* un golpe fuerte casi para el coche; un roce, no */car.vx*=fr;car.vy*=fr;
   car.av*=0.6;if((car.vf||0)>40)car.a+=angNorm(Math.atan2(car.vy,car.vx)-car.a)*Math.min(0.35,imp/900);
   if(imp>25){S.shake=Math.max(S.shake,Math.min(0.8,imp/420));Snd.crash(Math.min(1,imp/480)*(wall?1:0.75));if(S.mode==='run')rumble(Math.min(1,imp/360),Math.min(1,imp/240),180);
     const px=(car.x-nx*12)*K,pz=(car.y-ny*12)*K,y=car.h+0.5;
@@ -6193,7 +6261,7 @@ function collideSolids(car){
       car.x+=nx*pen/K;car.y+=nz*pen/K;
       const vn=car.vx*nx+car.vy*nz;if(vn<0){car.vx-=1.3*vn*nx;car.vy-=1.3*vn*nz;if(-vn>hitImp){hitImp=-vn;hitN=[nx,nz];}}}}
   if(!hitN)return;
-  const [nx,nz]=hitN,imp=hitImp,fr=Math.max(0.55,1-imp/900*1.4);car.vx*=fr;car.vy*=fr;
+  const [nx,nz]=hitN,imp=hitImp,fr=Math.max(0.25,1-imp/900*1.4-Math.max(0,imp-50)/900*7-Math.max(0,imp-12)*1.3/(Math.hypot(car.vx,car.vy)||1));car.vx*=fr;car.vy*=fr;
   car.vh=Math.min(car.vh,0.5);car.vgF=Math.min(car.vgF||0,0.5);car.hitT=0.2;car.av*=0.6;
   if((car.vf||0)>40)car.a+=angNorm(Math.atan2(car.vy,car.vx)-car.a)*Math.min(0.3,imp/900);
   if(imp>25){S.shake=Math.max(S.shake,Math.min(0.8,imp/420));Snd.crash(Math.min(1,imp/480));if(S.mode==='run')rumble(Math.min(1,imp/360),Math.min(1,imp/240),180);
@@ -6783,7 +6851,7 @@ function updateHUD(){
 const CPD=40/PX2M;
 function setDelta(d){const el=$('delta');if(d==null){el.textContent='';el.className='';return;}el.textContent=fmtD(d);el.className=d<=0?'up':'dn';}
 let introTO;
-function showIntro(){const el=$('intro');clearTimeout(introTO);el.classList.remove('out');
+function showIntro(){const el=$('intro');el.querySelector('em').textContent='';clearTimeout(introTO);el.classList.remove('out');
   el.querySelector('.plate').textContent=plate(S.si);el.querySelector('b').textContent=S.tut?t('tutName'):stName(S.st.id);
   el.querySelector('small').textContent=t('surf')[S.st.surface]+' · '+((S.trk.finishD-S.trk.startD)*PX2M/1000).toFixed(1).replace('.',t('dec'))+' km · '+condLabel(S.st.id)+' · '+curCar().name+(S.rally?' · '+t('rally')+' '+(S.rally.i+1)+'/'+S.rally.list.length:'');el.hidden=false;}
 function hideIntro(now){const el=$('intro');clearTimeout(introTO);if(now){el.hidden=true;return;}el.classList.add('out');introTO=setTimeout(()=>{el.hidden=true;},600);}
@@ -6824,6 +6892,13 @@ function toast(t){const el=$('toast');el.textContent=t;el.classList.remove('show
 // ---------- Menú ----------
 const show=id=>{$(id).hidden=false;if(id==='finish')rankFit();},hide=id=>{const el=$(id);el.hidden=true;if(el.contains(document.activeElement))document.activeElement.blur();};
 // Silueta del tramo para la ficha del menú (girada para que quede apaisada)
+// dificultad de cada tramo (1 a 5), medida con jugadores simulados
+const DIF_T={nieve:1,desierto:1,suecia:2,riudecanyes:2,montecarlo:2,bosque:3,vallserena:3,asfalto:3,portugal:4,colinas:4,finlandia:4};
+// trazado a escala (sin deformar), girado para aprovechar el ancho: salida en verde y meta en rojo; en el regreso, al revés
+function trazaSvg(trk,rev){const P=[];for(let i=trk.startI;i<=trk.finishI;i+=10)P.push([trk.xs[i],trk.ys[i]]);P.push([trk.xs[trk.finishI],trk.ys[trk.finishI]]);let mj=null;const V=innerWidth<innerHeight;
+  for(let g=0;g<180;g+=10){const c=Math.cos(g*Math.PI/180),q=Math.sin(g*Math.PI/180);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const [x,y] of P){const X=x*c-y*q,Y=x*q+y*c;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y);}const k=Math.min(300/(x1-x0),190/(y1-y0));if(!mj||k>mj.k)mj={k,c,q,x0,y0,w:(x1-x0)*k,h:(y1-y0)*k};}
+  const D=P.map(([x,y])=>[((x*mj.c-y*mj.q-mj.x0)*mj.k).toFixed(1),((x*mj.q+y*mj.c-mj.y0)*mj.k).toFixed(1)]),d='M'+D.map(p=>p.join(' ')).join('L'),a=D[rev?D.length-1:0],b=D[rev?0:D.length-1];
+  return `<svg viewBox="-12 -12 ${(mj.w+24).toFixed(0)} ${(mj.h+24).toFixed(0)}"><path d="${d}" fill="none" stroke="#0e0f12" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/><path d="${d}" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${a[0]}" cy="${a[1]}" r="9" fill="#46d488" stroke="#0e0f12" stroke-width="3"/><circle cx="${b[0]}" cy="${b[1]}" r="9" fill="#e10600" stroke="#0e0f12" stroke-width="3"/></svg>`;}
 function stageSvg(trk){let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;const P=[];
   for(let i=trk.startI;i<=trk.finishI;i+=12){const x=-trk.ys[i],y=trk.xs[i];P.push([x,y]);mnx=Math.min(mnx,x);mxx=Math.max(mxx,x);mny=Math.min(mny,y);mxy=Math.max(mxy,y);}
   const w=mxx-mnx,h=mxy-mny,d=P.map((p,k)=>(k?'L':'M')+((p[0]-mnx)/w*1000).toFixed(0)+' '+((p[1]-mny)/h*300).toFixed(0)).join('');
@@ -6928,7 +7003,8 @@ const LB_CFG={url:'https://oujhzdfzktcprfrfibhb.supabase.co',key:'sb_publishable
 const LB_PAUSA=false;
 const LB={on:!LB_PAUSA&&/^https:\/\//.test(LB_CFG.url)&&!!LB_CFG.key,lista:true,cache:{},
   id(){let v=store.get('lbId',null);if(!v){v=crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:r&3|8).toString(16);});store.set('lbId',v);}return v;},
-  name(){let n=store.get('lbName','');if(!n){n=t('lbDefName')+' '+(1000+Math.floor(Math.random()*9000));store.set('lbName',n);}return n;},
+  name(){let n=store.get('lbName','');{const m=/^(?:Driver|Piloto) (\d{4})$/.exec(n);if(m)n=t('lbDefName')+' '+m[1];} // el nombre por defecto, en el idioma elegido
+  if(!n){n=t('lbDefName')+' '+(1000+Math.floor(Math.random()*9000));store.set('lbName',n);}return n;},
   async call(fn,args){const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),8000);
     try{const h={'Content-Type':'application/json',apikey:LB_CFG.key};if(!/^sb_/.test(LB_CFG.key))h.Authorization='Bearer '+LB_CFG.key; // las claves antiguas (JWT) van también en Authorization
       const r=await fetch(LB_CFG.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args),signal:ctl.signal});
@@ -7179,7 +7255,8 @@ const svg=(k,c)=>`<svg viewBox="0 0 24 24" class="ic ${c||''}" aria-hidden="true
   <div class="garDock"><div class="garId"><p id="garTag"></p><h3 id="garName" aria-live="polite"></h3><p id="garSpec"></p></div><div id="garDials"></div>
    <div class="garPaint" role="group"><span></span><div id="garLiv"></div></div><button id="garGo">${svg('llave')}<b></b></button></div>`);
  mk('scrOut',`<div class="uiBar"><button class="uiBack">${svg('izq')}</button><p id="outStep"></p></div>
-  <div class="outHead"><button class="uiArr izq" id="outPrev">${svg('izq')}</button><div><p id="outPlate"></p><h2 id="outName" aria-live="polite"></h2><p id="outSpec"></p><p id="outBest"></p></div><button class="uiArr der" id="outNext">${svg('der')}</button></div>
+  <div class="outHead"><button class="uiArr izq" id="outPrev">${svg('izq')}</button><div><p id="outPlate"></p><h2 id="outName" aria-live="polite"></h2><p id="outSpec"></p><p id="outDif"></p><p id="outBest"></p></div><button class="uiArr der" id="outNext">${svg('der')}</button></div>
+  <div id="outMap" aria-hidden="true"></div>
   <div class="outDock"><div id="outStrip" role="group"></div>
    <div class="outRow"><div id="outSeas" role="group">${SEASONS.map(s=>`<button data-v="${s}">${svg(s)}</button>`).join('')}</div>
     <button id="outSky" role="switch"><i aria-hidden="true"></i><span></span></button><button id="outWx" role="switch"></button><button id="outDir" role="switch"><span class="mapa"></span><b></b></button>
@@ -7203,6 +7280,7 @@ function uiRender(){if(!uiNew())return;const q=(s,r)=>(r||document).querySelecto
  {const si=settings.stage,st=STAGES[si],id=st.id,c=getStage(si),lock=seasonLocked(id),sea=seasonOf(id),snow=isSnowing(id);
   $('outStep').textContent=menuRally?`${ut('of')} ${freeK+1}/${FR_N}`:ut('swipe');lab($('outPrev'),ut('prevS'));lab($('outNext'),ut('nextS'));$('outPlate').textContent=plate(si);$('outName').textContent=stName(id);
   $('outSpec').textContent=`${t('surf')[st.surface]} · ${((c.trk.finishD-c.trk.startD)*PX2M/1000).toFixed(1).replace('.',t('dec'))} km · ${t('seasons')[sea]}`;
+  {const m=$('outMap'),k=si+'|'+(settings.rev?1:0)+(innerWidth<innerHeight?'v':'h');if(m.dataset.k!==k){m.dataset.k=k;m.innerHTML=trazaSvg(c.trk,settings.rev);}const n=DIF_T[id]||3;$('outDif').innerHTML=`${t('difT')}<span class="dif" role="img" aria-label="${n}/5">${[1,2,3,4,5].map(q=>`<i class="${q<=n?'on':''}"></i>`).join('')}</span>`;}
   {const b=store.get(bestKey(id),null),m=b?medalOf(si,b.t):null;$('outBest').innerHTML=b?`${ut('best')} <b>${fmt(b.t)}</b>${m?`<i class="medal ${m}" title="${MEDAL_NAME[m]}"></i>`:''}`:ut('none');}
   const S0=$('outStrip');lab(S0,ut('all'));if(S0.children.length!==FREE.length){S0.innerHTML='';for(const i of FREE){const b=document.createElement('button');b.dataset.i=i;b.onclick=()=>uiTramo(i);S0.appendChild(b);}}
   for(const b of S0.children){const i=+b.dataset.i;b.textContent=plate(i).replace(/^\D+/,'');b.style.setProperty('--tb',STAGES[i].thumb||STAGES[i].col.ground);lab(b,stName(STAGES[i].id));b.setAttribute('aria-pressed',String(i===si));if(i===si&&menuScr==='out')S0.scrollTo({left:b.offsetLeft-S0.clientWidth/2+b.offsetWidth/2,behavior:'smooth'});}

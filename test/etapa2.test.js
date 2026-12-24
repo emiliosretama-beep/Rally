@@ -139,7 +139,7 @@ const guardado=(i,extra)=>Object.assign({v:3,seed:1,car:1,i,res:Array.from({leng
     const {p,ctx}=await open(b);
     await save(p,guardado(1));await champGo(p);
     await p.evaluate(c=>__race(c),CERO);let s=await st(p);
-    ok(s.p.sv===true&&/Coche intacto\. No hace falta asistencia\./.test(s.finCond)&&/^Siguiente/.test(s.next),'intacto tras el tramo 2: la meta lo dice y el botón sigue siendo "Siguiente"');
+    ok(s.p.sv===true&&/Carro intacto\. No hace falta asistencia\./.test(s.finCond)&&/^Siguiente/.test(s.next),'intacto tras el tramo 2: la meta lo dice y el botón sigue siendo "Siguiente"');
     await p.evaluate(()=>{$('nextBtn').click();__cuadros(5);});s=await st(p);
     ok(s.mode==='countdown'&&!s.service&&!s.p.sv,'intacto: pasa directo al tramo y borra la asistencia pendiente');
 
@@ -235,7 +235,7 @@ const guardado=(i,extra)=>Object.assign({v:3,seed:1,car:1,i,res:Array.from({leng
     s=await p.evaluate(()=>{padUI('Start');return __st();});ok(!s.service&&s.mode==='countdown','mando: segunda vez, sale');
 
     // textos
-    for(const [lang,w] of [['es',['Asistencia','30 minutos. Elige qué reparar.','Minutos libres','Motor','Dañado: corre menos','Dirección','Dañada: el coche tira de lado','Trasera','Como nuevo','Salir al tramo','Guardar y salir','0 min']],
+    for(const [lang,w] of [['es',['Asistencia','30 minutos. Elige qué reparar.','Minutos libres','Motor','Dañado: corre menos','Dirección','Dañada: el carro tira de lado','Trasera','Como nuevo','Salir al tramo','Guardar y salir','0 min']],
       ['en',['Service','30 minutes. Choose what to fix.','Minutes left','Engine','Damaged: less speed','Steering','Damaged: the car pulls','Rear','Good as new','Drive out','Save and quit','0 min']]]){
       await p.evaluate(()=>toMenu('title'));await save(p,guardado(2,{dmg:{f:.2,b:0,l:0,r:.4},sv:true}));
       const tx=await p.evaluate(l=>{settings.lang=l;applyLang();$('btnChamp').click();$('champGo').click();return $('service').innerText.toLowerCase().replace(/\s+/g,' ');},lang);
@@ -243,7 +243,7 @@ const guardado=(i,extra)=>Object.assign({v:3,seed:1,car:1,i,res:Array.from({leng
       ok(!faltan.length,lang+': textos visibles de la tabla 2.5'+(faltan.length?' — faltan '+J(faltan)+' en '+tx:''));
     }
     const rest=await p.evaluate(()=>['es','en'].map(l=>['svRearH','svNoTime','svSure','svSureK','svGo','svClean'].map(k=>T[l][k])));
-    ok(J(rest)===J([['Dañada: pierde fuerza','No alcanza el tiempo','¿Salir así? Toca otra vez','¿Salir así? Pulsa otra vez','Ir a la asistencia','Coche intacto. No hace falta asistencia.'],
+    ok(J(rest)===J([['Dañada: pierde fuerza','No alcanza el tiempo','¿Salir así? Toca otra vez','¿Salir así? Pulsa otra vez','Ir a la asistencia','Carro intacto. No hace falta asistencia.'],
       ['Damaged: less power','Not enough time','Leave it like this? Tap again','Leave it like this? Press again','Go to service','Car is fine. No service needed.']]),'resto de textos exactos en es y en');
     await ctx.close();
   }

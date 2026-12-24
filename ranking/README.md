@@ -14,7 +14,7 @@ Igual que la de abajo, con tablas `rally6_*` vacías, los límites de los siete 
 1. Supabase → **SQL Editor** → **New query** → pega todo `ranking/supabase-v6.sql` → **Run** (*Success*).
 2. `select count(*) from public.rally6_boards;` debe responder **264**.
 
-**Si ya pegaste la v6 antes de que se rehicieran Suecia, Valle helado, Portugal y Puerto de montaña, pégala otra vez:** actualiza los límites y no borra tiempos. Los que se hubieran
+**Si ya pegaste la v6 antes de los arreglos de la auditoría (24 de diciembre: cambiaron Harjuvaara, Serra das Fragas, Colinas del norte y Tallsjön), pégala otra vez:** actualiza los límites y no borra tiempos. Los que se hubieran
 guardado con los trazados anteriores se quedarían en la tabla.
 
 **Si todavía no aplicaste la v5 y vas a subir ya esta versión, aplica sólo la v6.** La v5 es para la versión que está hoy en `index.html`. Pueden convivir y ninguna borra nada.
