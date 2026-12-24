@@ -147,6 +147,11 @@ Los cuatro son inventados y hechos a mano (`tools/tramos/defs4.js`). Referencias
 - El carro parecía flotar en todos los tramos: la luz pasaba por debajo. En el mapa de sombras se añade una pieza que hace de bajos (`bajos`) y la sombra de contacto es más fuerte.
 - `node tools/conectar.js <dirección> <clave pública>` cambia el proyecto de Supabase del DEV y arma el zip de itch.io. Rechaza las claves secretas.
 
+## Una librea menos en el Rayo R4 (24 de diciembre, DEV)
+
+- Emilio pidió quitar la primera librea de premio del Rayo. Se borró del juego, con su dibujo. Garrazo 28 pasa a ser la primera (5 medallas); las demás no cambian. Quedan 31 libreas de premio.
+- Las que siguen conservan su número (`rayo:1` a `rayo:4`), y `settings.libsV` ajusta una vez la elegida: quien tenía otra la conserva; quien tenía ésa vuelve a la de equipo.
+
 ## Premios de las libreas
 
 *De equipo* es de todos. Las demás se ganan (`LIB_NEED`): m medallas, s platas o mejor, g oros, c dificultad de campeonato ganada.
