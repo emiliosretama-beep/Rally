@@ -20,7 +20,7 @@ guardado con los trazados anteriores se quedarían en la tabla.
 **Si todavía no aplicaste la v5 y vas a subir ya esta versión, aplica sólo la v6.** La v5 es para la versión que está hoy en `index.html`. Pueden convivir y ninguna borra nada.
 Se genera con `node test/medir-limites.js > test/limites-v6.json && node ranking/generar-v6.js` y se prueba con `test/sql-v6.test.sh`.
 
-**Proyecto nuevo de Supabase:** el que usaba el juego se borró el 24 de diciembre. En uno vacío se pega primero `supabase.sql` y después `supabase-v6.sql` (o los dos seguidos en la misma consulta), y se conecta con
+**Proyecto nuevo de Supabase:** el que usaba el juego se borró el 24 de diciembre. El DEV ya usa el nuevo (`okoeddyqqciilpyncpmq`), con el SQL aplicado; la versión de `index.html` todavía apunta al borrado y no tiene clasificación. En uno vacío se pega primero `supabase.sql` y después `supabase-v6.sql` (o los dos seguidos en la misma consulta), y se conecta con
 `node tools/conectar.js <dirección> <clave pública>`.
 
 ## Temporada de los 11 carros (`supabase-v5.sql`, para la versión de `index.html`)

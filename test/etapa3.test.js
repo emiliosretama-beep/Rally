@@ -77,8 +77,8 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   console.log('0. El archivo');
   const src=fs.readFileSync(FILE,'utf8');
   ok(!/sb_secret|service_role/.test(src),'no aparece ninguna clave sb_secret ni service_role');
-  const keys=[...new Set(src.match(/sb_[a-z]+_[A-Za-z0-9_]{10,}/g)||[])];
-  ok(keys.length===1&&keys[0].startsWith('sb_publishable_'),'la única clave es la pública ('+keys.length+')');
+  const keys=[...new Set((src.match(/sb_[a-z]+_[A-Za-z0-9_]{10,}/g)||[]).concat(src.match(/eyJ[\w-]{10,}\.eyJ[\w-]{10,}\.[\w-]{20,}/g)||[]))],publica=k=>/^sb_publishable_/.test(k)||/^eyJ/.test(k)&&JSON.parse(Buffer.from(k.split('.')[1],'base64url')).role==='anon';
+  ok(keys.length===1&&publica(keys[0]),'la única clave es la pública ('+keys.length+')');
 
   const srv=servidor();
   const {p,ctx}=await open(b,srv);
