@@ -4167,7 +4167,7 @@ function buildWorld(st,trk,decor,season,dtrk){ // dtrk: el trazado en el sentido
   W.mount=GL.instOf(snowM?geoConeSnow(look.mesa,mc):geoCone(look.mesa));GL.setInst(W.mount,new Float32Array(md),46);
   W.relabel=()=>{for(const g of W.gantries){GL.gl.deleteTexture(g.tex);g.tex=GL.tex(arcoCanvas(g.key==='finish'),false);}if(W.ctlTex){GL.gl.deleteTexture(W.ctlTex);W.ctlTex=GL.tex(ctlCanvas(),false);}};
   if(st.cd){W.gcol=groundCol;cdBuild(W,decor);if(!snowM){GL.free(W.mount);W.mount=GL.instOf(geoHill());GL.setInst(W.mount,new Float32Array(md),46);}}
-  if(fac){W.roadTex=GL.tex(facCanvas(st),true);W.groundTex=GL.tex(facCanvas(st),true);}else W.roadTex=GL.tex(roadCanvas(st,dc.road,col),true);if(!fac)W.groundTex=GL.tex(groundCanvas(st,dc.ground||(dc.patches==='leaves'?'leaves':null)),true);
+  if(fac){W.roadTex=GL.tex(facPiso(st,!!dc.winter),true);W.groundTex=GL.tex(facCanvas(st),true);}else W.roadTex=GL.tex(roadCanvas(st,dc.road,col),true);if(!fac)W.groundTex=GL.tex(groundCanvas(st,dc.ground||(dc.patches==='leaves'?'leaves':null)),true);
   if(amb)ambBuild(W);
   return W;
 }
@@ -4514,16 +4514,32 @@ const facLuz=id=>FAC[id]||_fl[id]||(_fl[id]=(()=>{const A=AMB[id],F=FAC.bosque,o
 const facH=(x,z,k)=>{const s=Math.sin(x*12.9898+z*78.233+k*37.719)*43758.5453;return s-Math.floor(s);};
 const facJit=(x,z)=>[facH(x,z,1)-0.5,facH(x,z,2)-0.5]; // depende sólo del punto: las baldosas vecinas encajan
 function facTono(c,x,z,A){const h=facH(x,z,3),i=Math.floor(h*3.999),t=hex(A.tonos[i]),w=c[0]>0.8&&c[2]>0.8?0.04:0.42,k=0.9+0.2*facH(x,z,4);return c.map((v,j)=>(v+(t[j]-v)*w)*k);} // sobre nieve casi no se tiñe
-function facCanvas(st){const r=mulberry32(st.seed+61);return canvasTex(128,128,(g,w,h)=>{g.fillStyle='#f2f2f2';g.fillRect(0,0,w,h);for(let i=0;i<70;i++){g.fillStyle=r()<0.5?'rgba(0,0,0,0.035)':'rgba(255,255,255,0.12)';g.beginPath();g.ellipse(r()*w,r()*h,3+r()*12,2+r()*6,r()*3,0,7);g.fill();}});}
+// piso del camino en el ambiente nuevo: las facetas dan el color y esta textura, lo que se pisa (grava, arena, nieve o asfalto). Se repite cada 6 m sin que se note el corte
+function facPiso(st,nieve){const r=mulberry32(st.seed+67),T=st.surface;return canvasTex(512,512,(g,w,h)=>{const N=nieve&&T!=='Asfalto'||T==='Nieve',base=N?'#ececec':'#d6d6d6';g.fillStyle=base;g.fillRect(0,0,w,h);
+  const el=(x,y,a,b,t,c)=>{g.fillStyle=c;const m=Math.max(a,b)+3;for(const dx of x<m?[0,w]:x>w-m?[0,-w]:[0])for(const dy of y<m?[0,h]:y>h-m?[0,-h]:[0]){g.beginPath();g.ellipse(x+dx,y+dy,a,b,t,0,7);g.fill();}},P=()=>[r()*w,r()*h];
+  // manchas grandes y suaves
+  for(let i=0;i<70;i++){const [x,y]=P();el(x,y,18+r()*52,12+r()*30,r()*3,N?(r()<0.5?'rgba(120,150,200,0.07)':'rgba(255,255,255,0.16)'):r()<0.55?'rgba(40,24,12,0.07)':'rgba(255,244,225,0.10)');}
+  if(N){for(let i=0;i<420;i++){const [x,y]=P(),q=3+r()*9;el(x+1.5,y+2,q,q*0.6,r()*3,'rgba(110,140,190,0.17)');el(x,y,q,q*0.55,r()*3,'rgba(255,255,255,0.5)');}return;}
+  if(T==='Asfalto'){for(let i=0;i<5200;i++){const [x,y]=P(),q=0.7+r()*1.3;el(x,y,q,q,0,r()<0.5?'rgba(0,0,0,0.20)':'rgba(255,255,255,0.22)');}
+    g.lineWidth=1.6;g.strokeStyle='rgba(0,0,0,0.30)';for(let k=0;k<4;k++){let x=60+r()*(w-120),y=60+r()*(h-120),a=r()*6.28;g.beginPath();g.moveTo(x,y);for(let q=0;q<14;q++){a+=(r()-0.5)*1.1;x=clamp(x+Math.cos(a)*13,6,w-6);y=clamp(y+Math.sin(a)*13,6,h-6);g.lineTo(x,y);}g.stroke();}return;}
+  const arena=T==='Arena';
+  if(arena){g.lineWidth=5;for(let k=0;k<22;k++){const y0=(k+0.5)*h/22;for(const [o,c] of [[0,'rgba(70,40,15,0.10)'],[5,'rgba(255,240,210,0.16)']]){g.strokeStyle=c;g.beginPath();for(let x=-8;x<=w+8;x+=8)g.lineTo(x,y0+o+4*Math.sin(x/w*Math.PI*6+k*1.7)+3*Math.sin(x/w*Math.PI*14+k));g.stroke();}}}
+  // tierra suelta: hoyitos y terrones
+  for(let i=0;i<(arena?900:2100);i++){const [x,y]=P(),q=0.8+r()*2;el(x,y,q,q*0.75,r()*3,r()<0.6?'rgba(45,26,12,0.24)':'rgba(255,240,215,0.28)');}
+  // piedras con su sombra
+  for(let i=0;i<(arena?90:900);i++){const [x,y]=P(),q=1.5+Math.pow(r(),2.6)*3.8,t=r()*3,b=0.72+r()*0.2,v=(r()<0.7?205:150)+r()*50|0;el(x+q*0.22,y+q*0.28,q*1.12,q*b*1.08,t,'rgba(35,20,10,0.34)');el(x,y,q,q*b,t,`rgb(${v},${v*0.98|0},${v*0.95|0})`);}});}
+function facCanvas(st){const r=mulberry32(st.seed+61);return canvasTex(128,128,(g,w,h)=>{g.fillStyle='#f2f2f2';g.fillRect(0,0,w,h);for(let i=0;i<70;i++){g.fillStyle=r()<0.5?'rgba(0,0,0,0.035)':'rgba(255,255,255,0.12)';g.beginPath();g.ellipse(r()*w,r()*h,3+r()*12,2+r()*6,r()*3,0,7);g.fill();}
+  for(let i=0;i<620;i++){const x=r()*w,y=r()*h,a=-1.57+(r()-0.5)*1.5,l=2+r()*4;g.strokeStyle=r()<0.55?'rgba(0,0,0,0.13)':'rgba(255,255,255,0.22)';g.lineWidth=0.8+r()*0.6;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke();}});}
 // camino y arcén de un trozo del tramo: sustituye la malla lisa por una de facetas
 function facRoad(W,s0,s1,road,A,groundCol,rp,rn,rc,ru,ri,sp,sn,sc,su,si){for(const a of [rp,rn,rc,ru,ri,sp,sn,sc,su,si])a.length=0;
-  const T=W.trk,H=W.H,hw=W.hw,snow=!!W.deco.winter,D=snow?null:A.tierra.map(hex),cols=[-1,-0.72,-0.46,-0.2,0.06,0.32,0.58,0.8,1],NC=cols.length,STEP=3;
+  const T=W.trk,H=W.H,hw=W.hw,snow=!!W.deco.winter,D=snow?null:A.tierra.map(hex),cols=[-1,-0.76,-0.55,-0.33,0,0.33,0.55,0.76,1],NC=cols.length,STEP=3;
   const rowIx=[];for(let i=s0;i<s1;i+=STEP)rowIx.push(i);rowIx.push(s1);const last=rowIx.length-1;
   rowIx.forEach((i,r)=>{const a=T.as[i],cx=T.xs[i]*K,cz=T.ys[i]*K,rx=-Math.sin(a),rz=Math.cos(a),fx=Math.cos(a),fz=Math.sin(a),edge=r===0||r===last; // los cortes entre trozos no se mueven: así encajan
     const put=(P,N,C,U,o,al,y,col)=>{const x=cx+rx*o+fx*al,z=cz+rz*o+fz*al;P.push(x,H(x,z)+y,z);N.push(0,1,0);C.push(...col);U.push(x/6,z/6);};
-    cols.forEach((q,c)=>{const h=facH(i,c,5),h2=facH(i,c,6),bd=c===0||c===NC-1,o=q*hw+(bd?0:(h-0.5)*hw*0.16),al=edge||bd?0:(h2-0.5)*1.1;
-      const rut=Math.max(0,1-Math.abs(Math.abs(q)-0.42)/0.24),pat=0.5+0.5*Math.sin(i*0.031+Math.sin(i*0.012)*3+c*0.7),h3=facH(i,c,7);let col=road.map(v=>v*(0.92+0.16*h3));
+    cols.forEach((q,c)=>{const h=facH(i,c,5),h2=facH(i,c,6),bd=c===0||c===NC-1,o=q*hw+(bd?0:(h-0.5)*hw*0.1),al=edge||bd?0:(h2-0.5)*1.1;
+      const rut=Math.max(0,1-Math.abs(Math.abs(q)-0.44)/0.3),pat=0.5+0.5*Math.sin(i*0.031+Math.sin(i*0.012)*3+c*0.7),h3=facH(i,c,7);let col=road.map(v=>v*(0.92+0.16*h3));
       if(D){const t=D[Math.floor(facH(i,c,8)*2.999)];col=col.map((v,j)=>v+(t[j]-v)*0.5);col=col.map((v,j)=>v+(D[3][j]-v)*Math.min(0.75,rut*0.55+(pat>0.74?0.45:0)));}
+      {const m=(D?1.2*(1-0.26*rut):snow&&W.st.surface!=='Asfalto'?1.07*(1-0.07*rut):1.17*(1-0.06*rut));col=col.map(v=>Math.min(1.04,v*m));} // roderas más oscuras; en medio y a los lados, tierra suelta más clara
       put(rp,rn,rc,ru,o,al,0.25,col);});
     if(r)for(let c=0;c<NC-1;c++){const b=(r-1)*NC+c,d=r*NC+c;if((r+c)%2)ri.push(b,b+1,d,b+1,d,d+1);else ri.push(b,d+1,d,d+1,b,b+1);}
     // arcén: tierra, talud oscuro y hierba, con el borde ondulado hacia fuera
@@ -6522,6 +6538,7 @@ function shadowMatrix(c,cx,cy,cz,sun){const R=c.R;M4.lookAt(sun,[0,0,0],[0,1,0],
   const lx=LV[0]*cx+LV[4]*cy+LV[8]*cz+LV[12],ly=LV[1]*cx+LV[5]*cy+LV[9]*cz+LV[13],lz=LV[2]*cx+LV[6]*cy+LV[10]*cz+LV[14];
   const tx=2*R/Shadow.size,sx=Math.round(lx/tx)*tx,sy=Math.round(ly/tx)*tx;
   M4.ortho(sx-R,sx+R,sy-R,sy+R,-lz-150,-lz+150,LP);M4.mul(LP,LV,c.LVP);}
+let bajos=null;
 function renderShadows(){const gl=GL.gl,W=S.W,car=S.car,dp=GL.progs.depth,u=dp.u,X=car.x*K,Z=car.y*K,fx=Math.cos(car.a),fz=Math.sin(car.a),menu=S.mode==='menu',sz=Shadow.size;
   // la cascada lejana se rehace un cuadro sí y otro no (guarda su matriz, así que la sombra sigue en su sitio)
   const L1=Shadow.lej||(Shadow.lej={}),lejos=L1.W!==W||L1.t!==Shadow.tex||L1.e!==S.env||Math.hypot(X-L1.x,Z-L1.z)>6||!(L1.n=!L1.n);if(lejos){L1.W=W;L1.t=Shadow.tex;L1.e=S.env;L1.x=X;L1.z=Z;}
@@ -6538,7 +6555,7 @@ function renderShadows(){const gl=GL.gl,W=S.W,car=S.car,dp=GL.progs.depth,u=dp.u
     if(W.finMesh&&Math.hypot(W.marsh.list[0].x-cx,W.marsh.list[0].z-cz)<c.R*1.45+15){GL.draw(W.finMesh);drawMarshals(dp,0,true);}
     if(W.marsh&&Math.hypot(W.marsh.list[0].x-cx,W.marsh.list[0].z-cz)<c.R*1.45+10)drawMarshals(dp,0,true);
     if(W.statics)for(const m of W.statics){if(Math.hypot(m.cx-cx,m.cz-cz)>c.R*1.45+m.rad)continue;GL.draw(m);}
-    if(!ci&&!sinCarro()&&(settings.cam!==2||camExt()))drawCarMesh(dp,car.a,car.nrm,X,car.h,Z,car.roll,car.pitch,car.steer,car.spin); // en la cámara de capó el coche no se ve: tampoco su sombra
+    if(!ci&&!sinCarro()&&(settings.cam!==2||camExt())){drawCarMesh(dp,car.a,car.nrm,X,car.h,Z,car.roll,car.pitch,car.steer,car.spin);if(!bajos){const q=new Geo();q.box(-1.95,1.85,0.1,0.34,-0.8,0.8,[0,0,0]);bajos=GL.fromGeo(q);}gl.uniformMatrix4fv(u.uModel,false,carXf(car,CM5));GL.draw(bajos);gl.uniformMatrix4fv(u.uModel,false,MI);} /* los bajos: sin ellos la luz pasaba por debajo y el carro parecía flotar */ // en la cámara de capó el coche no se ve: tampoco su sombra
   }
   gl.disable(gl.POLYGON_OFFSET_FILL);}
 // ---------- Posprocesado: la escena se pinta con MSAA en un framebuffer propio; luego resplandor, viñeta y color ----------
@@ -6822,7 +6839,7 @@ function render(dt){if(sinCarro()&&menuScr==='cat')return; // las cuatro fotos t
     // sin mapa de sombras, manchas suaves; con él, sólo para los árboles lejanos a los que no llega (así sus sombras no aparecen de golpe)
     gl.uniform1f(gp.u.uDecK,Ev.rain?0.45:Ev.stars>0?0.5:1);gl.uniform1f(gp.u.uCov,S.shOn?1:0);gl.uniformMatrix4fv(gp.u.uLVP1,false,Shadow.C[1].LVP);const ld=Math.min(R,gfxLevel()==='baja'?150:320);gl.bindVertexArray(W.decals.vao);for(const z of W.decals.rg)if(Math.hypot(z.cx-ex,z.cz-ez)-66<ld&&vis(z.cx,z.cz,66))gl.drawElements(gl.TRIANGLES,z.n,gl.UNSIGNED_INT,z.o);gl.bindVertexArray(null);}
   const dp=GL.progs.dec;gl.useProgram(dp.p);gl.uniformMatrix4fv(dp.u.uVP,false,VP);setFog(dp);
-  if(!sinCarro()&&(settings.cam!==2||camExt())){const g0=groundLevel(car);shadowData.set([X,g0+0.06,Z,-car.a,S.shOn?2.2:2.4,S.shOn?1.15:1.3,(S.shOn?0.2:0.6)*clamp(1-(car.h-g0)/5,0.25,1),0,0,0]);GL.setInst(shadowMesh,shadowData,1);GL.draw(shadowMesh);} // con sombra real, sólo un contacto suave bajo el coche
+  if(!sinCarro()&&(settings.cam!==2||camExt())){const g0=groundLevel(car);shadowData.set([X,g0+0.06,Z,-car.a,S.shOn?2.3:2.4,S.shOn?1.2:1.3,(S.shOn?0.5:0.6)*clamp(1-(car.h-g0)/5,0.25,1),0,0,0]);GL.setInst(shadowMesh,shadowData,1);GL.draw(shadowMesh);} // con sombra real, sólo un contacto suave bajo el coche
   if(Skid.n){const kp=GL.progs.sk;gl.useProgram(kp.p);gl.uniformMatrix4fv(kp.u.uVP,false,VP);setFog(kp);const mc=S.st.col.mark.match(/[\d.]+/g).map(Number);
     gl.uniform4f(kp.u.uCol,mc[0]/255,mc[1]/255,mc[2]/255,Math.min(0.75,mc[3]*1.8));Skid.m.count=Skid.n*6;GL.draw(Skid.m);}
   gl.disable(gl.POLYGON_OFFSET_FILL);

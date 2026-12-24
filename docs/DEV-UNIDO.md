@@ -141,6 +141,12 @@ Los cuatro son inventados y hechos a mano (`tools/tramos/defs4.js`). Referencias
 - Inspiración: el tramo nocturno de 2024 con bengalas rojas (onboard de Evans en YouTube), el aviso de la FIA de 2026 sobre bengalas y niebla (DirtFish) y las carreteras talladas de Combe Laval. La idea de entrar en seco y salir a lo
   resbaladizo viene de un extracto de Motorsport.com sobre 2021 que no se pudo abrir para comprobarlo.
 
+## Piso del Bosque de pinos y sombra del carro (24 de diciembre, DEV)
+
+- El ambiente nuevo de facetas (sólo lo usa Bosque de pinos) pintaba el camino con un color liso. Ahora `facPiso` le da grava, tierra suelta y piedras (nieve en invierno), las roderas se marcan y la hierba tiene briznas.
+- El carro parecía flotar en todos los tramos: la luz pasaba por debajo. En el mapa de sombras se añade una pieza que hace de bajos (`bajos`) y la sombra de contacto es más fuerte.
+- `node tools/conectar.js <dirección> <clave pública>` cambia el proyecto de Supabase del DEV y arma el zip de itch.io. Rechaza las claves secretas.
+
 ## Premios de las libreas
 
 *De equipo* es de todos. Las demás se ganan (`LIB_NEED`): m medallas, s platas o mejor, g oros, c dificultad de campeonato ganada.
