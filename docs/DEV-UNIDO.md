@@ -81,7 +81,8 @@ Pasos para activarla: `ranking/README.md`.
 ## Suciedad, meta corta, Retar y tres tramos nuevos (24 de diciembre, DEV)
 
 - **Suciedad** (`S.mud`, `sucia`, `sucioVe`, `mudF` en el shader): crece al correr según el piso (lodo, arena, nieve o polvo), más fuera del camino y con lluvia. Empieza por abajo y
-  en la zaga. En la repetición vuelve a empezar limpio. No cambia la física.
+  en la zaga. En la repetición vuelve a empezar limpio. No cambia la física. Bajada
+  más de un 30 % a petición de Emilio (`mudF`: umbral 0,66 y opacidad 0,88): aun en la meta se leen el número y la librea.
 - **Meta** (`metaCorte`, `metaTick`, `metaCam`): el comisario espera 2 m después del arco. Al cruzar hay un corte de cámara y el carro entra derrapando y se para a su lado: es una
   puesta en escena de 2 s (pararlo de verdad a 150 km/h pediría 200 m). El tiempo ya está cerrado. `STOP_M`: del arco al centro del carro; `STOP_V`: la distancia de antes, para el regreso.
 - **Panel de meta**: carro a la vista, a quién rebasas, quién sigue (`ahead` y `passed` del servidor) y cuánto falta para la medalla (`metaPanel`, `metaRiv`).
