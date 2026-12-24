@@ -339,7 +339,8 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   const champSent=[];
   await p.route(/rest\/v1\/rpc\/rally_(submit|top)/,r=>{const body=JSON.parse(r.request().postData()||'{}');champSent.push(body.p_board);
     r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(/submit/.test(r.request().url())?{rank:3,total:9,best_ms:body.p_time_ms,improved:false,name:'Test'}:{top:[],me:null,total:0})});});
-  await p.evaluate(()=>{settings.car=1;playerInput=function(){return botInput(S.car,S.st,S.trk,1.4);};});
+  // sin daños: si el piloto automático se golpea, el juego ofrece la asistencia (eso lo prueba etapa2)
+  await p.evaluate(()=>{window._dano=settings.damage;settings.damage=false;settings.car=1;playerInput=function(){return botInput(S.car,S.st,S.trk,1.4);};});
   await p.click('#go');
   // cada país: el tramo con el piloto automático, el podio (los 3 primeros; "Continuar") y después la tarjeta de meta
   const runCountry=async()=>{const r=await p.evaluate(()=>{const cnd={id:STAGES[S.si].id,season:settings.season,night:settings.night,rain:settings.rain,rev:!!S.trk.rev,restart:null};
@@ -390,6 +391,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   ok(errs.length===0,'sin errores de consola en el campeonato '+(errs.length?JSON.stringify(errs.slice(0,3)):''));
   await p.evaluate(l=>{settings.lang=l;settings.rev=false;applyLang();saveSettings();toMenu('title');},lang0);
 
+  await p.evaluate(()=>{settings.damage=window._dano;});
   console.log('8. Pérdida del contexto 3D (como cuando iOS libera la GPU)');
   const hasExt=await p.evaluate(()=>{window.__lc=GL.gl.getExtension('WEBGL_lose_context');return !!window.__lc;});
   ok(hasExt,'el navegador de pruebas puede simular la pérdida');

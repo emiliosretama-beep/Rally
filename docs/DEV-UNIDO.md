@@ -30,6 +30,17 @@ Pedido por Emilio: hasta 1,5 m fuera del borde (medido al centro del carro) se c
 poco a poco, y después como antes (`ORILLA`, `ORILLA_R` en `physicsStep`). Antes frenaba de golpe a los 32 cm. **Cambia la física:** se puede
 cortar más, así que los tiempos no son del todo comparables con los de la versión estable. `test/ref-base.json` y `PRG_REF` ya están recalculados.
 
+## Velocidades, caja, reversa y ambientes (24 de diciembre)
+
+- Velocidad máxima en asfalto (`CARS.top`): Titán 200, Lince 201, Nopal y Lanza 200, Fiera 185, Lino y Rayo 180 km/h. Fuentes: ficha del Toyota GR Yaris Rally1 (201),
+  Hyundai i20 N Rally1 (unos 200), Škoda Fabia RS Rally2 (unos 200), Ford Fiesta Rally3 (115 mph). **Estimadas**, sin dato publicado: Lanza (como el Nopal), Lino y Rayo.
+  En grava y nieve, proporcionalmente menos. El arranque y el agarre en curva son los de antes; las medallas y los rivales están recalculados.
+- Caja de cinco marchas en los siete, como los de verdad.
+- En reversa el volante ya no se invierte. El piloto automático levanta antes de los saltos.
+- Ambientes: `fac` se llama Nuevo; `new`, Normal; `old`, Rendimiento (sin nubes, brillos ni rayos y con sombras ligeras: `GFX_R`).
+- Sin barra de avance al manejar.
+- Los límites de `ranking/supabase-v3.sql` están medidos con las velocidades viejas: hay que volver a medirlos (`test/medir-limites.js`) antes de aplicarlo.
+
 ## Premios de las libreas
 
 *De equipo* es de todos. Las demás se ganan (`LIB_NEED`): m medallas, s platas o mejor, g oros, c dificultad de campeonato ganada.

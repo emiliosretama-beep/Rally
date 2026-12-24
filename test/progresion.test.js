@@ -80,10 +80,9 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
   {
     const A=await open(b,{url:'file://'+orig}),B=await open(b);
     const antes=await A.p.evaluate(rivales),ahora=await B.p.evaluate(rivales);
-    // la orilla de 1 m (diciembre de 2026) cambió algo el tiempo del piloto automático donde se salía: ahí los rivales van a su ritmo nuevo
-    let iguales=0,otros=0,mx=0;for(const c in antes)antes[c].forEach((r,k)=>{if(same(r,ahora[c][k]))iguales++;else{otros++;r.forEach((v,i)=>{mx=Math.max(mx,Math.abs(ahora[c][k][i]/v-1));});}});
-    ok(iguales>=18&&mx<0.06,`sin dif en el guardado, p.rt es el de antes: ${iguales} de 30 byte a byte y ${otros} con la orilla nueva (hasta ${(mx*100).toFixed(1)} %)`);
-    const r=await B.p.evaluate(()=>{const out={raros:[],ratio:{},med:[]},C=CHAMP[0];settings.car=1;champCond(C);const p={seed:5},base=champRivalTimes(p,0),g=J2();
+    // con la orilla y las velocidades de verdad (diciembre de 2026) el piloto automático va más rápido: los rivales, al mismo ritmo que él
+    let mx=0,mn=0;for(const c in antes)antes[c].forEach((r,k)=>r.forEach((v,i)=>{const q=ahora[c][k][i]/v-1;mx=Math.max(mx,q);mn=Math.min(mn,q);}));
+    ok(mx<0.03&&mn>-0.15,`sin dif en el guardado, los rivales van como antes o algo más rápido (de ${(mn*100).toFixed(1)} a ${(mx*100).toFixed(1)} %)`);    const r=await B.p.evaluate(()=>{const out={raros:[],ratio:{},med:[]},C=CHAMP[0];settings.car=1;champCond(C);const p={seed:5},base=champRivalTimes(p,0),g=J2();
       function J2(){return JSON.stringify(medalsFor(C.si));}
       for(const d of [undefined,0,5,'2',null,2.5,{}])out.raros.push(JSON.stringify(champRivalTimes({seed:5,dif:d},0))===JSON.stringify(base));
       for(const d of [1,2,3,4]){const x=champRivalTimes({seed:5,dif:d},0);out.ratio[d]=Math.max(...x.map((v,i)=>Math.abs(v-base[i]*DIF[d])));settings.dif=d;out.med.push(J2()===g);}
