@@ -9,10 +9,13 @@ clasificación y sin conexiones a internet.
 
 ## Temporada con los tramos rehechos (`supabase-v6.sql`, para la versión DEV del 24 de diciembre)
 
-Igual que la de abajo, con tablas `rally6_*` vacías, los límites de los tres tramos nuevos y dos datos más al llegar a la meta: quién va delante y a cuántos rebasas.
+Igual que la de abajo, con tablas `rally6_*` vacías, los límites de los siete tramos rehechos y dos datos más al llegar a la meta: quién va delante y a cuántos rebasas.
 
 1. Supabase → **SQL Editor** → **New query** → pega todo `ranking/supabase-v6.sql` → **Run** (*Success*).
 2. `select count(*) from public.rally6_boards;` debe responder **264**.
+
+**Si ya pegaste la v6 antes de que se rehicieran Suecia, Valle helado, Portugal y Puerto de montaña, pégala otra vez:** actualiza los límites y no borra tiempos. Los que se hubieran
+guardado con los trazados anteriores se quedarían en la tabla.
 
 **Si todavía no aplicaste la v5 y vas a subir ya esta versión, aplica sólo la v6.** La v5 es para la versión que está hoy en `index.html`. Pueden convivir y ninguna borra nada.
 Se genera con `node test/medir-limites.js > test/limites-v6.json && node ranking/generar-v6.js` y se prueba con `test/sql-v6.test.sh`.

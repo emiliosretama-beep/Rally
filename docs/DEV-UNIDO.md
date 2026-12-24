@@ -96,6 +96,19 @@ Pasos para activarla: `ranking/README.md`.
 - Los récords de esos tres tramos y del rally clásico van aparte (`TR_V`, `rally:v5`). Las medallas ya ganadas se conservan. Las lecciones del tutorial se movieron al trazado nuevo.
 - **La clasificación necesita `ranking/supabase-v6.sql`** (tablas `rally6_*`). La estable sigue con `rally5_*`.
 
+## Suecia, Valle helado, Portugal y Puerto de montaña rehechos (24 de diciembre, DEV)
+
+Los cuatro son inventados y hechos a mano (`tools/tramos/defs4.js`). Referencias: guías de tramos y avances de WRC, Pirelli, Hyundai y Wikipedia, y portadas y cuadros de videos a bordo.
+
+- **Tallsjön** (Suecia, 2,8 km): bosque blanco de escarcha (`frost`, `geoPine('f')`), bancos de nieve irregulares y claros (`banks`, `bankH`), la granja roja, un salto de casi 40 m con
+  tablas de distancia (`tablas`, `geoTabla`), el lago helado y olas hasta la meta.
+- **Valle helado** (2,4 km): horquillas de bajada, aldea de madera de colores, río y lago helados, subida por el bosque y salto. Sigue siendo sólo de invierno.
+- **Serra das Fragas** (Portugal, 2,3 km): tierra más clara, tojo en flor (`tojo`), bolos de granito (`bolos`), 132 m de asfalto (`tar`: agarra más, no hay grava suelta, casi no ensucia y
+  suena a asfalto; también en el regreso), molinos y el salto frente a una ladera con el público de un solo lado.
+- **Puerto de montaña** (2,7 km, 78 m de desnivel): viñas en ladera (`vinas`), pueblo, horquillas entre muros, garganta, puerto, hayedo (`flora:'monte'`, `tunel`) y prado. Paneles de
+  curva (`chev`) y postes anticorte (`postes`). Tiene las cuatro estaciones y en invierno se nieva.
+- Récords aparte (`TR_V` '@2', `rally:v6`, reto semanal `v:4`). Las medallas ganadas se conservan. `test/tramos.test.js` los prueba. **Hay que volver a pegar `ranking/supabase-v6.sql`**.
+
 ## Premios de las libreas
 
 *De equipo* es de todos. Las demás se ganan (`LIB_NEED`): m medallas, s platas o mejor, g oros, c dificultad de campeonato ganada.

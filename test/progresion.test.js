@@ -82,7 +82,7 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
     const antes=await A.p.evaluate(rivales),ahora=await B.p.evaluate(rivales);
     // con el ritmo de diciembre de 2026 (RITMO) los tramos duran más: los rivales, al paso del piloto automático
     let mx=-9,mn=9;for(const c in antes)antes[c].forEach((r,k)=>/* Harjuvaara se rehizo: ya no se compara */k===7||k===6||r.forEach((v,i)=>{const q=ahora[c][k][i]/v-1;mx=Math.max(mx,q);mn=Math.min(mn,q);}));
-    ok(mx<0.42&&mn>0.05,`sin dif en el guardado, los rivales van al ritmo nuevo, más pausado (de ${(mn*100).toFixed(1)} a ${(mx*100).toFixed(1)} %)`);    const r=await B.p.evaluate(()=>{const out={raros:[],ratio:{},med:[]},C=CHAMP[0];settings.car=1;champCond(C);const p={seed:5},base=champRivalTimes(p,0),g=J2();
+    ok(mx<0.62&&mn>0.05,`sin dif en el guardado, los rivales van al ritmo nuevo, más pausado (de ${(mn*100).toFixed(1)} a ${(mx*100).toFixed(1)} %)`);    const r=await B.p.evaluate(()=>{const out={raros:[],ratio:{},med:[]},C=CHAMP[0];settings.car=1;champCond(C);const p={seed:5},base=champRivalTimes(p,0),g=J2();
       function J2(){return JSON.stringify(medalsFor(C.si));}
       for(const d of [undefined,0,5,'2',null,2.5,{}])out.raros.push(JSON.stringify(champRivalTimes({seed:5,dif:d},0))===JSON.stringify(base));
       for(const d of [1,2,3,4]){const x=champRivalTimes({seed:5,dif:d},0);out.ratio[d]=Math.max(...x.map((v,i)=>Math.abs(v-base[i]*DIF[d])));settings.dif=d;out.med.push(J2()===g);}
