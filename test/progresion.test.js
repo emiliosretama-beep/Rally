@@ -64,7 +64,7 @@ const revisa=(p,sel)=>p.evaluate(sel=>{const root=document.querySelector(sel),ba
   return bad;},sel);
 
 // perfil a medias: 9 medallas y 1 copa
-const MEDIO={v:1,m:{bosque:3,'bosque~r':2,nieve:1,asfalto:2,desierto:3,colinas:1,montecarlo:1,suecia:2,vallserena:1},w:[1],seen:['pizarra'],mig:1};
+const MEDIO={v:1,m:{bosque:3,'bosque~r':2,nieve:1,asfalto:2,grecia:3,colinas:1,montecarlo:1,suecia:2,vallserena:1},w:[1],seen:['pizarra'],mig:1};
 const CASI={v:1,m:{},w:[1,2,3,4],seen:[],mig:1};
 const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844,390,true],['667x375',667,375,true],['390x844',390,844,true]];
 
@@ -203,8 +203,8 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
     ok(!/nueva/.test(r.rep)&&r.peor===1,'repetirlo no vuelve a avisar y un tiempo peor no baja la casilla');
     ok(/Medalla nueva: 1\/22/.test(r.pl)&&r.oro===3&&/Medalla nueva: 2\/22/.test(r.rev),'mejorar avisa "Medalla nueva: n/22"; el regreso es otra casilla');
     r=await p.evaluate(()=>{const g=__prg();g.m={bosque:1};localStorage.setItem('tramo3d:prg:v1',JSON.stringify({v:1,m:{bosque:3,'nieve~r':2},w:[2],seen:[],mig:1}));
-      const si=STAGES.findIndex(q=>q.id==='desierto');__fin(si,medalsFor(si).bronze);const x=__prg();toMenu('title');return x;});
-    ok(r.m.bosque===3&&r.m['nieve~r']===2&&r.m.desierto===1&&r.w.includes(2),'dos pestañas: se relee y se une por máximo');
+      const si=STAGES.findIndex(q=>q.id==='grecia');__fin(si,medalsFor(si).bronze);const x=__prg();toMenu('title');return x;});
+    ok(r.m.bosque===3&&r.m['nieve~r']===2&&r.m.grecia===1&&r.w.includes(2),'dos pestañas: se relee y se une por máximo');
     // tramo guiado
     r=await p.evaluate(()=>{const a=localStorage.getItem('tramo3d:prg:v1');startTut();__meta(10);const z=localStorage.getItem('tramo3d:prg:v1');toMenu('title');return a===z;});
     ok(r,'el tramo guiado no escribe prg');

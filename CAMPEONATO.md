@@ -60,7 +60,7 @@ tramos uno a uno (son diseño de otro estudio y el juego se publica en itch.io).
 - La fase 3 está completa: los 5 países del campeonato.
 
 ## Fase 4: 10 tramos (hecho, 4 de noviembre de 2026)
-- El calendario pasa a **10 tramos: 5 países x 2**, con los tramos que ya existían (hay 11; Dunas rojas queda fuera porque
+- El calendario pasa a **10 tramos: 5 países x 2**, con los tramos que ya existían (hay 11; Dunas rojas quedó fuera porque
   no hay rally en el desierto). Cada país corre su tramo propio y el clásico que más se le parece:
 
 | Ronda | País | Tramo | Condiciones |

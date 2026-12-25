@@ -1,4 +1,4 @@
-// Guarda los envíos REALES que el juego DEV haría a rally6_submit: carreras completas con el piloto automático en los
+// Guarda los envíos REALES que el juego DEV haría a rally7_submit: carreras completas con el piloto automático en los
 // 11 tramos × 11 carros × seco/mojado (242), de día y con la estación por defecto. Sirven para comprobar en un PostgreSQL
 // local que ranking/supabase-v6.sql los acepta (test/sql-v6.test.sh).
 // Uso: node test/envios-reales.js [salida.json]     (PARTES=n cambia cuántos navegadores corren a la vez)
@@ -16,7 +16,7 @@ async function parte(k,todos,errs){
   await ctx.addInitScript(()=>localStorage.setItem('tramo3d:tutSeen','1'));
   const got=[];
   await ctx.route(/supabase/,async r=>{const q=r.request();
-    if(!/rpc\/rally6_submit/.test(q.url()))return r.abort();
+    if(!/rpc\/rally7_submit/.test(q.url()))return r.abort();
     if(q.method()==='OPTIONS')return r.fulfill({status:204,headers:CORS});
     got.push(JSON.parse(q.postData()));
     return r.fulfill({status:200,headers:CORS,contentType:'application/json',body:'{"rank":1,"total":1,"improved":true,"name":"x"}'});});

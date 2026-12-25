@@ -1,0 +1,11 @@
+// Escribe web/tramos.js: trazado, desnivel y notas del copiloto de cada tramo (salida a meta), sacados del juego. Uso: node tools/web-tramos.js [juego.html]
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');const F=path.resolve(process.argv[2]||__dirname+'/../born-to-rally-DEV.html');
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),p=await b.newPage({viewport:{width:300,height:170}});await p.route(/^https?:/,r=>r.abort());await p.addInitScript(()=>{localStorage.setItem('tramo3d:tutSeen','1');localStorage.setItem('tramo3d:langEn','true');});
+await p.goto('file://'+F);await p.waitForFunction(()=>typeof S!=='undefined'&&S.mode==='menu'&&!!S.W,null,{timeout:90000});
+const T=await p.evaluate(()=>{window.requestAnimationFrame=()=>0;const r1=v=>Math.round(v*10)/10;return STAGES.map((s,i)=>{const c=getStage(i),t0=c.trk,W=buildWorld(effStage(c),t0,c.decor,'verano'),a=t0.startI,z=t0.finishI,P=[],h=[];for(let k=0;k<=96;k++){const q=Math.round(a+(z-a)*k/96),x=t0.xs[q]*K,y=t0.ys[q]*K;P.push([x,y]);h.push(W.H(x,y));}freeWorld(W);
+  const L={};for(const l of ['es','en']){settings.lang=l;applyLang();L[l]=[stName(s.id),t0.notes.map(noteText)];}
+  const x=P.map(q=>q[0]),y=P.map(q=>q[1]),X=Math.min(...x),Y=Math.min(...y),w=Math.max(...x)-X,v=Math.max(...y)-Y,k=100/Math.max(w,v),h0=Math.min(...h);
+  const n=t0.notes.map((q,j)=>[Math.round((q.s/SP-a)/(z-a)*1000)/1000,q.jump?'salto':q.tun?'tunel':q.crest?'rasante':q.iceOnly||q.snowOnly?'hielo':q.hair?'horquilla':String(q.sev),q.dir,L.es[1][j],L.en[1][j]]).filter(q=>q[0]>=0&&q[0]<1).sort((A,B)=>A[0]-B[0]);
+  return {id:s.id,es:L.es[0],en:L.en[0],piso:s.surface,km:Math.round((t0.finishD-t0.startD)*K/10)/100,des:Math.round(Math.max(...h)-h0),p:P.map(q=>[r1((q[0]-X)*k+(100-w*k)/2),r1((q[1]-Y)*k+(100-v*k)/2)]),h:h.map(q=>r1(q-h0)),n};});});
+fs.writeFileSync(path.join(__dirname,'../web/tramos.js'),'// Lo escribe tools/web-tramos.js: trazado, desnivel y notas del copiloto de cada tramo (salida a meta)\nconst TRAMOS=[\n'+T.map(t=>JSON.stringify(t)).join(',\n')+'\n];\n');
+for(const t of T)console.log(t.id,t.es,'/',t.en,t.km,'km',t.des,'m',t.n.length,'notas');await b.close();})();

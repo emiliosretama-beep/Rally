@@ -7,6 +7,17 @@ Cada jugador aparece una sola vez por tabla, con su mejor tiempo, el coche y las
 Mientras `LB_CFG` (en `index.html`) esté vacío, el juego funciona igual que antes: sin botón de
 clasificación y sin conexiones a internet.
 
+## Grecia en lugar de Dunas rojas (`supabase-v7.sql`, para la versión DEV del 25 de diciembre)
+
+Va **encima de la v6** y sólo suma: 44 filas (Petrovouni y el Rally clásico nuevo) y tres funciones `rally7_*`. No cambia tablas, tiempos ni funciones: la versión con Dunas rojas sigue funcionando igual, y los otros diez tramos comparten tiempos.
+
+1. Supabase → **SQL Editor** → **New query** → pega todo `ranking/supabase-v7.sql` → **Run** (*Success*).
+2. `select count(*) from public.rally6_boards;` debe responder **308**.
+
+- Pégalo **antes** de subir el juego nuevo. Si no está, los diez tramos de siempre siguen mandando sus tiempos a la v6; Grecia y el Rally clásico avisan que su tabla aún no está activa.
+- El Rally clásico nuevo es la tabla `rally2`. La semana del reto que era de Dunas rojas se guarda aparte (`semana + 1000000`).
+- Se genera con `node test/medir-limites.js > test/limites-v7.json && node ranking/generar-v7.js` y se prueba con `test/sql-v7.test.sh`.
+
 ## Temporada con los tramos rehechos (`supabase-v6.sql`, para la versión DEV del 24 de diciembre)
 
 Igual que la de abajo, con tablas `rally6_*` vacías, los límites de los siete tramos rehechos y dos datos más al llegar a la meta: quién va delante y a cuántos rebasas.

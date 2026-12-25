@@ -169,8 +169,24 @@ Los colores lisos de premio son para el Titán y el Lince, que no tienen libreas
 - FPS en iPhone y iPad de verdad.
 - SQL en Supabase: `ranking/supabase-v3.sql` y `ranking/supabase-v4-reto.sql`. Sólo aceptan Titán, Nopal y Lino; los otros cuatro carros guardan el tiempo en el aparato.
 
+## Petrovouni (Grecia) en lugar de Dunas rojas (25 de diciembre, DEV)
+
+- Tramo `grecia` en el mismo puesto (TC4): 2,65 km de grava y 93 m de desnivel. Pinar, tres horquillas, cornisa, cresta con salto y molinos, ruinas, bajada por una mina de tierra roja, pueblo empedrado y olivar con otro salto. Trazado: `tools/tramos/defs6.js`.
+- Sale del Acrópolis real: pista clara y rota con piedra suelta, pino carrasco y matorral, el empedrado de Tarzán y la tierra roja de las minas de bauxita.
+- Motor: `flora:'egeo'`, `ruinas`, `ermita`, `cabras`, `piedras`, `mina` (tiñe suelo y camino, `H.mina`), `adoquin` y `tarK` (el empedrado agarra menos que el asfalto).
+- **Dunas rojas:** sus medallas siguen contando para los premios (`PRG_VIEJOS`), su número en los códigos de reto queda reservado (`RT_ST`) y el récord del Rally clásico empieza de nuevo (`rally:v7`).
+- **La clasificación necesita `ranking/supabase-v7.sql`**, encima de la v6. Los límites de los otros diez tramos no cambiaron.
+- La foto del menú lleva las ruinas. El sol va del lado que las ilumina.
+
+## Bosques más llenos (25 de diciembre, DEV)
+
+- En las zonas de bosque de los 11 tramos (`pineZ`): más árboles de orilla, una **segunda fila** entre 8 y 42 m (`rcono`, `rcopa`: sólidos, 31 y 34 triángulos), matas blandas y un fondo más cerrado. Usan su propio azar: lo que ya estaba no se movió.
+- Los tiempos del piloto automático son idénticos (`test/ref-tiempos.js`).
+- Los árboles nuevos pueden frenar al que se pasa de largo. En los tramos donde ir a fondo sin frenar queda cerca del oro (`justo`), por fuera de las curvas van más lejos, y en Harjuvaara y Vallserena sólo hay segunda fila. Lo vigila `test/sin-frenar.test.js`.
+- Costo en calidad media: unos 21 % más triángulos por cuadro de promedio y casi las mismas llamadas de dibujo. La segunda fila no hace sombra dinámica; en calidad baja sólo se dibuja la cercana. **Falta medirlo en una tableta de verdad.**
+
 ## Página web (25 de diciembre, sin publicar)
 
-- `web/` es la portada (HTML, CSS y JS sin librerías, español e inglés). `web/tramos.js` trae el trazado, el desnivel y las notas reales de los 11 tramos: si se cambia un tramo, hay que volver a sacarlos.
+- `web/` es la portada (HTML, CSS y JS sin librerías, español e inglés). `web/tramos.js` trae el trazado, el desnivel y las notas reales de los 11 tramos: si se cambia un tramo, se vuelven a sacar con `node tools/web-tramos.js`.
 - `node tools/web.js` la junta con el juego (`jugar/`) en `dist-web/`. Prueba: `WEB=dist-web node test/web.test.js`.
 - `main` ya sirve otra app (Business AI) en GitHub Pages: el juego necesita su propio repositorio o dominio. Al publicar, `og:image` debe llevar la dirección completa.

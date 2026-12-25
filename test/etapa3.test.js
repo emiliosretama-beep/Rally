@@ -90,9 +90,9 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
     const n=await p.evaluate(([si,car,wet])=>{settings.car=car;settings.rain=wet;return __fin(si);},[c.si,car,wet]);
     esperado.push({stage:c.id,car:CID[car],wet,n});}
   await p.evaluate(()=>toMenu('title'));
-  await until(()=>srv.de('rally6_submit').length>=242);
-  const env=srv.de('rally6_submit').map(x=>x.body);
-  ok(env.length===242&&srv.log.every(x=>x.fn==='rally6_submit'),`242 envíos a rally6_submit (${env.length}) y ninguno a las tablas de antes`);
+  await until(()=>srv.de('rally7_submit').length>=242);
+  const env=srv.de('rally7_submit').map(x=>x.body);
+  ok(env.length===242&&srv.log.every(x=>x.fn==='rally7_submit'),`242 envíos a rally7_submit (${env.length}) y ninguno a las tablas de antes`);
   const malos=esperado.filter((e,i)=>{const x=env[i]||{};return !(x.p_stage===e.stage&&x.p_car===e.car&&x.p_wet===e.wet&&/lluvia/.test(x.p_cond)===e.wet&&!/regreso/.test(x.p_cond)&&
     x.p_time_ms===90000&&x.p_cp.length===e.n&&x.p_name&&x.p_player&&Object.keys(x).sort().join()==='p_car,p_cond,p_cp,p_name,p_player,p_stage,p_time_ms,p_wet');});
   ok(combos.length===11&&malos.length===0,'p_stage, p_car, p_wet, p_cond y p_cp correctos en las 242 combinaciones '+J(malos.slice(0,3)));
@@ -106,14 +106,14 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   await sleep(500);
   ok(regreso&&srv.log.length===0,'ni el regreso ni el tramo guiado envían nada ('+srv.log.map(x=>x.fn)+')');
   await p.evaluate(()=>{settings.car=1;startRally();for(let k=0;k<RALLY.length;k++){__meta(90+k);if(k<RALLY.length-1)$('nextBtn').click();}});
-  await until(()=>srv.de('rally6_submit').length>=6);
-  const rs=srv.de('rally6_submit').map(x=>x.body),ry=rs.filter(x=>x.p_stage==='rally');
+  await until(()=>srv.de('rally7_submit').length>=6);
+  const rs=srv.de('rally7_submit').map(x=>x.body),ry=rs.filter(x=>x.p_stage==='rally2');
   ok(ry.length===1&&ry[0].p_car==='r2'&&ry[0].p_wet===false&&ry[0].p_cp.length===5&&ry[0].p_time_ms===ry[0].p_cp.reduce((a,c)=>a+c,0)&&/^[a-z]+:[dn]r?$/.test(ry[0].p_cond),'el rally clásico envía el total con su carro y clima ('+J(ry[0]&&[ry[0].p_car,ry[0].p_cond])+')');
-  ok(rs.length===6&&srv.log.every(x=>x.fn==='rally6_submit'),'y sus 5 tramos, todo a las tablas nuevas');
+  ok(rs.length===6&&srv.log.every(x=>x.fn==='rally7_submit'),'y sus 5 tramos, todo a las tablas nuevas');
   await espera(p,()=>/Mundial|Récord/.test($('finRank').textContent));
   await p.evaluate(()=>{__card();$('finRank').click();});await cargada(p);
   let s=await lb(p);const qr=srv.de('rally6_top').pop().body;
-  ok(s.scr==='lb'&&s.cls&&s.wet&&/Nopal R2 · Seco$/.test(s.title)&&qr.p_stage==='rally'&&J(qr.p_cars)==='["r2"]','el puesto del rally abre su tabla: '+s.title);
+  ok(s.scr==='lb'&&s.cls&&s.wet&&/Nopal R2 · Seco$/.test(s.title)&&qr.p_stage==='rally2'&&J(qr.p_cars)==='["r2"]','el puesto del rally abre su tabla: '+s.title);
 
   console.log('3. finRank abre la tabla exacta de esa pasada');
   await p.evaluate(()=>{toMenu('title');LB.cache={};});srv.log.length=0;
@@ -186,20 +186,20 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
 
   console.log('8. Error 500 y sin conexión: no se reintenta ni se cambia de versión');
   for(const [nombre,modo] of [['500',()=>({status:500,body:{}})],['abort',()=>'abort']]){
-    srv.modo.rally6_submit=srv.modo.rally6_top=modo;srv.log.length=0;
+    srv.modo.rally7_submit=srv.modo.rally6_top=modo;srv.log.length=0;
     await p.evaluate(()=>{LB.cache={};settings.car=1;settings.rain=false;__fin(0);__card();});
     await espera(p,()=>$('finRank').textContent==='Sin conexión con la clasificación');await sleep(300);
-    ok(await txt(p,'finRank')==='Sin conexión con la clasificación'&&srv.log.map(x=>x.fn).join()==='rally6_submit',nombre+' al enviar: mensaje sin conexión y un solo intento ('+srv.log.map(x=>x.fn)+')');
+    ok(await txt(p,'finRank')==='Sin conexión con la clasificación'&&srv.log.map(x=>x.fn).join()==='rally7_submit',nombre+' al enviar: mensaje sin conexión y un solo intento ('+srv.log.map(x=>x.fn)+')');
     srv.log.length=0;await p.evaluate(()=>__abrir());await msgIs(p,'Sin conexión');await sleep(300);s=await lb(p);
     ok(s.msg==='Sin conexión con la clasificación'&&s.v===true&&s.car&&s.wet&&srv.log.map(x=>x.fn).join()==='rally6_top',nombre+' al leer: lbOff, y lo volverá a intentar ('+srv.log.map(x=>x.fn)+')');
     await p.evaluate(()=>toMenu('title'));await sleep(500);} // al salir, el menú repinta la clasificación una vez más
-  delete srv.modo.rally6_submit;delete srv.modo.rally6_top;
+  delete srv.modo.rally7_submit;delete srv.modo.rally6_top;
 
   console.log('9. El puesto en la tarjeta de meta y tamaños de la pantalla');
   const rows=diez('r2','noche-lluvia-otono');
-  srv.modo.rally6_top=body=>({status:200,body:body.p_stage==='rally'?{top:diez('lino','otono:nr'),me:null,total:341}:{top:rows,me:fila(27,'Piloto Lejano.','r2','dia',true),total:341}});
+  srv.modo.rally6_top=body=>({status:200,body:body.p_stage==='rally2'?{top:diez('lino','otono:nr'),me:null,total:341}:{top:rows,me:fila(27,'Piloto Lejano.','r2','dia',true),total:341}});
   for(const [rank,tot,imp] of [[1,1,false],[1,3,true],[128,4321,true]]){
-    srv.modo.rally6_submit=()=>({status:200,body:{rank,total:tot,improved:imp,name:'X'}});
+    srv.modo.rally7_submit=()=>({status:200,body:{rank,total:tot,improved:imp,name:'X'}});
     await p.setViewportSize({width:667,height:375});
     await p.evaluate(()=>{toMenu('title');settings.car=1;settings.rain=false;__fin(0);__card();});
     await espera(p,()=>/Mundial|Récord/.test($('finRank').textContent));
@@ -207,11 +207,11 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
       el.style.whiteSpace='nowrap';const una=el.offsetHeight;el.style.whiteSpace='';return {v,h,h0,una,txt:el.innerText};});
     ok(r.v?r.h===r.una:r.h===r.h0,`667x375: "${r.txt}" ${r.v?'con coche y piso, en una sola línea':'sin coche y piso (no cabían)'} [alto ${r.h}, una línea ${r.una}]`);
     await p.screenshot({path:path.join(OUT,`lb-meta-${rank}-${tot}.png`)});}
-  srv.modo.rally6_submit=()=>({status:200,body:{rank:2,total:5,improved:false,name:'X'}});
+  srv.modo.rally7_submit=()=>({status:200,body:{rank:2,total:5,improved:false,name:'X'}});
   await p.setViewportSize({width:1440,height:900});
   await p.evaluate(()=>{toMenu('title');__fin(0);__card();});await espera(p,()=>/Mundial/.test($('finRank').textContent));
   ok(await p.evaluate(()=>!$('finRank').querySelector('.lbx').hidden&&/· Nopal R2 · Seco/.test($('finRank').innerText)),'donde cabe, el puesto añade "· Nopal R2 · Seco"');
-  delete srv.modo.rally6_submit;
+  delete srv.modo.rally7_submit;
   for(const [w,h] of [[1440,900],[1180,820],[844,390],[667,375],[390,844],[360,640]]){
     await p.setViewportSize({width:w,height:h});
     for(const [tab,nombre] of [[0,'tramo'],[11,'rally']]){
@@ -242,12 +242,12 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   console.log('10. Servidor sin la temporada nueva (404): se avisa y NUNCA se escribe en las tablas de antes');
   {
     const srv=servidor();const {p,ctx}=await open(b,srv),no=()=>({status:404,body:{code:'PGRST202'}});
-    for(const f of ['rally6_submit','rally6_top','rally6_week_submit','rally6_week_top'])srv.modo[f]=no;
+    for(const f of ['rally7_submit','rally6_submit','rally6_week_submit','rally6_week_top','rally6_top','rally7_week_submit','rally7_week_top'])srv.modo[f]=no;
     await p.evaluate(()=>{__fin(0);__card();});await espera(p,()=>/todavía no está activa/.test($('finRank').textContent));
     ok(/Tu tiempo se guarda aquí/.test(await txt(p,'finRank')),'la meta lo dice: '+await txt(p,'finRank'));
     await p.evaluate(()=>{toMenu('title');__fin(1);__card();});await espera(p,()=>/todavía no está activa/.test($('finRank').textContent));
     await p.evaluate(()=>__abrir());await msgIs(p,'todavía no está activa');await sleep(300);
-    ok(srv.log.map(x=>x.fn).join()==='rally6_submit','una sola petición en toda la sesión ('+srv.log.map(x=>x.fn)+')');
+    ok(srv.log.map(x=>x.fn).join()==='rally7_submit,rally6_submit','pregunta por la función nueva y por la de antes, y nada más en toda la sesión ('+srv.log.map(x=>x.fn)+')');
     await ctx.close();
   }
 

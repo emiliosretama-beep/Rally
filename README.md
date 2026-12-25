@@ -5,7 +5,7 @@ archivo, `index.html`: WebGL 2, Web Audio y voz del copiloto grabada (con la sí
 sistema de respaldo), sin librerías ni recursos externos: hasta las fuentes van dentro del archivo, así funciona sin internet.
 
 - **11 tramos**: Bosque de pinos (grava), Valle helado (nieve), Puerto de montaña (asfalto),
-  Dunas rojas (arena), Colinas del norte (grava rápida con muchos saltos), **Riudecanyes** (asfalto de
+  **Petrovouni** (Grecia: grava rota de montaña), Colinas del norte (grava rápida con muchos saltos), **Riudecanyes** (asfalto de
   Cataluña, hecho a mano) y los cinco de los países (Col des Lacets, Tallsjön, Serra das Fragas, Harjuvaara y Vallserena).
   Cada uno se puede correr **de ida o de regreso**. El campeonato usa sólo los cinco de los países.
 - **Condiciones**: 4 estaciones, día o noche, seco o lluvia/nieve. Cada combinación cambia
@@ -251,7 +251,7 @@ En los menús se navega con las flechas o la cruceta; Enter o A acepta y Esc o B
   cronometraje (mesa, portátil, silla y banderín) en el lado más llano y dos comisarios con
   chaleco, uno que hace señas para que frenes y otro con la carpeta que se gira hacia el coche.
 - Cambia con el tramo: nieve sobre la lona en invierno y en el Valle helado, sacos de arena
-  en las patas en las Dunas rojas; de noche la carpa se ilumina por dentro y los carteles
+  en las patas en el desierto (ya no hay ninguno); de noche la carpa se ilumina por dentro y los carteles
   reflejan. Carpa, postes y comisarios son sólidos.
 - La tarjeta de meta sale cuando el coche se ha parado en el STOP (unos 9 s). El tramo
   cronometrado, el decorado y los tiempos no cambian, así que los tiempos de la
@@ -288,7 +288,7 @@ En los menús se navega con las flechas o la cruceta; Enter o A acepta y Esc o B
   carretera (mapa de sombras con filtrado suave que sigue al coche).
 - Posprocesado: resplandor en faros, pilotos, sol y relámpagos; viñeta; gradación de color
   según estación, hora y clima; antialiasing MSAA.
-- Nubes que se mueven (cielo cubierto con lluvia, despejado en el desierto) y luz del sol
+- Nubes que se mueven (cielo cubierto con lluvia, despejado en Grecia) y luz del sol
   dispersa en la niebla al mirar hacia él.
 - Pintura del coche con brillo y reflejo del cielo; árboles que se mecen con el viento (más
   fuerte con lluvia).
