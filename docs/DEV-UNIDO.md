@@ -144,6 +144,8 @@ Los cuatro son inventados y hechos a mano (`tools/tramos/defs4.js`). Referencias
 ## Piso del Bosque de pinos y sombra del carro (24 de diciembre, DEV)
 
 - El ambiente nuevo de facetas (sólo lo usa Bosque de pinos) pintaba el camino con un color liso. Ahora `facPiso` le da grava, tierra suelta y piedras (nieve en invierno), las roderas se marcan y la hierba tiene briznas.
+- A los lados del camino había una zanja (44 % de la orilla): junto a la carretera la malla general se hunde y la tapa una franja fina (`VERGE`), pero `facRoad` la hacía de sólo 2,6 m. Ahora llega igual de lejos que en los
+  otros ambientes. Lo vigila `node test/suelo.test.js` (11 tramos × 3 ambientes).
 - El carro parecía flotar en todos los tramos: la luz pasaba por debajo. En el mapa de sombras se añade una pieza que hace de bajos (`bajos`) y la sombra de contacto es más fuerte.
 - `node tools/conectar.js <dirección> <clave pública>` cambia el proyecto de Supabase del DEV y arma el zip de itch.io. Rechaza las claves secretas.
 
