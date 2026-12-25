@@ -650,7 +650,7 @@ body[data-mode="race"]:not(.pod) #dmgAlert{display:flex}
 .lbL .tm{font-size:20px;font-weight:800;color:var(--yel)}
 #lbMsg{margin:8px 0 0;font-size:16px;color:var(--muted)}
 #lbMsg:empty{display:none}
-.lbName{display:flex;gap:8px;padding:8px 0 2px}
+.lbName{display:flex;gap:8px;padding:8px 0 2px}#lbPriv{margin:8px 0 0;font-size:13px;line-height:1.35;color:#c3c6ce}
 #lbNameIn,#duelTx{flex:1;min-width:0;font:inherit;font-size:18px;font-weight:700;padding:7px 10px 5px;border:2px solid var(--line);border-radius:0;background:#0e0f12;color:var(--ink);-webkit-user-select:text;user-select:text}
 #lbNameIn:focus,#duelTx:focus{outline:none;border-color:var(--yel)}
 #lbNameOk,#duelGo{flex:none;font-size:15px;font-weight:800;padding:7px 14px;border:2px solid var(--yel);border-radius:0;background:transparent;color:var(--yel);text-transform:uppercase;letter-spacing:.06em}
@@ -1203,7 +1203,7 @@ body.touch #menu #scrOpts .seg button{min-height:44px;min-width:44px}
       <ol id="lbList" class="lbL"></ol>
       <p id="lbMsg" aria-live="polite"></p>
       <h3 data-i18n="lbYou">Tu nombre en la clasificación</h3>
-      <div class="lbName"><input id="lbNameIn" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><button id="lbNameOk" data-i18n="lbSave">Guardar</button></div>
+      <div class="lbName"><input id="lbNameIn" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><button id="lbNameOk" data-i18n="lbSave">Guardar</button></div><p id="lbPriv" data-i18n="lbPriv"></p>
       </div>
     </div>
   </section>
@@ -4956,7 +4956,7 @@ const HTML_T={
   hand:'Freno de mano',brake:'Freno',gas:'Gas',noglT:'No se puede mostrar el 3D',lostT:'Recuperando el 3D…',lostP:'El dispositivo liberó los gráficos. El juego se recargará solo; tus récords y ajustes están guardados.',reloadB:'Recargar',noglP:'Este navegador no tiene WebGL 2 activado. Ábrelo en una versión reciente de Chrome, Safari o Firefox.',
   aPause:'Pausa',aCam:'Cambiar cámara',aPick:'Elegir tramo',aTime:'Hora del día',aWeather:'Clima',aSeason:'Estación',pickCond:'Condiciones',winterOnly:'Este tramo solo se corre en invierno.',
   gGfx:'Gráficos',ambLbl:'Ambiente',ambFacS:'Nuevo',ambNewS:'Normal',ambOldS:'Rendimiento',ambNote:'Nuevo: sol de lado y sombras frías. Normal: cada tramo con su propia hora. Rendimiento: más sencillo, con menos público y detalles, para que corra más fluido.',gfxLbl:'Calidad',qLow:'Baja',qMed:'Media',qHigh:'Alta',qUltra:'Ultra',
-  mStart:'Iniciar',mRally:'Rally completo',mOpts:'Opciones',mHelp:'Controles',mLb:'Clasificación',lbYou:'Tu nombre en la clasificación',lbSave:'Guardar',navHint:'↑ ↓ elegir · Enter aceptar',back:'Atrás',next:'Siguiente',pickCar:'Elige tu carro',
+  mStart:'Iniciar',mRally:'Rally completo',mOpts:'Opciones',mHelp:'Controles',mLb:'Clasificación',lbYou:'Tu nombre en la clasificación',lbPriv:'Tu nombre y tus tiempos los ve todo el mundo: mejor un apodo. Se guardan con el tramo, el carro, tus parciales y un número al azar de este aparato, nada más. No pedimos correo ni datos personales.',lbSave:'Guardar',navHint:'↑ ↓ elegir · Enter aceptar',back:'Atrás',next:'Siguiente',pickCar:'Elige tu carro',
   gLang:'Idioma',gDrive:'Conducción',gSound:'Sonido',kbd:'Teclado',kSpace:'Espacio',hSteer:'Girar',hGas:'Acelerar',hBrake:'Frenar',hHand:'Freno de mano',
   hReset:'Volver a la pista (+5 s)',hCam:'Cambiar cámara',hPause:'Pausa',touchT:'Pantalla táctil',
   touchP:'Flechas abajo a la izquierda para girar. Gas, freno y freno de mano abajo a la derecha. Con el acelerador automático solo tienes que frenar y girar.',
@@ -4970,7 +4970,7 @@ const HTML_T={
   hand:'Handbrake',brake:'Brake',gas:'Gas',noglT:'3D is not available',lostT:'Restoring 3D…',lostP:'The device released the graphics. The game will reload by itself; your records and settings are saved.',reloadB:'Reload',noglP:'This browser does not have WebGL 2 enabled. Open it in a recent version of Chrome, Safari or Firefox.',
   aPause:'Pause',aCam:'Change camera',aPick:'Choose a stage',aTime:'Time of day',aWeather:'Weather',aSeason:'Season',pickCond:'Conditions',winterOnly:'This stage is only run in winter.',
   gGfx:'Graphics',ambLbl:'Ambience',ambFacS:'New',ambNewS:'Normal',ambOldS:'Performance',ambNote:'New: side sun and cool shadows. Normal: each stage at its own time of day. Performance: simpler, with fewer fans and details, so it runs smoother.',gfxLbl:'Quality',qLow:'Low',qMed:'Medium',qHigh:'High',qUltra:'Ultra',
-  mStart:'Start',mRally:'Full rally',mOpts:'Options',mHelp:'Controls',mLb:'Leaderboard',lbYou:'Your leaderboard name',lbSave:'Save',navHint:'↑ ↓ select · Enter confirm',back:'Back',next:'Next',pickCar:'Choose your car',
+  mStart:'Start',mRally:'Full rally',mOpts:'Options',mHelp:'Controls',mLb:'Leaderboard',lbYou:'Your leaderboard name',lbPriv:'Everyone can see your name and times, so use a nickname. We store them with the stage, car, split times and a random number for this device, nothing else. We never ask for email or personal data.',lbSave:'Save',navHint:'↑ ↓ select · Enter confirm',back:'Back',next:'Next',pickCar:'Choose your car',
   gLang:'Language',gDrive:'Driving',gSound:'Sound',kbd:'Keyboard',kSpace:'Space',hSteer:'Steer',hGas:'Throttle',hBrake:'Brake',hHand:'Handbrake',
   hReset:'Back on track (+5 s)',hCam:'Change camera',hPause:'Pause',touchT:'Touchscreen',
   touchP:'Arrows at the bottom left to steer. Gas, brake and handbrake at the bottom right. With auto throttle on you only need to brake and steer.',
@@ -6018,7 +6018,8 @@ function metaCam(dt,land){const F=S.finCam,c=S.car,trk=S.trk,cam=S.cam,H=S.W.H,i
   const fx=tx-cam.eye[0],fz=tz-cam.eye[2],l=Math.hypot(fx,fz)||1,of=land?(1.55+1.0*Math.max(0,(Math.cos(c.a)*fz-Math.sin(c.a)*fx)/l))*k:0;cam.tgt=[tx+fz/l*of,gy+(land?0.85:-1.75),tz-fx/l*of];cam.up=[0,1,0];cam.y=c.h;cam.a=c.a;const fv=(land?47:74)*Math.PI/180;cam.fov=fv;F.nuevo=false;}
 // ===== Retar: un código que se manda por donde sea, sin servidor. Lleva tramo, carro, clima, tiempo y nombre =====
 const RT_A='0123456789ABCDEFGHJKMNPQRSTVWXYZ',RT_N='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÁÉÍÓÚÜÑáéíóúüñ _.-',RT_V=1,RT_ST=['bosque','nieve','asfalto','desierto','colinas','riudecanyes','finlandia','portugal','suecia','montecarlo','vallserena','grecia']; // RT_ST: números fijos, los nuevos van al final; RT_V cambia si cambia el trazado de algún tramo
-const JUEGO_URL=(/^https:\/\/[\w-]+\.itch\.io\/[\w-]*/.exec(document.referrer||'')||[''])[0]; // en itch.io la da el propio navegador; // página del juego (la de itch.io): si está, va en el mensaje del reto
+const PORTAL=''; // lo rellena tools/portal.js. En un portal de juegos no hay enlaces hacia fuera ni botón propio de pantalla completa (lo ponen ellos)
+const JUEGO_URL=PORTAL?'':(/^https:\/\/[\w-]+\.itch\.io\/[\w-]*/.exec(document.referrer||'')||[''])[0]; // en itch.io la da el propio navegador; // página del juego (la de itch.io): si está, va en el mensaje del reto
 const retoCk=b=>{let h=7;for(const c of b)h=(h*31+(c==='1'?2:1))%1021;return h;};
 function retoCod(d){let b='';const p=(v,n)=>{b+=(v>>>0).toString(2).padStart(n,'0').slice(-n);},nm=[...d.name].filter(c=>RT_N.includes(c)).slice(0,14);
   p(RT_V,3);p(RT_ST.indexOf(d.stage),5);p(CARS.findIndex(c=>c.id===d.car),5);p(SEASONS.indexOf(d.season),2);p(d.night?1:0,1);p(d.rain?1:0,1);p(d.rev?1:0,1);p(Math.min(d.ms,2097151),21);p(nm.length,4);for(const c of nm)p(RT_N.indexOf(c),7);
@@ -6105,10 +6106,10 @@ function cycleCam(){settings.cam=(settings.cam+1)%CAMS.length;saveSettings();toa
 // ---------- Entrada ----------
 // Los botones táctiles sólo aparecen en pantallas táctiles (o en cuanto se toca la pantalla); con mando o teclado se ocultan
 // Pantalla completa (F o el botón del menú); en iPhone no existe y el botón no aparece
-const fsOK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+const fsOK=!PORTAL&&!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
 function toggleFS(){try{const d=document;if(d.fullscreenElement||d.webkitFullscreenElement){const r=(d.exitFullscreen||d.webkitExitFullscreen).call(d);if(r&&r.catch)r.catch(()=>{});}
   else{const el=d.documentElement,r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{});}}catch(e){}}
-$('fsBtn').hidden=!fsOK;$('fsBtn').onclick=toggleFS;
+$('fsBtn').hidden=!fsOK;if(!fsOK)document.querySelector('[data-i18n="hFs"]').parentNode.hidden=true;$('fsBtn').onclick=toggleFS;
 function setTouchUI(on){document.body.classList.toggle('touch',!!on);}
 setTouchUI(matchMedia('(pointer:coarse)').matches);
 addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){setTouchUI(true);lastDev='T';}},true);

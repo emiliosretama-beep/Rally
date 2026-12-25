@@ -32,6 +32,14 @@ exports.T={
 '30_vinas':{st:'asfalto',car:'lino',m0:90,dur:5,cam:'tras'},
 '31_aldea':{st:'nieve',car:'fiera',m0:722,dur:5,cam:'tras'},
 '32_panel':{st:'colinas',car:'lince',menu:'meta',dur:4}};
+Object.assign(exports.T,{ // para los videos de presentación (tools/video/portal.sh)
+'40_salto':{st:'portugal',car:'r2',o:{season:'primavera'},m0:1349,dur:2.6,fija:{enM:1374,ade:22,off:4.6,y:1.0},fov:.8,dy:.7},
+'41_pasa':{st:'finlandia',car:'r1',o:{season:'verano'},m0:2374,dur:2.3,fija:{enM:2400,ade:0,off:4.6,y:.8},fov:.95,dy:.55},
+'42_nieve':{st:'suecia',car:'r1',m0:818,dur:2.5,fija:{enM:839,ade:20,off:-7.4,y:2.3},fov:.8,dy:.4},
+'43_grecia':{st:'grecia',car:'r2',m0:890,dur:2.8,cam:'tras'},
+'44_noche':{st:'montecarlo',car:'lanza',o:{night:true,rev:true},m0:945,dur:3.2,cam:'tras'},
+'45_espana':{st:'vallserena',car:'lanza',m0:715,dur:1.8,cam:'tras'},
+'46_derrape':{st:'bosque',car:'fiera',t0:'curva',dur:3,mano:true,fija:{en:'curva',ade:14,off:-5.0,y:1.25},fov:.72,dy:.45}});
 exports.pagina=()=>{
  window.zdt=1/30;window.zlerp=(a,b,k)=>a+(b-a)*k;
  window.Pt=(i,off,y)=>{const T=S.trk;i=clamp(Math.round(i),1,T.N-2);const a=T.as[i],x=T.xs[i]*K-Math.sin(a)*off,z=T.ys[i]*K+Math.cos(a)*off;return [x,S.W.H(x,z)+y,z];};

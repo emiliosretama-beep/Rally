@@ -212,3 +212,11 @@ Emilio pidió que cada tramo se llame como el país que lo inspiró. Los `id` no
 - `web/` es la portada (HTML, CSS y JS sin librerías, español e inglés). `web/tramos.js` trae el trazado, el desnivel y las notas reales de los 11 tramos: si se cambia un tramo, se vuelven a sacar con `node tools/web-tramos.js`.
 - `node tools/web.js` la junta con el juego (`jugar/`) en `dist-web/`. Prueba: `WEB=dist-web node test/web.test.js`.
 - `main` ya sirve otra app (Business AI) en GitHub Pages: el juego necesita su propio repositorio o dominio. Al publicar, `og:image` debe llevar la dirección completa.
+
+## Versión para portales de juegos (25 de diciembre, sin enviar)
+
+- `node tools/portal.js crazygames` saca `dist-crazygames/index.html` y su zip desde la DEV. Sólo cambia `PORTAL`: quita el botón propio de pantalla completa y los enlaces hacia fuera, que CrazyGames prohíbe. Prueba: `node test/portal.test.js`.
+- En la clasificación hay un aviso de qué datos se guardan (`lbPriv`), en todas las versiones.
+- Videos de presentación (16:9 y 2:3, sin sonido): `bash tools/video/portal.sh carpeta portada-16x9.png portada-2x3.png`.
+- El lanzamiento básico no paga ni necesita su SDK. Para el completo sí hace falta (anuncios, guardado en su cuenta y entrar a jugar con un clic como máximo).
+- Los Legend y la pintura del Lince se quedan como están por decisión de Emilio: si un portal reclama, se rediseñan. No salen en las portadas ni en los videos.

@@ -1,6 +1,6 @@
-// Abre el juego (GAME=archivo; si no, el DEV) sin red ni sonido, en vertical, para grabar tomas cuadro por cuadro (graba.js)
+// Abre el juego (GAME=archivo; si no, el DEV) sin red ni sonido, en vertical (o VP=960x540), para grabar tomas cuadro por cuadro (graba.js)
 const {chromium}=require('playwright');const A=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required'];
-exports.abre=async(o={})=>{const b=await chromium.launch({args:A});const p=await b.newPage({viewport:{width:540,height:960},deviceScaleFactor:o.dsf||2});p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));await p.route(/^https?:/,r=>r.abort());
+exports.abre=async(o={})=>{const b=await chromium.launch({args:A});const p=await b.newPage({viewport:(([w,h])=>({width:w,height:h}))((process.env.VP||'540x960').split('x').map(Number)),deviceScaleFactor:o.dsf||2});p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));await p.route(/^https?:/,r=>r.abort());
 await p.addInitScript(()=>{localStorage.setItem('tramo3d:tutSeen','1');localStorage.setItem('tramo3d:langEn','true');localStorage.setItem('tramo3d:settings','{"lang":"es","gfx":"alta","amb":"fac","voice":false}');});
 await p.goto('file://'+require('path').resolve(process.env.GAME||__dirname+'/../../born-to-rally-DEV.html'));await p.waitForFunction(()=>typeof S!=='undefined'&&S.mode==='menu'&&!!S.W&&prgReady,null,{timeout:90000});
 await p.evaluate(()=>{const e=document.getElementById('era-splash');if(e)e.remove();window.requestAnimationFrame=()=>0;Object.assign(settings,{voice:false,sound:false,night:false,rain:false,rev:false,ghost:false,damage:true,shake:false});playerInput=()=>botInput(S.car,S.st,S.trk,window.MG||1.3);
