@@ -5,9 +5,9 @@ const {chromium}=require('playwright');
 const path=require('path'),fs=require('fs');
 const URL='file://'+path.resolve(process.env.GAME||path.resolve(__dirname,'..','born-to-rally-DEV.html'));
 const OUT=process.env.SHOTS||path.resolve(__dirname,'shots');
-const KEY='tramo3d:champ:v3';
+const KEY='tramo3d:champ:v4';
 const CERO={f:0,b:0,l:0,r:0},TOPE={f:.5,b:.6,l:.5,r:.5};
-const VIEJO={v:3,seed:1,car:1,i:3,res:[{t:100},{t:90},{t:75}],rt:[0,1,2].map(k=>[0,1,2,3,4,5,6,7,8].map(j=>95-k*8+j))};
+const VIEJO={v:4,seed:1,car:1,i:3,res:[{t:100},{t:90},{t:75}],rt:[0,1,2].map(k=>[0,1,2,3,4,5,6,7,8].map(j=>95-k*8+j))};
 let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)fails++;};
 const same=(a,b)=>!!a&&!!b&&['f','b','l','r'].every(k=>Math.abs((a[k]||0)-(b[k]||0))<1e-6);
 const J=JSON.stringify;
@@ -44,7 +44,7 @@ async function open(b,{vp={width:844,height:390},touch=true,quieto=true}={}){
 const st=p=>p.evaluate(()=>__st());
 const save=(p,c)=>p.evaluate(c=>{store.set(CH_KEY,c);},c);
 const champGo=p=>p.evaluate(()=>{if(S.mode!=='menu')toMenu('title');$('btnChamp').click();$('champGo').click();__cuadros(5);});
-const guardado=(i,extra)=>Object.assign({v:3,seed:1,car:1,i,res:Array.from({length:i},()=>({t:90})),rt:Array.from({length:i},()=>[91,92,93,94,95,96,97,98,99])},extra);
+const guardado=(i,extra)=>Object.assign({v:4,seed:1,car:1,i,res:Array.from({length:i},()=>({t:90})),rt:Array.from({length:i},()=>[91,92,93,94,95,96,97,98,99])},extra);
 
 (async()=>{
   fs.mkdirSync(OUT,{recursive:true});
@@ -69,29 +69,29 @@ const guardado=(i,extra)=>Object.assign({v:3,seed:1,car:1,i,res:Array.from({leng
     ok(same(r.ap[3],{b:.6,l:.3,r:.1})&&same(r.ap[4],{f:.2,b:.5,l:.1,r:.1}),'tramo malo: la dirección baja primero el lado más dañado ('+J(r.ap[4])+')');
     ok(r.intacta,'svApply no cambia la entrada');
     ok(same(r.raro[0],{l:.5})&&same(r.raro[1],{b:.6})&&r.raro.slice(2).every(x=>same(x,CERO)),'corruptos (NaN, -1, 5, null, "x", <0.02) se sanean');
-    ok(J(r.const)===J([{f:.5,l:.5,r:.5,b:.6},30,{eng:5,steer:4,rear:2},[2,4,6,8]]),'constantes SV_CAP, SV_MIN, SV_COST y SV_AFTER');
+    ok(J(r.const)===J([{f:.5,l:.5,r:.5,b:.6},30,{eng:5,steer:4,rear:2},[2,4,6,8,10]]),'constantes SV_CAP, SV_MIN, SV_COST y SV_AFTER');
     await ctx.close();
   }
 
-  console.log('2. Campeonato completo de 10 tramos con el piloto automático');
+  console.log('2. Campeonato completo de 12 tramos con el piloto automático');
   {
     const {p,ctx}=await open(b);
     await p.evaluate(()=>{settings.car=1;champStartNew();__cuadros(5);});
     let s=await st(p);
     ok(s.mode==='countdown'&&same(s.dmg,CERO)&&!s.icon&&!('dmg' in s.p)&&!s.p.sv,'campeonato nuevo: sin daño ni asistencia');
-    const danos=[[.2,.1,.3,0],[.3,.3,0,.5],[.1,0,.1,0],[.5,.6,.4,.1],[0,.2,.25,0],[.9,1,1,.8],[.15,0,0,0],[.5,.6,.5,.5],[.33,.11,.2,0],[.4,.4,.4,.4]].map(([f,bb,l,r])=>({f,b:bb,l,r}));
+    const danos=[[.2,.1,.3,0],[.3,.3,0,.5],[.1,0,.1,0],[.5,.6,.4,.1],[0,.2,.25,0],[.9,1,1,.8],[.15,0,0,0],[.5,.6,.5,.5],[.33,.11,.2,0],[.4,.4,.4,.4],[.2,.3,0,.15],[.4,.4,.4,.4]].map(([f,bb,l,r])=>({f,b:bb,l,r}));
     const conAsistencia=[];
-    for(let k=1;k<=10;k++){
+    for(let k=1;k<=12;k++){
       const prev=(await st(p)).p;
       const done=await p.evaluate(d=>__race(d),danos[k-1]);
       s=await st(p);
       const lim=await p.evaluate(d=>svClean(d),danos[k-1]);
-      const toca=[2,4,6,8].includes(k);
-      if(k<10){
+      const toca=[2,4,6,8,10].includes(k);
+      if(k<12){
         ok(done&&s.finish&&s.p.i===k&&same(s.p.dmg,lim)&&!!s.p.sv===toca,`tramo ${k}: guarda el daño de salida (con tope) y ${toca?'pone':'no pone'} asistencia`);
         ok(toca?s.next==='Ir a la asistencia':/^Siguiente/.test(s.next),`tramo ${k}: el botón dice "${s.next}"`);
       }else{
-        ok(done&&s.p.i===10&&J(s.p.dmg)===J(prev.dmg)&&!s.p.sv&&s.nextHidden&&!s.service,'tramo 10: ni daño nuevo, ni asistencia, ni botón siguiente');
+        ok(done&&s.p.i===12&&J(s.p.dmg)===J(prev.dmg)&&!s.p.sv&&s.nextHidden&&!s.service,'tramo 12: ni daño nuevo, ni asistencia, ni botón siguiente');
         break;
       }
       await p.evaluate(()=>{$('nextBtn').click();__cuadros(8);});
@@ -130,7 +130,7 @@ const guardado=(i,extra)=>Object.assign({v:3,seed:1,car:1,i,res:Array.from({leng
         ok(s.mode==='countdown'&&same(s.dmg,lim),'al volver, el tramo arranca con el daño de entrada');
       }
     }
-    ok(J(conAsistencia)==='[2,4,6,8]','asistencia sólo tras los tramos 2, 4, 6 y 8 ('+conAsistencia+')');
+    ok(J(conAsistencia)==='[2,4,6,8,10]','asistencia sólo tras los tramos 2, 4, 6, 8 y 10 ('+conAsistencia+')');
     await ctx.close();
   }
 
@@ -153,7 +153,7 @@ const guardado=(i,extra)=>Object.assign({v:3,seed:1,car:1,i,res:Array.from({leng
     await p.evaluate(()=>{toMenu('title');settings.damage=true;});
 
     await save(p,VIEJO);await champGo(p);s=await st(p);
-    ok(s.mode==='countdown'&&!s.service&&same(s.dmg,CERO)&&s.p.i===3&&s.p.v===3,'guardado viejo {v:3, i:3} carga y corre sin daño');
+    ok(s.mode==='countdown'&&!s.service&&same(s.dmg,CERO)&&s.p.i===3&&s.p.v===4,'guardado sin daños {v:4, i:3} carga y corre sin daño');
     await p.evaluate(()=>__race({f:.2,b:0,l:0,r:0}));s=await st(p);
     ok(s.p.i===4&&s.p.sv===true&&s.p.res.length===4&&s.next==='Ir a la asistencia','guardado viejo: la asistencia llega en el siguiente número par');
 
@@ -175,13 +175,13 @@ const guardado=(i,extra)=>Object.assign({v:3,seed:1,car:1,i,res:Array.from({leng
       S.dmg=Object.assign({v:1},d);const bb=botTime(c.st,c.trk),mb=medalsFor(i),queda=S.dmg.f===d.f;return {a,b:bb,med:JSON.stringify(ma)===JSON.stringify(mb),queda};}),TOPE);
     ok(m.every(x=>x.a===x.b&&x.med&&x.queda),'medallas y tiempo de referencia iguales con y sin S.dmg ('+m.map(x=>x.a.toFixed(2)+'='+x.b.toFixed(2)).join(', ')+')');
 
-    console.log('5. Con el daño al tope el piloto automático termina los 10 tramos');
+    console.log('5. Con el daño al tope el piloto automático termina los 12 tramos');
     const res=[];
-    for(let i=0;i<10;i++){
+    for(let i=0;i<12;i++){
       await p.evaluate(()=>toMenu('title'));await save(p,guardado(i,{dmg:TOPE}));await champGo(p);
       res.push(await p.evaluate(()=>{const e=Object.assign({},S.dmg);const done=__race(null);return {done,e,t:+S.finishTotal.toFixed(1)};}));
     }
-    ok(res.every(r=>r.done&&same(r.e,TOPE)),'10 de 10 terminados ('+res.map(r=>r.t).join(', ')+' s)');
+    ok(res.every(r=>r.done&&same(r.e,TOPE)),'12 de 12 terminados ('+res.map(r=>r.t).join(', ')+' s)');
     await ctx.close();
   }
 

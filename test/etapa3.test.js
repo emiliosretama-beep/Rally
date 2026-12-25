@@ -122,7 +122,7 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   await p.evaluate(()=>{settings.car=0;settings.rain=false;settings.stage=0;$('finRank').click();});await cargada(p);
   s=await lb(p);let q=srv.de('rally6_top').map(x=>x.body).pop();
   ok(q&&q.p_stage==='asfalto'&&J(q.p_cars)==='["lino"]'&&q.p_wet===true&&q.p_limit===10,'pide asfalto, Lino 208, mojado ('+J(q&&[q.p_stage,q.p_cars,q.p_wet])+')');
-  ok(/^TC3 · Puerto de montaña · Lino 208 · Mojado$/.test(s.title)&&/TC3\|R4\|Lino 208\|Mojado/.test(s.on),'título y filtros de esa pasada: '+s.title);
+  ok(/^TC3 · Alemania · Lino 208 · Mojado$/.test(s.title)&&/TC3\|R4\|Lino 208\|Mojado/.test(s.on),'título y filtros de esa pasada: '+s.title);
   ok(await p.evaluate(()=>settings.car===0&&!settings.rain&&settings.stage===0),'sin tocar los ajustes');
   ok(s.msg==='Aún no hay tiempos con este carro. ¡Sé el primero!','tabla vacía: '+s.msg);
 
@@ -133,7 +133,7 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   await p.evaluate(()=>__abrir());await lista(p,2);
   s=await lb(p);q=srv.de('rally6_top').pop().body;
   ok(q.p_stage==='bosque'&&J(q.p_cars)==='["r2"]'&&q.p_wet===false&&q.p_player,'Clasificación abre con el tramo, coche y clima de los ajustes');
-  ok(/^TC1 · Bosque de pinos · Nopal R2 · Seco2 pilotos$/.test(s.title),'título: '+s.title);
+  ok(/^TC1 · Finlandia 2 · Nopal R2 · Seco2 pilotos$/.test(s.title),'título: '+s.title);
   ok(s.rows[0].small==='Verano · De noche'&&!/Rally/.test(s.rows[0].small),'la fila solo lleva condiciones ('+s.rows[0].small+')');
   ok(s.rows[0].nm.startsWith('<img')&&await p.evaluate(()=>!window.__xss&&!$('lbList').querySelector('img')),'un nombre con HTML se escapa');
   const aj=s.aj;let bien=true;

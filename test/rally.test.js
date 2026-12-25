@@ -75,7 +75,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
       tabs:[...$('lbTabs').children].map(x=>x.textContent).join(','),title:$('lbTitle').textContent};});
   const lbBad=lbG.boards.filter(x=>!sqlRows[x.b]||sqlRows[x.b].cp!==x.cp||sqlN[x.b].size!==22).map(x=>x.b);
   ok(lbBad.length===0&&lbG.boards.length===12,`el SQL del servidor tiene tablas de los 11 carros, en seco y mojado, para los ${lbG.boards.length-1} tramos y el rally, con sus puntos de control`+(lbBad.length?' — no cuadran: '+lbBad.join(', '):''));
-  ok(lbG.tabs==='TC1,TC2,TC3,TC4,TC5,TC6,TC7,TC8,TC9,TC10,TC11,Rally'&&/^TC7 · Col des Lacets/.test(lbG.title),`la pantalla de clasificación tiene las 12 pestañas (${lbG.tabs}) y "${lbG.title}"`);
+  ok(lbG.tabs==='TC1,TC2,TC3,TC4,TC5,TC6,TC7,TC8,TC9,TC10,TC11,Rally'&&/^TC7 · Montecarlo/.test(lbG.title),`la pantalla de clasificación tiene las 12 pestañas (${lbG.tabs}) y "${lbG.title}"`);
   await p.screenshot({path:path.join(OUT,'clasificacion.png')});
   // mientras no se ejecute el SQL nuevo, el servidor no conoce las tablas nuevas: la tarjeta de meta no dice "tiempo no válido"
   await p.unroute(/rest\/v1\/rpc\/rally[67]_(submit|top)/);
@@ -187,7 +187,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
     const res={plates,tile,done:S.mode==='finish',card:!$('finish').hidden&&$('podium').hidden,rank:!$('finRank').hidden,sent,cps:S.cpT.length,next:$('nextBtn').textContent,
       gold:medalsFor(settings.stage).gold,boards:LB_BOARDS.join(','),rally:RALLY.map(i=>STAGES[i].id).join(',')};
     window.lbFinish=lf;[settings.stage,settings.season,settings.car,settings.lang]=keep;applyLang();toMenu('title');return res;});
-  ok(fr.plates.length===11&&fr.plates[6]==='TC7 Col des Lacets'&&fr.plates[10]==='TC11 Vallserena',`el modo libre tiene los 11 tramos (${fr.plates.slice(6).join(', ')})`);
+  ok(fr.plates.length===11&&fr.plates[6]==='TC7 Montecarlo'&&fr.plates[10]==='TC11 España',`el modo libre tiene los 11 tramos (${fr.plates.slice(6).join(', ')})`);
   ok(fr.tile&&fr.done&&fr.card&&fr.gold>0,`Col des Lacets se elige y se corre en el modo libre (oro ${fr.gold}s), con su tarjeta de meta y sin podio`);
   ok(fr.rank&&fr.sent===1&&fr.cps===66,`los tramos del campeonato van a su tabla online (Col des Lacets, con sus ${fr.cps} puntos de control)`);
   ok(fr.boards==='bosque,nieve,asfalto,grecia,colinas,riudecanyes,montecarlo,suecia,portugal,finlandia,vallserena,rally'&&fr.rally==='bosque,nieve,asfalto,grecia,colinas',`la clasificación tiene los 11 tramos y el Rally completo sigue con los suyos (${fr.rally})`);
@@ -285,7 +285,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   ok(await p.evaluate(()=>settings.rev===true&&$('segDir').querySelector('[data-v="1"]').getAttribute('aria-pressed')==='true'),'en las condiciones se elige el sentido: Regreso');
   await p.click('#toCar');await p.waitForTimeout(150);await p.click('#go');await p.waitForTimeout(200);
   const sum1=await p.evaluate(()=>({scr:menuScr,rows:$('sumList').children.length,txt:$('sumList').textContent,go:$('sumGo').textContent,head:$('sumHead').textContent}));
-  ok(sum1.scr==='sum'&&sum1.rows===1&&/Puerto de montaña/.test(sum1.txt)&&/Regreso/.test(sum1.txt)&&/Otoño · De noche/.test(sum1.txt)&&/Seco/.test(sum1.txt)&&sum1.go==='Correr TC3',`resumen antes de salir: "${sum1.head}", "${sum1.txt}" y el botón "${sum1.go}"`);
+  ok(sum1.scr==='sum'&&sum1.rows===1&&/Alemania/.test(sum1.txt)&&/Regreso/.test(sum1.txt)&&/Otoño · De noche/.test(sum1.txt)&&/Seco/.test(sum1.txt)&&sum1.go==='Correr TC3',`resumen antes de salir: "${sum1.head}", "${sum1.txt}" y el botón "${sum1.go}"`);
   const backs=[];for(let k=0;k<5;k++){await clickBack();backs.push(await scrNow());}
   ok(backs.join(',')==='car,cond,stage,free,title','"Atrás" recorre todas las pantallas hasta el menú ('+backs.join(' → ')+')');
   // crear rally: 5 tramos, cada uno con su estación, hora y clima
@@ -302,7 +302,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   for(let k=0;k<2;k++){await p.click('#toCond');await p.waitForTimeout(100);await p.click('#toCar');await p.waitForTimeout(120);}
   await p.click('#go');await p.waitForTimeout(200);
   const sum5=await p.evaluate(()=>({scr:menuScr,rows:[...$('sumList').children].map(li=>li.textContent),go:$('sumGo').textContent,head:$('sumHead').textContent}));
-  ok(sum5.scr==='sum'&&sum5.rows.length===5&&/Rally a tu gusto · 5 tramos/.test(sum5.head)&&sum5.go==='Empezar rally'&&/Valle helado.*Invierno · De día.*Nevando/.test(sum5.rows[2])&&/Bosque de pinos.*Verano · De noche.*Con lluvia/.test(sum5.rows[4]),
+  ok(sum5.scr==='sum'&&sum5.rows.length===5&&/Rally a tu gusto · 5 tramos/.test(sum5.head)&&sum5.go==='Empezar rally'&&/Suecia 2.*Invierno · De día.*Nevando/.test(sum5.rows[2])&&/Finlandia 2.*Verano · De noche.*Con lluvia/.test(sum5.rows[4]),
     `resumen del rally: "${sum5.head}" (${sum5.rows.length} tramos; el 3.º: "${sum5.rows[2]}")`);
   await p.screenshot({path:path.join(OUT,'juego-libre-resumen.png')});
   const rSent=[];
@@ -322,11 +322,11 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   await p.evaluate(()=>toMenu('title'));
   ok(errs.length===0,'sin errores de consola en el juego libre '+(errs.length?JSON.stringify(errs.slice(0,3)):''));
 
-  console.log('7b. Campeonato (10 tramos)');
+  console.log('7b. Campeonato (12 tramos)');
   await p.evaluate(()=>{toMenu('title');store.set(CH_KEY,null);settings.season='verano';settings.night=false;settings.rain=true;settings.rev=true;saveSettings();});
   await p.click('#btnChamp');await p.waitForTimeout(300);
   const scr=await p.evaluate(()=>({scr:menuScr,cal:$('champCal').children.length,tab:$('champTab').children.length,go:$('champGo').textContent,nw:$('champNew').hidden}));
-  ok(scr.scr==='champ'&&scr.cal===10&&scr.tab===10,`la pantalla del campeonato muestra 10 tramos y 10 pilotos (${scr.cal}, ${scr.tab})`);
+  ok(scr.scr==='champ'&&scr.cal===12&&scr.tab===10,`la pantalla del campeonato muestra 12 tramos y 10 pilotos (${scr.cal}, ${scr.tab})`);
   ok(/Empezar/.test(scr.go)&&scr.nw,'sin campeonato guardado: "'+scr.go+'" y sin botón de nuevo campeonato');
   await p.screenshot({path:path.join(OUT,'campeonato-menu.png')});
   await p.click('#champGo');await p.waitForTimeout(200);
@@ -358,7 +358,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   ok(c1.podDraw.car>0&&c1.podDraw.cab===0,`con la cámara de cabina, el podio enseña el coche entero (${c1.podDraw.car} dibujos del coche, ${c1.podDraw.cab} de la cabina)`);
   ok(c1.id==='montecarlo'&&c1.season==='invierno'&&c1.night===false&&c1.rain===false&&!c1.rev,`Montecarlo se corre en ${c1.id}, ${c1.season}, ${c1.night?'noche':'día'}, seco y de ida (aunque tuvieras elegido el regreso)`);
   ok(c1.done&&/pts/.test(c1.title)&&/Montecarlo 2\/2/.test(c1.next||'')&&!c1.again,`meta en Col des Lacets: "${c1.title}", siguiente "${c1.next}", sin repetir`);
-  ok(await p.evaluate(()=>{const g=store.get(CH_KEY,null);return g&&g.v===3&&g.i===1&&g.res.length===1&&g.rt[0].length===9;}),'el progreso se guarda al terminar cada tramo (con los 9 rivales)');
+  ok(await p.evaluate(()=>{const g=store.get(CH_KEY,null);return g&&g.v===4&&g.i===1&&g.res.length===1&&g.rt[0].length===9;}),'el progreso se guarda al terminar cada tramo (con los 9 rivales)');
   await p.click('#nextBtn');
   ok(await p.evaluate(()=>{pauseGame();const h=$('restartBtn').hidden;resumeGame();return h;}),'en pausa no se puede reiniciar el tramo');
   const c2=await runCountry();
@@ -369,19 +369,19 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   ok(mid.scr==='champ'&&mid.season==='verano'&&!mid.night&&mid.rain&&mid.rev===true&&mid.saved.season==='verano'&&!mid.saved.night&&mid.saved.rain===true,'al salir vuelven tus condiciones (verano, día, lluvia, regreso) y no se guardan las del país');
   ok(/Suecia/.test(mid.go)&&mid.nw,'la pantalla ofrece "'+mid.go+'" y "Nuevo campeonato"');
   await p.click('#champGo');
-  const cs=[];for(let k=2;k<10;k++){cs.push(await runCountry());if(k<9)await p.click('#nextBtn');}
+  const cs=[];for(let k=2;k<12;k++){cs.push(await runCountry());if(k<11)await p.click('#nextBtn');}
   const cl=cs[cs.length-1];
-  ok(cs.map(c=>c.id).join()==='suecia,suecia,portugal,portugal,finlandia,finlandia,vallserena,vallserena',`el resto del calendario en orden (${cs.map(c=>c.id).join(', ')})`);
-  ok(cs.map(c=>c.season).join()==='invierno,invierno,primavera,primavera,verano,verano,otono,otono','cada país con su estación (Suecia invierno, Portugal primavera, Finlandia verano, España otoño)');
-  ok([c1,c2,...cs].map(c=>c.rev?'R':'I').join('')==='IRIRIRIRIR','cada país corre su tramo de ida y después de regreso');
+  ok(cs.map(c=>c.id).join()==='suecia,suecia,portugal,portugal,finlandia,finlandia,grecia,grecia,vallserena,vallserena',`el resto del calendario en orden (${cs.map(c=>c.id).join(', ')})`);
+  ok(cs.map(c=>c.season).join()==='invierno,invierno,primavera,primavera,verano,verano,verano,verano,otono,otono','cada país con su estación (Suecia invierno, Portugal primavera, Finlandia y Grecia verano, España otoño)');
+  ok([c1,c2,...cs].map(c=>c.rev?'R':'I').join('')==='IRIRIRIRIRIR','cada país corre su tramo de ida y después de regreso');
   ok(cl.pods===2&&cl.podTags[1]==='Clasificación final · Leyenda',`al final, dos podios: el del último tramo y el del campeonato (${cl.podTags.join(' / ')})`);
   ok(cl.again&&cl.next===null&&/(Campeón|Campeonato terminado)/.test(cl.title)&&cl.sec>=5,`tarjeta final: "${cl.title}", con la general y "Nuevo campeonato"`);
   await p.screenshot({path:path.join(OUT,'campeonato-final.png')});
   const tot=await p.evaluate(()=>{const st=champStand(store.get(CH_KEY,null));return {sum:st.reduce((a,r)=>a+r.pts,0),me:st.findIndex(r=>r.me)+1,pts:st.find(r=>r.me).pts,top:st[0].name+' '+st[0].pts};});
-  ok(tot.sum===10*101,`se reparten 101 puntos por tramo (${tot.sum} en total); acabaste ${tot.me}.º con ${tot.pts} pts (líder: ${tot.top})`);
+  ok(tot.sum===12*101,`se reparten 101 puntos por tramo (${tot.sum} en total); acabaste ${tot.me}.º con ${tot.pts} pts (líder: ${tot.top})`);
   await p.waitForTimeout(1200);
   const sentB=[...new Set(champSent.filter(b=>b))].sort().join(',');
-  ok(sentB==='finlandia,montecarlo,portugal,suecia,vallserena'&&[c1,c2,...cs].every(c=>c.rank===!c.rev),'los tramos de ida van a su tabla online ('+sentB+'); los de regreso, no');
+  ok(sentB==='finlandia,grecia,montecarlo,portugal,suecia,vallserena'&&[c1,c2,...cs].every(c=>c.rank===!c.rev),'los tramos de ida van a su tabla online ('+sentB+'); los de regreso, no');
   await p.unroute(/rest\/v1\/rpc\/rally[67]_(submit|top)/);
   await p.click('#againBtn');await p.waitForTimeout(300);
   ok(await p.evaluate(()=>menuScr==='champ'&&/Empezar/.test($('champGo').textContent)),'"Nuevo campeonato" vuelve a la pantalla del campeonato');

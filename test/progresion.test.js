@@ -81,7 +81,7 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
     const A=await open(b,{url:'file://'+orig}),B=await open(b);
     const antes=await A.p.evaluate(rivales),ahora=await B.p.evaluate(rivales);
     // con el ritmo de diciembre de 2026 (RITMO) los tramos duran más: los rivales, al paso del piloto automático
-    let mx=-9,mn=9;for(const c in antes)antes[c].forEach((r,k)=>/* Col des Lacets y Harjuvaara se rehicieron: ya no se comparan */k<2||k===7||k===6||r.forEach((v,i)=>{const q=ahora[c][k][i]/v-1;mx=Math.max(mx,q);mn=Math.min(mn,q);}));
+    let mx=-9,mn=9;for(const c in antes)antes[c].forEach((r,k)=>/* Col des Lacets y Harjuvaara se rehicieron: ya no se comparan */k<2||k===7||k===6||r.forEach((v,i)=>{const q=ahora[c][k<8?k:k+2][i]/v-1;mx=Math.max(mx,q);mn=Math.min(mn,q);}));
     ok(mx<0.62&&mn>0.05,`sin dif en el guardado, los rivales van al ritmo nuevo, más pausado (de ${(mn*100).toFixed(1)} a ${(mx*100).toFixed(1)} %)`);    const r=await B.p.evaluate(()=>{const out={raros:[],ratio:{},med:[]},C=CHAMP[0];settings.car=1;champCond(C);const p={seed:5},base=champRivalTimes(p,0),g=J2();
       function J2(){return JSON.stringify(medalsFor(C.si));}
       for(const d of [undefined,0,5,'2',null,2.5,{}])out.raros.push(JSON.stringify(champRivalTimes({seed:5,dif:d},0))===JSON.stringify(base));
@@ -94,11 +94,11 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
     ok(r.med.every(Boolean),'la dificultad no cambia las medallas');
     await A.ctx.close();
     // un campeonato a medias sin dif carga y sigue
-    await B.p.evaluate(()=>{store.set(CH_KEY,{v:3,seed:123456,car:1,i:2,res:[{t:90},{t:90}],rt:[[91,92,93,94,95,96,97,98,99],[91,92,93,94,95,96,97,98,99]]});toMenu('title');$('btnChamp').click();});
+    await B.p.evaluate(()=>{store.set(CH_KEY,{v:4,seed:123456,car:1,i:2,res:[{t:90},{t:90}],rt:[[91,92,93,94,95,96,97,98,99],[91,92,93,94,95,96,97,98,99]]});toMenu('title');$('btnChamp').click();});
     const c=await B.p.evaluate(()=>({dif:$('champDif').textContent,go:$('champGo').textContent}));
     await B.p.evaluate(()=>{$('champGo').click();});
     const s=await B.p.evaluate(()=>({mode:S.mode,dif:S.champ&&S.champ.dif}));
-    ok(c.dif==='Leyenda'&&/Continuar/.test(c.go)&&s.mode==='countdown'&&s.dif===undefined,'un champ:v3 sin dif a medias dice "Leyenda", continúa y no se le inventa dificultad');
+    ok(c.dif==='Leyenda'&&/Continuar/.test(c.go)&&s.mode==='countdown'&&s.dif===undefined,'un campeonato sin dif a medias dice "Leyenda", continúa y no se le inventa dificultad');
     const env=()=>sent.map(x=>J(x));
     sent.length=0;
     for(const d of [1,4])await B.p.evaluate(d=>{toMenu('title');settings.dif=d;settings.car=1;store.set(CH_KEY,null);champStartNew();__meta(80);},d);
@@ -125,7 +125,7 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
     ok(s.mode==='countdown'&&s.dif===4&&s.saved===4,'el campeonato guarda p.dif y settings.dif recuerda la última');
     await p.evaluate(()=>{toMenu('champ');menuChamp=true;$('champNew').click();$('champNew').click();});s=await st();
     ok(s.scr==='diff'&&s.foco==='4','"Nuevo campeonato" (dos toques) pasa por Dificultad');
-    await p.evaluate(()=>{store.set(CH_KEY,{v:3,seed:1,car:1,dif:2,i:9,res:Array(9).fill({t:10}),rt:Array(9).fill([91,92,93,94,95,96,97,98,99])});toMenu('champ');menuChamp=true;$('champGo').click();__meta(10);__card();$('againBtn').click();$('champGo').click();});
+    await p.evaluate(()=>{store.set(CH_KEY,{v:4,seed:1,car:1,dif:2,i:11,res:Array(11).fill({t:10}),rt:Array(11).fill([91,92,93,94,95,96,97,98,99])});toMenu('champ');menuChamp=true;$('champGo').click();__meta(10);__card();$('againBtn').click();$('champGo').click();});
     ok((await st()).scr==='diff','al acabar, "Nuevo campeonato" y "Empezar" pasan por Dificultad');
     const libre=await p.evaluate(()=>{toMenu('title');$('btnStart').click();document.querySelector('.mode[data-v="single"]').click();const a=$('scrStage').querySelector('.step').textContent;$('toCond').click();$('toCar').click();return [a,$('scrCar').querySelector('.step').textContent,menuScr];});
     ok(same(libre,['1/4','3/4','car']),'el juego libre no cambia: '+libre.join(' '));
@@ -217,11 +217,11 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
     r=await p.evaluate(()=>{PRG={v:1,m:{},w:[],seen:['pizarra'],mig:1};localStorage.removeItem('tramo3d:prg:v1');settings.damage=true;settings.dif=3;store.set(CH_KEY,null);champStartNew();
       __meta(medalsFor(S.si).bronze);const a=__cond();__card();
       const otros=[91,92,93,94,95,96,97,98,99].map(x=>x*3);
-      store.set(CH_KEY,{v:3,seed:1,car:1,dif:3,i:1,res:[{t:80}],rt:[otros]});champRun(champLoad());__meta(200);const s=__cond();__card();
-      PRG.m={bosque:1};store.set(CH_KEY,{v:3,seed:1,car:1,dif:3,i:9,res:Array(9).fill({t:10}),rt:Array(9).fill(otros)});champRun(champLoad());__meta(10);const g=__cond(),tag=S.podQ[1].tag;__card();
+      store.set(CH_KEY,{v:4,seed:1,car:1,dif:3,i:1,res:[{t:80}],rt:[otros]});champRun(champLoad());__meta(200);const s=__cond();__card();
+      PRG.m={bosque:1};store.set(CH_KEY,{v:4,seed:1,car:1,dif:3,i:11,res:Array(11).fill({t:10}),rt:Array(11).fill(otros)});champRun(champLoad());__meta(10);const g=__cond(),tag=S.podQ[1].tag;__card();
       toMenu('champ');return {a,s,g,tag,w:__prg().w,title:$('finTitle').textContent,dif:$('champDif').textContent};});
-    ok(/Campeonato 1\/10\nDecoración nueva|Campeonato 1\/10\nMedalla nueva/.test(r.a),'campeonato, tramo normal: la línea sobrevive ("'+r.a.replace(/\n/g,' | ')+'")');
-    ok(/Carro intacto/.test(r.s)&&/Campeonato 2\/10/.test(r.s),'con "Coche intacto" la tarjeta conserva sus líneas ("'+r.s.replace(/\n/g,' | ')+'")');
+    ok(/Campeonato 1\/12\nDecoración nueva|Campeonato 1\/12\nMedalla nueva/.test(r.a),'campeonato, tramo normal: la línea sobrevive ("'+r.a.replace(/\n/g,' | ')+'")');
+    ok(/Carro intacto/.test(r.s)&&/Campeonato 2\/12/.test(r.s),'con "Coche intacto" la tarjeta conserva sus líneas ("'+r.s.replace(/\n/g,' | ')+'")');
     ok(same(r.w,[3])&&/3 decoraciones nuevas\. Míralas en Piloto\./.test(r.g),'ganar en Profesional: copa 3 y las 3 decoraciones de 1 a 3 ("'+r.g.replace(/\n/g,' | ')+'")');
     ok(r.tag==='Clasificación final · Profesional'&&r.dif==='Profesional','el podio final y el campeonato dicen la dificultad');
     r=await p.evaluate(()=>{PRG={v:1,m:{},w:[],seen:[],mig:1};localStorage.removeItem('tramo3d:prg:v1');settings.lang='en';applyLang();const si=STAGES.findIndex(q=>q.id==='bosque');__fin(si,medalsFor(si).bronze);const a=__cond();__card();__fin(si,medalsFor(si).silver);const z=__cond();toMenu('title');settings.lang='es';applyLang();return [a,z,__prg()];});

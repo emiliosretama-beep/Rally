@@ -60,6 +60,7 @@ tramos uno a uno (son diseño de otro estudio y el juego se publica en itch.io).
 - La fase 3 está completa: los 5 países del campeonato.
 
 ## Fase 4: 10 tramos (hecho, 4 de noviembre de 2026)
+- **Desde el 25 de diciembre son 12 tramos: 6 países x 2.** Grecia entra entre Finlandia y España, en verano, de ida y de regreso.
 - El calendario pasa a **10 tramos: 5 países x 2**, con los tramos que ya existían (hay 11; Dunas rojas quedó fuera porque
   no hay rally en el desierto). Cada país corre su tramo propio y el clásico que más se le parece:
 

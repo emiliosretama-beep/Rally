@@ -182,8 +182,29 @@ Los colores lisos de premio son para el Titán y el Lince, que no tienen libreas
 
 - En las zonas de bosque de los 11 tramos (`pineZ`): más árboles de orilla, una **segunda fila** entre 8 y 42 m (`rcono`, `rcopa`: sólidos, 31 y 34 triángulos), matas blandas y un fondo más cerrado. Usan su propio azar: lo que ya estaba no se movió.
 - Los tiempos del piloto automático son idénticos (`test/ref-tiempos.js`).
-- Los árboles nuevos pueden frenar al que se pasa de largo. En los tramos donde ir a fondo sin frenar queda cerca del oro (`justo`), por fuera de las curvas van más lejos, y en Harjuvaara y Vallserena sólo hay segunda fila. Lo vigila `test/sin-frenar.test.js`.
+- Los árboles nuevos pueden frenar al que se pasa de largo. En los tramos donde ir a fondo sin frenar queda cerca del oro (`justo`), por fuera de las curvas van más lejos, y en Finlandia y España sólo hay segunda fila. Lo vigila `test/sin-frenar.test.js`.
 - Costo en calidad media: unos 21 % más triángulos por cuadro de promedio y casi las mismas llamadas de dibujo. La segunda fila no hace sombra dinámica; en calidad baja sólo se dibuja la cercana. **Falta medirlo en una tableta de verdad.**
+
+## Tramos con nombre de país y Grecia en el campeonato (25 de diciembre, DEV)
+
+Emilio pidió que cada tramo se llame como el país que lo inspiró. Los `id` no cambian, así que récords, medallas y clasificación siguen igual. Si un país inspiró dos, el del campeonato lleva el nombre solo y el otro, número.
+
+| id | Nombre | Antes | Por qué |
+|---|---|---|---|
+| `bosque` | Finlandia 2 | Bosque de pinos | Rehecho con la investigación del Rally de Finlandia |
+| `nieve` | Suecia 2 | Valle helado | Rehecho con las referencias del Rally de Suecia |
+| `asfalto` | Alemania | Puerto de montaña | Viñas en ladera del Rally de Alemania; también se miraron Córcega, Croacia y Europa Central |
+| `grecia` | Grecia | Petrovouni | Rally Acrópolis |
+| `colinas` | Reino Unido | Colinas del norte | Lomas y muros del norte de Gran Bretaña |
+| `riudecanyes` | España 2 | Riudecanyes | Rally de Cataluña |
+| `montecarlo` | Montecarlo | Col des Lacets | |
+| `suecia` | Suecia | Tallsjön | |
+| `portugal` | Portugal | Serra das Fragas | |
+| `finlandia` | Finlandia | Harjuvaara | |
+| `vallserena` | España | Vallserena | |
+
+- **Campeonato de 12 tramos** (`champ:v4`, asistencia tras 2, 4, 6, 8 y 10). `champPasa` sigue un campeonato a medias del de 10; quien ya había corrido España 1 repite esa ronda después de Grecia.
+- Prueba: `node test/campeonato.test.js`.
 
 ## Página web (25 de diciembre, sin publicar)
 

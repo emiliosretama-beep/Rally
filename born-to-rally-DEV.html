@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Born to Rally</title>
-<meta name="claude:search" content="Born to Rally, juego de rally low-poly en 3D contra el crono. 11 tramos de ida y regreso, 7 carros en 4 categorías con garaje, campeonato de 10 tramos con dificultad, rivales en vivo, daños y asistencia, medallas y libreas de premio, reto semanal, repetición con cámaras de TV y copiloto con voz. Rally racing game; touch, keyboard or gamepad.">
+<meta name="claude:search" content="Born to Rally, juego de rally low-poly en 3D contra el crono. 11 tramos de ida y regreso, 11 carros en 5 categorías con garaje, campeonato de 12 tramos con dificultad, rivales en vivo, daños y asistencia, medallas y libreas de premio, reto semanal, repetición con cámaras de TV y copiloto con voz. Rally racing game; touch, keyboard or gamepad.">
 <meta property="og:title" content="Born to Rally">
 <meta property="og:type" content="website">
 <meta property="og:description" content="3D rally against the clock: 11 stages, championship and a co-driver who reads your pace notes.">
@@ -629,7 +629,7 @@ body[data-mode="race"]:not(.pod) #dmgAlert{display:flex}
 #sumBest .targets{margin:0}
 @media (max-height:520px){.sumPanel{padding:0 12px 8px}.sumPanel h3{margin-top:6px}#sumList li{padding:3px 8px 2px;gap:8px;font-size:14px}#sumList li b,#sumList li small{display:inline}#sumList li small{margin-left:8px}}
 @media (orientation:portrait){#sumList li{grid-template-columns:30px minmax(0,1fr)}#sumList li>span:last-child{grid-column:2;text-align:left}}
-/* Campeonato de 10 tramos: filas más bajas y, si aun así no caben, el calendario se desliza (el botón de seguir siempre a la vista) */
+/* Campeonato de 12 tramos: filas más bajas y, si aun así no caben, el calendario se desliza (el botón de seguir siempre a la vista) */
 #champCal li{padding:4px 10px 3px}#champCal b,#champCal small{line-height:1.2}
 #champCal li.l1:not(:first-child){margin-top:5px}
 #champCal{max-height:calc(100vh - 270px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
@@ -1595,7 +1595,7 @@ const PT_LAYOUT=[
  ['A',-72,20],['S',30],['A',62,24],['S',40],['A',-36,46],['S',60],['A',28,70],['S',70],['A',-24,90],['S',130],
 ];
 const STAGES=[
- {id:'bosque',plate:'TC1',name:'Bosque de pinos',surface:'Grava',seed:20261,nieva:true,cd:true,flora:'boreal',gravelRoad:true,layout:BO_LAYOUT,a0:0,length:0,lake:false,runout:240,loose:[0.6,0.10],rMin:108,rMax:380,deco:'costa',ruts:false,centerLine:false,hills:0,jumpH:0,jumpP:-1,climb:0,cutP:0.35,noArmco:true,
+ {id:'bosque',plate:'TC1',name:'Finlandia 2',surface:'Grava',seed:20261,nieva:true,cd:true,flora:'boreal',gravelRoad:true,layout:BO_LAYOUT,a0:0,length:0,lake:false,runout:240,loose:[0.6,0.10],rMin:108,rMax:380,deco:'costa',ruts:false,centerLine:false,hills:0,jumpH:0,jumpP:-1,climb:0,cutP:0.35,noArmco:true,
   roadW:100,grip:4.2,drag:0.30,offGrip:2.8,offDrag:2.0,accel:430,maxSpeed:610,brake:900,density:0.58,scrub:520,pineP:0.5,flag:['#f6cf00','#2e8b57'],
   wood:['#8a6a48','#6f5438','#9a7a52','#7a5c3e'],rockC:['#8d8a80','#a19d92'],plazaR:16,pave:'#8f7a5c',
   prof:[[0,106],[60,106],[125,100.5],[190,99.5],[255,93],[320,92],[385,88],[418,87],[456,90.5],[498,99],[564,108],[634,117],[751,124],[811,127],[881,126.5],[945,129.5],[1003,124],[1107,118],[1167,110],[1222,107.5],[1287,99],[1347,96],[1407,87],[1457,80.5],[1500,73.5],[1536,72],[1606,71.5],[1644,71],[1704,70],[1748,71],[1808,75],[1868,81.5],[1950,89],[2020,96],[2041,97.5],[2117,100],[2186,91],[2261,87],[2341,81],[2383,79],[2463,78],[2703,78]],
@@ -1610,7 +1610,7 @@ const STAGES=[
   crowds:[[30,16,40],[945,80,60,18],[1571,40,40,12],[2117,36,40,14],[2427,14,40]],
   zones:[[0,'forest'],[398,'slope'],[771,'moor'],[1107,'forest'],[1486,'farm'],[1644,'forest2']],
   col:{ground:'#36622f',speck:['#2c5326','#3f6f36','#4b7a3c','#56843f'],edge:'#7a6246',road:'#b39670',rut:'rgba(118,92,64,0.5)',dust:[200,172,130],mark:'rgba(78,58,40,0.32)'}},
- {id:'nieve',plate:'TC2',name:'Valle helado',surface:'Nieve',seed:7781,cd:true,flora:'nordic',snowRoad:true,banks:true,bankH:0.62,frost:0.4,
+ {id:'nieve',plate:'TC2',name:'Suecia 2',surface:'Nieve',seed:7781,cd:true,flora:'nordic',snowRoad:true,banks:true,bankH:0.62,frost:0.4,
   layout:NI_LAYOUT,a0:0,length:0,lake:false,runout:240,rMin:108,rMax:380,deco:'costa',ruts:false,hills:0,jumpH:0,jumpP:-1,climb:0,roadW:92,grip:3.15,drag:0.23,offGrip:2.0,offDrag:2.9,accel:390,maxSpeed:580,brake:730,flag:['#ffffff','#2e6fb0'],centerLine:false,cutP:0.0001,density:0.6,scrub:480,pineP:0.55,
   wood:['#8b2a20','#d9a02c','#4f6f86','#e6e2d8','#7f2620'],stone:['#85888d','#7a7d82','#909398','#72757a','#888b8f'],plazaR:16,pave:'#dfe6ee',
   prof:[[0,96],[80,96.5],[150,93],[230,94.5],[320,90],[384,86],[464,79],[544,72],[624,65],[684,60],[732,57],[802,55.5],[912,55.5],[1019,55.5],[1086,54],[1146,52.2],[1256,52],[1396,52.2],[1458,54],[1538,59],[1618,64],[1688,69],[1737,71],[1787,73.5],[1837,69.5],[1917,65],[1991,66],[2071,61],[2141,62.5],[2221,57],[2311,58.5],[2381,54],[2447,53.5],[2687,53.5]],
@@ -1628,7 +1628,7 @@ const STAGES=[
   crowds:[[30,16,40],[454,40,40,14],[812,40,80,12],[1807,60,60,18],[2171,26,30,12],[2411,14,40]],
   zones:[[0,'forest'],[692,'farm'],[1066,'lake'],[1428,'forest2'],[1697,'jumps'],[1941,'forest2']],
   col:{ground:'#f2f5f9',speck:['#e6ecf3','#ffffff','#dbe3ec','#f7f9fc'],edge:'#ffffff',road:'#d6dee8',rut:'rgba(132,150,176,0.55)',dust:[246,249,253],mark:'rgba(110,130,160,0.35)',cut:'#c9d4e1'}},
- {id:'asfalto',plate:'TC3',name:'Puerto de montaña',surface:'Asfalto',seed:4410,nieva:true,cd:true,flora:'monte',
+ {id:'asfalto',plate:'TC3',name:'Alemania',surface:'Asfalto',seed:4410,nieva:true,cd:true,flora:'monte',
   layout:AS_LAYOUT,a0:0,length:0,lake:false,runout:240,rMin:108,rMax:380,deco:'costa',ruts:false,hills:0,jumpH:0,jumpP:-1,climb:0,roadW:96,grip:7.5,drag:0.32,offGrip:3.2,offDrag:2.3,accel:470,maxSpeed:690,brake:1100,flag:['#d8141c','#ffffff'],centerLine:true,cutP:0.4,cutK:0.9,density:0.5,scrub:620,pineP:0.38,lime:true,crop:'vine',chev:1,
   stone:['#a39a88','#968d7b','#aea592','#8b8271','#9d9482'],stoneW:['#b5ab98','#a89e8b','#c0b7a4','#9c927f','#b0a693'],render:['#e8dfc9','#f0e9d8','#ddcfae','#e3c9a2','#efe6d6'],rockC:['#98948a','#aca79b'],plazaR:20,pave:'#a59d8e',
   prof:[[0,60],[80,60.5],[160,64],[240,69],[320,73],[394,76.5],[464,78],[544,79.5],[611,83],[691,89],[781,95.5],[871,102],[971,109],[1038,113.5],[1118,119],[1198,124.5],[1278,130],[1352,134.5],[1432,137.5],[1512,135],[1585,129],[1675,121.5],[1765,115.5],[1845,109],[1925,102.5],[1995,97.5],[2065,92],[2133,88],[2187,88.5],[2253,82],[2338,82.5],[2433,84],[2513,78.5],[2603,77],[2720,76.5],[2960,76.5]],
@@ -1648,7 +1648,7 @@ const STAGES=[
   zones:[[0,'vinas'],[384,'village'],[581,'horq'],[1008,'gorge'],[1292,'col'],[1525,'bosque'],[2103,'prado']],
   col:{ground:'#6f7c4d',speck:['#64714a','#7a8756','#8a8d6a','#5d6844'],edge:'#ece8de',road:'#53565b',rut:'rgba(0,0,0,0)',dust:[210,210,210],mark:'rgba(18,18,20,0.42)',cut:'#8a7355'}},
  // Grecia (Acrópolis): pista de montaña clara y rota, con piedra suelta fuera de la trazada; es el tramo con más desnivel
- {id:'grecia',plate:'TC4',name:'Petrovouni',surface:'Grava',seed:1951,cd:true,flora:'egeo',gravelRoad:true,layout:GR_LAYOUT,a0:0,length:0,lake:false,runout:240,rMin:108,rMax:380,deco:'costa',ruts:false,hills:0,jumpH:0,jumpP:-1,climb:0,
+ {id:'grecia',plate:'TC4',name:'Grecia',surface:'Grava',seed:1951,cd:true,flora:'egeo',gravelRoad:true,layout:GR_LAYOUT,a0:0,length:0,lake:false,runout:240,rMin:108,rMax:380,deco:'costa',ruts:false,hills:0,jumpH:0,jumpP:-1,climb:0,
   loose:[0.42,0.22],roadW:90,grip:3.9,drag:0.30,offGrip:2.4,offDrag:2.4,accel:430,maxSpeed:620,brake:870,flag:['#0d5eaf','#ffffff'],centerLine:false,cutP:0.6,density:0.62,scrub:1100,pineP:0.5,noArmco:true,lime:true,crop:'olive',adoquin:true,tarK:1.12,
   stone:['#b3a68e','#a89a82','#bfb39c','#9d9078','#b9ad95'],stoneW:['#cdc3ae','#c2b7a0','#d8cfbc','#b8ac94','#c9bea8'],render:['#f4f1e8','#efebe0','#f7f5ee','#eee6d4','#f1ede3'],church:'#f4f2ea',torre:'#efece2',shut:['#2f6db0','#3a7bbd','#2b5f9a','#5a7f93'],
   rockC:['#bdb5a4','#d0c8b8'],plazaR:24,pave:'#c2b69e',
@@ -1675,7 +1675,7 @@ const STAGES=[
   zones:[[0,'pinar'],[326,'lacets'],[846,'gorge'],[1006,'cresta'],[1478,'mina'],[1871,'town'],[2056,'olivar']],
   col:{ground:'#a08f5e',speck:['#97865a','#ab9a68','#8c7d50','#b5a673'],edge:'#b39a74',road:'#d3bd98',rut:'rgba(128,98,66,0.42)',dust:[232,212,180],mark:'rgba(112,86,58,0.3)',cut:'#c0a884'}},
  // lomas abiertas con mucha pendiente, muros de piedra y molinos (estilo norte de Gran Bretaña)
- {id:'colinas',plate:'TC5',name:'Colinas del norte',surface:'Grava',seed:31337,nieva:true,cd:true,flora:'boreal',gravelRoad:true,layout:CO_LAYOUT,a0:0,length:0,lake:false,runout:240,loose:[0.6,0.10],rMin:108,rMax:380,deco:'costa',ruts:false,centerLine:false,hills:0,jumpH:0,jumpP:-1,climb:0,cutP:0.35,noArmco:true,
+ {id:'colinas',plate:'TC5',name:'Reino Unido',surface:'Grava',seed:31337,nieva:true,cd:true,flora:'boreal',gravelRoad:true,layout:CO_LAYOUT,a0:0,length:0,lake:false,runout:240,loose:[0.6,0.10],rMin:108,rMax:380,deco:'costa',ruts:false,centerLine:false,hills:0,jumpH:0,jumpP:-1,climb:0,cutP:0.35,noArmco:true,
   roadW:100,grip:4.1,drag:0.29,offGrip:2.8,offDrag:2.0,accel:440,maxSpeed:650,brake:890,density:0.42,scrub:1300,pineP:0.45,flag:['#ffffff','#2e6fb0'],
   wood:['#c9c2b2','#b8b0a0','#d6d0c2','#a8a090'],rockC:['#8b8a86','#a09f9a'],plazaR:16,pave:'#9a917c',
   prof:[[0,118],[72,119],[150,110.5],[222,119],[300,111],[372,119.5],[405,118.5],[465,110],[535,103],[595,95],[645,87],[700,79],[740,77],[805,76.5],[885,78],[956,81],[1036,92],[1106,101],[1161,110],[1213,119],[1258,124],[1300,127.5],[1363,118],[1438,119],[1547,121],[1617,114.5],[1687,106],[1757,98],[1827,90],[1861,85.5],[1942,93.5],[2011,85],[2106,93.5],[2180,85],[2222,88.5],[2294,96],[2377,87.5],[2447,90.5],[2532,86],[2640,86],[2880,86]],
@@ -1691,7 +1691,7 @@ const STAGES=[
   zones:[[0,'moor'],[425,'gorge'],[685,'farm'],[966,'moor'],[1557,'gorge'],[1866,'moor']],
   col:{ground:'#4f7d34',speck:['#46722e','#5a8a3a','#638f40','#3f6a2a'],edge:'#8a6a48',road:'#a8865c',rut:'rgba(110,80,52,0.5)',dust:[196,160,116],mark:'rgba(80,56,36,0.32)'}},
  // ---- Tramos hechos a mano (vienen de Born to Rally: Costa Daurada) ----
- {id:'riudecanyes',plate:'TC6',name:'Riudecanyes',surface:'Asfalto',seed:15102026,cd:true,layout:CD_LAYOUT,length:0,thumb:'linear-gradient(90deg,#3d6f7a 0 14%,#6f6a42 30%,#7d5a3a 62%,#9a6a45)',
+ {id:'riudecanyes',plate:'TC6',name:'España 2',surface:'Asfalto',seed:15102026,cd:true,layout:CD_LAYOUT,length:0,thumb:'linear-gradient(90deg,#3d6f7a 0 14%,#6f6a42 30%,#7d5a3a 62%,#9a6a45)',
   roadW:104,grip:7.5,drag:0.32,offGrip:3.2,offDrag:2.4,accel:470,maxSpeed:690,brake:1100,runout:240,
   rMin:108,rMax:380,deco:'costa',density:0.5,ruts:false,centerLine:true,hills:0,jumpH:0,jumpP:-1,climb:0,
   // perfil de la carretera (m recorridos, altura en m): orilla del pantano, subida en horquillas, meseta, pueblo y bajada
@@ -1702,7 +1702,7 @@ const STAGES=[
   col:{ground:'#93694a',speck:['#8a6244','#9c7350','#7d5a3e','#a07a52'],edge:'#ece8de',road:'#3b3e44',rut:'rgba(0,0,0,0)',dust:[184,128,92],mark:'rgba(12,12,14,0.5)',cut:'#9a6040'}},
  // España en el campeonato (champ: país); no sale en el modo libre
  // Finlandia en el campeonato (verano): grava muy rápida, rasantes y saltos, un lago, una granja roja y pacas en los campos
- {id:'finlandia',plate:'TC4',champ:'fi',name:'Harjuvaara',surface:'Grava',seed:1082026,cd:true,flora:'boreal',gravelRoad:true,layout:FI_LAYOUT,a0:0,length:0,lake:false,runout:240,loose:[0.6,0.10],rMin:108,rMax:380,deco:'costa',ruts:false,centerLine:false,hills:0,jumpH:0,jumpP:-1,climb:0,cutP:0.35,noArmco:true,
+ {id:'finlandia',plate:'TC4',champ:'fi',name:'Finlandia',surface:'Grava',seed:1082026,cd:true,flora:'boreal',gravelRoad:true,layout:FI_LAYOUT,a0:0,length:0,lake:false,runout:240,loose:[0.6,0.10],rMin:108,rMax:380,deco:'costa',ruts:false,centerLine:false,hills:0,jumpH:0,jumpP:-1,climb:0,cutP:0.35,noArmco:true,
   thumb:'linear-gradient(90deg,#2f5a34 0 22%,#a8957a 40%,#2f5f78 58%,#8b2a20 76%,#7a9446)',roadW:112,grande:1.7,grip:4.3,drag:0.28,offGrip:2.6,offDrag:2.2,accel:440,maxSpeed:650,brake:900,flag:['#ffffff','#002f6c'],density:0.62,scrub:420,pineP:0.6,
   wood:['#8b2a20','#e0b02c','#7f2620','#9a3424'],rockC:['#8f8d88','#a3a19c'],plazaR:14,pave:'#9a9078',
   prof:[[0,138],[60,139.5],[130,133.5],[200,137.8],[262,132],[332,134],[384,137],[448,131],[512,135],[615,136],[705,135],[785,137.4],[829,138],[897,124.5],[951,119],[1011,113],[1071,107.5],[1141,105.6],[1251,105],[1351,105.6],[1401,107.5],[1456,112],[1509,115.5],[1579,120],[1639,121.5],[1766,126.5],[1814,130],[1854,131],[1924,121],[2001,117],[2096,115.5],[2204,118.5],[2259,123.5],[2319,118],[2389,125],[2459,120],[2529,128],[2599,125],[2632,131],[2702,125.5],[2782,133.5],[2864,125],[2957,131.5],[3042,120.5],[3112,119.5],[3184,124],[3264,113],[3322,114],[3402,109],[3504,108],[3744,108]],
@@ -1718,7 +1718,7 @@ const STAGES=[
   zones:[[0,'forest'],[951,'lake'],[1489,'farm'],[1756,'field'],[2184,'forest2']],
   col:{ground:'#5d7d3a',speck:['#56733a','#668442','#4e6a34','#72904a'],edge:'#8a7a5a',road:'#aca79d',rut:'rgba(90,76,58,0.45)',dust:[205,200,190],mark:'rgba(80,66,48,0.3)',cut:'#968a74'}},
  // Portugal en el campeonato (primavera): grava suelta fuera de la trazada, polvo, eucaliptos, molinos y un salto grande con público
- {id:'portugal',plate:'TC3',champ:'pt',name:'Serra das Fragas',surface:'Grava',seed:20052026,cd:true,flora:'luso',gravelRoad:true,thumb:'linear-gradient(90deg,#9c9a92 0 16%,#5f7d5a 36%,#c2a983 60%,#d8b62a 78%,#6f7a3e)',
+ {id:'portugal',plate:'TC3',champ:'pt',name:'Portugal',surface:'Grava',seed:20052026,cd:true,flora:'luso',gravelRoad:true,thumb:'linear-gradient(90deg,#9c9a92 0 16%,#5f7d5a 36%,#c2a983 60%,#d8b62a 78%,#6f7a3e)',
   // grava suelta: desde el 45 % del medio ancho hasta el borde, el coche pierde hasta un 20 % de agarre (la trazada limpia está en el centro)
   layout:PT_LAYOUT,a0:0,length:0,lake:false,runout:240,rMin:108,rMax:380,deco:'costa',ruts:false,hills:0,jumpH:0,jumpP:-1,climb:0,loose:[0.45,0.2],roadW:86,grip:4.0,drag:0.30,offGrip:2.4,offDrag:2.4,accel:430,maxSpeed:620,brake:880,flag:['#046a38','#da291c'],centerLine:false,cutP:0.6,density:0.7,scrub:900,pineP:0.6,noArmco:true,
   stone:['#8e8c86','#9a9890','#a6a39a','#85837d','#b0ada4'],stoneW:['#9a9890','#a6a39a','#8e8c86','#b0ada4','#9f9b92','#a9a69e'],render:['#ecebe6','#e6e4dc','#f0eee8','#e2ddd0','#ebe8df'],
@@ -1741,7 +1741,7 @@ const STAGES=[
   zones:[[0,'town'],[160,'euca'],[682,'moor'],[1537,'pinhal'],[1982,'campo']],
   col:{ground:'#6f7a3e',speck:['#66713a','#7a8445','#5e6a34','#8a8a4a'],edge:'#a68c66',road:'#c6ad86',rut:'rgba(120,94,64,0.4)',dust:[226,206,174],mark:'rgba(104,80,54,0.3)',cut:'#b8a282'}},
  // Suecia en el campeonato (sólo invierno): nieve compacta, bancos de nieve, saltos y un lago helado
- {id:'suecia',plate:'TC2',champ:'se',name:'Tallsjön',surface:'Nieve',seed:7022026,cd:true,flora:'nordic',snowRoad:true,banks:true,bankH:1,frost:0.86,thumb:'linear-gradient(90deg,#f2f5f9 0 20%,#2f4a34 40%,#d3dfeb 62%,#8b2a20 80%,#f2f5f9)',
+ {id:'suecia',plate:'TC2',champ:'se',name:'Suecia',surface:'Nieve',seed:7022026,cd:true,flora:'nordic',snowRoad:true,banks:true,bankH:1,frost:0.86,thumb:'linear-gradient(90deg,#f2f5f9 0 20%,#2f4a34 40%,#d3dfeb 62%,#8b2a20 80%,#f2f5f9)',
   layout:SE_LAYOUT,a0:0,length:0,lake:false,runout:240,rMin:108,rMax:380,deco:'costa',ruts:false,hills:0,jumpH:0,jumpP:-1,climb:0,roadW:74,grip:3.3,drag:0.24,offGrip:1.8,offDrag:3.2,accel:400,maxSpeed:600,brake:760,flag:['#006aa7','#fecc00'],centerLine:false,cutP:0.0001,density:0.7,scrub:420,pineP:0.68,
   wood:['#8b2a20','#93301f','#7f2620','#9a3424'],plazaR:14,pave:'#e8edf3',
   prof:[[0,40],[70,41],[140,37],[215,41.5],[300,37.5],[380,42],[455,39.5],[518,39.5],[568,40],[628,41],[688,43.5],[741,46],[801,49.5],[836,51],[891,45.5],[961,41],[1041,39],[1116,37],[1176,33],[1246,27],[1301,23],[1357,21.2],[1437,21],[1617,21],[1717,21.2],[1772,22.5],[1842,27],[1912,31.5],[1982,36],[2052,40],[2117,41],[2197,37],[2272,42],[2357,37],[2447,41.5],[2527,36],[2617,39],[2697,35],[2824,34],[3064,34]],
@@ -1758,7 +1758,7 @@ const STAGES=[
   zones:[[0,'forest'],[468,'farm'],[711,'jumps'],[1116,'forest'],[1317,'lake'],[1742,'forest2']],
   col:{ground:'#f2f5f9',speck:['#e6ecf3','#ffffff','#dbe3ec','#f7f9fc'],edge:'#ffffff',road:'#e1e7ee',rut:'rgba(132,150,176,0.55)',dust:[246,249,253],mark:'rgba(110,130,160,0.35)',cut:'#c9d4e1'}},
  // Montecarlo en el campeonato (sólo invierno, con placas de hielo en la sombra)
- {id:'montecarlo',plate:'TC1',champ:'mc',name:'Col des Lacets',surface:'Asfalto',seed:19012026,cd:true,flora:'alpes',thumb:'linear-gradient(90deg,#dfe6ee 0 18%,#8d96a0 40%,#3e4a3c 62%,#e8edf2)',layout:MC_LAYOUT,a0:0,length:0,lake:false,
+ {id:'montecarlo',plate:'TC1',champ:'mc',name:'Montecarlo',surface:'Asfalto',seed:19012026,cd:true,flora:'alpes',thumb:'linear-gradient(90deg,#dfe6ee 0 18%,#8d96a0 40%,#3e4a3c 62%,#e8edf2)',layout:MC_LAYOUT,a0:0,length:0,lake:false,
   roadW:94,grip:7.5,drag:0.32,offGrip:2.6,offDrag:2.6,accel:470,maxSpeed:690,brake:1100,runout:240,flag:['#ce1126','#ffffff'],stone:['#7f8184','#74767a','#8a8b88','#6c6e72','#828480'],
   rMin:108,rMax:380,deco:'costa',density:0.55,ruts:false,centerLine:true,hills:0,jumpH:0,jumpP:-1,climb:0,cutP:0.3,cutK:0.8,scrub:600,pineP:0.55,lime:true,
   prof:[[0,20],[90,20.4],[170,22],[214,23.5],[248,26.4],[348,36],[448,47],[548,56],[648,65],[744,71],[834,76.6],[862,79],[888,80.8],[928,83.2],[958,85],[1038,89],[1087,93],[1121,94.2],[1413,102.7],[1447,103.6],[1543,105.5],[1628,104],[1685,99],[1785,91],[1885,83],[1985,75],[2052,68.4],[2152,60],[2252,52],[2352,45.5],[2462,40],[2572,36.5],[2611,35],[2951,33.6]],
@@ -1782,7 +1782,7 @@ const STAGES=[
   zones:[[0,'village'],[200,'climb'],[734,'gorge'],[1111,'col'],[1665,'descent']],rojas:1,
   col:{ground:'#e9eef4',speck:['#dfe5ec','#f4f7fa','#cfd6df','#ffffff'],edge:'#ece8de',road:'#33363c',rut:'rgba(0,0,0,0)',dust:[236,240,246],mark:'rgba(12,12,14,0.5)',cut:'#8a8478',
     grit:['rgba(232,236,242,0.75)','rgba(140,140,138,0.5)']}},
- {id:'vallserena',plate:'TC2',champ:'es',name:'Vallserena',surface:'Asfalto',seed:24051987,cd:true,thumb:'linear-gradient(90deg,#9a8c74 0 16%,#6f7a48 34%,#8a8a7a 60%,#5f6e46)',layout:VS_LAYOUT,a0:0,length:0,lake:false,
+ {id:'vallserena',plate:'TC2',champ:'es',name:'España',surface:'Asfalto',seed:24051987,cd:true,thumb:'linear-gradient(90deg,#9a8c74 0 16%,#6f7a48 34%,#8a8a7a 60%,#5f6e46)',layout:VS_LAYOUT,a0:0,length:0,lake:false,
   roadW:96,grip:7.5,drag:0.32,offGrip:3.2,offDrag:2.4,accel:470,maxSpeed:690,brake:1100,runout:240,
   rMin:108,rMax:380,deco:'costa',density:0.5,ruts:false,centerLine:true,hills:0,jumpH:0,jumpP:-1,climb:0,cutP:0.5,cutK:0.8,scrub:700,pineP:0.27,lime:true,
   prof:[[0,82],[70,82],[160,80],[245,77.5],[330,72],[420,66],[520,60],[620,55],[722,50],[820,46],[920,42.5],[1020,39],[1120,35],[1200,32],[1266,31],[1320,32.5],[1400,35.5],[1500,38.5],[1600,41],[1700,43],[1800,44.5],[1900,44],[2000,42.5],[2100,41.5],[2200,41],[2293,41]],
@@ -4926,11 +4926,11 @@ const T={
     grecia:{primavera:'Amapolas y monte verde',verano:'Calor, polvo y piedra suelta',otono:'Monte seco y luz baja',invierno:'Frío: la grava agarra menos'},nieve:{invierno:'Nieve y hielo'},
     riudecanyes:{primavera:'Almendros en flor',verano:'Calor y tierra roja',otono:'Viñas doradas, como en octubre',invierno:'Frío: neumáticos sin temperatura'},
     vallserena:{primavera:'Almendros en flor y adelfas',verano:'Sol, asfalto liso y cigarras',otono:'Bancales dorados y luz baja',invierno:'Frío: neumáticos sin temperatura'},asfalto:{invierno:'Asfalto nevado'},bosque:{invierno:'Grava nevada'},colinas:{primavera:'Abedules y flores',verano:'Rápido y con saltos',otono:'Abedules dorados',invierno:'Saltos en la nieve'}},
-  names:{riudecanyes:'Riudecanyes',vallserena:'Vallserena',bosque:'Bosque de pinos',nieve:'Valle helado',asfalto:'Puerto de montaña',grecia:'Petrovouni',colinas:'Colinas del norte'},surf:{Grava:'Grava',Nieve:'Nieve',Asfalto:'Asfalto',Arena:'Arena'},
+  names:{bosque:'Finlandia 2',nieve:'Suecia 2',asfalto:'Alemania',grecia:'Grecia',colinas:'Reino Unido',riudecanyes:'España 2',vallserena:'España',montecarlo:'Montecarlo',suecia:'Suecia',portugal:'Portugal',finlandia:'Finlandia'},surf:{Grava:'Grava',Nieve:'Nieve',Asfalto:'Asfalto',Arena:'Arena'},
   padOn:'Mando conectado',lbSoon:'La clasificación nueva todavía no está activa. Tu tiempo se guarda aquí.',lbTodos:'Todos los carros',lbTodosC:'Todos',ambLbl:'Ambiente',ambNew:'Ambiente nuevo',ambOld:'Modo rendimiento',ambFacS:'nuevo',ambNewS:'normal',ambOldS:'rendimiento',glBack:'Gráficos restaurados',gfxAuto:'Calidad ajustada a',
   gfxNote:{baja:'Para móviles antiguos: sin sombras ni efectos.',media:'Recomendada en móvil y tableta.',alta:'Recomendada en ordenador: sombras nítidas, resplandor y rayos de sol.',ultra:'Para ordenadores potentes: sombras aún más nítidas y oclusión ambiental.'},rally:'Rally',rallyTotal:'Total del rally',rallyDone:'Rally completado',rallyRecord:'Nuevo récord de rally',rallyAgain:'Repetir rally',
   nextSt:'Siguiente:',quitRally:'Abandonar rally',menu:'Menú principal',sayRally:'¡Meta! Rally completado. ¡Enhorabuena, campeón!',rallyFull:'Rally completo',stagesW:'tramos',
-  rallyNote:'Todos los tramos seguidos, sin repetir. El Valle helado siempre se corre en invierno.',bestRally:'Tu mejor rally',startRally:'Empezar rally',sector:'Sector',avgSpd:'Velocidad media',topSpd:'Velocidad máxima',carD:['El más rápido: mucha potencia y agarre. Para expertos.','Equilibrado y fácil de controlar.','Ligero y ágil, tracción delantera: agarra menos. Exige precisión.','Menos potencia que el Titán, pero más agarre y mejor freno.','Gira muy rápido y se cruza con ganas.','4x4 con menos potencia: perdona errores.','Tracción delantera, más estable que el Lino.'],liv:['Blanco y azul','Rojo','Amarillo','Verde','De equipo'],voiceLang:'es-ES',dec:',',pw:'CV'},
+  rallyNote:'Todos los tramos seguidos, sin repetir. Suecia 2 siempre se corre en invierno.',bestRally:'Tu mejor rally',startRally:'Empezar rally',sector:'Sector',avgSpd:'Velocidad media',topSpd:'Velocidad máxima',carD:['El más rápido: mucha potencia y agarre. Para expertos.','Equilibrado y fácil de controlar.','Ligero y ágil, tracción delantera: agarra menos. Exige precisión.','Menos potencia que el Titán, pero más agarre y mejor freno.','Gira muy rápido y se cruza con ganas.','4x4 con menos potencia: perdona errores.','Tracción delantera, más estable que el Lino.'],liv:['Blanco y azul','Rojo','Amarillo','Verde','De equipo'],voiceLang:'es-ES',dec:',',pw:'CV'},
  en:{bStart:'START',bFinish:'FINISH',go:'Go!',ready:'Ready',split:'Split',stageDone:'Stage complete',newRecord:'New record',raceTime:'Race time',penalty:'Penalty',none:'None',bestTime:'Best time',hits:'Hits',dmg:'Damage',
   next:'Next stage',backTo:'Back to',race:'Race',noTime:'No time yet',jumps:'jumps',camera:'Camera',cams:['close','far','hood','cockpit'],medals:{gold:'Gold',silver:'Silver',bronze:'Bronze'},
   sayRecord:'Finish! And that is a new record, come on!',sayFinish:'Finish! Good stage, well done.',stDesc:{riudecanyes:'Start by the reservoir, a hairpin climb, fast linked corners through the vineyards and the hilltop village.',vallserena:'Start in the village square, a descent between stone walls and terraces, the rocky gorge, the bridge over the dry riverbed and a fast finish.'},sayGo:'Go!',caution:'Caution! ',vCo:'Game co-driver ★',vAuto:'Automatic',voiceSample:'Go! Right 4 long, 50. Left 2 into hairpin right. Crest.',chain:', into ',left:'left',right:'right',hairpin:'Hairpin',long:'long',jump:'Jump',bigJump:'Big jump!',crest:'Crest',grav:'gravel inside',crests:'crests',
@@ -4941,11 +4941,11 @@ const T={
     grecia:{primavera:'Poppies and green hills',verano:'Heat, dust and loose rock',otono:'Dry hills and low light',invierno:'Cold: the gravel grips less'},nieve:{invierno:'Snow and ice'},
     riudecanyes:{primavera:'Almond trees in bloom',verano:'Heat and red earth',otono:'Golden vines, like in October',invierno:'Cold: tyres never warm up'},
     vallserena:{primavera:'Almond blossom and oleanders',verano:'Sun, smooth tarmac and cicadas',otono:'Golden terraces, low light',invierno:'Cold: tyres never warm up'},asfalto:{invierno:'Snowy tarmac'},bosque:{invierno:'Snowy gravel'},colinas:{primavera:'Birches and flowers',verano:'Fast, with big jumps',otono:'Golden birches',invierno:'Jumps in the snow'}},
-  names:{riudecanyes:'Riudecanyes',vallserena:'Vallserena',bosque:'Pine Forest',nieve:'Frozen Valley',asfalto:'Mountain Pass',grecia:'Petrovouni',colinas:'Northern Hills'},surf:{Grava:'Gravel',Nieve:'Snow',Asfalto:'Tarmac',Arena:'Sand'},
+  names:{bosque:'Finland 2',nieve:'Sweden 2',asfalto:'Germany',grecia:'Greece',colinas:'United Kingdom',riudecanyes:'Spain 2',vallserena:'Spain',montecarlo:'Monte Carlo',suecia:'Sweden',portugal:'Portugal',finlandia:'Finland'},surf:{Grava:'Gravel',Nieve:'Snow',Asfalto:'Tarmac',Arena:'Sand'},
   padOn:'Gamepad connected',lbSoon:'The new leaderboard is not active yet. Your time is saved here.',lbTodos:'All cars',lbTodosC:'All',ambLbl:'Ambience',ambNew:'New ambience',ambOld:'Performance mode',ambFacS:'new',ambNewS:'normal',ambOldS:'performance',glBack:'Graphics restored',gfxAuto:'Quality lowered to',
   gfxNote:{baja:'For older phones: no shadows or effects.',media:'Recommended on phones and tablets.',alta:'Recommended on computers: sharp shadows, bloom and sun rays.',ultra:'For powerful computers: even sharper shadows and ambient occlusion.'},rally:'Rally',rallyTotal:'Rally total',rallyDone:'Rally complete',rallyRecord:'New rally record',rallyAgain:'Restart rally',
   nextSt:'Next:',quitRally:'Retire from rally',menu:'Main menu',sayRally:'Finish! Rally complete. Congratulations, champion!',rallyFull:'Full rally',stagesW:'stages',
-  rallyNote:'All stages back to back, no retries. The Frozen Valley is always run in winter.',bestRally:'Your best rally',startRally:'Start rally',sector:'Sector',avgSpd:'Average speed',topSpd:'Top speed',carD:['The fastest: huge power and grip. For experts.','Balanced and easy to control.','Light and nimble, front-wheel drive: less grip. Demands precision.','Less power than the Titán, but more grip and better brakes.','Turns in fast and loves to slide.','4WD with less power: forgives mistakes.','Front-wheel drive, steadier than the Lino.'],liv:['White and blue','Red','Yellow','Green','Team livery'],voiceLang:'en-US',dec:'.',pw:'hp'}
+  rallyNote:'All stages back to back, no retries. Sweden 2 is always run in winter.',bestRally:'Your best rally',startRally:'Start rally',sector:'Sector',avgSpd:'Average speed',topSpd:'Top speed',carD:['The fastest: huge power and grip. For experts.','Balanced and easy to control.','Light and nimble, front-wheel drive: less grip. Demands precision.','Less power than the Titán, but more grip and better brakes.','Turns in fast and loves to slide.','4WD with less power: forgives mistakes.','Front-wheel drive, steadier than the Lino.'],liv:['White and blue','Red','Yellow','Green','Team livery'],voiceLang:'en-US',dec:'.',pw:'hp'}
 };
 const HTML_T={
  es:{tlLbl:'Botones en pantalla',tlBtn:'Mover y agrandar',tlTx:'Arrastra cada botón. Toca uno y usa − o + para cambiar su tamaño.',tlRe:'Como estaban',tlOk:'Listo',tagline:'Contra el crono, en 3D',pick:'Elige un tramo',dayB:'Día',nightB:'Noche',dryB:'Seco',rainB:'Lluvia',hint:'Gira el móvil para ver más carretera.',yourCar:'Decoración',model:'Carro',
@@ -4978,12 +4978,12 @@ const HTML_T={
   stPow:'Power',stGrip:'Grip',stAgil:'Agility',tags:['Expert','Balanced','Nimble','Precise','Lively','Friendly','Stable','Light','Brutal','Playful','Tail-happy']}
 };
 // Campeonato
-Object.assign(T.es,{champ:'Campeonato',countries:{mc:'Montecarlo',se:'Suecia',pt:'Portugal',fi:'Finlandia',es:'España'},chPts:'pts',chYou:'Tú',chProv:'provisional',
+Object.assign(T.es,{champ:'Campeonato',countries:{mc:'Montecarlo',se:'Suecia',pt:'Portugal',fi:'Finlandia',gr:'Grecia',es:'España'},chPts:'pts',chYou:'Tú',chProv:'provisional',
   chIn:'en',chNext:'Siguiente:',chSaveQuit:'Guardar y salir',chChampion:'¡Campeón del mundo!',chFinal:'Campeonato terminado',chStart:'Empezar campeonato',chCont:'Continuar:',
   chAgain:'Nuevo campeonato',chSure:'¿Seguro? Toca otra vez',sayChamp:'¡Meta! ¡Somos campeones del mundo! ¡Increíble!',sayChampEnd:'¡Meta! Campeonato terminado. ¡Buen trabajo!',
   toca:'Toca para entrar',ctlYa:'¡YA!',ctlTx:['CONTROL DE SALIDA','CONTROL STOP','ERAGAMES','BORN TO RALLY','CRONOMETRAJE','NOPALUB','COMISARIOS'],ord:n=>n+'.º',dmgK:'Daño',dmgA:{pullR:['Dirección tocada','El coche tira a la derecha'],pullL:['Dirección tocada','El coche tira a la izquierda'],eng1:['Motor tocado','Pierde potencia'],eng2:['Motor muy tocado','Echa humo y falla'],rear:['Trasera tocada','Pierde algo de potencia']},podStage:'Podio',podFinal:'Clasificación final',podPlace:n=>n+'.º puesto',podChamp:'¡Campeón!',podChampN:n=>n+'.º del campeonato',
   podGo:'Continuar',chCoYou:'Tu copiloto'});
-Object.assign(T.en,{champ:'Championship',countries:{mc:'Monte Carlo',se:'Sweden',pt:'Portugal',fi:'Finland',es:'Spain'},chPts:'pts',chYou:'You',chProv:'provisional',
+Object.assign(T.en,{champ:'Championship',countries:{mc:'Monte Carlo',se:'Sweden',pt:'Portugal',fi:'Finland',gr:'Greece',es:'Spain'},chPts:'pts',chYou:'You',chProv:'provisional',
   chIn:'in',chNext:'Next:',chSaveQuit:'Save and quit',chChampion:'World champion!',chFinal:'Championship over',chStart:'Start championship',chCont:'Continue:',
   chAgain:'New championship',chSure:'Sure? Tap again',sayChamp:'Finish! We are world champions! Incredible!',sayChampEnd:'Finish! Championship over. Good job!',
   ord:n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th'),toca:'Tap to enter',ctlYa:'GO!',ctlTx:['START CONTROL','STOP CONTROL','ERAGAMES','BORN TO RALLY','TIMING','NOPALUB','MARSHALS'],dmgK:'Damage',dmgA:{pullR:['Steering damaged','The car pulls right'],pullL:['Steering damaged','The car pulls left'],eng1:['Engine damaged','Losing power'],eng2:['Engine badly damaged','Smoking and misfiring'],rear:['Rear damaged','Losing some power']},podStage:'Podium',podFinal:'Final standings',
@@ -4998,7 +4998,7 @@ Object.assign(T.es,{dirFwd:'Ida',dirRev:'Regreso'});Object.assign(T.en,{dirFwd:'
 Object.assign(T.es,{stageW:'Tramo',sumCar:'Carro',dryW:'Seco',rallyCl:'Rally clásico',rallyCu:'Rally a tu gusto'});
 Object.assign(T.en,{stageW:'Stage',sumCar:'Car',dryW:'Dry',rallyCl:'Classic rally',rallyCu:'Custom rally'});
 Object.assign(T.es,{ice:'¡Hielo!',withIce:'con hielo',snow:'¡Nieve!',withSnow:'con nieve'});Object.assign(T.en,{ice:'Ice!',withIce:'on ice',snow:'Snow!',withSnow:'on snow'});
-Object.assign(T.es.names,{montecarlo:'Col des Lacets',suecia:'Tallsjön',portugal:'Serra das Fragas',finlandia:'Harjuvaara'});Object.assign(T.en.names,{montecarlo:'Col des Lacets',suecia:'Tallsjön',portugal:'Serra das Fragas',finlandia:'Harjuvaara'});
+// los tramos se llaman como el país que los inspiró; si un país inspiró dos, el segundo lleva número
 Object.assign(T.es.stDesc,{});
 Object.assign(T.en.stDesc,{});
 Object.assign(T.es.sDesc,{finlandia:{primavera:'Grava fresca y abedules recién brotados',verano:'Grava seca y rápida: confía en las notas en las rasantes',otono:'Ruska: abedules amarillos y grava húmeda',invierno:'Grava fría, sol muy bajo'}});
@@ -5679,7 +5679,7 @@ function startAttract(){clearTimeout(attractTO);attractTO=null;
 // Rally completo: todos los tramos seguidos con las mismas condiciones; cuenta el tiempo total
 // Modo libre: los tramos que no son del campeonato. El Rally completo son los 5 originales (los generados por semilla)
 // modo libre: todos los tramos; primero los 6 de siempre y después los del campeonato, en el orden del calendario
-const CH_ORDER=['mc','se','pt','fi','es'];
+const CH_ORDER=['mc','se','pt','fi','gr','es'];
 const FREE=[...STAGES.map((_,i)=>i).filter(i=>!STAGES[i].champ),...STAGES.map((_,i)=>i).filter(i=>STAGES[i].champ).sort((a,b)=>CH_ORDER.indexOf(STAGES[a].champ)-CH_ORDER.indexOf(STAGES[b].champ))];
 // los 11 tramos tienen tabla en la clasificación online (los del campeonato, TC7-TC11, desde noviembre de 2026); el regreso, no
 const hasBoard=i=>!!STAGES[i];
@@ -5801,7 +5801,7 @@ $('tutYes').onclick=()=>{store.set('tutSeen',1);$('tutAsk').hidden=true;startTut
 $('tutNo').onclick=()=>{store.set('tutSeen',1);$('tutAsk').hidden=true;$('btnChamp').focus({preventScroll:true});};
 $('tutReplay').onclick=()=>startTut();
 $('tutSkip').onclick=()=>{if(!S.tut)return;if(S.tut.end&&S.mode==='run'){tutFinish(true);return;}toMenu('title');};
-// ===== Campeonato: 10 tramos (5 países x 2) en el orden del calendario, 9 rivales inventados y puntos en cada tramo =====
+// ===== Campeonato: 12 tramos (6 países x 2) en el orden del calendario, 9 rivales inventados y puntos en cada tramo =====
 // Cada país corre su tramo propio dos veces: de ida y de regreso (como en los rallies de verdad, que repiten tramos al revés)
 var menuChamp=false,CH_OV=null; // CH_OV: condiciones del jugador mientras corre un país (var: saveSettings puede llamarse antes de esta línea)
 const CHAMP=[
@@ -5813,10 +5813,12 @@ const CHAMP=[
  {c:'pt',id:'portugal',season:'primavera',night:false,rev:true},
  {c:'fi',id:'finlandia',season:'verano',night:false,rev:false},    // Finlandia: Harjuvaara, ida y regreso
  {c:'fi',id:'finlandia',season:'verano',night:false,rev:true},
+ {c:'gr',id:'grecia',season:'verano',night:false,rev:false},       // Grecia, ida y regreso
+ {c:'gr',id:'grecia',season:'verano',night:false,rev:true},
  {c:'es',id:'vallserena',season:'otono',night:false,rev:false},    // España: Vallserena, ida y regreso
  {c:'es',id:'vallserena',season:'otono',night:false,rev:true},
 ].map((C,k,A)=>Object.assign(C,{si:STAGES.findIndex(q=>q.id===C.id),rain:false,leg:A.slice(0,k+1).filter(x=>x.c===C.c).length}));
-// nombre del tramo de una ronda: "Col des Lacets" o "Col des Lacets (regreso)"
+// nombre del tramo de una ronda: "Portugal" o "Portugal (regreso)"
 const champStName=C=>stName(C.id)+(C.rev?' ('+t('dirRev').toLowerCase()+')':'');
 // nombre corto de un tramo del campeonato para los botones: "Montecarlo 2/2"
 const champLeg=C=>t('countries')[C.c]+' '+C.leg+'/'+CHAMP.filter(x=>x.c===C.c).length;
@@ -5825,7 +5827,7 @@ const RIVALS=[['N. Halvorsen','NO',1.015,'Nieve','K. Berg'],['M. Duarte','PT',1.
   ['L. Moretti','IT',1.10,'Asfalto','G. Bassi'],['P. Laurent','FR',1.13,'Asfalto','C. Morel'],['T. Novák','CZ',1.17,'Grava','P. Král'],['O. Brandt','DE',1.21,'Nieve','S. Vogel'],['S. Kowal','PL',1.27,'Grava','M. Nowak']];
 // bandera del país con emoji (el iPhone las dibuja; tú llevas la de cuadros)
 const flagOf=cc=>cc?String.fromCodePoint(...[...cc].map(c=>0x1F1E6+c.charCodeAt(0)-65)):'🏁';
-const PTS=[25,18,15,12,10,8,6,4,2,1],CH_KEY='champ:v3';
+const PTS=[25,18,15,12,10,8,6,4,2,1],CH_KEY='champ:v4';
 const ord=n=>t('ord')(n);
 function champCond(C){if(!CH_OV)CH_OV={season:settings.season,night:settings.night,rain:settings.rain,rev:!!settings.rev};settings.season=C.season;settings.night=C.night;settings.rain=C.rain;settings.rev=!!C.rev;}
 function champRestore(){if(CH_OV){Object.assign(settings,CH_OV);CH_OV=null;}}
@@ -5850,9 +5852,13 @@ function renderReto(){const w=semanaDe(Date.now()),R=retoDe(w),q=retoMio(w),ph=T
   LB.weekTop(w).then(d=>{if(tok!==retoTok)return;if(!d){msg.textContent=t('weekLocal');return;}const row=r=>`<li class="${r.me?'me':''}"><span class="rk p${r.rank}">${r.rank}</span><span class="nm">${esc(r.name)}</span><span class="tm">${fmt(r.time_ms/1000)}</span></li>`,top=d.top||[];
     $('weekList').innerHTML=top.map(row).join('')+(d.me&&d.me.rank>top.length?'<li class="gap" aria-hidden="true">⋮</li>'+row(d.me):'');if(d.total)$('weekTit').innerHTML=esc(t('weekTop'))+`<span>${d.total} ${t('lbDrivers')}</span>`;msg.textContent=top.length?'':t('weekFirst');}).catch(()=>{if(tok===retoTok)msg.textContent=t('lbOff');});}
 const retoTag=()=>{$('weekTag').textContent=retoMio(semanaDe(Date.now()))?'':t('weekNew');};
-function champLoad(){const p=store.get(CH_KEY,null);return p&&p.v===3&&Array.isArray(p.res)&&Array.isArray(p.rt)&&CARS[p.car]?p:null;}
+// Con Grecia son 12 rondas ('champ:v4'). Un campeonato a medias del de 10 sigue donde iba: las ocho primeras rondas son las mismas; quien ya había corrido
+// España 1 repite esa ronda después de Grecia. Los terminados se quedan como estaban
+function champPasa(){const o=store.get('champ:v3',null);if(!o||o.v!==3||!(o.i<10)||!Array.isArray(o.res)||!Array.isArray(o.rt)||store.get(CH_KEY,null))return;
+  o.v=4;if(o.i>8){o.i=8;delete o.sv;}o.res=o.res.slice(0,o.i);o.rt=o.rt.slice(0,o.i);if(store.set(CH_KEY,o))store.set('champ:v3',null);}
+function champLoad(){champPasa();const p=store.get(CH_KEY,null);return p&&p.v===4&&Array.isArray(p.res)&&Array.isArray(p.rt)&&CARS[p.car]?p:null;}
 // ===== Etapa 2: daño entre tramos y asistencia (docs/DISENO-ETAPAS.md, 2). p.dmg={f,b,l,r} es el daño de entrada; p.sv, asistencia pendiente =====
-const SV_CAP={f:.5,l:.5,r:.5,b:.6},SV_MIN=30,SV_COST={eng:5,steer:4,rear:2},SV_AFTER=[2,4,6,8];
+const SV_CAP={f:.5,l:.5,r:.5,b:.6},SV_MIN=30,SV_COST={eng:5,steer:4,rear:2},SV_AFTER=[2,4,6,8,10];
 function svClean(d){const o={};for(const k of ['f','b','l','r']){const v=d&&d[k];o[k]=Number.isFinite(v)&&v>=0.02?Math.min(SV_CAP[k],v):0;}return o;}
 const svPasos=x=>Math.ceil(x*10-1e-6); // pasos de 10 puntos que faltan
 function svSteps(d){const c=svClean(d);return {eng:svPasos(c.f),steer:svPasos(c.l)+svPasos(c.r),rear:svPasos(c.b)};}
@@ -5926,7 +5932,7 @@ function champStand(p){const rows=[{name:t('chYou'),cc:'',co:t('chCoYou'),me:tru
   p.res.forEach((r,k)=>{const times=[r.t,...p.rt[k]],order=times.map((_,j)=>j).sort((a,b)=>times[a]-times[b]||a-b);
     order.forEach((j,pos)=>{rows[j].pts+=PTS[pos]||0;rows[j].t+=times[j];});});
   return rows.slice().sort((a,b)=>b.pts-a.pts||a.t-b.t);}
-function champStartNew(){const p={v:3,seed:(Date.now()%2147483647)>>>0,car:settings.car,dif:settings.dif,i:0,res:[],rt:[]};store.set(CH_KEY,p);champRun(p);}
+function champStartNew(){const p={v:4,seed:(Date.now()%2147483647)>>>0,car:settings.car,dif:settings.dif,i:0,res:[],rt:[]};store.set(CH_KEY,p);champRun(p);}
 function champRun(p){if(svNeed(p)){svOpen(p);return;}
   if(p.sv&&settings.damage){delete p.sv;store.set(CH_KEY,p);} // nada que reparar
   if(settings.car!==p.car){settings.car=p.car;saveSettings();}const C=CHAMP[p.i];champCond(C);S.rally=null;S.tut=null;startRace(C.si);S.champ=p;rivPrep();
@@ -5953,7 +5959,7 @@ function champFinish(total){const p=S.champ,k=p.i,C=CHAMP[k];
 // Podio del país k: los 3 primeros del tramo (y tú debajo si no estás entre ellos) con su copiloto, tiempo, diferencia y puntos
 function champPodium(p,k){const C=CHAMP[k],times=[p.res[k].t,...p.rt[k]],ord0=times.map((_,j)=>j).sort((a,b)=>times[a]-times[b]||a-b),me=ord0.indexOf(0);
   const row=(j,i)=>{const R=RIVALS[j-1];return {pos:i+1,me:j===0,name:j?R[0]:t('chYou'),cc:j?R[1]:'',co:j?R[4]:t('chCoYou'),tm:i?'+'+gapFmt(times[j]-times[ord0[0]]):fmt(times[j]),pts:PTS[i]||0};};
-  return {kind:t('podStage'),tag:champLeg(C)+' · '+champStName(C),pos:me+1,title:t('podPlace')(me+1),rows:ord0.slice(0,3).map((j,i)=>row(j,i)),you:me>2?row(0,me):null};}
+  return {kind:t('podStage'),tag:champLeg(C)+(C.rev?' · '+t('dirRev'):''),pos:me+1,title:t('podPlace')(me+1),rows:ord0.slice(0,3).map((j,i)=>row(j,i)),you:me>2?row(0,me):null};}
 // Podio final del campeonato: los 3 primeros de la general (tiempo total y puntos)
 function champFinalPodium(p){const st=champStand(p),my=st.findIndex(r=>r.me);
   const row=(r,i)=>({pos:i+1,me:r.me,name:r.name,cc:r.cc,co:r.co,tm:fmt(r.t),pts:r.pts});
@@ -5974,7 +5980,7 @@ function podNext(){if(!S.podQ)return;S.podQ.shift();if(S.podQ.length){podShow();
   S.podQ=null;S.podCam=false;document.body.classList.remove('pod');hide('podium');show('finish');primaryOf('finish').focus({preventScroll:true});}
 function renderChamp(){const p=champLoad(),done=!!p&&p.i>=CHAMP.length,st=p?champStand(p):[{name:t('chYou'),cc:'',me:true,pts:0},...RIVALS.map(r=>({name:r[0],cc:r[1],pts:0}))];
   $('champCal').innerHTML=CHAMP.map((C,k)=>{const r=p&&p.res[k],cur=!done&&k===(p?p.i:0);
-    return `<li class="l${C.leg}${r?' done':''}${cur?' cur':''}"><span class="cc">${C.c.toUpperCase()}${C.leg}</span><span><b>${t('countries')[C.c]}</b><small>${champStName(C)} · ${champCondLabel(C)}</small></span>`+
+    return `<li class="l${C.leg}${r?' done':''}${cur?' cur':''}"><span class="cc">${C.c.toUpperCase()}${C.leg}</span><span><b>${t('countries')[C.c]}</b><small>${t(C.rev?'dirRev':'dirFwd')} · ${champCondLabel(C)}</small></span>`+
       `<span>${r?`<b>${ord(champStagePos(p,k))}</b><small>${fmt(r.t)}</small>`:'<small>–</small>'}</span></li>`;}).join('');
   $('champTab').innerHTML=st.map((r,j)=>`<li class="${r.me?'me':''}"><span class="cc">${p&&p.res.length?j+1:'–'}</span><span><b>${r.name}</b>${r.cc?`<small>${r.cc}</small>`:''}</span><b>${r.pts} ${t('chPts')}</b></li>`).join('');
   if(!p||done)$('champGo').textContent=t('chStart');else $('champGo').innerHTML=t('chCont').replace(/:$/,'')+'<span class="cn">: '+t('countries')[CHAMP[p.i].c]+'</span>'; // en el iPhone pequeño, sólo "Continuar"
@@ -7421,9 +7427,9 @@ const garOn=()=>sinCarro()&&menuScr==='gar';
 // categorías: cada carro lleva la suya; el garaje sólo enseña los de la elegida
 const CLASES=['Rally1','Rally2','Rally3','Rally4','RallyLegend'],claseDe=i=>CARS[i].cls||{r1:'Rally1',r2:'Rally2',lino:'Rally4'}[CARS[i].id],claseCarros=c=>CAR_ORD.filter(i=>claseDe(i)===c);
 const uiMap=s=>({title:'home',free:'home',car:'cat',stage:'out',cond:'out'})[s]||s;
-const UT={es:{play:'Jugar',playS:'Elige carro y tramo',champ:'Campeonato',champN:'5 países · 10 tramos',champC:'Vas en',rally:'Rally de 5',rallyS:'Cinco tramos seguidos',rank:'Tiempos',help:'Controles',opts:'Opciones',gar:'Garaje',take:'Llevarme este',takeC:'Empezar campeonato',prevC:'Carro anterior',nextC:'Carro siguiente',prevS:'Tramo anterior',nextS:'Tramo siguiente',
+const UT={es:{play:'Jugar',playS:'Elige carro y tramo',champ:'Campeonato',champN:'6 países · 12 tramos',champC:'Vas en',rally:'Rally de 5',rallyS:'Cinco tramos seguidos',rank:'Tiempos',help:'Controles',opts:'Opciones',gar:'Garaje',take:'Llevarme este',takeC:'Empezar campeonato',prevC:'Carro anterior',nextC:'Carro siguiente',prevS:'Tramo anterior',nextS:'Tramo siguiente',
   pow:'Potencia',grip:'Agarre',agil:'Agilidad',run:'¡A correr!',nextT:'Siguiente tramo',sum:'Ver resumen',of:'Tramo',day:'Día',night:'Noche',dry:'Seco',rain:'Lluvia',snow:'Nieve',go:'Ida',back:'Regreso',best:'Tu mejor tiempo',none:'Sin tiempo todavía',seas:'Estación',time:'Hora del día',wx:'Clima',dir:'Sentido',atras:'Atrás',paint:'Pintura',lock:'Aquí siempre es invierno',swipe:'Desliza para cambiar',cat:'Elige categoría',catN:['La más rápida: para expertos','Rápida y equilibrada','La más fácil para empezar','Ligera, tracción delantera','Clásicos salvajes'],rwd:'Tracción trasera',mix:'Trasera y 4×4',clsL:['Rally 1','Rally 2','Rally 3','Rally 4','Rally Legend'],cats:'Categorías',all:'Todos los tramos'},
- en:{play:'Play',playS:'Pick your car and stage',champ:'Championship',champN:'5 countries · 10 stages',champC:'Up next:',rally:'5-stage rally',rallyS:'Five stages in a row',rank:'Times',help:'Controls',opts:'Options',gar:'Garage',take:'Take this one',takeC:'Start championship',prevC:'Previous car',nextC:'Next car',prevS:'Previous stage',nextS:'Next stage',
+ en:{play:'Play',playS:'Pick your car and stage',champ:'Championship',champN:'6 countries · 12 stages',champC:'Up next:',rally:'5-stage rally',rallyS:'Five stages in a row',rank:'Times',help:'Controls',opts:'Options',gar:'Garage',take:'Take this one',takeC:'Start championship',prevC:'Previous car',nextC:'Next car',prevS:'Previous stage',nextS:'Next stage',
   pow:'Power',grip:'Grip',agil:'Agility',run:'Let’s race!',nextT:'Next stage',sum:'See summary',of:'Stage',day:'Day',night:'Night',dry:'Dry',rain:'Rain',snow:'Snow',go:'Forward',back:'Reverse',best:'Your best time',none:'No time yet',seas:'Season',time:'Time of day',wx:'Weather',dir:'Direction',atras:'Back',paint:'Paint',lock:'It is always winter here',swipe:'Swipe to change',cat:'Choose a class',catN:['The fastest: for experts','Fast and balanced','Easiest to start with','Light, front-wheel drive','Wild classics'],rwd:'Rear-wheel drive',mix:'RWD and 4×4',clsL:['Rally 1','Rally 2','Rally 3','Rally 4','Rally Legend'],cats:'Classes',all:'All stages'}};
 const ut=k=>UT[settings.lang==='es'?'es':'en'][k];
 

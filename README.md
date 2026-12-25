@@ -4,10 +4,9 @@ Juego de rally contra el crono en 3D que se juega en el navegador. Todo está en
 archivo, `index.html`: WebGL 2, Web Audio y voz del copiloto grabada (con la síntesis de voz del
 sistema de respaldo), sin librerías ni recursos externos: hasta las fuentes van dentro del archivo, así funciona sin internet.
 
-- **11 tramos**: Bosque de pinos (grava), Valle helado (nieve), Puerto de montaña (asfalto),
-  **Petrovouni** (Grecia: grava rota de montaña), Colinas del norte (grava rápida con muchos saltos), **Riudecanyes** (asfalto de
-  Cataluña, hecho a mano) y los cinco de los países (Col des Lacets, Tallsjön, Serra das Fragas, Harjuvaara y Vallserena).
-  Cada uno se puede correr **de ida o de regreso**. El campeonato usa sólo los cinco de los países.
+- **11 tramos**, cada uno con el nombre del país que lo inspiró: **Finlandia 2** (grava), **Suecia 2** (nieve), **Alemania** (asfalto), **Grecia** (grava rota de montaña), **Reino Unido** (grava rápida con muchos saltos),
+  **España 2** (asfalto) y los de siempre del campeonato: **Montecarlo**, **Suecia**, **Portugal**, **Finlandia** y **España**. Los nombres anteriores están en `docs/DEV-UNIDO.md`.
+  Cada uno se puede correr **de ida o de regreso**. El campeonato usa seis: Montecarlo, Suecia, Portugal, Finlandia, Grecia y España.
 - **Condiciones**: 4 estaciones, día o noche, seco o lluvia/nieve. Cada combinación cambia
   el agarre y el aspecto del tramo.
 - **11 coches en 5 categorías** (Rally 1, 2, 3, 4 y Rally Legend), con cabina propia, y libreas que se ganan jugando.
