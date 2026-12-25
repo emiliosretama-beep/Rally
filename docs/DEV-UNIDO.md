@@ -168,3 +168,9 @@ Los colores lisos de premio son para el Titán y el Lince, que no tienen libreas
 
 - FPS en iPhone y iPad de verdad.
 - SQL en Supabase: `ranking/supabase-v3.sql` y `ranking/supabase-v4-reto.sql`. Sólo aceptan Titán, Nopal y Lino; los otros cuatro carros guardan el tiempo en el aparato.
+
+## Página web (25 de diciembre, sin publicar)
+
+- `web/` es la portada (HTML, CSS y JS sin librerías, español e inglés). `web/tramos.js` trae el trazado, el desnivel y las notas reales de los 11 tramos: si se cambia un tramo, hay que volver a sacarlos.
+- `node tools/web.js` la junta con el juego (`jugar/`) en `dist-web/`. Prueba: `WEB=dist-web node test/web.test.js`.
+- `main` ya sirve otra app (Business AI) en GitHub Pages: el juego necesita su propio repositorio o dominio. Al publicar, `og:image` debe llevar la dirección completa.

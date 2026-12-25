@@ -1,3 +1,4 @@
 test/shots/
 dev-jolt/test/shots/
 dev-jolt/*.zip
+dist-web/
