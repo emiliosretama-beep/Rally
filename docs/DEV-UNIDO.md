@@ -220,3 +220,11 @@ Emilio pidió que cada tramo se llame como el país que lo inspiró. Los `id` no
 - Videos de presentación (16:9 y 2:3, sin sonido): `bash tools/video/portal.sh carpeta portada-16x9.png portada-2x3.png`.
 - El lanzamiento básico no paga ni necesita su SDK. Para el completo sí hace falta (anuncios, guardado en su cuenta y entrar a jugar con un clic como máximo).
 - Los Legend y la pintura del Lince se quedan como están por decisión de Emilio: si un portal reclama, se rediseñan. No salen en las portadas ni en los videos.
+
+## Imagen limpia: rayas, cielo y menú (25 de diciembre, DEV)
+
+- Rayas verticales en paredes (sólo en ultra): la oclusión ambiental calculaba cada punto entre dos píxeles de profundidad cuando bajaba la resolución (`Post.esc` < 1). Ahora usa el centro exacto del píxel (`vtex`/`tx` en `PP_AO`).
+- Cielo de día: sube el azul de arriba y pasa por celeste a media altura (`e.med`, `uMed`); la viñeta baja de 0.34 a 0.2. No cambia de noche, con lluvia ni en Rendimiento.
+- Menú: las tomas de la afición sólo usan grupos con el sol de cara (`luz` en `Cine.reset`).
+- Casas del pueblo: puertas y esquinas ya no comparten plano con el zócalo y la pared.
+- Prueba: `node test/imagen.test.js`.
