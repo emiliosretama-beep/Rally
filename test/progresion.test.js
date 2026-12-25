@@ -81,7 +81,7 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
     const A=await open(b,{url:'file://'+orig}),B=await open(b);
     const antes=await A.p.evaluate(rivales),ahora=await B.p.evaluate(rivales);
     // con el ritmo de diciembre de 2026 (RITMO) los tramos duran más: los rivales, al paso del piloto automático
-    let mx=-9,mn=9;for(const c in antes)antes[c].forEach((r,k)=>/* Col des Lacets y Harjuvaara se rehicieron: ya no se comparan */k<2||k===7||k===6||r.forEach((v,i)=>{const q=ahora[c][k<8?k:k+2][i]/v-1;mx=Math.max(mx,q);mn=Math.min(mn,q);}));
+    let mx=-9,mn=9;for(const c in antes)antes[c].forEach((r,k)=>/* Montecarlo y Finlandia se rehicieron, y la segunda ronda de Suecia y España es otro tramo: ya no se comparan */k<2||k===3||k===7||k===6||k===9||r.forEach((v,i)=>{const q=ahora[c][k<8?k:k+2][i]/v-1;mx=Math.max(mx,q);mn=Math.min(mn,q);}));
     ok(mx<0.62&&mn>0.05,`sin dif en el guardado, los rivales van al ritmo nuevo, más pausado (de ${(mn*100).toFixed(1)} a ${(mx*100).toFixed(1)} %)`);    const r=await B.p.evaluate(()=>{const out={raros:[],ratio:{},med:[]},C=CHAMP[0];settings.car=1;champCond(C);const p={seed:5},base=champRivalTimes(p,0),g=J2();
       function J2(){return JSON.stringify(medalsFor(C.si));}
       for(const d of [undefined,0,5,'2',null,2.5,{}])out.raros.push(JSON.stringify(champRivalTimes({seed:5,dif:d},0))===JSON.stringify(base));

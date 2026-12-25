@@ -371,9 +371,9 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   await p.click('#champGo');
   const cs=[];for(let k=2;k<12;k++){cs.push(await runCountry());if(k<11)await p.click('#nextBtn');}
   const cl=cs[cs.length-1];
-  ok(cs.map(c=>c.id).join()==='suecia,suecia,portugal,portugal,finlandia,finlandia,grecia,grecia,vallserena,vallserena',`el resto del calendario en orden (${cs.map(c=>c.id).join(', ')})`);
+  ok(cs.map(c=>c.id).join()==='suecia,nieve,portugal,portugal,finlandia,bosque,grecia,grecia,vallserena,riudecanyes',`el resto del calendario en orden (${cs.map(c=>c.id).join(', ')})`);
   ok(cs.map(c=>c.season).join()==='invierno,invierno,primavera,primavera,verano,verano,verano,verano,otono,otono','cada país con su estación (Suecia invierno, Portugal primavera, Finlandia y Grecia verano, España otoño)');
-  ok([c1,c2,...cs].map(c=>c.rev?'R':'I').join('')==='IRIRIRIRIRIR','cada país corre su tramo de ida y después de regreso');
+  ok([c1,c2,...cs].map(c=>c.rev?'R':'I').join('')==='IRIIIRIIIRII','los países con dos tramos corren los dos de ida; los demás, el suyo de ida y de regreso');
   ok(cl.pods===2&&cl.podTags[1]==='Clasificación final · Leyenda',`al final, dos podios: el del último tramo y el del campeonato (${cl.podTags.join(' / ')})`);
   ok(cl.again&&cl.next===null&&/(Campeón|Campeonato terminado)/.test(cl.title)&&cl.sec>=5,`tarjeta final: "${cl.title}", con la general y "Nuevo campeonato"`);
   await p.screenshot({path:path.join(OUT,'campeonato-final.png')});
@@ -381,7 +381,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   ok(tot.sum===12*101,`se reparten 101 puntos por tramo (${tot.sum} en total); acabaste ${tot.me}.º con ${tot.pts} pts (líder: ${tot.top})`);
   await p.waitForTimeout(1200);
   const sentB=[...new Set(champSent.filter(b=>b))].sort().join(',');
-  ok(sentB==='finlandia,grecia,montecarlo,portugal,suecia,vallserena'&&[c1,c2,...cs].every(c=>c.rank===!c.rev),'los tramos de ida van a su tabla online ('+sentB+'); los de regreso, no');
+  ok(sentB==='bosque,finlandia,grecia,montecarlo,nieve,portugal,riudecanyes,suecia,vallserena'&&[c1,c2,...cs].every(c=>c.rank===!c.rev),'los tramos de ida van a su tabla online ('+sentB+'); los de regreso, no');
   await p.unroute(/rest\/v1\/rpc\/rally[67]_(submit|top)/);
   await p.click('#againBtn');await p.waitForTimeout(300);
   ok(await p.evaluate(()=>menuScr==='champ'&&/Empezar/.test($('champGo').textContent)),'"Nuevo campeonato" vuelve a la pantalla del campeonato');

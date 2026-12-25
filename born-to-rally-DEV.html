@@ -5807,16 +5807,16 @@ var menuChamp=false,CH_OV=null; // CH_OV: condiciones del jugador mientras corre
 const CHAMP=[
  {c:'mc',id:'montecarlo',season:'invierno',night:false,rev:false}, // Montecarlo 1: Col des Lacets de ida, de día
  {c:'mc',id:'montecarlo',season:'invierno',night:true,rev:true},   // Montecarlo 2: Col des Lacets de regreso, de noche y con bengalas rojas
- {c:'se',id:'suecia',season:'invierno',night:false,rev:false},     // Suecia: Tallsjön, ida y regreso
- {c:'se',id:'suecia',season:'invierno',night:false,rev:true},
+ {c:'se',id:'suecia',season:'invierno',night:false,rev:false},     // los países con dos tramos corren los dos (Suecia y Suecia 2); los que tienen uno, de ida y de regreso
+ {c:'se',id:'nieve',season:'invierno',night:false,rev:false},
  {c:'pt',id:'portugal',season:'primavera',night:false,rev:false},  // Portugal: Serra das Fragas, ida y regreso
  {c:'pt',id:'portugal',season:'primavera',night:false,rev:true},
- {c:'fi',id:'finlandia',season:'verano',night:false,rev:false},    // Finlandia: Harjuvaara, ida y regreso
- {c:'fi',id:'finlandia',season:'verano',night:false,rev:true},
+ {c:'fi',id:'finlandia',season:'verano',night:false,rev:false},    // Finlandia y Finlandia 2
+ {c:'fi',id:'bosque',season:'verano',night:false,rev:false},
  {c:'gr',id:'grecia',season:'verano',night:false,rev:false},       // Grecia, ida y regreso
  {c:'gr',id:'grecia',season:'verano',night:false,rev:true},
- {c:'es',id:'vallserena',season:'otono',night:false,rev:false},    // España: Vallserena, ida y regreso
- {c:'es',id:'vallserena',season:'otono',night:false,rev:true},
+ {c:'es',id:'vallserena',season:'otono',night:false,rev:false},    // España y España 2
+ {c:'es',id:'riudecanyes',season:'otono',night:false,rev:false},
 ].map((C,k,A)=>Object.assign(C,{si:STAGES.findIndex(q=>q.id===C.id),rain:false,leg:A.slice(0,k+1).filter(x=>x.c===C.c).length}));
 // nombre del tramo de una ronda: "Portugal" o "Portugal (regreso)"
 const champStName=C=>stName(C.id)+(C.rev?' ('+t('dirRev').toLowerCase()+')':'');
@@ -5980,7 +5980,7 @@ function podNext(){if(!S.podQ)return;S.podQ.shift();if(S.podQ.length){podShow();
   S.podQ=null;S.podCam=false;document.body.classList.remove('pod');hide('podium');show('finish');primaryOf('finish').focus({preventScroll:true});}
 function renderChamp(){const p=champLoad(),done=!!p&&p.i>=CHAMP.length,st=p?champStand(p):[{name:t('chYou'),cc:'',me:true,pts:0},...RIVALS.map(r=>({name:r[0],cc:r[1],pts:0}))];
   $('champCal').innerHTML=CHAMP.map((C,k)=>{const r=p&&p.res[k],cur=!done&&k===(p?p.i:0);
-    return `<li class="l${C.leg}${r?' done':''}${cur?' cur':''}"><span class="cc">${C.c.toUpperCase()}${C.leg}</span><span><b>${t('countries')[C.c]}</b><small>${t(C.rev?'dirRev':'dirFwd')} · ${champCondLabel(C)}</small></span>`+
+    return `<li class="l${C.leg}${r?' done':''}${cur?' cur':''}"><span class="cc">${C.c.toUpperCase()}${C.leg}</span><span><b>${stName(C.id)}</b><small>${t(C.rev?'dirRev':'dirFwd')} · ${champCondLabel(C)}</small></span>`+
       `<span>${r?`<b>${ord(champStagePos(p,k))}</b><small>${fmt(r.t)}</small>`:'<small>–</small>'}</span></li>`;}).join('');
   $('champTab').innerHTML=st.map((r,j)=>`<li class="${r.me?'me':''}"><span class="cc">${p&&p.res.length?j+1:'–'}</span><span><b>${r.name}</b>${r.cc?`<small>${r.cc}</small>`:''}</span><b>${r.pts} ${t('chPts')}</b></li>`).join('');
   if(!p||done)$('champGo').textContent=t('chStart');else $('champGo').innerHTML=t('chCont').replace(/:$/,'')+'<span class="cn">: '+t('countries')[CHAMP[p.i].c]+'</span>'; // en el iPhone pequeño, sólo "Continuar"

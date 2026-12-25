@@ -203,6 +203,7 @@ Emilio pidió que cada tramo se llame como el país que lo inspiró. Los `id` no
 | `finlandia` | Finlandia | Harjuvaara | |
 | `vallserena` | España | Vallserena | |
 
+- En el campeonato, Suecia, Finlandia y España corren sus dos tramos, de ida; Montecarlo, Portugal y Grecia, el suyo de ida y de regreso. Son nueve tramos distintos.
 - **Campeonato de 12 tramos** (`champ:v4`, asistencia tras 2, 4, 6, 8 y 10). `champPasa` sigue un campeonato a medias del de 10; quien ya había corrido España 1 repite esa ronda después de Grecia.
 - Prueba: `node test/campeonato.test.js`.
 

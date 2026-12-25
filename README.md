@@ -6,7 +6,7 @@ sistema de respaldo), sin librerías ni recursos externos: hasta las fuentes van
 
 - **11 tramos**, cada uno con el nombre del país que lo inspiró: **Finlandia 2** (grava), **Suecia 2** (nieve), **Alemania** (asfalto), **Grecia** (grava rota de montaña), **Reino Unido** (grava rápida con muchos saltos),
   **España 2** (asfalto) y los de siempre del campeonato: **Montecarlo**, **Suecia**, **Portugal**, **Finlandia** y **España**. Los nombres anteriores están en `docs/DEV-UNIDO.md`.
-  Cada uno se puede correr **de ida o de regreso**. El campeonato usa seis: Montecarlo, Suecia, Portugal, Finlandia, Grecia y España.
+  Cada uno se puede correr **de ida o de regreso**. El campeonato visita seis países: Suecia, Finlandia y España con sus dos tramos, y Montecarlo, Portugal y Grecia con el suyo de ida y de regreso.
 - **Condiciones**: 4 estaciones, día o noche, seco o lluvia/nieve. Cada combinación cambia
   el agarre y el aspecto del tramo.
 - **11 coches en 5 categorías** (Rally 1, 2, 3, 4 y Rally Legend), con cabina propia, y libreas que se ganan jugando.
