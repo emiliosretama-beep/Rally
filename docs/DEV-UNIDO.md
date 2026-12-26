@@ -238,3 +238,9 @@ Emilio pidió que cada tramo se llame como el país que lo inspiró. Los `id` no
 - Opciones: los botones miden lo que su texto. Menú: primero las tomas con la afición iluminada y sin árboles que tapen el sol.
 - `VERSION`: súbela en cada entrega. Se ve al final de Opciones y junto a los FPS.
 - Los nombres internos de los ambientes no coinciden con los que se ven: `fac` es «Nuevo», `new` es «Normal» y `old` es «Rendimiento».
+
+## Pausa y menú (26.12-B, 26 de diciembre, DEV)
+
+- «Volver a la pista (+5 s)» se quedaba pegado en el menú y el garaje si se salía al menú estando atorado: `toMenu()` ahora lo esconde.
+- El aviso de daño tapaba «Continuar» al pausar: `pauseGame()` lo quita (el daño sigue igual). Prueba: `node test/pausa-menu.test.js`.
+- Emilio mandó un video de saltos al ir al ras de la orilla en Finlandia 2 con el Titán. Era una versión anterior a la 26.12-A (sin número junto a los FPS). En esa zona (120-240 m) volvía saltando en 47 de 80 pruebas; con la 26.12-A, en 0 de 80. No se tocó la física. Los dos saltos de verdad (947 y 2118 m) siguen igual: 1.27 s y 0.84 s en el aire con el piloto automático.

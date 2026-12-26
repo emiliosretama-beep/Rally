@@ -6022,7 +6022,7 @@ function metaCam(dt,land){const F=S.finCam,c=S.car,trk=S.trk,cam=S.cam,H=S.W.H,i
   const fx=tx-cam.eye[0],fz=tz-cam.eye[2],l=Math.hypot(fx,fz)||1,of=land?(1.55+1.0*Math.max(0,(Math.cos(c.a)*fz-Math.sin(c.a)*fx)/l))*k:0;cam.tgt=[tx+fz/l*of,gy+(land?0.85:-1.75),tz-fx/l*of];cam.up=[0,1,0];cam.y=c.h;cam.a=c.a;const fv=(land?47:74)*Math.PI/180;cam.fov=fv;F.nuevo=false;}
 // ===== Retar: un código que se manda por donde sea, sin servidor. Lleva tramo, carro, clima, tiempo y nombre =====
 const RT_A='0123456789ABCDEFGHJKMNPQRSTVWXYZ',RT_N='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÁÉÍÓÚÜÑáéíóúüñ _.-',RT_V=1,RT_ST=['bosque','nieve','asfalto','desierto','colinas','riudecanyes','finlandia','portugal','suecia','montecarlo','vallserena','grecia']; // RT_ST: números fijos, los nuevos van al final; RT_V cambia si cambia el trazado de algún tramo
-const VERSION='26.12-A';$('verNum').textContent='Born to Rally · '+VERSION; // súbela en cada entrega: sale en Opciones y junto a los FPS
+const VERSION='26.12-B';$('verNum').textContent='Born to Rally · '+VERSION; // súbela en cada entrega: sale en Opciones y junto a los FPS
 const PORTAL=''; // lo rellena tools/portal.js. En un portal de juegos no hay enlaces hacia fuera ni botón propio de pantalla completa (lo ponen ellos)
 const JUEGO_URL=PORTAL?'':(/^https:\/\/[\w-]+\.itch\.io\/[\w-]*/.exec(document.referrer||'')||[''])[0]; // en itch.io la da el propio navegador; // página del juego (la de itch.io): si está, va en el mensaje del reto
 const retoCk=b=>{let h=7;for(const c of b)h=(h*31+(c==='1'?2:1))%1021;return h;};
@@ -6103,9 +6103,9 @@ function resetToTrack(){
   const i=Math.max(S.trk.startI,S.car.ti-4);S.car=init3D(newCar(S.trk,i));S.pen+=5;S.resets++;S.stuckT=0;S.rear=null;S.front=null;
   $('resetBtn').hidden=true;renote();toast('+5 s');
 }
-function pauseGame(){if(S.mode!=='run'&&S.mode!=='countdown')return;releaseAll();ambUI();$('restartBtn').hidden=!S.tut&&!!(S.rally||S.champ);$('quitBtn').textContent=S.tut?t('tutQuit'):HTML_T[settings.lang].quit;if(S.tut){S.tut.drawn='';$('tut').hidden=true;}S.prevMode=S.mode;S.mode='pause';show('pause');$('resumeBtn').focus({preventScroll:true});Voice.stop();Snd.engine(0,0,0,false,900);}
+function pauseGame(){if(S.mode!=='run'&&S.mode!=='countdown')return;releaseAll();daClear();ambUI();$('restartBtn').hidden=!S.tut&&!!(S.rally||S.champ);$('quitBtn').textContent=S.tut?t('tutQuit'):HTML_T[settings.lang].quit;if(S.tut){S.tut.drawn='';$('tut').hidden=true;}S.prevMode=S.mode;S.mode='pause';show('pause');$('resumeBtn').focus({preventScroll:true});Voice.stop();Snd.engine(0,0,0,false,900);}
 function resumeGame(){if(S.mode!=='pause')return;hide('pause');S.mode=S.prevMode;last=performance.now();if(S.mode==='run')renote();}
-function toMenu(scr){S.finCam=null;S.duelo=null;document.body.classList.remove('metaC');S.rally=null;S.champ=null;S.week=null;S.tut=null;S.tutK=1;champRestore();tutClearUI();$('quitBtn').textContent=HTML_T[settings.lang].quit;$('finish').classList.remove('tutF');if(scr==='title'){menuRally=false;menuChamp=false;}hide('pause');hide('finish');hide('podium');svClose();daClear();S.podQ=null;S.podCam=false;document.body.classList.remove('pod');$('cd').hidden=true;hideIntro(true);renderMenu();show('menu');setScr(typeof scr==='string'?scr:'title',false);startAttract();}
+function toMenu(scr){S.finCam=null;S.duelo=null;document.body.classList.remove('metaC');S.rally=null;S.champ=null;S.week=null;S.tut=null;S.tutK=1;champRestore();tutClearUI();$('quitBtn').textContent=HTML_T[settings.lang].quit;$('finish').classList.remove('tutF');if(scr==='title'){menuRally=false;menuChamp=false;}hide('pause');hide('finish');hide('podium');svClose();daClear();S.podQ=null;S.podCam=false;document.body.classList.remove('pod');$('cd').hidden=true;$('resetBtn').hidden=true;hideIntro(true);renderMenu();show('menu');setScr(typeof scr==='string'?scr:'title',false);startAttract();}
 function cycleCam(){settings.cam=(settings.cam+1)%CAMS.length;saveSettings();toast(t('camera')+': '+t('cams')[settings.cam]);}
 
 // ---------- Entrada ----------

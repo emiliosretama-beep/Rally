@@ -4,7 +4,7 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 
 ## Dónde está todo
 
-- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **26.12-A** (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
+- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **26.12-B** (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
 - **`born-to-rally-DEV.html`** es la fuente y se edita directamente (14 MB, un solo HTML con WebGL2 y sin librerías).
 - **`index.html`** en esta rama es la **estable**, bastante anterior a la DEV: no tiene Grecia, los nombres por país, el campeonato de 12 ni los arreglos del 25 y 26 de diciembre.
 - La rama `main` sirve **otra aplicación** (Business AI) en GitHub Pages. No pisarla.
@@ -34,7 +34,7 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 - El HTML tiene líneas base64 enormes: leer con `grep -v base64 … | cut -c1-300`. Nunca usar `grep -o` con comodines sobre él: se queda colgado. Editar con Python y `assert s.count(viejo)==1`.
 - Unidades: `K=0.08` m por px, `SP=6` px entre puntos de la pista.
 - Pruebas: `. test/bateria.sh` define `$L`, `$C` y `run`.
-  - Con `$C` (menú clásico): `rally`, `etapa2`, `etapa3` y `camara-menu` (ésta recibe además el archivo como argumento). Las demás, con `$L`.
+  - Con `$C` (menú clásico): `rally`, `etapa2`, `etapa3`, `progresion` (necesita el historial completo de git) y `camara-menu` (ésta recibe además el archivo como argumento). Las demás, con `$L`.
   - `rally.test.js` tarda de 10 a 14 minutos: en segundo plano, con 1500 s de margen. Debe dar 253 OK.
   - Con más de 3 pruebas pesadas a la vez, la máquina se satura y salen fallos falsos de tiempo agotado.
   - Si se toca la física: `node test/ref-tiempos.js` contra `test/ref-base.json`, más `sin-frenar`, `orilla`, `salida`, `rivales` y `etapa1`.
@@ -42,9 +42,9 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 - Los errores gráficos del chip de la tableta no salen aquí (dibujo por software). `test/imagen.test.js` imita la falta de precisión.
 - **Subir `VERSION` en cada entrega** y poner la fecha en el nombre del archivo, para no confundir versiones.
 
-## Última batería (26.12-A)
+## Última batería (26.12-B)
 
-rally 253, etapa1 48, etapa2 117, etapa3 95, ambiente 65, carros 43, meta 28, repetición 30, rivales 14, orilla 23, táctil 18, y todo bien en imagen, salida, sin-frenar, portal y actualizar. En `6a285bb` y `d270642` pasaron además progresión, garaje, túnel, tramos, suelo, web y el SQL v7; de ésas no se han repetido progresión, garaje, suelo ni web desde los cambios del 26.
+rally 253, progresión 213, etapa1 48, etapa2 117, etapa3 95, ambiente 65, carros 43, tramos 39, garaje 36, suelo 34, repetición 30, meta 28, portal 20, reto 20, táctil 18, web 18, túnel 17, imagen 14, rivales 14, campeonato 13, actualizar 10 (`node test/actualizar.test.js index.html born-to-rally-DEV.html`), pausa-menu 5, salida 4 y botones. Sin repetir desde la 26.12-A, porque la física no cambió: orilla y sin-frenar.
 
 ## Clasificación online
 
@@ -52,7 +52,7 @@ Proyecto de Supabase del autor con `ranking/supabase-v7.sql` **ya aplicado** y c
 
 ## Pendiente
 
-1. **Confirmar la 26.12-A en la tableta:** que no haya rayas en el suelo en Ultra (se corrigió la causa más probable, sin poder reproducirla) y que salirse y volver ya no parezca un salto.
+1. **Confirmar la 26.12-B en la tableta** (el video del 26 era de una versión anterior; mirar siempre el número junto a los FPS)**:** que no haya rayas en el suelo en Ultra (se corrigió la causa más probable, sin poder reproducirla) y que salirse y volver ya no parezca un salto.
 2. Pasar la DEV a la estable, cuando el autor lo diga.
 3. **CrazyGames** no recibe juegos hasta el **10 de enero de 2027** y sólo desde una computadora; se envía como «Básico». Portadas y textos en `tools/crazygames/`; videos con `tools/video/portal.sh`. Volver a sacar el juego con `tools/portal.js` antes de enviarlo.
 4. **Página propia:** Cloudflare con dominio propio, conectada a GitHub. Al publicarla: `og:image` con la dirección completa, aviso de privacidad, que se instale como app y retos con enlace.
