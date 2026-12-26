@@ -4,9 +4,9 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 
 ## Dónde está todo
 
-- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **26.12-B** (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
+- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **26.12-C** (sólo DEV; la estable e itch.io tienen la 26.12-B) (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
 - **`born-to-rally-DEV.html`** es la fuente y se edita directamente (14 MB, un solo HTML con WebGL2 y sin librerías).
-- **`index.html`** en esta rama es la **estable**: la 26.12-B, igual a la DEV del 26 de diciembre. La anterior está en `respaldos/born-to-rally-ESTABLE-2026-12-24.html`.
+- **`index.html`** en esta rama es la **estable**: la 26.12-B. Le faltan las ruedas que cuelgan en los saltos (26.12-C). La anterior está en `respaldos/born-to-rally-ESTABLE-2026-12-24.html`.
 - La rama `main` sirve **otra aplicación** (Business AI) en GitHub Pages. No pisarla.
 - `web/` + `node tools/web.js` arman la página web con el juego. `node tools/portal.js crazygames` arma la versión para portales.
 - `claude/rally-portadas` (`portadas/taller`): programas para hacer portadas. `tools/video/`: videos cuadro por cuadro.
@@ -43,6 +43,8 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 - **Subir `VERSION` en cada entrega** y poner la fecha en el nombre del archivo, para no confundir versiones.
 
 ## Última batería (26.12-B)
+
+En la 26.12-C se repitió casi todo, con el mismo resultado, y se añadió suspensión 24. No se repitieron progresión, tramos ni web (tiempos del piloto idénticos).
 
 rally 253, progresión 213, etapa1 48, etapa2 117, etapa3 95, ambiente 65, carros 43, tramos 39, garaje 36, suelo 34, repetición 30, meta 28, portal 20, reto 20, táctil 18, web 18, túnel 17, imagen 14, rivales 14, campeonato 13, actualizar 10 (`node test/actualizar.test.js index.html born-to-rally-DEV.html`), pausa-menu 5, salida 4 y botones. También orilla 23 y sin-frenar 36.
 
