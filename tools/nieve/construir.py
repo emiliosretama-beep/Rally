@@ -17,6 +17,8 @@ r("const PFX='tramo3d:';","const PFX='btrnieve1:';try{localStorage.setItem('btrn
 r("url:'https://okoeddyqqciilpyncpmq.supabase.co'","url:''")
 r("{fps:false,mblur:false,","{fps:true,mblur:false,");r("car:1,stage:0,cam:0,night:false,rain:false,lang:'en'}","car:1,stage:STAGES.findIndex(q=>q.id==='suecia'),cam:0,night:false,rain:false,lang:'es'}")
 i=s.index("const VERSION='")+15;j=s.index("'",i);ver=s[i:j];s=s[:i]+'PRUEBA NIEVE 1 ('+ver+')'+s[j:]
+r('<title>Born to Rally</title>','<title>Born to Rally: prueba de nieve</title>')
+i=s.index('<meta name="claude:search" content="')+36;j=s.index('"',i);s=s[:i]+'Prueba de efectos de nieve de Born to Rally, juego de rally low-poly en 3D. Un solo tramo, Suecia, y un carro, con botones para encender y apagar huellas de llantas, nieve que levantan las ruedas, nieve pegada al carro y haz de los faros, de día, con nevada o de noche. Se maneja con toques, teclado o mando.'+s[j:]
 # efectos
 r("this.progs.sk=this.prog(SK_VS,SK_FS);","this.progs.sk=this.prog(SK_VS,SK_FS);NV.fog=FOG;")
 r("Skid.init();shadowMesh=","Skid.init();nvInit();shadowMesh=")
