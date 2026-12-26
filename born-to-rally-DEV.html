@@ -61,7 +61,7 @@ html:root:root{
 #menu::before{content:"";position:fixed;inset:0;pointer-events:none;transition:background .35s}
 #menu[data-scr="title"]::before{background:linear-gradient(100deg,rgba(8,9,12,.78) 0%,rgba(8,9,12,.35) 34%,transparent 58%)}
 #menu[data-scr="free"]::before,#menu[data-scr="sum"]::before,#menu[data-scr="stage"]::before,#menu[data-scr="cond"]::before,#menu[data-scr="car"]::before{background:linear-gradient(0deg,rgba(8,9,12,.9) 0%,rgba(8,9,12,.55) 34%,transparent 60%),linear-gradient(180deg,rgba(8,9,12,.6),transparent 18%)}
-#menu[data-scr="opts"]::before,#menu[data-scr="help"]::before{background:linear-gradient(100deg,rgba(8,9,12,.9) 0%,rgba(8,9,12,.7) 45%,rgba(8,9,12,.2) 75%)}
+#menu[data-scr="opts"]::before,#menu[data-scr="help"]::before{background:linear-gradient(100deg,rgba(8,9,12,.55) 0%,rgba(8,9,12,.3) 40%,transparent 66%)}
 .scr{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 22px) 28px calc(env(safe-area-inset-bottom,0px) + 20px);
   animation:scrIn .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes scrIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
@@ -567,7 +567,7 @@ body[data-mode="race"]:not(.pod) #dmgAlert{display:flex}
   .btns{gap:6px}.btn2{padding:6px;font-size:15px}.btns .cta{padding-top:10px;padding-bottom:8px;font-size:21px}
 }
 /* ---------- Clasificación online ---------- */
-#menu[data-scr="lb"]::before{background:linear-gradient(100deg,rgba(8,9,12,.9) 0%,rgba(8,9,12,.7) 45%,rgba(8,9,12,.2) 75%)}
+#menu[data-scr="lb"]::before{background:linear-gradient(100deg,rgba(8,9,12,.55) 0%,rgba(8,9,12,.3) 40%,transparent 66%)}
 #menu input{pointer-events:auto}
 /* Filtros (tramo, coche y piso) y lista: en horizontal dos columnas; en vertical una y el panel se desliza */
 .lbPanel{width:min(860px,100%);padding-top:14px;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:8px}
@@ -650,7 +650,7 @@ body[data-mode="race"]:not(.pod) #dmgAlert{display:flex}
 .lbL .tm{font-size:20px;font-weight:800;color:var(--yel)}
 #lbMsg{margin:8px 0 0;font-size:16px;color:var(--muted)}
 #lbMsg:empty{display:none}
-.lbName{display:flex;gap:8px;padding:8px 0 2px}#lbPriv{margin:8px 0 0;font-size:13px;line-height:1.35;color:#c3c6ce}
+.lbName{display:flex;gap:8px;padding:8px 0 2px}#verNum{margin:14px 0 2px;text-align:center;font-size:13px;color:#a9adb8}#lbPriv{margin:8px 0 0;font-size:13px;line-height:1.35;color:#c3c6ce}
 #lbNameIn,#duelTx{flex:1;min-width:0;font:inherit;font-size:18px;font-weight:700;padding:7px 10px 5px;border:2px solid var(--line);border-radius:0;background:#0e0f12;color:var(--ink);-webkit-user-select:text;user-select:text}
 #lbNameIn:focus,#duelTx:focus{outline:none;border-color:var(--yel)}
 #lbNameOk,#duelGo{flex:none;font-size:15px;font-weight:800;padding:7px 14px;border:2px solid var(--yel);border-radius:0;background:transparent;color:var(--yel);text-transform:uppercase;letter-spacing:.06em}
@@ -950,7 +950,7 @@ body.tlEd #controls .pad{outline:2px dashed rgba(255,255,255,.55);outline-offset
 #menu .scr .cta{clip-path:none;border-radius:10px;letter-spacing:0}#menu .scr .btn2{clip-path:none;border-radius:10px;letter-spacing:.01em;text-transform:none}
 #menu #difList button{clip-path:none;border-radius:14px}#menu #weekGo{border-radius:14px}#weekEnd,#difStep{text-shadow:0 1px 4px rgba(0,0,0,.9)}
 @media (max-height:520px) and (orientation:landscape){#menu #scrLb .seg{padding:0;border-radius:22px}#menu #scrLb .panel{margin-top:4px;padding-top:4px;padding-bottom:4px}#menu #scrLb{padding-bottom:4px}}
-body.touch #menu #scrOpts .seg button{min-height:44px;min-width:44px}
+#menu #scrOpts .seg{max-width:100%;flex-wrap:wrap;justify-content:flex-end}#menu #scrOpts .seg button{flex:1 0 auto}body.touch #menu #scrOpts .seg button{min-height:44px;min-width:44px}
 /* campeonato: letra legible y las diez rondas a la vista */
 .champPanel .cc{font-size:13px;letter-spacing:.02em;border-radius:4px}#champCal small,#champTab small{font-size:13.5px}.champBtns{width:min(860px,100%);pointer-events:auto}
 @media (max-height:520px) and (orientation:landscape){#scrChamp .champBtns{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:22px;width:auto;margin:0}#champDif{margin-left:14px}#menu #scrChamp .champBtns .cta{font-size:17px;height:46px;padding:0 104px 0 16px;min-width:0}#menu #scrChamp .cta::after{right:66px;font-size:22px}#scrChamp .champBtns .btn2{height:46px;padding:0 34px 0 16px;font-size:15px}#scrChamp .champPanel{margin-top:8px;padding:2px 16px 8px;width:100%;max-height:none}
@@ -1236,6 +1236,7 @@ body.touch #menu #scrOpts .seg button{min-height:44px;min-width:44px}
       <label class="opt"><span data-i18n="oVoice">Voz del copiloto</span><input type="checkbox" id="opt_voice"><span class="sw"></span></label>
       <div class="vrow vol"><span data-i18n="oVVol">Volumen de la voz</span><input type="range" id="vvolSl" min="0" max="100" step="5" data-i18n-aria="oVVol" aria-label="Volumen de la voz"><b id="vvolV"></b></div>
       <div class="vrow"><span data-i18n="vSel">Voz</span><select id="voiceSel" data-i18n-aria="oVoice" aria-label="Voz del copiloto"></select><button id="voiceTest" type="button" data-i18n="vTest">Probar</button></div>
+      <p id="verNum"></p>
     </div>
   </section>
 
@@ -2537,11 +2538,11 @@ void main(){vec3 c=texture(uTex,vUV+vec2(-uPx.x*2.0,0.0)).rgb+texture(uTex,vUV+v
 precision highp float;in vec2 vUV;uniform sampler2D uDepth;uniform mat4 uInvP;uniform mat4 uP;uniform vec2 uPx;uniform float uRad;uniform vec3 uK[16];uniform int uN;uniform vec2 uEsc;vec2 ez(vec2 u){return min(u*uEsc,uEsc-0.0006);}out vec4 o;
 vec3 vtex(ivec2 t){t=clamp(t,ivec2(0),ivec2(uEsc/uPx+0.5)-1);float d=texelFetch(uDepth,t,0).r;vec4 p=uInvP*vec4((vec2(t)+0.5)*uPx/uEsc*2.0-1.0,d*2.0-1.0,1.0);return p.xyz/p.w;}
 ivec2 tx(vec2 uv){return ivec2(uv*uEsc/uPx);}
-void main(){ivec2 t0=tx(vUV);if(texelFetch(uDepth,t0,0).r>=0.99999){o=vec4(1.0);return;}
+void main(){ivec2 t0=ivec2(vUV*uEsc/uPx-0.25);if(texelFetch(uDepth,t0,0).r>=0.99999){o=vec4(1.0);return;}
  vec3 P=vtex(t0),dx=vtex(t0+ivec2(1,0))-P,dy=vtex(t0+ivec2(0,1))-P,dx2=P-vtex(t0-ivec2(1,0)),dy2=P-vtex(t0-ivec2(0,1));
  if(abs(dx2.z)<abs(dx.z))dx=dx2;if(abs(dy2.z)<abs(dy.z))dy=dy2;
  vec3 N=normalize(cross(dx,dy));if(dot(N,P)>0.0)N=-N;
- float a=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)*6.2831;vec3 r=vec3(cos(a),sin(a),0.0),T=normalize(r-N*dot(r,N)),B=cross(N,T);
+ ivec2 q4=ivec2(gl_FragCoord.xy)&3;int gi=((q4.x^q4.y)&1)*8+(q4.y&1)*4+(((q4.x^q4.y)>>1)&1)*2+((q4.y>>1)&1);float a=(float(gi)+0.5)*0.392699;vec3 r=vec3(cos(a),sin(a),0.0),T=normalize(r-N*dot(r,N)),B=cross(N,T);
  float rad=uRad,occ=0.0,bias=0.08*rad+0.004*(-P.z)+min(abs(dx.z)+abs(dy.z),0.5*rad);
  for(int i=0;i<16;i++){if(i>=uN)break;vec3 k=uK[i];vec3 S=P+(T*k.x+B*k.y+N*k.z)*rad;vec4 q=uP*vec4(S,1.0);vec2 su=q.xy/q.w*0.5+0.5;
   if(su.x<0.0||su.x>1.0||su.y<0.0||su.y>1.0)continue;float sz=vtex(tx(su)).z;occ+=(sz>=S.z+bias?1.0:0.0)*smoothstep(0.0,1.0,rad/abs(P.z-sz));}
@@ -2549,7 +2550,7 @@ void main(){ivec2 t0=tx(vUV);if(texelFetch(uDepth,t0,0).r>=0.99999){o=vec4(1.0);
  o=vec4(vec3(1.0-occ/float(uN)*fade),1.0);}`;
   const PP_AOBLUR=`#version 300 es
 precision highp float;in vec2 vUV;uniform sampler2D uTex;uniform sampler2D uDepth;uniform vec2 uPx;uniform mat4 uInvP;uniform vec2 uEsc;vec2 ez(vec2 u){return min(u*uEsc,uEsc-0.0006);}out vec4 o;
-float lz(vec2 uv){vec4 p=uInvP*vec4(0.0,0.0,texture(uDepth,ez(uv)).r*2.0-1.0,1.0);return p.z/p.w;}
+float lz(vec2 uv){vec4 p=uInvP*vec4(0.0,0.0,texture(uDepth,ez(uv-uPx*0.125)).r*2.0-1.0,1.0);return p.z/p.w;}
 void main(){float z0=lz(vUV),s=0.0,w=0.0;for(int x=-2;x<2;x++)for(int y=-2;y<2;y++){vec2 uv=vUV+(vec2(float(x),float(y))+0.5)*uPx;float wz=1.0/(0.04+abs(lz(uv)-z0));s+=texture(uTex,uv).r*wz;w+=wz;}o=vec4(vec3(s/w),1.0);}`;
   // rayos de sol: máscara del cielo alrededor del sol y desenfoque radial hacia él (a un cuarto de resolución)
   const PP_GODMASK=`#version 300 es
@@ -5520,7 +5521,7 @@ function effStage(c){const id=c.st.id,k=cond(id);if(!c.eff[k]){const st=c.st,e=O
 const CAR_REF_K={r1:0.92,r2:1,lino:1.08,lince:0.93,lanza:1,fiera:1.04,rayo:1.08,centella:1,coloso:0.93,saeta:1.02,coyote:1.03};
 const medKey=id=>cond(id)+':'+curCar().id;
 // tramos rápidos en los que el piloto de referencia es demasiado prudente: oro más exigente (y algo la plata); el bronce no cambia
-const ORO_K={vallserena:0.97,suecia:0.977,nieve:0.98};
+const ORO_K={vallserena:0.945,suecia:0.977,nieve:0.98};
 // en Harjuvaara se va a fondo casi siempre y cada error pesa más: bronce algo más amplio
 const BRONCE_K={finlandia:1.08};
 function medalsFor(i){const c=getStage(i),k=medKey(c.st.id);if(!c.med[k]){const e=effStage(c),C=curCar(),f=settings.night?1.03:1;
@@ -5573,7 +5574,7 @@ function loadStage(i){perfT=perfN=0;perfEsp=0.6;Elas.cero();
 function groundLevel(car){return S.W.H(car.x*K,car.y*K)+S.W.prof.lift(car.td*K);}
 function init3D(car){
   const r=nearestTrack(S.trk,car.x,car.y,car.ti,30);car.ti=r[0];car.td=r[1];
-  const g=groundLevel(car);car.h=g;car.vh=0;car.vgF=0;car.prevG=g;car.air=false;car.airT=0;
+  const g=groundLevel(car);car.prevL=undefined;car.fueraT=0;car.h=g;car.vh=0;car.vgF=0;car.prevG=g;car.air=false;car.airT=0;
   car.nrm=terrainNormal(S.W.H,car.x*K,car.y*K,1.6);car.roll=0;car.pitch=0;car.spin=0;car.slope=0;return car;
 }
 function resetDamage(){S.dmg={f:0,b:0,l:0,r:0,v:0};S.dmgShown=-1;if(carMesh)carMesh.body.undent();}
@@ -6013,7 +6014,7 @@ function metaCorte(){const trk=S.trk;S.finCam=null;if(!trk.stopI)return;const sd
 function metaTick(dt){const F=S.finCam,c=S.car,trk=S.trk;F.t+=dt;const u=Math.min(1,F.t/META_T),left=META_D*(1-u)*(1-u),v=2*META_D*(1-u)/META_T,f=clamp(trk.stopI-left/(SP*K),0,trk.N-1.001),i=Math.floor(f),q=f-i;
   const a=trk.as[i],x=trk.xs[i]+(trk.xs[i+1]-trk.xs[i])*q,y=trk.ys[i]+(trk.ys[i+1]-trk.ys[i])*q,lat=F.sd*S.st.roadW*0.10*u;
   c.x=x-Math.sin(a)*lat;c.y=y+Math.cos(a)*lat;c.ti=i;c.td=Math.abs(lat);c.a=a+F.yaw*smoothstep(0,0.85,u);const w=v/K/RITMO;c.vx=Math.cos(a)*w;c.vy=Math.sin(a)*w;c.vf=w*Math.cos(c.a-a);c.av=0;c.cola=0;c.cA=null;
-  c.slip=u<1?Math.max(90,w*0.75)*(1-u*u):0;c.steer=u<1?-Math.sign(F.yaw)*0.55*(1-u):Math.sign(F.yaw)*0.25;c.air=false;c.vh=0;c.h=groundLevel(c);c.prevG=c.h;c.vgF=0;c.px=c.x;c.py=c.y;c.pa=c.a;c.ph=c.h;}
+  c.slip=u<1?Math.max(90,w*0.75)*(1-u*u):0;c.steer=u<1?-Math.sign(F.yaw)*0.55*(1-u):Math.sign(F.yaw)*0.25;c.air=false;c.vh=0;c.h=groundLevel(c);c.prevG=c.h;c.prevL=undefined;c.vgF=0;c.px=c.x;c.py=c.y;c.pa=c.a;c.ph=c.h;}
 // plano de meta: delante del carro y al otro lado de la carpa; el panel deja sitio a la derecha (apaisado) o arriba (vertical)
 function metaCam(dt,land){const F=S.finCam,c=S.car,trk=S.trk,cam=S.cam,H=S.W.H,i=trk.stopI,a=trk.as[i],sx=trk.xs[i]*K,sz=trk.ys[i]*K,X=c.x*K,Z=c.y*K,gy=H(sx,sz),R=land?6.4:7.4;
   const oa=camFree(a-F.sd*((land?0.62:0.40)+0.10*Math.sin(S.clock*0.35)),a,R,F.nuevo?1:dt),w=clamp(F.t/META_T,0,1),k=0.45+0.55*w*w*(3-2*w),tx=sx+(X-sx)*(1-k)*0.8,tz=sz+(Z-sz)*(1-k)*0.8;
@@ -6021,6 +6022,7 @@ function metaCam(dt,land){const F=S.finCam,c=S.car,trk=S.trk,cam=S.cam,H=S.W.H,i
   const fx=tx-cam.eye[0],fz=tz-cam.eye[2],l=Math.hypot(fx,fz)||1,of=land?(1.55+1.0*Math.max(0,(Math.cos(c.a)*fz-Math.sin(c.a)*fx)/l))*k:0;cam.tgt=[tx+fz/l*of,gy+(land?0.85:-1.75),tz-fx/l*of];cam.up=[0,1,0];cam.y=c.h;cam.a=c.a;const fv=(land?47:74)*Math.PI/180;cam.fov=fv;F.nuevo=false;}
 // ===== Retar: un código que se manda por donde sea, sin servidor. Lleva tramo, carro, clima, tiempo y nombre =====
 const RT_A='0123456789ABCDEFGHJKMNPQRSTVWXYZ',RT_N='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÁÉÍÓÚÜÑáéíóúüñ _.-',RT_V=1,RT_ST=['bosque','nieve','asfalto','desierto','colinas','riudecanyes','finlandia','portugal','suecia','montecarlo','vallserena','grecia']; // RT_ST: números fijos, los nuevos van al final; RT_V cambia si cambia el trazado de algún tramo
+const VERSION='26.12-A';$('verNum').textContent='Born to Rally · '+VERSION; // súbela en cada entrega: sale en Opciones y junto a los FPS
 const PORTAL=''; // lo rellena tools/portal.js. En un portal de juegos no hay enlaces hacia fuera ni botón propio de pantalla completa (lo ponen ellos)
 const JUEGO_URL=PORTAL?'':(/^https:\/\/[\w-]+\.itch\.io\/[\w-]*/.exec(document.referrer||'')||[''])[0]; // en itch.io la da el propio navegador; // página del juego (la de itch.io): si está, va en el mensaje del reto
 const retoCk=b=>{let h=7;for(const c of b)h=(h*31+(c==='1'?2:1))%1021;return h;};
@@ -6367,17 +6369,21 @@ function tick(dt){
 // Velocidad vertical que el suelo puede dar al coche. Las rasantes y cuestas de la carretera suben poco a poco y el coche se aligera o vuela
 // como siempre; pero un escalón brusco (el borde del asfalto, el empujón de un muro, un talud, la ladera del monte) lo absorbe la suspensión:
 // el suelo no puede acelerar el coche hacia arriba más de VG_ACC m/s², y fuera de la carretera nunca le da más de VG_OFF m/s.
-const VG_ACC=40,VG_OFF=2.5;
+// Salirse un poco y volver no es un salto: la calzada está 25 cm más alta que el pasto y ese escalón ni lanza el coche al subirlo ni lo deja en el aire al bajarlo.
+// Fuera de la calzada, y medio segundo después de volver, la suspensión se estira y la rueda sigue el suelo en desniveles de hasta PEGA_M metros.
+const VG_ACC=40,VG_OFF=2.5,PEGA_M=0.6;
 function vertical(car,dt){
   const g=groundLevel(car),hs=Math.hypot(car.vx,car.vy)*PX2M*RITMO;
-  let vg=(g-car.prevG)/dt;
+  const L=S.W.prof.lift(car.td*K),dL=car.prevL===undefined?0:L-car.prevL;car.prevL=L;car.fueraT=car.td>S.st.roadW/2?0.5:Math.max(0,(car.fueraT||0)-dt);
+  let vg=(g-car.prevG-dL)/dt;
   const cap=Math.min(Math.max(car.vgF||0,0)+VG_ACC*dt,car.off?VG_OFF:0.25*hs+1);
   if(vg>cap)vg=cap;car.vgF=vg;
   car.vh-=9.8*dt;car.h+=car.vh*dt;
   // justo después de un choque el coche vuelve al suelo enseguida: la altura que cogió al meterse en el obstáculo no es real
   if(car.hitT>0){car.hitT-=dt;if(car.h>g)car.h=g+(car.h-g)*Math.exp(-25*dt);car.vh=Math.min(car.vh,0);}
+  if(!car.air&&car.fueraT>0&&car.h>g&&car.h-g<PEGA_M&&car.vh<VG_OFF+0.1){car.h=g+(car.h-g)*Math.exp(-16*dt);car.vh=clamp(vg,-7,0.5);car.airT=0;car.prevG=g;return;}
   if(car.h<=g){const imp=vg-car.vh,was=car.air;car.h=g;car.vh=Math.max(car.vh,vg);
-    if(was&&imp>3)landed(car,imp);car.air=false;car.airT=0;}
+    if(was&&imp>3&&!(car.fueraT>0&&car.airT<0.22))landed(car,imp);car.air=false;car.airT=0;}
   else{if(car.h>g+0.08)car.air=true;car.airT+=dt;}
   car.prevG=g;
 }
@@ -7442,7 +7448,8 @@ const Cine={L:[],k:0,t:0,
  grupos(){const W=S.W,T=S.trk;if(W.cl&&W.clT===T)return W.cl;const P=[];for(const f of W.fans){if(f.fix)continue;let bi=0,bd=1e18;for(let i=0;i<T.N;i+=3){const dx=f.x-T.xs[i],dy=f.y-T.ys[i],d=dx*dx+dy*dy;if(d<bd){bd=d;bi=i;}}const a=T.as[bi];P.push({i:bi,s:(f.x-T.xs[bi])*-Math.sin(a)+(f.y-T.ys[bi])*Math.cos(a)>0?1:-1,x:f.x*K,z:f.y*K,d:Math.sqrt(bd)*K});}
   P.sort((a,b)=>a.s-b.s||a.i-b.i);const G=[];let g=null;for(const p of P){if(p.d>16)continue;if(g&&g.s===p.s&&p.i-g.b<14&&p.i-g.a<60){g.b=p.i;g.P.push(p);}else G.push(g={s:p.s,a:p.i,b:p.i,P:[p]});}
   W.clT=T;return W.cl=G.filter(q=>q.P.length>=3).sort((a,b)=>b.P.length-a.P.length).slice(0,6).map(q=>({s:q.s,n:q.P.length,i:Math.round((q.a+q.b)/2),x:q.P.reduce((v,p)=>v+p.x,0)/q.P.length,z:q.P.reduce((v,p)=>v+p.z,0)/q.P.length}));},
- reset(){const T=S.trk,E0=S.env,luz=g=>{const a=T.as[g.i],d=E0.sunDir;return (-Math.sin(a)*d[0]+Math.cos(a)*d[2])*g.s;},G0=this.grupos(),G1=E0&&E0.sunDir&&!E0.stars?G0.filter(g=>luz(g)<0.12):G0,G=G1.length?G1:G0,m=v=>Math.round(v/(SP*K)),a0=attractI(),L=[],gente=k=>{const g=G[k];if(g)L.push({q:'gente',g,d:6.5,s:k%2?1:-1});};
+ reset(){const T=S.trk,E0=S.env,luz=g=>{const a=T.as[g.i],d=E0.sunDir;return (-Math.sin(a)*d[0]+Math.cos(a)*d[2])*g.s;},som=g=>{const d=E0.sunDir,h=Math.hypot(d[0],d[2])||1,ux=d[0]/h,uz=d[2]/h,al=Math.min(60,9*h/Math.max(0.1,d[1]));let n=0;for(const o of S.decor.items){if(!o.r||o.t==='rock')continue;const x=o.x*K-g.x,z=o.y*K-g.z,p=x*ux+z*uz;if(p>1&&p<al&&Math.abs(x*uz-z*ux)<4.5)n++;}return n;},
+   G0=this.grupos(),dia=E0&&E0.sunDir&&!E0.stars,G1=dia?G0.filter(g=>luz(g)<0.12).map(g=>({g,v:(luz(g)>-0.15?6:luz(g)>-0.4?2:0)+Math.min(8,som(g))})).sort((p,q)=>p.v-q.v).map(q=>q.g):G0,G=G1.length?G1:G0,m=v=>Math.round(v/(SP*K)),a0=attractI(),L=[],gente=k=>{const g=G[k];if(g)L.push({q:'gente',g,d:6.5,s:k%2?1:-1});};
   if(menuScr==='out'){L.push({q:'salida',i:T.startI,d:5.5});gente(0);L.push({q:'dron',i:a0,d:9});gente(1);L.push({q:'grua',i:Math.round(T.startI+(T.finishI-T.startI)*0.45),d:7});L.push({q:'dron',i:Math.round(T.startI+(T.finishI-T.startI)*0.62),d:9});}
   else{gente(0);L.push({q:'dron',i:a0,d:8});gente(1);L.push({q:'bajo',i:Math.round(T.startI+(T.finishI-T.startI)*0.3),d:6});gente(2);L.push({q:'grua',i:Math.round(T.startI+(T.finishI-T.startI)*0.5),d:7});gente(3);L.push({q:'dron',i:Math.round(T.startI+(T.finishI-T.startI)*0.7),d:8});}
   this.L=L;this.k=0;this.t=0;this.m=m;
@@ -7675,7 +7682,7 @@ function boot(){
 }
 // Espera 2 cuadros para que la pantalla de carga de ERA se pinte antes del arranque pesado
 requestAnimationFrame(()=>requestAnimationFrame(boot));
-{const e=document.createElement('div');e.id='fps';e.style.cssText='position:fixed;right:8px;bottom:6px;z-index:99;font:700 13px monospace;color:#fff;background:rgba(0,0,0,.6);padding:3px 7px;pointer-events:none';e.hidden=true;document.body.append(e);let n=0,t0=performance.now();const f=t=>{n++;if(t-t0>1000){e.hidden=!settings.fps;if(settings.fps)e.textContent=Math.round((Gpu.on?Math.min(n,Gpu.vistos):n)*1000/(t-t0))+' FPS · '+gfxLevel()+(S.ligero?' ligero '+S.ligero:'')+' · '+(PR*Post.esc).toFixed(2)+'x'+(S.tope30?' · límite 30':'');n=0;Gpu.vistos=0;t0=t;}requestAnimationFrame(f);};requestAnimationFrame(f);}
+{const e=document.createElement('div');e.id='fps';e.style.cssText='position:fixed;right:8px;bottom:6px;z-index:99;font:700 13px monospace;color:#fff;background:rgba(0,0,0,.6);padding:3px 7px;pointer-events:none';e.hidden=true;document.body.append(e);let n=0,t0=performance.now();const f=t=>{n++;if(t-t0>1000){e.hidden=!settings.fps;if(settings.fps)e.textContent=Math.round((Gpu.on?Math.min(n,Gpu.vistos):n)*1000/(t-t0))+' FPS · '+gfxLevel()+(S.ligero?' ligero '+S.ligero:'')+' · '+(PR*Post.esc).toFixed(2)+'x'+(S.tope30?' · límite 30':'')+' · '+VERSION;n=0;Gpu.vistos=0;t0=t;}requestAnimationFrame(f);};requestAnimationFrame(f);}
 
 </script>
 </body>

@@ -228,3 +228,13 @@ Emilio pidió que cada tramo se llame como el país que lo inspiró. Los `id` no
 - Menú: las tomas de la afición sólo usan grupos con el sol de cara (`luz` en `Cine.reset`).
 - Casas del pueblo: puertas y esquinas ya no comparten plano con el zócalo y la pared.
 - Prueba: `node test/imagen.test.js`.
+
+## Salirse no es un salto, opciones y menú (26 de diciembre, DEV)
+
+- `vertical()`: el escalón de 25 cm entre calzada y pasto ya no lanza el carro al volver (pasaba en 1 de cada 3 regresos) ni lo deja en el aire al salir. Fuera de la calzada, y medio segundo después de volver, la rueda sigue el suelo en desniveles de hasta `PEGA_M` (0.6 m). En la pista no cambia nada: tiempos del piloto iguales salvo Grecia de regreso (-0.46 s). Prueba: `node test/salida.test.js`.
+- Al no volar fuera, ir a fondo en España ganaba oro: `ORO_K.vallserena` pasa de 0.97 a 0.945.
+- Alemania con el Lino: a fondo y con 10 choques se puede llegar al oro si no se atora en el metro 2000 (3 de 24 intentos). Conocido y aceptado.
+- Oclusión: el giro de las muestras sale de una tabla de enteros (con `fract(sin())` salían rayas en el suelo en una tableta de 2960 px de ancho).
+- Opciones: los botones miden lo que su texto. Menú: primero las tomas con la afición iluminada y sin árboles que tapen el sol.
+- `VERSION`: súbela en cada entrega. Se ve al final de Opciones y junto a los FPS.
+- Los nombres internos de los ambientes no coinciden con los que se ven: `fac` es «Nuevo», `new` es «Normal» y `old` es «Rendimiento».
