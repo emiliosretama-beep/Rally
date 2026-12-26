@@ -250,3 +250,9 @@ Emilio pidió que cada tramo se llame como el país que lo inspiró. Los `id` no
 - Pedido por Emilio: en el aire la rueda delantera quedaba metida en la salpicadera, porque la carrocería se inclinaba y las ruedas no. Ahora las cuatro siguen a la carrocería y cuelgan 10 cm (`SUS_BAJA`); al tocar el suelo suben solas y la carrocería se hunde unos 4 cm y vuelve sin rebotar (`susTick`, `susPon`). Cerca del suelo el morro no baja más de lo que cede la suspensión (`SUS_TOPE`).
 - Es sólo dibujo: los 22 tiempos de `ref-tiempos.js` son idénticos a los de la 26.12-B. Vale también en la repetición y en la sombra. El fantasma y el garaje se dibujan como antes.
 - Prueba: `node test/suspension.test.js` (salto del metro 1376 de Portugal con los 11 carros).
+
+## Prueba de nieve (26 de diciembre, aparte: no está en la DEV ni en la estable)
+
+- Pedida por Emilio para ver mejores efectos en la nieve. `python3 tools/nieve/construir.py salida.html` saca de la DEV una copia de 6 MB con sólo Suecia y el Nopal R2, guardado propio (`btrnieve1:`) y sin clasificación. Los efectos están en `tools/nieve/nieve.js`.
+- Cuatro efectos con botón (`NV.on`): huellas con relieve y dibujo de llanta (`huellas`), nieve que levantan las ruedas (`salpica`), nieve pegada al carro (`sucio`) y haz de los faros (`haz`, sólo de noche o con nevada). Otro botón cambia entre día, nevada, noche y noche con nevada.
+- Prueba: `node tools/nieve/probar.js salida.html`. Los FPS en iPhone, iPad y tableta los confirma el autor. Si le gustan, pasarlos a la DEV es otro paso, con su permiso.
