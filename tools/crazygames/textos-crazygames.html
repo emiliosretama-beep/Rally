@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Born to Rally: textos para CrazyGames</title>
+<style>:root{color-scheme:light}body{margin:0;background:#eceae4;color:#16171a;font:17px/1.55 -apple-system,"Segoe UI",Roboto,sans-serif}main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+section{background:#fff;border-radius:12px;padding:20px 22px;margin:0 0 22px}h1{font-size:21px;margin:0 0 12px}article h2{font-size:18px;margin:22px 0 6px}article p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:22px}li{margin:0 0 7px}
+.t{background:#f6f4ee;border-radius:8px;padding:12px 14px;margin:0 0 16px}.t small{color:#5c5e64}.t p{font-weight:700;margin:2px 0 10px}.b{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button{display:none;font:600 16px inherit;font-family:inherit;min-height:44px;padding:0 16px;border-radius:8px;border:2px solid #16171a;background:#fff;color:#16171a;cursor:pointer}.js button{display:inline-block}button.p{background:#16171a;color:#fff}button:focus-visible{outline:3px solid #e10600;outline-offset:2px}h2{font-size:18px;margin:0 0 10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#f6f4ee;border-radius:8px;padding:12px 14px;margin:0 0 14px}</style></head>
+<body><main><section><h1>Textos para CrazyGames</h1><p>Van en inglés porque así los piden. Copia cada uno en su casilla del formulario.</p></section><section><h2>Game title</h2><pre id="t0" lang="en">Born to Rally</pre><button class="p" data-c="t0">Copiar</button></section><section><h2>Category / tags</h2><pre id="t1" lang="en">Racing, Driving, Car, 3D, Rally, Time trial</pre><button class="p" data-c="t1">Copiar</button></section><section><h2>Description</h2><pre id="t2" lang="en">Born to Rally is a 3D rally game. It's you, a co-driver and the clock: one car, one stage, and every corner called out before you see it.
+
+Race 11 stages inspired by real rally countries: jump over the crests of Finland, slide between the snowbanks of Sweden, climb the rough mountain roads of Greece and drive Monte Carlo at night under red flares.
+
+Features
+- 11 cars in 5 classes, from front-wheel-drive hatchbacks to classic legends
+- Gravel, snow and tarmac, day and night, dry and wet, in four seasons
+- A championship with 6 countries and 12 rounds
+- Medals, unlockable liveries and your own ghost to beat
+- A new weekly challenge and online leaderboards
+- Car damage and dirt that builds up as you drive</pre><button class="p" data-c="t2">Copiar</button></section><section><h2>Controls (keyboard)</h2><pre id="t3" lang="en">Arrow keys or WASD: steer, accelerate and brake
+Space: handbrake
+C: change camera
+R: back to the road (+5 seconds)
+P: pause
+Q / E: gear down / up (manual gearbox)
+Gamepads are supported.</pre><button class="p" data-c="t3">Copiar</button></section><section><h2>Controls (mobile)</h2><pre id="t4" lang="en">On-screen buttons to steer, accelerate, brake and pull the handbrake. You can move and resize them in Options. Play in landscape.</pre><button class="p" data-c="t4">Copiar</button></section></main>
+<script>document.documentElement.classList.add('js');document.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const e=document.getElementById(b.dataset.c),t=e.textContent;let ok=false;try{await navigator.clipboard.writeText(t);ok=true;}catch(x){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy');}catch(y){}a.remove();}if(!ok){const r=document.createRange();r.selectNodeContents(e);const s=getSelection();s.removeAllRanges();s.addRange(r);}b.textContent=ok?'Copiado':'Seleccionado: cópialo';setTimeout(()=>b.textContent='Copiar',2000);});</script></body></html>
