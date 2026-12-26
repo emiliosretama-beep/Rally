@@ -36,9 +36,9 @@ En los menús se navega con las flechas o la cruceta; Enter o A acepta y Esc o B
 
 ## Versiones
 
-- `index.html`: la **estable**. Desde el 26 de diciembre de 2026 es la **26.12-B** (detalles en `docs/DEV-UNIDO.md`).
-- `born-to-rally-DEV.html`: donde se trabaja; se pasa copiándola encima de `index.html` con permiso de Emilio. Hoy lleva además la suspensión que cuelga en los saltos (26.12-C).
-- `respaldos/born-to-rally-ESTABLE-2026-12-24.html`: la estable anterior (la de noviembre también está ahí). Para volver a ella, cópiala encima de `index.html`.
+- `index.html`: la **estable**. Desde el 26 de diciembre de 2026 es la **26.12-C** (detalles en `docs/DEV-UNIDO.md`).
+- `born-to-rally-DEV.html`: donde se trabaja; se pasa copiándola encima de `index.html` con permiso de Emilio. Hoy es idéntica a la estable.
+- `respaldos/born-to-rally-ESTABLE-26.12-B.html`: la estable anterior (las del 24 de diciembre y de noviembre también están ahí). Para volver a ella, cópiala encima de `index.html`.
 - **Clasificación online de los 11 carros**: tablas nuevas, desde cero (`ranking/supabase-v5.sql`, pasos en `ranking/README.md`). Mientras no se
   apliquen en Supabase, el juego avisa y no manda nada. La estable de antes de este cambio, con la clasificación en pausa, es la del commit `7f4648c`.
 - Los récords de tiempo empiezan de cero por el ritmo nuevo; medallas, ajustes y campeonato de quien ya jugaba se conservan (`node test/actualizar.test.js`).

@@ -1,6 +1,6 @@
 # Born to Rally (versión unida, 23 de diciembre de 2026)
 
-**La estable (`index.html`) es la 26.12-B desde el 26 de diciembre de 2026.** La anterior, del 24, está en `respaldos/born-to-rally-ESTABLE-2026-12-24.html`.
+**La estable (`index.html`) es la 26.12-C desde el 26 de diciembre de 2026.** Las anteriores están en `respaldos/`: `born-to-rally-ESTABLE-26.12-B.html` y `born-to-rally-ESTABLE-2026-12-24.html`.
 La clasificación online de los 11 carros ya está en las dos versiones.
 
 `born-to-rally-DEV.html` es la fuente: se edita directamente. Sale de juntar:
@@ -245,7 +245,7 @@ Emilio pidió que cada tramo se llame como el país que lo inspiró. Los `id` no
 - El aviso de daño tapaba «Continuar» al pausar: `pauseGame()` lo quita (el daño sigue igual). Prueba: `node test/pausa-menu.test.js`.
 - Emilio mandó un video de saltos al ir al ras de la orilla en Finlandia 2 con el Titán. Era una versión anterior a la 26.12-A (sin número junto a los FPS). En esa zona (120-240 m) volvía saltando en 47 de 80 pruebas; con la 26.12-A, en 0 de 80. No se tocó la física. Los dos saltos de verdad (947 y 2118 m) siguen igual: 1.27 s y 0.84 s en el aire con el piloto automático.
 
-## Ruedas en los saltos (26.12-C, 26 de diciembre, sólo DEV)
+## Ruedas en los saltos (26.12-C, 26 de diciembre)
 
 - Pedido por Emilio: en el aire la rueda delantera quedaba metida en la salpicadera, porque la carrocería se inclinaba y las ruedas no. Ahora las cuatro siguen a la carrocería y cuelgan 10 cm (`SUS_BAJA`); al tocar el suelo suben solas y la carrocería se hunde unos 4 cm y vuelve sin rebotar (`susTick`, `susPon`). Cerca del suelo el morro no baja más de lo que cede la suspensión (`SUS_TOPE`).
 - Es sólo dibujo: los 22 tiempos de `ref-tiempos.js` son idénticos a los de la 26.12-B. Vale también en la repetición y en la sombra. El fantasma y el garaje se dibujan como antes.

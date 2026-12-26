@@ -5575,7 +5575,7 @@ function groundLevel(car){return S.W.H(car.x*K,car.y*K)+S.W.prof.lift(car.td*K);
 function init3D(car){
   const r=nearestTrack(S.trk,car.x,car.y,car.ti,30);car.ti=r[0];car.td=r[1];
   const g=groundLevel(car);car.prevL=undefined;car.fueraT=0;car.h=g;car.vh=0;car.vgF=0;car.prevG=g;car.air=false;car.airT=0;
-  car.nrm=terrainNormal(S.W.H,car.x*K,car.y*K,1.6);car.roll=0;car.pitch=0;car.spin=0;car.slope=0;return car;
+  car.nrm=terrainNormal(S.W.H,car.x*K,car.y*K,1.6);car.roll=0;car.pitch=0;car.spin=0;car.slope=0;car.sus=0;car.comp=0;car.compV=0;car.susV=0;return car;
 }
 function resetDamage(){S.dmg={f:0,b:0,l:0,r:0,v:0};S.dmgShown=-1;if(carMesh)carMesh.body.undent();}
 function dmgTotal(){const D=S.dmg,m=Math.max(D.f,D.b,D.l,D.r);return Math.min(1,0.55*m+0.45*(D.f+D.b+D.l+D.r)/4);}
@@ -5605,7 +5605,7 @@ function repCierra(){if(S.mode!=='replay')return;const R=S.rep;for(;R.ig<S.rec.g
 function repPon(){const D=S.rec.d,N=D.length/REP_N,R=S.rep,f=clamp(R.t/REP_DT,0,N-1.001),i=Math.floor(f),u=S.rec.corte&&i===S.rec.corte-1?0:f-i,a=i*REP_N,b=a+REP_N,c=S.car,L=k=>D[a+k]+(D[b+k]-D[a+k])*u,A=k=>D[a+k]+angNorm(D[b+k]-D[a+k])*u,fl=D[a+12];
   const vx=(D[b]-D[a])/REP_DT,vy=(D[b+1]-D[a+1])/REP_DT,salto=Math.hypot(vx,vy)*K>90;c.px=c.x;c.py=c.y;c.pa=c.a;c.ph=c.h;c.x=salto?D[a]:L(0);c.y=salto?D[a+1]:L(1);c.a=A(2);c.h=L(3);c.roll=L(4);c.pitch=L(5);c.nrm=[L(6),L(7),L(8)];c.steer=L(9);c.spin=L(10);c.rpm=L(11);c.slip=L(13);c.vf=L(14);c.ti=D[a+15];c.gearN=D[a+16];c.vh=L(17);c.wspin=L(18);c.td=L(19);
   c.vx=salto?0:vx;c.vy=salto?0:vy;c.air=!!(fl&8);c.off=!!(fl&16);c.onCut=!!(fl&32);return {gas:fl&1,brake:fl&2?1:0,hand:fl&4?1:0};}
-function repTick(dt){const R=S.rep;if(R.pausa)return;const h=dt*(R.lento?0.28:1),T=(S.rec.d.length/REP_N-1.01)*REP_DT;R.t+=h;const inp=repPon();S.lastInp=inp;for(;R.ig<S.rec.golpes.length&&S.rec.golpes[R.ig][0]<=R.t;R.ig++)carMesh.body.dent(...S.rec.golpes[R.ig][1]);fansDodge(h);effects(inp,h);if(R.t>=T)repCierra();}
+function repTick(dt){const R=S.rep;if(R.pausa)return;const h=dt*(R.lento?0.28:1),T=(S.rec.d.length/REP_N-1.01)*REP_DT;R.t+=h;const inp=repPon();S.lastInp=inp;susTick(S.car,h);for(;R.ig<S.rec.golpes.length&&S.rec.golpes[R.ig][0]<=R.t;R.ig++)carMesh.body.dent(...S.rec.golpes[R.ig][1]);fansDodge(h);effects(inp,h);if(R.t>=T)repCierra();}
 // Dónde va cada cámara: a un lado de la carretera, sin terreno, casas ni troncos delante. Si no hay sitio, ese trozo lo cubre otro plano.
 function repEstaciones(){const trk=S.trk,H=S.W.H,hw=S.W.hw,rnd=mulberry32((S.st.seed+Math.round(S.finishTotal*100))>>>0),m=v=>Math.round(v/(SP*K)),E=[],IT=S.decor.items.filter(o=>o.c),HS=S.decor.houses||[],i0=trk.startI-m(10),i1=Math.min(trk.N-2,trk.finishI+m(55)),MOV=['baja','heli','rueda','frente'];let mv=Math.floor(rnd()*4);
   const P=i=>[trk.xs[i]*K,trk.ys[i]*K],camino=(x,z)=>{let d=1e9;for(let j=0;j<trk.N;j+=4){const q=(trk.xs[j]*K-x)**2+(trk.ys[j]*K-z)**2;if(q<d)d=q;}return Math.sqrt(d);};
@@ -6022,7 +6022,7 @@ function metaCam(dt,land){const F=S.finCam,c=S.car,trk=S.trk,cam=S.cam,H=S.W.H,i
   const fx=tx-cam.eye[0],fz=tz-cam.eye[2],l=Math.hypot(fx,fz)||1,of=land?(1.55+1.0*Math.max(0,(Math.cos(c.a)*fz-Math.sin(c.a)*fx)/l))*k:0;cam.tgt=[tx+fz/l*of,gy+(land?0.85:-1.75),tz-fx/l*of];cam.up=[0,1,0];cam.y=c.h;cam.a=c.a;const fv=(land?47:74)*Math.PI/180;cam.fov=fv;F.nuevo=false;}
 // ===== Retar: un código que se manda por donde sea, sin servidor. Lleva tramo, carro, clima, tiempo y nombre =====
 const RT_A='0123456789ABCDEFGHJKMNPQRSTVWXYZ',RT_N='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÁÉÍÓÚÜÑáéíóúüñ _.-',RT_V=1,RT_ST=['bosque','nieve','asfalto','desierto','colinas','riudecanyes','finlandia','portugal','suecia','montecarlo','vallserena','grecia']; // RT_ST: números fijos, los nuevos van al final; RT_V cambia si cambia el trazado de algún tramo
-const VERSION='26.12-B';$('verNum').textContent='Born to Rally · '+VERSION; // súbela en cada entrega: sale en Opciones y junto a los FPS
+const VERSION='26.12-C';$('verNum').textContent='Born to Rally · '+VERSION; // súbela en cada entrega: sale en Opciones y junto a los FPS
 const PORTAL=''; // lo rellena tools/portal.js. En un portal de juegos no hay enlaces hacia fuera ni botón propio de pantalla completa (lo ponen ellos)
 const JUEGO_URL=PORTAL?'':(/^https:\/\/[\w-]+\.itch\.io\/[\w-]*/.exec(document.referrer||'')||[''])[0]; // en itch.io la da el propio navegador; // página del juego (la de itch.io): si está, va en el mensaje del reto
 const retoCk=b=>{let h=7;for(const c of b)h=(h*31+(c==='1'?2:1))%1021;return h;};
@@ -6335,7 +6335,7 @@ function tick(dt){
   const vfm=(car.vf||0)*K,lat=car.av*vfm,lon=((car.vf||0)-vf0)/dt*K;
   const rt=clamp(-lat*0.011,-0.1,0.1),pt=car.air?clamp(car.vh*0.025,-0.25,0.15):clamp(lon*0.004,-0.06,0.05);
   car.roll+=(rt-car.roll)*Math.min(1,dt*7);car.pitch+=(pt-car.pitch)*Math.min(1,dt*(car.air?2.5:7));
-  car.spin+=vfm*RITMO*dt/0.34;
+  car.spin+=vfm*RITMO*dt/0.34;susTick(car,dt);
   if(!car.air){const tn=terrainNormal(H,car.x*K,car.y*K,1.6),k=Math.min(1,dt*10),n=car.nrm;
     n[0]+=(tn[0]-n[0])*k;n[1]+=(tn[1]-n[1])*k;n[2]+=(tn[2]-n[2])*k;const l=Math.hypot(n[0],n[1],n[2]);n[0]/=l;n[1]/=l;n[2]/=l;}
   fansDodge(dt);ambDodge(dt);
@@ -6674,7 +6674,7 @@ function renderShadows(){const gl=GL.gl,W=S.W,car=S.car,dp=GL.progs.depth,u=dp.u
     if(W.finMesh&&Math.hypot(W.marsh.list[0].x-cx,W.marsh.list[0].z-cz)<c.R*1.45+15){GL.draw(W.finMesh);drawMarshals(dp,0,true);}
     if(W.marsh&&Math.hypot(W.marsh.list[0].x-cx,W.marsh.list[0].z-cz)<c.R*1.45+10)drawMarshals(dp,0,true);
     if(W.statics)for(const m of W.statics){if(Math.hypot(m.cx-cx,m.cz-cz)>c.R*1.45+m.rad)continue;GL.draw(m);}
-    if(!ci&&!sinCarro()&&(settings.cam!==2||camExt())){drawCarMesh(dp,car.a,car.nrm,X,car.h,Z,car.roll,car.pitch,car.steer,car.spin);if(!bajos){const q=new Geo();q.box(-1.95,1.85,0.1,0.34,-0.8,0.8,[0,0,0]);bajos=GL.fromGeo(q);}gl.uniformMatrix4fv(u.uModel,false,carXf(car,CM5));GL.draw(bajos);gl.uniformMatrix4fv(u.uModel,false,MI);} /* los bajos: sin ellos la luz pasaba por debajo y el carro parecía flotar */ // en la cámara de capó el coche no se ve: tampoco su sombra
+    if(!ci&&!sinCarro()&&(settings.cam!==2||camExt())){drawCarMesh(dp,car.a,car.nrm,X,car.h,Z,car.roll,car.pitch,car.steer,car.spin,false,car);if(!bajos){const q=new Geo();q.box(-1.95,1.85,0.1,0.34,-0.8,0.8,[0,0,0]);bajos=GL.fromGeo(q);}gl.uniformMatrix4fv(u.uModel,false,carXf(car,CM5));GL.draw(bajos);gl.uniformMatrix4fv(u.uModel,false,MI);} /* los bajos: sin ellos la luz pasaba por debajo y el carro parecía flotar */ // en la cámara de capó el coche no se ve: tampoco su sombra
   }
   gl.disable(gl.POLYGON_OFFSET_FILL);}
 // ---------- Posprocesado: la escena se pinta con MSAA en un framebuffer propio; luego resplandor, viñeta y color ----------
@@ -6860,14 +6860,29 @@ function drawCockpit(p,c){if(carMesh.cab){cabDraw(p,c);return;}
   M4.trs(C.sw[0],C.sw[1],C.sw[2],0,0,-0.42,CM1);M4.trs(0,0,0,(c.steer||0)*2.3,0,0,CM2);M4.mul(CM1,CM2,CM4);M4.mul(CM3,CM4,CM5);
   gl.uniformMatrix4fv(p.u.uModel,false,CM5);GL.draw(C.wheel);
 }
-function drawCarMesh(p,a,n,X,y,Z,roll,pitch,steer,spin,clean){
+// Suspensión que se ve (no toca la física). En el aire las cuatro ruedas cuelgan SUS_BAJA m y siguen la inclinación de la carrocería;
+// al tocar el suelo suben solas a su sitio y la carrocería se hunde un momento. sus: 0 apoyado, 1 colgando; comp: metros hundidos al aterrizar.
+const SUS_BAJA=0.1,SUS_TOPE=0.08,SUS={pitch:0,wm:new Float32Array(16),y:[0,0,0,0]};
+function susTick(c,dt){
+  if(c.air){c.sus=(c.sus||0)+(1-(c.sus||0))*(1-Math.exp(-9*dt));c.susV=Math.min(0,c.vh||0);}
+  else{if((c.susV||0)<-1.2)c.compV=Math.min(1.5,-c.susV*0.35);c.susV=0;c.sus=(c.sus||0)*Math.exp(-7*dt);}
+  c.compV=(c.compV||0)-(144*(c.comp||0)+24*(c.compV||0))*dt;c.comp=Math.max(0,(c.comp||0)+c.compV*dt);} // muelle con amortiguador: baja unos 4 cm y vuelve sin rebotar
+// deja en SUS el cabeceo que se dibuja, la matriz de los ejes y la altura de cada rueda; TM es la del coche sin inclinar
+function susPon(c,roll,pitch){const k=c.sus,wl=carMesh.wl,R=carMesh.wr,L=S.W.prof.lift((c.td||0)*K),suelo=(m,x,y,z)=>m[1]*x+m[5]*y+m[9]*z+m[13]-S.W.H(m[0]*x+m[4]*y+m[8]*z+m[12],m[2]*x+m[6]*y+m[10]*z+m[14])-L;
+  // cerca del suelo el morro (o la cola) no baja más de lo que cede la suspensión: la rueda ya está apoyada
+  let xm=0;for(const w of wl)if(pitch<0?w[0]>xm:w[0]<xm)xm=w[0];const tope=(Math.max(0,suelo(TM,xm,0,0))+SUS_TOPE)/Math.max(0.5,Math.abs(xm));SUS.pitch=clamp(pitch,-tope,tope);
+  M4.trs(0,0,0,roll*k,0,SUS.pitch*k,TT);M4.mul(TM,TT,SUS.wm);
+  for(let i=0;i<wl.length;i++){const x=wl[i][0],z=wl[i][1],y=R-SUS_BAJA*k,m=SUS.wm,alto=TM[1]*x+TM[5]*R+TM[9]*z+TM[13]-(m[1]*x+m[5]*y+m[9]*z+m[13]); // cuánto le falta para su sitio de siempre
+    SUS.y[i]=y+clamp(-suelo(m,x,y-R,z),0,Math.max(0,alto));}}
+function drawCarMesh(p,a,n,X,y,Z,roll,pitch,steer,spin,clean,c){
   const gl=GL.gl,[f,up,r]=carBasis(a,n);M4.basis(f,up,r,[X,y,Z],TM);
-  M4.trs(0,0,0,roll,0,pitch,TT);M4.mul(TM,TT,TB);gl.uniformMatrix4fv(p.u.uModel,false,TB);
+  const sv=!!c&&(c.sus>0.01||c.comp>0.001);if(sv)susPon(c,roll,pitch);
+  M4.trs(0,sv?-c.comp:0,0,roll,0,sv?SUS.pitch:pitch,TT);M4.mul(TM,TT,TB);gl.uniformMatrix4fv(p.u.uModel,false,TB);
   const mud=!clean&&p.u.uMud?sucioVe():0,mc=mud?S.mudC||(S.mudC=sucioCol(S.st)):null;
   if(clean)GL.draw(carMesh.clean);else{carMesh.body.upload();if(p.u.uMud){gl.uniform4f(p.u.uMud,mc?mc[0]:0,mc?mc[1]:0,mc?mc[2]:0,mud);if(mud){M4.invert(TB,MUI);gl.uniformMatrix4fv(p.u.uCarI,false,MUI);}}if(p.u.uGloss)gl.uniform1f(p.u.uGloss,carMesh.nuevo?2:1);carroTex(p,true);{const m=carMesh.body,q=m.count;if(m.nv&&cabOn())m.count=m.nv;GL.draw(m);m.count=q;}carroTex(p,false);if(p.u.uGloss)gl.uniform1f(p.u.uGloss,0);if(p.u.uMud)gl.uniform4f(p.u.uMud,0,0,0,0);}
   if(carMesh.extra&&!garOn()&&(S.env.stars||S.env.hl>1)&&!cabOn())GL.draw(carMesh.extra); // parrilla de faros: sólo de noche
-  for(const [wx,wz,fr,wm] of carMesh.wl){
-    M4.trs(wx,carMesh.wr,wz,0,fr?-steer*0.45:0,-spin,TT);M4.mul(TM,TT,TW);gl.uniformMatrix4fv(p.u.uModel,false,TW);if(mc&&p.u.uTint)gl.uniform4f(p.u.uTint,mc[0],mc[1],mc[2],0.72*Math.min(1,mud*1.5));GL.draw(wm||carMesh.wheel);}
+  let wi=0;for(const [wx,wz,fr,wm] of carMesh.wl){
+    M4.trs(wx,sv?SUS.y[wi++]:carMesh.wr,wz,0,fr?-steer*0.45:0,-spin,TT);M4.mul(sv?SUS.wm:TM,TT,TW);gl.uniformMatrix4fv(p.u.uModel,false,TW);if(mc&&p.u.uTint)gl.uniform4f(p.u.uTint,mc[0],mc[1],mc[2],0.72*Math.min(1,mud*1.5));GL.draw(wm||carMesh.wheel);}
   if(mc&&p.u.uTint)gl.uniform4f(p.u.uTint,0,0,0,0);
 }
 // Suciedad: S.mud (0 limpio, 1 cubierto) crece al correr, según el piso; en el asfalto sólo coge polvo. En la repetición se ensucia otra vez poco a poco
@@ -6906,7 +6921,7 @@ function render(dt){if(sinCarro()&&menuScr==='cat')return; // las cuatro fotos t
   const inCab=settings.cam===3&&!camExt();
   if(!sinCarro()&&(settings.cam<2||camExt()||inCab)){
     if(E.stars||E.lightning){const lm=(E.ambSky[0]+E.ambSky[1]+E.ambSky[2])/3;gl.uniform3fv(u.uSky,E.ambSky.map(v=>(v*0.35+lm*0.65)*2.1+0.04));gl.uniform3fv(u.uGnd,E.ambSky.map(v=>(v*0.35+lm*0.65)*1.3+0.02));}
-    if(cabOn()){}else if(inCab){gl.uniform1f(u.uShK,0);drawCockpit(lp,car);gl.uniform1f(u.uShK,S.shK);}else drawCarMesh(lp,car.a,car.nrm,X,car.h,Z,car.roll,car.pitch,car.steer,car.spin);
+    if(cabOn()){}else if(inCab){gl.uniform1f(u.uShK,0);drawCockpit(lp,car);gl.uniform1f(u.uShK,S.shK);}else drawCarMesh(lp,car.a,car.nrm,X,car.h,Z,car.roll,car.pitch,car.steer,car.spin,false,car);
     gl.uniform3fv(u.uSky,E.ambSky);gl.uniform3fv(u.uGnd,E.ambGnd);}
   gl.uniform1f(u.uInst,0);gl.uniformMatrix4fv(u.uModel,false,MI);gl.uniform1f(u.uUseTex,0);gl.vertexAttrib3f(6,1,1,1);
   const ex=cam.eye[0],ez=cam.eye[2],fx=cam.tgt[0]-ex,fz=cam.tgt[2]-ez,fl=Math.hypot(fx,fz)||1,R=E.fogF+60;
