@@ -10,7 +10,7 @@ sistema de respaldo), sin librerías ni recursos externos: hasta las fuentes van
 - **Condiciones**: 4 estaciones, día o noche, seco o lluvia/nieve. Cada combinación cambia
   el agarre y el aspecto del tramo.
 - **11 coches en 5 categorías** (Rally 1, 2, 3, 4 y Rally Legend), con cabina propia, y libreas que se ganan jugando.
-- **Modos**: **Campeonato** (10 tramos en 5 países, con rivales y puntos) y **Juego libre**: tramo único o un rally de
+- **Modos**: **Campeonato** (12 carreras en 6 países, con rivales y puntos) y **Juego libre**: tramo único o un rally de
   5 tramos hecho a tu gusto.
 - Copiloto con notas de ritmo en pantalla y por voz, coche fantasma, daños, medallas.
 - Voz grabada del copiloto: George (británico) en inglés y un copiloto sereno de España en español.
@@ -36,9 +36,9 @@ En los menús se navega con las flechas o la cruceta; Enter o A acepta y Esc o B
 
 ## Versiones
 
-- `index.html`: la **estable**. Desde el 24 de diciembre de 2026 es la versión unida (detalles en `docs/DEV-UNIDO.md`).
+- `index.html`: la **estable**. Desde el 26 de diciembre de 2026 es la **26.12-B** (detalles en `docs/DEV-UNIDO.md`).
 - `born-to-rally-DEV.html`: donde se trabaja; se pasa copiándola encima de `index.html` con permiso de Emilio. Hoy es idéntica a la estable.
-- `respaldos/born-to-rally-ESTABLE-2026-11-15.html`: la estable anterior. Para volver a ella, cópiala encima de `index.html`.
+- `respaldos/born-to-rally-ESTABLE-2026-12-24.html`: la estable anterior (la de noviembre también está ahí). Para volver a ella, cópiala encima de `index.html`.
 - **Clasificación online de los 11 carros**: tablas nuevas, desde cero (`ranking/supabase-v5.sql`, pasos en `ranking/README.md`). Mientras no se
   apliquen en Supabase, el juego avisa y no manda nada. La estable de antes de este cambio, con la clasificación en pausa, es la del commit `7f4648c`.
 - Los récords de tiempo empiezan de cero por el ritmo nuevo; medallas, ajustes y campeonato de quien ya jugaba se conservan (`node test/actualizar.test.js`).

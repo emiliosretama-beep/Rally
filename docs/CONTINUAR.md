@@ -6,7 +6,7 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 
 - **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **26.12-B** (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
 - **`born-to-rally-DEV.html`** es la fuente y se edita directamente (14 MB, un solo HTML con WebGL2 y sin librerías).
-- **`index.html`** en esta rama es la **estable**, bastante anterior a la DEV: no tiene Grecia, los nombres por país, el campeonato de 12 ni los arreglos del 25 y 26 de diciembre.
+- **`index.html`** en esta rama es la **estable**: la 26.12-B, igual a la DEV del 26 de diciembre. La anterior está en `respaldos/born-to-rally-ESTABLE-2026-12-24.html`.
 - La rama `main` sirve **otra aplicación** (Business AI) en GitHub Pages. No pisarla.
 - `web/` + `node tools/web.js` arman la página web con el juego. `node tools/portal.js crazygames` arma la versión para portales.
 - `claude/rally-portadas` (`portadas/taller`): programas para hacer portadas. `tools/video/`: videos cuadro por cuadro.
@@ -44,7 +44,7 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 
 ## Última batería (26.12-B)
 
-rally 253, progresión 213, etapa1 48, etapa2 117, etapa3 95, ambiente 65, carros 43, tramos 39, garaje 36, suelo 34, repetición 30, meta 28, portal 20, reto 20, táctil 18, web 18, túnel 17, imagen 14, rivales 14, campeonato 13, actualizar 10 (`node test/actualizar.test.js index.html born-to-rally-DEV.html`), pausa-menu 5, salida 4 y botones. Sin repetir desde la 26.12-A, porque la física no cambió: orilla y sin-frenar.
+rally 253, progresión 213, etapa1 48, etapa2 117, etapa3 95, ambiente 65, carros 43, tramos 39, garaje 36, suelo 34, repetición 30, meta 28, portal 20, reto 20, táctil 18, web 18, túnel 17, imagen 14, rivales 14, campeonato 13, actualizar 10 (`node test/actualizar.test.js index.html born-to-rally-DEV.html`), pausa-menu 5, salida 4 y botones. También orilla 23 y sin-frenar 36.
 
 ## Clasificación online
 
@@ -52,8 +52,8 @@ Proyecto de Supabase del autor con `ranking/supabase-v7.sql` **ya aplicado** y c
 
 ## Pendiente
 
-1. **Confirmar la 26.12-B en la tableta** (el video del 26 era de una versión anterior; mirar siempre el número junto a los FPS)**:** que no haya rayas en el suelo en Ultra (se corrigió la causa más probable, sin poder reproducirla) y que salirse y volver ya no parezca un salto.
-2. Pasar la DEV a la estable, cuando el autor lo diga.
+1. **Confirmar en la tableta** que no haya rayas en el suelo en Ultra (se corrigió la causa más probable, sin poder reproducirla). El salto al volver a la pista ya lo dio por bueno el autor. En los videos, mirar siempre el número junto a los FPS.
+2. Subir la 26.12-B a itch.io (lo hace el autor).
 3. **CrazyGames** no recibe juegos hasta el **10 de enero de 2027** y sólo desde una computadora; se envía como «Básico». Portadas y textos en `tools/crazygames/`; videos con `tools/video/portal.sh`. Volver a sacar el juego con `tools/portal.js` antes de enviarlo.
 4. **Página propia:** Cloudflare con dominio propio, conectada a GitHub. Al publicarla: `og:image` con la dirección completa, aviso de privacidad, que se instale como app y retos con enlace.
 5. Texto de la actualización para itch.io, con lo del 25 y 26 de diciembre.

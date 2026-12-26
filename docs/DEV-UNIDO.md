@@ -1,6 +1,6 @@
 # Born to Rally (versión unida, 23 de diciembre de 2026)
 
-**Pasada a la estable (`index.html`) el 24 de diciembre de 2026.** La anterior está en `respaldos/born-to-rally-ESTABLE-2026-11-15.html`.
+**La estable (`index.html`) es la 26.12-B desde el 26 de diciembre de 2026.** La anterior, del 24, está en `respaldos/born-to-rally-ESTABLE-2026-12-24.html`.
 La clasificación online de los 11 carros ya está en las dos versiones.
 
 `born-to-rally-DEV.html` es la fuente: se edita directamente. Sale de juntar:
