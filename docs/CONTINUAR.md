@@ -60,4 +60,6 @@ Proyecto de Supabase del autor con `ranking/supabase-v7.sql` **ya aplicado** y c
 4. **Página propia:** Cloudflare con dominio propio, conectada a GitHub. Al publicarla: `og:image` con la dirección completa, aviso de privacidad, que se instale como app y retos con enlace.
 5. Texto de la actualización para itch.io, con lo del 25 y 26 de diciembre.
 
+**En pausa (26 de diciembre):** al autor le gustó la prueba de nieve (`tools/nieve/`, detalle en `DEV-UNIDO.md`), pero la deja para después: ya hubo muchas actualizaciones seguidas. No pasarla a la DEV ni sacar otra versión hasta que lo pida, salvo un error grave. Faltan los FPS en sus aparatos.
+
 Ideas ofrecidas y sin autorizar: fantasmas online, modo foto.
