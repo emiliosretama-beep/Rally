@@ -56,11 +56,11 @@ rally 253, progresión 213, etapa1 48, etapa2 117, etapa3 95, ambiente 65, carro
 
 Proyecto de Supabase del autor con `ranking/supabase-v7.sql` **ya aplicado** y comprobado (Grecia y el rally de cinco responden). La dirección y la clave pública están en `LB_CFG`. 
 
-**Falta aplicar `ranking/supabase-v8.sql`** (sólo suma 24 filas para el Súbito Imperio). Sin él, los otros 11 carros siguen igual y los tiempos del nuevo no se guardan en línea; el juego no muestra ningún error.
+`ranking/supabase-v8.sql` (24 filas del Súbito Imperio) también está **aplicado**: el autor mandó la captura con «Success» el 27 de diciembre. Falta ver un tiempo real de ese carro en la tabla.
 
 ## Pendiente
 
-0. **Súbito Imperio:** ya está en la estable (27.12-C), con la foto y ficha en `web/` y los textos en 12 carros. Falta que el autor pegue la v8 en Supabase y suba esta versión a itch.io. La página privada de pruebas admite 16 MiB: el juego ya va en 15.8 MB, así que otro carro no cabe sin aligerar antes.
+0. **Súbito Imperio:** ya está en la estable (27.12-C), con la foto y ficha en `web/` y los textos en 12 carros. La v8 ya está en Supabase. Falta que el autor suba esta versión a itch.io. La página privada de pruebas admite 16 MiB: el juego ya va en 15.8 MB, así que otro carro no cabe sin aligerar antes.
 
 1. **Confirmar en la tableta** que no haya rayas en el suelo en Ultra (se corrigió la causa más probable, sin poder reproducirla). El salto al volver a la pista ya lo dio por bueno el autor. En los videos, mirar siempre el número junto a los FPS.
 2. Hecho: el autor subió la 26.12-C a itch.io el 26 de diciembre. Falta la 27.12-C, que además corrige el botón del garaje en teléfono.
