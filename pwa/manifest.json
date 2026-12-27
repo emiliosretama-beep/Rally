@@ -1,0 +1,20 @@
+{
+  "id": "/born-to-rally/",
+  "name": "Born to Rally",
+  "short_name": "Born to Rally",
+  "description": "3D rally against the clock: 11 stages, 11 cars, a championship and a co-driver who reads your pace notes.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "theme_color": "#0e0f12",
+  "background_color": "#0e0f12",
+  "categories": ["games", "sports"],
+  "icons": [
+    { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

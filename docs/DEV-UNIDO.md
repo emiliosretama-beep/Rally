@@ -269,3 +269,12 @@ Emilio pidió que cada tramo se llame como el país que lo inspiró. Los `id` no
 - `.github/workflows/itch.yml` sube la estable con butler cuando cambia `tools/itch/publicar.txt` (primera línea, la versión; segunda, `usuario/juego`). `tools/itch/preparar.sh` comprueba que la estable sea esa versión. **Sólo se cambia ese archivo cuando Emilio pide publicar.**
 - Necesita el secreto `BUTLER_API_KEY` en el repositorio, que pone él; nunca por el chat. La primera vez hay que marcar en itch.io que se juega en el navegador y quitar el archivo subido a mano.
 - Probado aquí: la descarga de butler y `preparar.sh`. **Sin probar:** la subida de verdad.
+
+## App instalable (PWA) para PWABuilder y Google Play (27 de diciembre, sin publicar)
+
+- `node tools/pwa/construir.js` arma `dist-pwa/` a partir de la **estable, sin modificarla**: raíz con `.nojekyll` y una página que lleva a `born-to-rally/`, donde va el juego con `manifest.json`, `sw.js` e íconos (`pwa/`, dibujados con `tools/pwa/iconos.js`). Se detiene si queda alguna marca, dato personal o clave secreta.
+- Va en `/born-to-rally/` y no en la raíz porque `emiliosretama-beep.github.io` también sirve otras apps (`/Rea/...`) y un service worker en la raíz las tocaría. `assetlinks.json` sí va en la raíz: `/.well-known/assetlinks.json`.
+- Actualizaciones: la versión de `sw.js` sale del contenido, así que cambia sola. La nueva se baja al abrir y se ve la siguiente vez. Si GitHub Pages aún entrega el juego anterior, no se guarda con el número nuevo.
+- Diferencias con la estable: sin la etiqueta de búsqueda de la página de prueba, el enlace de los retos es el de la propia página, y la descripción dice 12 carreras.
+- Prueba: `node test/pwa.test.js`. No correr varias a la vez.
+- Pendiente para Google Play: política de privacidad (la clasificación manda un nombre, un identificador al azar y los tiempos a Supabase), botón Atrás de Android y `assetlinks.json` con la huella de la firma de Play.
