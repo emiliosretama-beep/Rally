@@ -1,6 +1,6 @@
 # Born to Rally (versión unida, 23 de diciembre de 2026)
 
-**La estable (`index.html`) es la 26.12-C desde el 26 de diciembre de 2026.** Las anteriores están en `respaldos/`: `born-to-rally-ESTABLE-26.12-B.html` y `born-to-rally-ESTABLE-2026-12-24.html`.
+**La estable (`index.html`) es la 27.12-A desde el 27 de diciembre de 2026.** Las anteriores están en `respaldos/`: `born-to-rally-ESTABLE-26.12-C.html`, `born-to-rally-ESTABLE-26.12-B.html` y `born-to-rally-ESTABLE-2026-12-24.html`.
 La clasificación online de los 11 carros ya está en las dos versiones.
 
 `born-to-rally-DEV.html` es la fuente: se edita directamente. Sale de juntar:
@@ -157,7 +157,7 @@ Los cuatro son inventados y hechos a mano (`tools/tramos/defs4.js`). Referencias
 ## Premios de las libreas
 
 *De equipo* es de todos. Las demás se ganan (`LIB_NEED`): m medallas, s platas o mejor, g oros, c dificultad de campeonato ganada.
-Los colores lisos de premio son para el Titán y el Lince, que no tienen libreas propias.
+Los colores lisos de premio son para el Titán y el Lince, además de sus cuatro libreas propias (27.12-A).
 
 ## Pruebas
 
@@ -256,3 +256,10 @@ Emilio pidió que cada tramo se llame como el país que lo inspiró. Los `id` no
 - Pedida por Emilio para ver mejores efectos en la nieve. `python3 tools/nieve/construir.py salida.html` saca de la DEV una copia de 6 MB con sólo Suecia y el Nopal R2, guardado propio (`btrnieve1:`) y sin clasificación. Los efectos están en `tools/nieve/nieve.js`.
 - Cuatro efectos con botón (`NV.on`): huellas con relieve y dibujo de llanta (`huellas`), nieve que levantan las ruedas (`salpica`), nieve pegada al carro (`sucio`) y haz de los faros (`haz`, sólo de noche o con nevada). Otro botón cambia entre día, nevada, noche y noche con nevada.
 - Prueba: `node tools/nieve/probar.js salida.html`. Los FPS en iPhone, iPad y tableta los confirma el autor. Si le gustan, pasarlos a la DEV es otro paso, con su permiso.
+
+## Libreas del Titán y del Lince, y garaje en teléfono (27.12-A, 27 de diciembre)
+
+- Pedido por Emilio: cuatro libreas propias para el Titán (Relampo 4, Garrazo 8, Relampo 3, Relampo 20) y cuatro para el Lince (Nopalub 18, Relampo 22, Garrazo 55, Gravazul 13). Salen del repositorio `rea`, commit `951364d`; se meten con `tools/carros/libreas_r1_lince.py`. Son premios (`LIB_NEED`); ahora hay 39.
+- Los colores lisos siguen y van antes en `libLista`, porque la librea elegida se guarda por posición. En el garaje se ven primero las propias. `rin_tras` del Titán también toma el color de rin.
+- **Error corregido, ya estaba en la 26.12-C:** en teléfono acostado, con muchas libreas ganadas, la fila empujaba «Llevarme este» fuera de la pantalla y no se podía correr con el Titán ni el Lince. Ahora la fila se desliza. Prueba: `node test/garaje-ancho.test.js`.
+- El juego pesa 15.5 MB (el tope de la página de prueba es 16 MiB): antes de meter más carros o libreas hay que aligerar.
