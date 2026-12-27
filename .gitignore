@@ -3,3 +3,6 @@ dev-jolt/test/shots/
 dev-jolt/*.zip
 dist-web/
 dist-crazygames/
+itch-salida/
+itch-version.txt
+itch-destino.txt

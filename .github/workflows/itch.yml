@@ -1,0 +1,28 @@
+# Sube la estable (index.html) a itch.io con butler. Sólo corre cuando cambia tools/itch/publicar.txt, y eso se hace
+# únicamente cuando Emilio lo pide. La clave está en los secretos del repositorio (BUTLER_API_KEY): nunca en el código.
+name: Subir a itch.io
+on:
+  push:
+    branches: [claude/born-to-rally-jolt-dev]
+    paths: [tools/itch/publicar.txt]
+permissions:
+  contents: read
+concurrency: itch
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar y comprobar
+        run: bash tools/itch/preparar.sh
+      - name: Bajar butler
+        run: |
+          curl -fsSL --retry 3 -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          mkdir -p butler && unzip -q butler.zip -d butler && chmod +x butler/butler && ./butler/butler -V
+      - name: Subir
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          if [ -z "$BUTLER_API_KEY" ]; then echo "::error::Falta el secreto BUTLER_API_KEY en el repositorio"; exit 1; fi
+          ./butler/butler push itch-salida "$(cat itch-destino.txt)" --userversion "$(cat itch-version.txt)"
