@@ -4676,8 +4676,7 @@ for(const k in LIBREAS)for(const L of LIBREAS[k])[L.body,L.s1,L.s2]=L.col;
 const LIB_NEED={r1:[['m',2],['m',7],['s',5],['c',3]],lince:[['m',3],['m',10],['s',7],['c',2]],r2:[['m',1],['m',7],['c',3],['s',11]],lanza:[['m',2],['m',9],['c',1]],fiera:[['m',3],['m',11],['c',2],['s',5]],lino:[['m',4],['m',13],['c',2],['s',15]],rayo:[['m',5],['c',4],['s',18],['g',11]],centella:[['m',6],['s',4],['c',2]],coloso:[['m',8],['s',8],['c',3]],saeta:[['m',6],['m',12],['s',6]],coyote:[['m',8],['m',14],['c',1]]};
 for(const k in LIBREAS)LIBREAS[k].forEach((L,i)=>{L.car=k;L.id=k+':'+(k==='rayo'?i+1:i);L.need=(LIB_NEED[k]||[])[i];});
 const libClasica=()=>settings.ui==='old'||settings.carros==='old';
-// Titán y Lince: los colores lisos van antes que las suyas para no mover la que cada quien tenía elegida (se guarda por posición); en el garaje se ven primero las suyas
-const libLista=id=>[LIVERIES[4],...(id==='r1'||id==='lince'||!LIBREAS[id]?LIVERIES.filter((L,i)=>i!==4):[]),...(LIBREAS[id]||[])];
+const libLista=id=>[LIVERIES[4],...(LIBREAS[id]||[])]; // la principal y las suyas; los colores lisos sólo quedan en el menú clásico de las pruebas
 const libDe=id=>{if(libClasica())return LIVERIES[settings.livery]||LIVERIES[0];const L=libLista(id),q=L[(settings.libs||{})[id]];return q&&prgHas(q)?q:L[0];};
 const libNombre=L=>L.n||t('liv')[LIVERIES.indexOf(L)];
 const CAR_FAB={r1:['#e9261f','#14235a','#a8c4e8'],r2:['#a4d61a','#11151d','#f2f2f2'],lino:['#e8e9ee','#3b3f4a','#ee2f24'],lince:['#3c3a9e','#12122b','#ffc800'],lanza:['#f5f4ee','#17181d','#d8142c'],fiera:['#3a3c42','#1c1d21','#f0542a'],rayo:['#15171a','#f6d60f','#9aa3b2'],centella:['#f7f7f3','#e33b2c','#5cbbe8'],coloso:['#f7f7f3','#f8c51c','#26272d'],saeta:['#f7f7f3','#0c7044','#d0282f'],coyote:['#1b2459','#f7f7f6','#c8202e']}; // colores de cada librea: esquirlas de los golpes y botón del garaje
@@ -4826,7 +4825,8 @@ function saveBest(k,rec){
   delete rec.ghost;return store.set(k,rec);
 }
 const settings=Object.assign({fps:false,mblur:false,gfx:matchMedia('(pointer:coarse)').matches?'media':'alta',season:'verano',ui:'new',amb:'fac',steerSens:'normal',manual:false,map:true,vol:0.8,music:0.5,voiceVol:1,voice:true,voiceName:'',sound:true,autoGas:false,ghost:true,damage:true,shake:true,livery:4,libs:{},car:1,stage:0,cam:0,night:false,rain:false,lang:'en'},store.get('settings',{}));
-if(settings.libsV!==2){const n=settings.libs&&+settings.libs.rayo;if(n>0)settings.libs=Object.assign({},settings.libs,{rayo:n-1});settings.libsV=2;} // al Rayo se le quitó una librea (24 dic 2026): cada quien conserva la que tenía puesta; quien tenía ésa vuelve a la de equipo
+if(settings.libsV!==3){const o=Object.assign({},settings.libs),n=+o.rayo;if(settings.libsV!==2&&n>0)o.rayo=n-1;for(const c of ['r1','lince'])if(+o[c]>0)o[c]=+o[c]>14?+o[c]-14:0;settings.libs=o;settings.libsV=3;} // Titán y Lince: ya sin colores lisos (27 dic 2026), quien tenía uno vuelve a la de equipo
+// // al Rayo se le quitó una librea (24 dic 2026): cada quien conserva la que tenía puesta; quien tenía ésa vuelve a la de equipo
 // el juego se abre en inglés (desde noviembre de 2026; antes, en el idioma del aparato). Una sola vez se pasa también a inglés
 // a quien lo tenía guardado en español; si después elige español en Opciones, se respeta
 if(!store.get('langEn',false)){settings.lang='en';store.set('langEn',true);store.set('settings',settings);}
@@ -4851,12 +4851,11 @@ function prgRead(){const d=prgClean(store.get(PRG_KEY,null));for(const k in d.m)
 function prgSave(){prgRead();saveBest(PRG_KEY,Object.assign({},PRG));} // si no cabe ni podando fantasmas, queda en memoria
 function prgCount(){const n={m:0,s:0,g:0,c:Math.max(0,...PRG.w)};for(const k in PRG.m){const v=PRG.m[k];n.m++;if(v>1)n.s++;if(v>2)n.g++;}for(const k of 'msg')n[k]=Math.min(n[k],PRG_SLOT_N);return n;} // PRG_VIEJOS: tramos retirados, sus medallas aún cuentan para los premios
 const prgHas=L=>!L.need||prgCount()[L.need[0]]>=L.need[1];
-const prgTodos=()=>(libClasica()?LIVERIES:LIVERIES.concat(...Object.values(LIBREAS))).filter(L=>L.need);
+const prgTodos=()=>(libClasica()?LIVERIES:[].concat(...Object.values(LIBREAS))).filter(L=>L.need);
 const prgOwned=()=>prgTodos().filter(L=>prgHas(L)).map(L=>L.id);
 const prgNom=L=>L.car?L.n+' ('+CARS.find(c=>c.id===L.car).name+')':t('liv')[LIVERIES.indexOf(L)];
 const prgCond=L=>{const [k,x]=L.need;return k==='c'?t('prgNeedC').replace('{d}',t('prgD'+x)):k==='m'&&x===1?t('prgNeed1'):t({m:'prgNeedM',s:'prgNeedS',g:'prgNeedG'}[k]).replace('{n}',x);};
-// los colores lisos son para el Titán y el Lince, además de sus libreas
-const prgLisos=['r1','lince'],prgIdx=L=>libLista(L.car||'r1').indexOf(L),prgPuesta=L=>libClasica()?!L.car&&LIVERIES[settings.livery]===L:(L.car?[L.car]:prgLisos).some(c=>libDe(c)===L);
+const prgIdx=L=>libLista(L.car).indexOf(L),prgPuesta=L=>libClasica()?!L.car&&LIVERIES[settings.livery]===L:libDe(L.car)===L;
 function prgMedal(id,rev,m){const k=id+(rev?'~r':''),v=PRG_MED[m]||0;if(!v||!PRG_SLOTS.has(k)||(PRG.m[k]||0)>=v)return false;PRG.m[k]=v;prgSave();return true;}
 function prgCup(d){if(PRG.w.includes(d))return;PRG.w.push(d);PRG.w.sort();prgSave();}
 // línea de premio o medalla nueva en la tarjeta de meta
@@ -4911,7 +4910,7 @@ function renderPilot(){const n=prgCount(),foc=document.activeElement&&document.a
   if(!libClasica())lista.sort((a,b)=>b.has-a.has); // primero lo ganado
   $('prgRew').innerHTML=lista.map(({L,has})=>{const [k,x]=L.need,use=has&&prgPuesta(L);
     const st=has?`<span>${t(use?'prgUsing':'prgUse')}</span>${prgFresh.includes(L.id)?`<i>${t('prgNew')}</i>`:''}`:k==='c'?'':`<em>${Math.min(n[k],x)}/${x}</em>`;
-    return `<button class="prgCard" data-liv="${L.car?L.id:LIVERIES.indexOf(L)}" aria-pressed="${use}" aria-disabled="${!has}"><span class="prgSw" style="background:${muestra(L)}"></span><b>${L.car?L.n:t('liv')[LIVERIES.indexOf(L)]}</b><small>${libClasica()?'':`<u>${L.car?CARS.find(c=>c.id===L.car).name:'Titán R1 · Lince R1'}</u>`}${prgCond(L)}</small><span class="st">${st}</span></button>`;}).join('');
+    return `<button class="prgCard" data-liv="${L.car?L.id:LIVERIES.indexOf(L)}" aria-pressed="${use}" aria-disabled="${!has}"><span class="prgSw" style="background:${muestra(L)}"></span><b>${L.car?L.n:t('liv')[LIVERIES.indexOf(L)]}</b><small>${libClasica()?'':`<u>${CARS.find(c=>c.id===L.car).name}</u>`}${prgCond(L)}</small><span class="st">${st}</span></button>`;}).join('');
   if(foc!=null){const b=$('prgRew').querySelector('[data-liv="'+foc+'"]');if(b)b.focus({preventScroll:true});}}
 function prgTab(v){$('prgBody').dataset.tab=v;$('prgTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));}
 // al abrir Piloto los premios quedan vistos; en esta visita siguen diciendo "Nuevo"
@@ -4919,7 +4918,7 @@ function prgOpen(){prgRead();const own=prgOwned();prgFresh=own.filter(x=>!PRG.se
   prgTab('m');setScr('pilot');for(const el of $('prgBody').children)el.scrollTop=0;}
 $('btnPilot').onclick=prgOpen;
 $('prgTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)prgTab(b.dataset.v);});
-$('prgRew').addEventListener('click',e=>{const b=e.target.closest('.prgCard');if(!b||b.getAttribute('aria-disabled')==='true')return;const L=prgTodos().find(q=>q.id===b.dataset.liv)||LIVERIES[+b.dataset.liv];if(libClasica())settings.livery=LIVERIES.indexOf(L);else{const o=Object.assign({},settings.libs);for(const c of L.car?[L.car]:prgLisos)o[c]=prgIdx(L);settings.libs=o;}saveSettings();ensureCar();b.focus({preventScroll:true});renderPilot();});
+$('prgRew').addEventListener('click',e=>{const b=e.target.closest('.prgCard');if(!b||b.getAttribute('aria-disabled')==='true')return;const L=prgTodos().find(q=>q.id===b.dataset.liv)||LIVERIES[+b.dataset.liv];if(libClasica())settings.livery=LIVERIES.indexOf(L);else settings.libs=Object.assign({},settings.libs,{[L.car]:prgIdx(L)});saveSettings();ensureCar();b.focus({preventScroll:true});renderPilot();});
 $('difList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;settings.dif=+b.dataset.v;saveSettings();setScr('car');});
 // ---------- Idiomas ----------
 const T={
@@ -6025,7 +6024,7 @@ function metaCam(dt,land){const F=S.finCam,c=S.car,trk=S.trk,cam=S.cam,H=S.W.H,i
   const fx=tx-cam.eye[0],fz=tz-cam.eye[2],l=Math.hypot(fx,fz)||1,of=land?(1.55+1.0*Math.max(0,(Math.cos(c.a)*fz-Math.sin(c.a)*fx)/l))*k:0;cam.tgt=[tx+fz/l*of,gy+(land?0.85:-1.75),tz-fx/l*of];cam.up=[0,1,0];cam.y=c.h;cam.a=c.a;const fv=(land?47:74)*Math.PI/180;cam.fov=fv;F.nuevo=false;}
 // ===== Retar: un código que se manda por donde sea, sin servidor. Lleva tramo, carro, clima, tiempo y nombre =====
 const RT_A='0123456789ABCDEFGHJKMNPQRSTVWXYZ',RT_N='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÁÉÍÓÚÜÑáéíóúüñ _.-',RT_V=1,RT_ST=['bosque','nieve','asfalto','desierto','colinas','riudecanyes','finlandia','portugal','suecia','montecarlo','vallserena','grecia']; // RT_ST: números fijos, los nuevos van al final; RT_V cambia si cambia el trazado de algún tramo
-const VERSION='27.12-A';$('verNum').textContent='Born to Rally · '+VERSION; // súbela en cada entrega: sale en Opciones y junto a los FPS
+const VERSION='27.12-B';$('verNum').textContent='Born to Rally · '+VERSION; // súbela en cada entrega: sale en Opciones y junto a los FPS
 const PORTAL=''; // lo rellena tools/portal.js. En un portal de juegos no hay enlaces hacia fuera ni botón propio de pantalla completa (lo ponen ellos)
 const JUEGO_URL=PORTAL?'':(/^https:\/\/[\w-]+\.itch\.io\/[\w-]*/.exec(document.referrer||'')||[''])[0]; // en itch.io la da el propio navegador; // página del juego (la de itch.io): si está, va en el mensaje del reto
 const retoCk=b=>{let h=7;for(const c of b)h=(h*31+(c==='1'?2:1))%1021;return h;};
@@ -7521,7 +7520,7 @@ function uiRender(){if(!uiNew())return;const q=(s,r)=>(r||document).querySelecto
  q('h2',$('scrGar')).textContent=ut('gar');lab($('garPrev'),ut('prevC'));lab($('garNext'),ut('nextC'));q('b',$('garGo')).textContent=ut(menuChamp?'takeC':'take');
  {const i=settings.car,C=CARS[i],O=claseCarros(claseDe(i));$('garDots').innerHTML=O.length>1?O.map(k=>`<i class="${k===i?'on':''}"></i>`).join(''):'';$('garPrev').hidden=$('garNext').hidden=O.length<2;$('garName').textContent=C.name;$('garTag').textContent=`${claseDe(i).replace('y','y ')} · ${H.tags[i]}`;$('garSpec').textContent=`${C.rwd?ut('rwd'):C.dCap<0.8?'4×2':'4×4'} · ${C.cv} ${t('pw')} · ${C.kg} kg`;
   const D=[['pow',C.cv/520],['grip',(C.grip-0.8)/0.3],['agil',(1400-C.kg)/400*0.6+(C.steer-0.9)/0.2*0.4]];$('garDials').innerHTML=D.map(([k,v])=>{v=clamp(v,0.08,1);const a=Math.PI*(1-v),x=30-22*Math.cos(Math.PI-a),y=30-22*Math.sin(a);return `<div role="img" aria-label="${ut(k)} ${Math.round(v*100)} %"><svg viewBox="0 0 60 36" aria-hidden="true"><path class="f" d="M8 30A22 22 0 0 1 52 30"/><path class="v" d="M8 30A22 22 0 0 1 52 30" pathLength="100" stroke-dasharray="${v*100} 100"/><path class="n" d="M30 30L${(30+17*Math.cos(a)).toFixed(1)} ${(30-17*Math.sin(a)).toFixed(1)}"/><circle cx="30" cy="30" r="3"/></svg><span>${ut(k)}</span></div>`;}).join('');
-  const G=$('garLiv'),act=libDe(C.id),igual=G.dataset.c===C.id,sx=G.scrollLeft;G.dataset.c=C.id;q('.garPaint>span').innerHTML=`${ut('paint')}: <b>${libNombre(act)}</b>`;G.innerHTML='';libLista(C.id).map((L,k)=>[L,k]).sort((a,b)=>(a[1]&&!a[0].car)-(b[1]&&!b[0].car)||a[1]-b[1]).forEach(([L,k])=>{const cerrada=!prgHas(L);if(cerrada&&!L.car)return;const b=document.createElement('button'),f=L.col||CAR_FAB[C.id];b.style.background=L.fab?`conic-gradient(${f[0]} 0 34%,${f[1]} 34% 67%,${f[2]} 67%)`:`linear-gradient(115deg,${L.body} 0 56%,${L.s1} 56% 76%,${L.s2} 76%)`;lab(b,libNombre(L));b.setAttribute('aria-pressed',String(L===act));if(cerrada){b.classList.add('cerrada');lab(b,libNombre(L)+'. '+prgCond(L));b.innerHTML=svg('candado');}b.onclick=()=>{if(Gar.sw||Gar.out)return;if(cerrada){$('scrGar').querySelector('.garPaint>span').innerHTML=`<b>${libNombre(L)}</b>: ${prgCond(L)}`;Snd.ui('no');return;}settings.libs=Object.assign({},settings.libs,{[C.id]:k});Gar.va(i,true);uiRender();};G.appendChild(b);});
+  const G=$('garLiv'),act=libDe(C.id),igual=G.dataset.c===C.id,sx=G.scrollLeft;G.dataset.c=C.id;q('.garPaint>span').innerHTML=`${ut('paint')}: <b>${libNombre(act)}</b>`;G.innerHTML='';libLista(C.id).forEach((L,k)=>{const cerrada=!prgHas(L);if(cerrada&&!L.car)return;const b=document.createElement('button'),f=L.col||CAR_FAB[C.id];b.style.background=L.fab?`conic-gradient(${f[0]} 0 34%,${f[1]} 34% 67%,${f[2]} 67%)`:`linear-gradient(115deg,${L.body} 0 56%,${L.s1} 56% 76%,${L.s2} 76%)`;lab(b,libNombre(L));b.setAttribute('aria-pressed',String(L===act));if(cerrada){b.classList.add('cerrada');lab(b,libNombre(L)+'. '+prgCond(L));b.innerHTML=svg('candado');}b.onclick=()=>{if(Gar.sw||Gar.out)return;if(cerrada){$('scrGar').querySelector('.garPaint>span').innerHTML=`<b>${libNombre(L)}</b>: ${prgCond(L)}`;Snd.ui('no');return;}settings.libs=Object.assign({},settings.libs,{[C.id]:k});Gar.va(i,true);uiRender();};G.appendChild(b);});
   {const e=G.querySelector('[aria-pressed=true]');if(igual)G.scrollLeft=sx;if(e&&G.scrollWidth>G.clientWidth+2){const x=e.offsetLeft-G.offsetLeft;if(x<G.scrollLeft+20||x+e.offsetWidth>G.scrollLeft+G.clientWidth-20)G.scrollLeft=x-(G.clientWidth-e.offsetWidth)/2;}}} // la elegida, siempre a la vista
  // afuera
  {const si=settings.stage,st=STAGES[si],id=st.id,c=getStage(si),lock=seasonLocked(id),sea=seasonOf(id),snow=isSnowing(id);

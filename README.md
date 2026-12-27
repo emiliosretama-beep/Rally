@@ -36,7 +36,7 @@ En los menús se navega con las flechas o la cruceta; Enter o A acepta y Esc o B
 
 ## Versiones
 
-- `index.html`: la **estable**. Desde el 27 de diciembre de 2026 es la **27.12-A** (detalles en `docs/DEV-UNIDO.md`).
+- `index.html`: la **estable**. Desde el 27 de diciembre de 2026 es la **27.12-B** (detalles en `docs/DEV-UNIDO.md`).
 - `born-to-rally-DEV.html`: donde se trabaja; se pasa copiándola encima de `index.html` con permiso de Emilio. Hoy es idéntica a la estable.
 - `respaldos/born-to-rally-ESTABLE-26.12-C.html`: la estable anterior (la 26.12-B y las del 24 de diciembre y de noviembre también están ahí). Para volver a ella, cópiala encima de `index.html`.
 - **Clasificación online de los 11 carros**: tablas nuevas, desde cero (`ranking/supabase-v5.sql`, pasos en `ranking/README.md`). Mientras no se
