@@ -49,7 +49,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   await p.screenshot({path:path.join(OUT,'carrera.png')});
   ok(ran,'la carrera dibujada arranca y el crono avanza');
 
-  console.log('5. Clasificación: temporada nueva, 11 carros (sin tocar el servidor real: la respuesta es falsa)');
+  console.log('5. Clasificación: temporada nueva, 12 carros (sin tocar el servidor real: la respuesta es falsa)');
   const sent=[];
   await p.route(/rest\/v1\/rpc\/rally[67]_(submit|top)/,r=>{const body=JSON.parse(r.request().postData()||'{}');sent.push(body);
     r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(/submit/.test(r.request().url())?{rank:1,total:1,best_ms:body.p_time_ms,improved:true,name:'Test'}:{top:[],me:null,total:0})});});
@@ -68,13 +68,13 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   const rs=sent.find(b=>b.p_stage==='rally2');
   ok(rally.done.join(',')==='bosque,nieve,asfalto,grecia,colinas','el Rally completo corre los 5 tramos originales en orden ('+rally.done.join(', ')+')');
   ok(!!rs&&rs.p_cp.length===5&&Math.abs(rs.p_cp.reduce((a,b)=>a+b,0)-rs.p_time_ms)<=10,'envía el total del rally con los 5 tiempos que suman el total '+(rs?`(${rally.time})`:'(no se envió)'));
-  // las tablas del servidor (ranking/supabase-v6.sql y v7) coinciden con los tramos del juego: una por tramo y sus puntos de control
-  const sqlRows={},sqlN={};for(const m of ['supabase-v6.sql','supabase-v7.sql'].map(f=>require('fs').readFileSync(path.resolve(__dirname,'..','ranking',f),'utf8')).join('\n').replace(/'rally2'/g,"'rallydos'").matchAll(/\('([a-z]+)', '([a-z0-9]+)', (true|false), (\d+), (\d+|null),/g)){sqlRows[m[1]]={cp:m[5]==='null'?null:+m[5]};(sqlN[m[1]]=sqlN[m[1]]||new Set()).add(m[2]+m[3]);}
+  // las tablas del servidor (ranking/supabase-v6.sql, v7 y v8) coinciden con los tramos del juego: una por tramo y sus puntos de control
+  const sqlRows={},sqlN={};for(const m of ['supabase-v6.sql','supabase-v7.sql','supabase-v8.sql'].map(f=>require('fs').readFileSync(path.resolve(__dirname,'..','ranking',f),'utf8')).join('\n').replace(/'rally2'/g,"'rallydos'").matchAll(/\('([a-z]+)', '([a-z0-9]+)', (true|false), (\d+), (\d+|null),/g)){sqlRows[m[1]]={cp:m[5]==='null'?null:+m[5]};(sqlN[m[1]]=sqlN[m[1]]||new Set()).add(m[2]+m[3]);}
   const lbG=await p.evaluate(()=>{settings.lang='es';applyLang();lbBoard='montecarlo';setScr('lb');
     return {boards:LB_BOARDS.map(b=>b==='rally'?{b:'rallydos',cp:null}:{b,cp:Math.floor((getStage(STAGES.findIndex(q=>q.id===b)).trk.finishD-getStage(STAGES.findIndex(q=>q.id===b)).trk.startD)/CPD)}),
       tabs:[...$('lbTabs').children].map(x=>x.textContent).join(','),title:$('lbTitle').textContent};});
-  const lbBad=lbG.boards.filter(x=>!sqlRows[x.b]||sqlRows[x.b].cp!==x.cp||sqlN[x.b].size!==22).map(x=>x.b);
-  ok(lbBad.length===0&&lbG.boards.length===12,`el SQL del servidor tiene tablas de los 11 carros, en seco y mojado, para los ${lbG.boards.length-1} tramos y el rally, con sus puntos de control`+(lbBad.length?' — no cuadran: '+lbBad.join(', '):''));
+  const lbBad=lbG.boards.filter(x=>!sqlRows[x.b]||sqlRows[x.b].cp!==x.cp||sqlN[x.b].size!==24).map(x=>x.b);
+  ok(lbBad.length===0&&lbG.boards.length===12,`el SQL del servidor tiene tablas de los 12 carros, en seco y mojado, para los ${lbG.boards.length-1} tramos y el rally, con sus puntos de control`+(lbBad.length?' — no cuadran: '+lbBad.join(', '):''));
   ok(lbG.tabs==='TC1,TC2,TC3,TC4,TC5,TC6,TC7,TC8,TC9,TC10,TC11,Rally'&&/^TC7 · Montecarlo/.test(lbG.title),`la pantalla de clasificación tiene las 12 pestañas (${lbG.tabs}) y "${lbG.title}"`);
   await p.screenshot({path:path.join(OUT,'clasificacion.png')});
   // mientras no se ejecute el SQL nuevo, el servidor no conoce las tablas nuevas: la tarjeta de meta no dice "tiempo no válido"

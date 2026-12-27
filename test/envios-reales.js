@@ -1,6 +1,6 @@
 // Guarda los envíos REALES que el juego DEV haría a rally7_submit: carreras completas con el piloto automático en los
-// 11 tramos × 11 carros × seco/mojado (242), de día y con la estación por defecto. Sirven para comprobar en un PostgreSQL
-// local que ranking/supabase-v6.sql los acepta (test/sql-v6.test.sh).
+// 11 tramos × 12 carros × seco/mojado (264), de día y con la estación por defecto. Sirven para comprobar en un PostgreSQL
+// local que ranking/supabase-v8.sql los acepta (test/sql-v8.test.sh).
 // Uso: node test/envios-reales.js [salida.json]     (PARTES=n cambia cuántos navegadores corren a la vez)
 // TODA petición a Supabase se intercepta y se contesta aquí: nada llega al servidor real.
 const {chromium}=require('playwright');const path=require('path'),fs=require('fs'),os=require('os');
@@ -40,7 +40,7 @@ async function parte(k,todos,errs){
   const todos=[],errs=[];
   await Promise.all(Array.from({length:PARTES},(_,k)=>parte(k,todos,errs)));
   const out=todos.filter(Boolean);fs.writeFileSync(OUT,JSON.stringify(out));
-  console.log(`${out.length} de 242 envíos guardados en ${OUT}`);
+  console.log(`${out.length} de 264 envíos guardados en ${OUT}`);
   if(errs.length)console.log('ERRORES:',JSON.stringify(errs.slice(0,10)));
-  process.exit(out.length===242&&!errs.length?0:1);
+  process.exit(out.length===264&&!errs.length?0:1);
 })().catch(e=>{console.error(e);process.exit(1);});

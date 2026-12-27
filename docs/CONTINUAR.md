@@ -1,12 +1,12 @@
-# Para seguir con Born to Rally en otra sesión (26 de diciembre de 2026)
+# Para seguir con Born to Rally en otra sesión (27 de diciembre de 2026)
 
 Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.md`.
 
 ## Dónde está todo
 
-- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **27.12-B** (DEV y estable; itch.io tiene la 26.12-C) (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
-- **`born-to-rally-DEV.html`** es la fuente y se edita directamente (14 MB, un solo HTML con WebGL2 y sin librerías).
-- **`index.html`** en esta rama es la **estable**: la 27.12-B, igual a la DEV. La anterior está en `respaldos/born-to-rally-ESTABLE-26.12-C.html`.
+- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **27.12-C** sólo en la DEV (carro nuevo, Súbito Imperio); la estable sigue en la 27.12-B e itch.io en la 26.12-C (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
+- **`born-to-rally-DEV.html`** es la fuente y se edita directamente (15.8 MB, un solo HTML con WebGL2 y sin librerías).
+- **`index.html`** en esta rama es la **estable**: la 27.12-B. La anterior está en `respaldos/born-to-rally-ESTABLE-26.12-C.html`.
 - La rama `main` sirve **otra aplicación** (Business AI) en GitHub Pages. No pisarla.
 - `web/` + `node tools/web.js` arman la página web con el juego. `node tools/portal.js crazygames` arma la versión para portales.
 - `claude/rally-portadas` (`portadas/taller`): programas para hacer portadas. `tools/video/`: videos cuadro por cuadro.
@@ -25,7 +25,7 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 - Estilo low-poly. Lo que más importa después de que se vea bien son los **FPS en tableta**.
 - 11 tramos con nombre de país; los repetidos llevan número (Finlandia 2, Suecia 2, España 2). Campeonato de **12** carreras y 6 países; Alemania y Reino Unido quedan fuera.
 - Las libreas son premios. Los arcos sólo llevan patrocinadores inventados; los letreros de cuadros junto a la meta se quedan. Sin barra de avance en carrera.
-- Hasta 1.5 m fuera de la pista no frena. 5 marchas (Coloso, 6). El mundo va al 80 % de lo que marca el velocímetro (`RITMO`).
+- Hasta 1.5 m fuera de la pista no frena. 5 marchas (Coloso y Súbito Imperio, 6). El mundo va al 80 % de lo que marca el velocímetro (`RITMO`).
 - Sin neumáticos a elegir. Parrillas iguales. Tres ambientes: Nuevo (`fac`), Normal (`new`) y Rendimiento (`old`).
 - El oro no se debe poder ganar a fondo sin frenar (`test/sin-frenar.test.js`).
 
@@ -35,14 +35,16 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 - Unidades: `K=0.08` m por px, `SP=6` px entre puntos de la pista.
 - Pruebas: `. test/bateria.sh` define `$L`, `$C` y `run`.
   - Con `$C` (menú clásico): `rally`, `etapa2`, `etapa3`, `progresion` (necesita el historial completo de git) y `camara-menu` (ésta recibe además el archivo como argumento). Las demás, con `$L`.
-  - `rally.test.js` tarda de 10 a 14 minutos: en segundo plano, con 1500 s de margen. Debe dar 253 OK.
+  - `rally.test.js` tarda de 10 a 14 minutos: en segundo plano, con 1500 s de margen. Debe dar 264 OK.
   - Con más de 3 pruebas pesadas a la vez, la máquina se satura y salen fallos falsos de tiempo agotado.
   - Si se toca la física: `node test/ref-tiempos.js` contra `test/ref-base.json`, más `sin-frenar`, `orilla`, `salida`, `rivales` y `etapa1`.
 - Ver el juego: `OUT=carpeta node tools/ver/cabina.js born-to-rally-DEV.html prefijo` (ruta completa del archivo). También `cielos.js`, `gente.js` y `opciones.js`; `python3 tools/ver/hoja.py salida.png ancho columnas fotos…` las junta.
 - Los errores gráficos del chip de la tableta no salen aquí (dibujo por software). `test/imagen.test.js` imita la falta de precisión.
 - **Subir `VERSION` en cada entrega** y poner la fecha en el nombre del archivo, para no confundir versiones.
 
-## Última batería (26.12-B)
+## Última batería
+
+En la 27.12-C (12 carros): rally 264, progresión 213, etapa1 48, etapa2 117, etapa3 95, carros 47, garaje 41, garaje-ancho 10, sin-frenar 36, repetición 30, meta 28, suspensión 26, portal 20, reto 20, imagen 14, campeonato 13, actualizar 10 (desde la 27.12-B) y `sql-v8` 39. Los tiempos del piloto con los carros de antes son idénticos.
 
 En la 27.12-B: rally 253, progresión 213, etapa1 48, etapa2 117, etapa3 95, carros 43, garaje 41, garaje-ancho 10, repetición 30, meta 28, suspensión 24, portal 20, reto 20, táctil 18, web 18, imagen 14, campeonato 13, actualizar 10, pausa-menu 5 y botones; tiempos del piloto idénticos (rally, etapa3, repetición, meta, imagen y suspensión, antes del arreglo del garaje, que es sólo CSS y orden de botones).
 
@@ -52,9 +54,13 @@ rally 253, progresión 213, etapa1 48, etapa2 117, etapa3 95, ambiente 65, carro
 
 ## Clasificación online
 
-Proyecto de Supabase del autor con `ranking/supabase-v7.sql` **ya aplicado** y comprobado (Grecia y el rally de cinco responden). La dirección y la clave pública están en `LB_CFG`. No hace falta tocar nada.
+Proyecto de Supabase del autor con `ranking/supabase-v7.sql` **ya aplicado** y comprobado (Grecia y el rally de cinco responden). La dirección y la clave pública están en `LB_CFG`. 
+
+**Falta aplicar `ranking/supabase-v8.sql`** (sólo suma 24 filas para el Súbito Imperio). Sin él, los otros 11 carros siguen igual y los tiempos del nuevo no se guardan en línea; el juego no muestra ningún error.
 
 ## Pendiente
+
+0. **Súbito Imperio (27.12-C):** espera el visto bueno del autor para pasar a estable. Al pasarlo: respaldo de la 27.12-B, v8 en Supabase antes de subirlo a itch.io, y cambiar «11 carros» por 12 (y añadir su ficha) en `README.md`, `web/`, `pwa/manifest.json` y `tools/crazygames/`. La página privada de pruebas admite 16 MiB: el juego ya va en 15.8 MB, así que otro carro no cabe sin aligerar antes.
 
 1. **Confirmar en la tableta** que no haya rayas en el suelo en Ultra (se corrigió la causa más probable, sin poder reproducirla). El salto al volver a la pista ya lo dio por bueno el autor. En los videos, mirar siempre el número junto a los FPS.
 2. Hecho: el autor subió la 26.12-C a itch.io el 26 de diciembre. Falta la 27.12-B, que corrige el botón del garaje en teléfono.

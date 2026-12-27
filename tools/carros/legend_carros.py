@@ -5,9 +5,10 @@ import base64, glob, io, json, pathlib, struct, sys
 import numpy as np
 from PIL import Image
 CAR = {'centella': 'lancia_037_legend', 'coloso': 'audi_quattro_s1_legend', 'saeta': 'lancia_stratos_legend', 'coyote': 'porsche_911_legend'}
+if len(sys.argv) > 3: CAR = {sys.argv[3]: sys.argv[4]}  # un solo carro: id y nombre del GLB
 EM = {'faro_luz': [1.75, 1.75, 1.65], 'calavera': [1.2, .10, .09], 'luz_roja': [1.3, .1, .08], 'luz_naranja': [1.25, .5, .08]}
 AQUI = pathlib.Path(sys.argv[2]); Z = pathlib.Path(sys.argv[1]); LJ = json.loads((Z / 'libreas/libreas.json').read_text())
-DE = {'centella': 'montecarlo83', 'coloso': 'sanremo85', 'saeta': 'verde', 'coyote': 'marino'}  # la de equipo
+DE = {'centella': 'montecarlo83', 'coloso': 'sanremo85', 'saeta': 'verde', 'coyote': 'marino', 'subito': '98'}  # la de equipo
 srgb = lambda c: c * 12.92 if c <= .0031308 else 1.055 * c ** (1 / 2.4) - .055
 b64 = lambda a: base64.b64encode(a.tobytes()).decode()
 out = {}
@@ -44,11 +45,11 @@ for k, name in CAR.items():
     pn = io.BytesIO(); im.quantize(64, dither=0).save(pn, 'PNG', optimize=True)
     T = lambda s: [-nod[s]['translation'][2], nod[s]['translation'][1], abs(nod[s]['translation'][0])]
     # centro de cada faro de noche: triángulos de 'faro_luz' que se tocan
-    ep, _, _, em = junta(nod['faros_extra']); T3 = ep[em == 'faro_luz'].reshape(-1, 3, 3); G = []
+    ep, _, _, em = junta(nod['faros_extra']) if 'faros_extra' in nod else (np.zeros((0, 3)), 0, 0, np.array([])); T3 = ep[em == 'faro_luz'].reshape(-1, 3, 3); G = []
     for t in T3:
         ks = {tuple(np.round(q, 2)) for q in t}; jun = [g for g in G if g[0] & ks]; G = [g for g in G if not g[0] & ks]
         G.append((set().union(ks, *[g[0] for g in jun]), [t] + [x for g in jun for x in g[1]]))
     pods = sorted([round(float(v), 3) for v in np.concatenate(g[1]).mean(0)] for g in G)
-    out[k] = {'col': cols, 'cuerpo': pack(body), 'extra': pack(junta(nod['faros_extra'])), 'pods': pods, 'del': pack(junta(nod['rueda_DI'])), 'tra': pack(junta(nod['rueda_TI'])), 'ejes': [T('rueda_DI'), T('rueda_TI')], 'largo': [round(float(xs.min()), 3), round(float(xs.max()), 3)], 'faro': fr, 'cala': tl, 'escape': ex, 'tam': im.size, 'librea': base64.b64encode(pn.getvalue()).decode()}
+    out[k] = {'col': cols, 'cuerpo': pack(body), **({'extra': pack(junta(nod['faros_extra'])), 'pods': pods} if 'faros_extra' in nod else {}), 'del': pack(junta(nod['rueda_DI'])), 'tra': pack(junta(nod['rueda_TI'])), 'ejes': [T('rueda_DI'), T('rueda_TI')], 'largo': [round(float(xs.min()), 3), round(float(xs.max()), 3)], 'faro': fr, 'cala': tl, 'escape': ex, 'tam': im.size, 'librea': base64.b64encode(pn.getvalue()).decode()}
     print(k, name, len(body[0]) // 3, 'tri', 'librea', im.size, len(pn.getvalue()) // 1024, 'KB', 'faro', fr, 'cala', tl, 'escape', ex, 'ejes', out[k]['ejes'])
 s = json.dumps(out, separators=(',', ':')); (AQUI / 'carros.json').write_text(s); print('carros.json', len(s) // 1024, 'KB')

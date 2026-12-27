@@ -278,3 +278,12 @@ Emilio pidió que cada tramo se llame como el país que lo inspiró. Los `id` no
 - Diferencias con la estable: sin la etiqueta de búsqueda de la página de prueba, el enlace de los retos es el de la propia página, y la descripción dice 12 carreras.
 - Prueba: `node test/pwa.test.js`. No correr varias a la vez.
 - Pendiente para Google Play: política de privacidad (la clasificación manda un nombre, un identificador al azar y los tiempos a Supabase), botón Atrás de Android y `assetlinks.json` con la huella de la firma de Play.
+
+## Súbito Imperio, carro 12 (27.12-C, sólo DEV)
+
+- Rally Legend, 4×4 turbo, 300 CV, 1230 kg, 6 marchas, 220 km/h. Va entre el Coloso y la Centella: el piloto automático tarda 0.978 de lo que tarda el Nopal R2 (Coloso 0.953, Centella 1.000). Es el índice 11 de `CARS`, al final, para no mover los ajustes guardados; el orden en pantalla lo da `CAR_ORD`.
+- 5 libreas: la principal y 4 que se ganan (`LIB_NEED.subito`). Cabina propia con pantallas; motor bóxer en `MOT`.
+- Al sumar un carro hay que tocar también `tags` (español e inglés), `CAR_FAB`, `CAR_REF_K`, `CAR_BASE` y `CAR_ORD`. Si falta `tags`, el garaje dice «undefined»; ahora lo revisa `test/carros.test.js`.
+- En los filtros de Tiempos los Legend salen sólo con la primera palabra («Súbito»), porque el nombre entero no cabe.
+- `tools/carros/legend_*.py` aceptan un solo carro, `meter_legend.py` lo mete en `legend-data` y `aligerar.py` recomprime las imágenes sin perder ni un píxel (comprobado): 16.42 → 15.82 MB con el carro incluido.
+- Clasificación: `ranking/supabase-v8.sql`, generado con `CARRO=subito node test/medir-limites.js > test/limites-v8.json && node ranking/generar-v8.js` y probado con `test/sql-v8.test.sh` y 264 envíos reales.

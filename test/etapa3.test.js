@@ -83,20 +83,20 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   const srv=servidor();
   const {p,ctx}=await open(b,srv);
 
-  console.log('1. Envío: 11 tramos x 11 carros x seco/mojado');
+  console.log('1. Envío: 11 tramos x 12 carros x seco/mojado');
   const combos=await p.evaluate(()=>FREE.map(i=>({si:i,id:STAGES[i].id})));
   const CID=await p.evaluate(()=>CARS.map(c=>c.id)),esperado=[];
-  for(const c of combos)for(let car=0;car<11;car++)for(const wet of [false,true]){
+  for(const c of combos)for(let car=0;car<12;car++)for(const wet of [false,true]){
     const n=await p.evaluate(([si,car,wet])=>{settings.car=car;settings.rain=wet;return __fin(si);},[c.si,car,wet]);
     esperado.push({stage:c.id,car:CID[car],wet,n});}
   await p.evaluate(()=>toMenu('title'));
-  await until(()=>srv.de('rally7_submit').length>=242);
+  await until(()=>srv.de('rally7_submit').length>=264);
   const env=srv.de('rally7_submit').map(x=>x.body);
-  ok(env.length===242&&srv.log.every(x=>x.fn==='rally7_submit'),`242 envíos a rally7_submit (${env.length}) y ninguno a las tablas de antes`);
+  ok(env.length===264&&srv.log.every(x=>x.fn==='rally7_submit'),`264 envíos a rally7_submit (${env.length}) y ninguno a las tablas de antes`);
   const malos=esperado.filter((e,i)=>{const x=env[i]||{};return !(x.p_stage===e.stage&&x.p_car===e.car&&x.p_wet===e.wet&&/lluvia/.test(x.p_cond)===e.wet&&!/regreso/.test(x.p_cond)&&
     x.p_time_ms===90000&&x.p_cp.length===e.n&&x.p_name&&x.p_player&&Object.keys(x).sort().join()==='p_car,p_cond,p_cp,p_name,p_player,p_stage,p_time_ms,p_wet');});
-  ok(combos.length===11&&malos.length===0,'p_stage, p_car, p_wet, p_cond y p_cp correctos en las 242 combinaciones '+J(malos.slice(0,3)));
-  ok(new Set(env.map(x=>x.p_stage+x.p_car+x.p_wet)).size===242,'242 tablas distintas');
+  ok(combos.length===11&&malos.length===0,'p_stage, p_car, p_wet, p_cond y p_cp correctos en las 264 combinaciones '+J(malos.slice(0,3)));
+  ok(new Set(env.map(x=>x.p_stage+x.p_car+x.p_wet)).size===264,'264 tablas distintas');
 
   console.log('2. Lo que no envía y el rally clásico');
   srv.log.length=0;
@@ -137,7 +137,7 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   ok(s.rows[0].small==='Verano · De noche'&&!/Rally/.test(s.rows[0].small),'la fila solo lleva condiciones ('+s.rows[0].small+')');
   ok(s.rows[0].nm.startsWith('<img')&&await p.evaluate(()=>!window.__xss&&!$('lbList').querySelector('img')),'un nombre con HTML se escapa');
   const aj=s.aj;let bien=true;
-  for(const [sel,k,campo,valor] of [['#lbTabs',1,'p_stage','nieve'],['#lbCls',0,'p_cars',null],['#lbCls',1,'p_cars',['r1','lince']],['#lbCar',1,'p_cars',['lince']],['#lbCar',1,'p_cars',['r1','lince']],['#lbCls',3,'p_cars',['fiera']],['#lbCls',5,'p_cars',['coloso','centella','saeta','coyote']],['#lbCar',3,'p_cars',['coyote']],['#lbCls',4,'p_cars',['lino','rayo']],['#lbCar',0,'p_cars',['lino']],['#lbWet',1,'p_wet',true],['#lbTabs',6,'p_stage',null],['#lbWet',0,'p_wet',false]]){
+  for(const [sel,k,campo,valor] of [['#lbTabs',1,'p_stage','nieve'],['#lbCls',0,'p_cars',null],['#lbCls',1,'p_cars',['r1','lince']],['#lbCar',1,'p_cars',['lince']],['#lbCar',1,'p_cars',['r1','lince']],['#lbCls',3,'p_cars',['fiera']],['#lbCls',5,'p_cars',['coloso','centella','subito','saeta','coyote']],['#lbCar',4,'p_cars',['coyote']],['#lbCls',4,'p_cars',['lino','rayo']],['#lbCar',0,'p_cars',['lino']],['#lbWet',1,'p_wet',true],['#lbTabs',6,'p_stage',null],['#lbWet',0,'p_wet',false]]){
     const n=srv.de('rally6_top').length;
     await p.evaluate(()=>{LB.cache={};});await p.click(`${sel} button >> nth=${k}`);await until(()=>srv.de('rally6_top').length>n);await lista(p,2);
     const x=srv.de('rally6_top').pop().body,v=valor===null&&campo==='p_stage'?await p.evaluate(()=>LB_BOARDS[6]):valor;s=await lb(p);

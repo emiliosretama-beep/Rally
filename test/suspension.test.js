@@ -1,4 +1,4 @@
-// En el aire cuelgan las cuatro ruedas y al aterrizar vuelven a su sitio sin brincos ni hundirse, en los 11 carros y en la repetición. Uso: GAME=archivo node test/suspension.test.js
+// En el aire cuelgan las cuatro ruedas y al aterrizar vuelven a su sitio sin brincos ni hundirse, en los 12 carros y en la repetición. Uso: GAME=archivo node test/suspension.test.js
 const {chromium}=require('playwright'),path=require('path');const F=path.resolve(process.env.GAME||__dirname+'/../born-to-rally-DEV.html');let mal=0;const ok=(c,t)=>{console.log((c?'  OK    ':'  FALLA ')+t);if(!c)mal++;};
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),p=await b.newPage({viewport:{width:320,height:200}});p.on('pageerror',e=>ok(false,'error '+e.message));await p.route(/^https?:/,r=>r.abort());await p.addInitScript(()=>localStorage.setItem('tramo3d:tutSeen','1'));
 await p.goto('file://'+F);await p.waitForFunction(()=>typeof S!=='undefined'&&S.mode==='menu'&&!!S.W,null,{timeout:90000});

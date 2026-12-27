@@ -6,6 +6,7 @@ import base64, glob, io, json, math, pathlib, struct, sys
 import numpy as np
 from PIL import Image
 CAR = {'centella': 'lancia_037_legend', 'coloso': 'audi_quattro_s1_legend', 'saeta': 'lancia_stratos_legend', 'coyote': 'porsche_911_legend'}
+if len(sys.argv) > 3: CAR = {sys.argv[3]: sys.argv[4]}  # un solo carro: id y nombre del GLB
 MOV = ['volante', 'palanca_cambios', 'freno_mano', 'pedal_embrague', 'pedal_freno', 'pedal_acelerador', 'aguja_rpm', 'aguja_velocidad']
 AQUI = pathlib.Path(sys.argv[2]); b64 = lambda a: base64.b64encode(a.tobytes()).decode()
 srgb = lambda c: np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - .055)

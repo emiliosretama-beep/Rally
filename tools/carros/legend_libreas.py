@@ -6,7 +6,9 @@ AQUI = pathlib.Path(sys.argv[2]); Z = pathlib.Path(sys.argv[1])
 L = {'centella': ('lancia_037_legend', [('tricolor', 'Turbo Taco 4'), ('negra', 'Nopalub 2'), ('celeste', 'Relampo 3')]),
      'coloso': ('audi_quattro_s1_legend', [('pikes', 'Turbo Taco 1'), ('colores83', 'Garrazo 4'), ('roja', 'ERAGames 81')]),
      'saeta': ('lancia_stratos_legend', [('azul', 'Gravazul 4'), ('roja', 'Nopalub 14'), ('olas', 'Gravazul 8')]),
-     'coyote': ('porsche_911_legend', [('safari', 'ERAGames 14'), ('celeste', 'Nopalub 3'), ('roja', 'Turbo Taco 14')])}
+     'coyote': ('porsche_911_legend', [('safari', 'ERAGames 14'), ('celeste', 'Nopalub 3'), ('roja', 'Turbo Taco 14')]),
+     'subito': (sys.argv[4] if len(sys.argv) > 4 else '', [('roja', 'Relampo 7'), ('2004', 'ERAGames 1'), ('99', 'Frenazzo 5'), ('95', 'Nopalub 4')])}
+L = {k: v for k, v in L.items() if (k == sys.argv[3] if len(sys.argv) > 3 else k != 'subito')}
 J = json.loads((Z / 'libreas/libreas.json').read_text()); out = {}
 for k, (auto, ls) in L.items():
     out[k] = []

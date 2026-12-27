@@ -7,6 +7,15 @@ Cada jugador aparece una sola vez por tabla, con su mejor tiempo, el coche y las
 Mientras `LB_CFG` (en `index.html`) esté vacío, el juego funciona igual que antes: sin botón de
 clasificación y sin conexiones a internet.
 
+## Carro nuevo: Súbito Imperio (`supabase-v8.sql`, para la 27.12-C)
+
+Va **encima de la v7** y sólo suma 24 filas. No cambia funciones, tiempos ni los límites de los otros carros.
+
+1. Supabase → **SQL Editor** → **New query** → pega todo `ranking/supabase-v8.sql` → **Run** (*Success*).
+2. `select count(*) from public.rally6_boards;` debe responder **332**.
+
+- Se puede pegar antes de subir el juego nuevo: a la versión anterior no le afecta. Si no está, el carro nuevo se puede correr, pero sus tiempos no se guardan en línea.
+
 ## Grecia en lugar de Dunas rojas (`supabase-v7.sql`, para la versión DEV del 25 de diciembre)
 
 Va **encima de la v6** y sólo suma: 44 filas (Petrovouni y el Rally clásico nuevo) y tres funciones `rally7_*`. No cambia tablas, tiempos ni funciones: la versión con Dunas rojas sigue funcionando igual, y los otros diez tramos comparten tiempos.
