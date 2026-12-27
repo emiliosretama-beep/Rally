@@ -9,7 +9,7 @@ sistema de respaldo), sin librerías ni recursos externos: hasta las fuentes van
   Cada uno se puede correr **de ida o de regreso**. El campeonato visita seis países: Suecia, Finlandia y España con sus dos tramos, y Montecarlo, Portugal y Grecia con el suyo de ida y de regreso.
 - **Condiciones**: 4 estaciones, día o noche, seco o lluvia/nieve. Cada combinación cambia
   el agarre y el aspecto del tramo.
-- **11 coches en 5 categorías** (Rally 1, 2, 3, 4 y Rally Legend), con cabina propia, y libreas que se ganan jugando.
+- **12 coches en 5 categorías** (Rally 1, 2, 3, 4 y Rally Legend), con cabina propia, y libreas que se ganan jugando.
 - **Modos**: **Campeonato** (12 carreras en 6 países, con rivales y puntos) y **Juego libre**: tramo único o un rally de
   5 tramos hecho a tu gusto.
 - Copiloto con notas de ritmo en pantalla y por voz, coche fantasma, daños, medallas.
@@ -39,7 +39,7 @@ En los menús se navega con las flechas o la cruceta; Enter o A acepta y Esc o B
 - `index.html`: la **estable**. Desde el 27 de diciembre de 2026 es la **27.12-B** (detalles en `docs/DEV-UNIDO.md`).
 - `born-to-rally-DEV.html`: donde se trabaja; se pasa copiándola encima de `index.html` con permiso de Emilio. Hoy es idéntica a la estable.
 - `respaldos/born-to-rally-ESTABLE-26.12-C.html`: la estable anterior (la 26.12-B y las del 24 de diciembre y de noviembre también están ahí). Para volver a ella, cópiala encima de `index.html`.
-- **Clasificación online de los 11 carros**: tablas nuevas, desde cero (`ranking/supabase-v5.sql`, pasos en `ranking/README.md`). Mientras no se
+- **Clasificación online de los 12 carros**: tablas nuevas, desde cero (`ranking/supabase-v5.sql`, pasos en `ranking/README.md`). Mientras no se
   apliquen en Supabase, el juego avisa y no manda nada. La estable de antes de este cambio, con la clasificación en pausa, es la del commit `7f4648c`.
 - Los récords de tiempo empiezan de cero por el ritmo nuevo; medallas, ajustes y campeonato de quien ya jugaba se conservan (`node test/actualizar.test.js`).
 

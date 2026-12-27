@@ -279,7 +279,7 @@ Emilio pidió que cada tramo se llame como el país que lo inspiró. Los `id` no
 - Prueba: `node test/pwa.test.js`. No correr varias a la vez.
 - Pendiente para Google Play: política de privacidad (la clasificación manda un nombre, un identificador al azar y los tiempos a Supabase), botón Atrás de Android y `assetlinks.json` con la huella de la firma de Play.
 
-## Súbito Imperio, carro 12 (27.12-C, sólo DEV)
+## Súbito Imperio, carro 12 (27.12-C, DEV y estable)
 
 - Rally Legend, 4×4 turbo, 300 CV, 1230 kg, 6 marchas, 220 km/h. Va entre el Coloso y la Centella: el piloto automático tarda 0.978 de lo que tarda el Nopal R2 (Coloso 0.953, Centella 1.000). Es el índice 11 de `CARS`, al final, para no mover los ajustes guardados; el orden en pantalla lo da `CAR_ORD`.
 - 5 libreas: la principal y 4 que se ganan (`LIB_NEED.subito`). Cabina propia con pantallas; motor bóxer en `MOT`.
