@@ -287,3 +287,13 @@ Emilio pidió que cada tramo se llame como el país que lo inspiró. Los `id` no
 - En los filtros de Tiempos los Legend salen sólo con la primera palabra («Súbito»), porque el nombre entero no cabe.
 - `tools/carros/legend_*.py` aceptan un solo carro, `meter_legend.py` lo mete en `legend-data` y `aligerar.py` recomprime las imágenes sin perder ni un píxel (comprobado): 16.42 → 15.82 MB con el carro incluido.
 - Clasificación: `ranking/supabase-v8.sql`, generado con `CARRO=subito node test/medir-limites.js > test/limites-v8.json && node ranking/generar-v8.js` y probado con `test/sql-v8.test.sh` y 264 envíos reales.
+
+## Ligas de amigos (28.12-A, sólo DEV)
+
+- Dentro de Reto semanal, pestañas «Todos» y «Ligas» (`renderWeekTabs`, `ligaShow`, `ligaPinta`). Se crea una liga, se manda un código `LIGA-XXXXXX` y se entra pegando el código o el mensaje entero, también en «¿Te retaron?».
+- No hay carrera nueva: cuenta el mejor tiempo del reto semanal, ya validado por `rally7_week_submit`. Puntos por puesto dentro de la liga: 25, 18, 15, 12, 10, 8, 6, 4, 2 y 1. Temporada de 4 semanas desde la semana en que se creó; después se enseña al campeón y se empieza de cero.
+- A cada piloto le cuentan las semanas desde que entró. Empate exacto: los dos se llevan los puntos del puesto.
+- Topes en el servidor: 30 pilotos por liga, 5 ligas por piloto, 120 ligas nuevas por hora en total. Los nombres pasan por `rally_clean_name` (2 a 14 letras, sin groserías). Sólo ve la tabla quien está dentro.
+- Sin cuentas: el piloto es el aparato (`lbId`). En otro aparato, o si se borran los datos del navegador, es otro piloto. Quien crea la liga no puede sacar a nadie.
+- Se piden con `LB.call` y no con `LB.pide`, para que un 404 de las ligas no apague la clasificación.
+- Descartado por ahora: tramo diario (con pocos jugadores se ve vacío) e intentos limitados (sin cuentas es fácil saltárselos).

@@ -7,6 +7,16 @@ Cada jugador aparece una sola vez por tabla, con su mejor tiempo, el coche y las
 Mientras `LB_CFG` (en `index.html`) esté vacío, el juego funciona igual que antes: sin botón de
 clasificación y sin conexiones a internet.
 
+## Ligas de amigos (`supabase-v9.sql`, para la 28.12-A)
+
+Va **encima de la v7** (y de la v8, en cualquier orden). Crea dos tablas y cinco funciones `rally9_*`; no cambia nada de lo que hay.
+
+1. Supabase → **SQL Editor** → **New query** → pega todo `ranking/supabase-v9.sql` → **Run** (*Success*).
+2. `select count(*) from public.rally9_leagues;` debe responder **0** la primera vez.
+
+- Mientras no esté, el juego dice «Las ligas todavía no están activas» y todo lo demás sigue igual.
+- Se prueba con `bash test/sql-v9.test.sh` y, de punta a punta, con `node test/ligas.test.js`.
+
 ## Carro nuevo: Súbito Imperio (`supabase-v8.sql`, para la 27.12-C)
 
 Va **encima de la v7** y sólo suma 24 filas. No cambia funciones, tiempos ni los límites de los otros carros.

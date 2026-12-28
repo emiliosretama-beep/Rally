@@ -1,12 +1,12 @@
-# Para seguir con Born to Rally en otra sesión (27 de diciembre de 2026)
+# Para seguir con Born to Rally en otra sesión (28 de diciembre de 2026)
 
 Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.md`.
 
 ## Dónde está todo
 
-- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **27.12-C** (carro nuevo, Súbito Imperio), DEV y estable; itch.io tiene la 26.12-C (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
+- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **28.12-A** sólo en la DEV (ligas de amigos); la estable es la 27.12-C (Súbito Imperio) e itch.io tiene la 26.12-C (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
 - **`born-to-rally-DEV.html`** es la fuente y se edita directamente (15.8 MB, un solo HTML con WebGL2 y sin librerías).
-- **`index.html`** en esta rama es la **estable**: la 27.12-C, igual a la DEV. La anterior está en `respaldos/born-to-rally-ESTABLE-27.12-B.html`.
+- **`index.html`** en esta rama es la **estable**: la 27.12-C. La anterior está en `respaldos/born-to-rally-ESTABLE-27.12-B.html`.
 - La rama `main` sirve **otra aplicación** (Business AI) en GitHub Pages. No pisarla.
 - `web/` + `node tools/web.js` arman la página web con el juego. `node tools/portal.js crazygames` arma la versión para portales.
 - `claude/rally-portadas` (`portadas/taller`): programas para hacer portadas. `tools/video/`: videos cuadro por cuadro.
@@ -44,6 +44,8 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 
 ## Última batería
 
+En la 28.12-A: ligas 29 (`node test/ligas.test.js`, necesita PostgreSQL 16 local y root), `sql-v9` 32, rally 264, progresión 213, etapa1 48, etapa2 117, etapa3 95, garaje 41, repetición 30, meta 28, portal 20, reto 20, táctil 18, campeonato 13, actualizar 10 (desde la 27.12-C), pausa-menu 5 y botones; tiempos del piloto idénticos.
+
 En la 27.12-C (12 carros): rally 264, progresión 213, etapa1 48, etapa2 117, etapa3 95, carros 47, garaje 41, garaje-ancho 10, sin-frenar 36, repetición 30, meta 28, suspensión 26, portal 20, reto 20, imagen 14, campeonato 13, actualizar 10 (desde la 27.12-B) y `sql-v8` 39. Los tiempos del piloto con los carros de antes son idénticos.
 
 En la 27.12-B: rally 253, progresión 213, etapa1 48, etapa2 117, etapa3 95, carros 43, garaje 41, garaje-ancho 10, repetición 30, meta 28, suspensión 24, portal 20, reto 20, táctil 18, web 18, imagen 14, campeonato 13, actualizar 10, pausa-menu 5 y botones; tiempos del piloto idénticos (rally, etapa3, repetición, meta, imagen y suspensión, antes del arreglo del garaje, que es sólo CSS y orden de botones).
@@ -59,6 +61,8 @@ Proyecto de Supabase del autor con `ranking/supabase-v7.sql` **ya aplicado** y c
 `ranking/supabase-v8.sql` (24 filas del Súbito Imperio) también está **aplicado**: el autor mandó la captura con «Success» el 27 de diciembre. Falta ver un tiempo real de ese carro en la tabla.
 
 ## Pendiente
+
+- **Ligas de amigos (28.12-A):** esperan que el autor las pruebe y dé el visto bueno para la estable. **Falta aplicar `ranking/supabase-v9.sql`**; hasta entonces el juego dice que no están activas.
 
 0. **Súbito Imperio:** ya está en la estable (27.12-C), con la foto y ficha en `web/` y los textos en 12 carros. La v8 ya está en Supabase. Falta que el autor suba esta versión a itch.io. La página privada de pruebas admite 16 MiB: el juego ya va en 15.8 MB, así que otro carro no cabe sin aligerar antes.
 

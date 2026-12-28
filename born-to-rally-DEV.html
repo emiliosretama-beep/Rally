@@ -650,10 +650,16 @@ body[data-mode="race"]:not(.pod) #dmgAlert{display:flex}
 .lbL .tm{font-size:20px;font-weight:800;color:var(--yel)}
 #lbMsg{margin:8px 0 0;font-size:16px;color:var(--muted)}
 #lbMsg:empty{display:none}
+/* Ligas de amigos (dentro de Reto semanal) */
+#weekTabs{margin-bottom:8px}#weekTabs button,#ligaChips button{min-height:44px;min-width:0;padding:4px 10px 2px}#weekLiga[hidden],#weekAll[hidden],#ligaBtns[hidden],#ligaNew[hidden],#ligaChips[hidden],#ligaTit[hidden]{display:none}
+#ligaChips{overflow-x:auto;scrollbar-width:none;margin-bottom:8px}#ligaChips button{flex:1 0 auto}#ligaTit span{margin-left:10px;color:var(--muted);font-size:13px}
+#ligaMsg,#ligaErr,#ligaTxt{margin:8px 0 0;font-size:15px;line-height:1.35;color:#c3c6ce}#ligaMsg:empty,#ligaErr:empty{display:none}#ligaErr{color:var(--yel)}#ligaNew h3{margin:12px 0 0}#ligaNew input,#ligaNew button,#ligaBtns button{min-height:44px}
+#finRank.wr b{color:inherit}
+#ligaBtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#ligaBtns button{flex:1 1 auto}#ligaSal{border-color:var(--line)!important;color:#c3c6ce!important}#ligaMsg.sel{-webkit-user-select:text;user-select:text;white-space:pre-line}
 .lbName{display:flex;gap:8px;padding:8px 0 2px}#verNum{margin:14px 0 2px;text-align:center;font-size:13px;color:#a9adb8}#lbPriv{margin:8px 0 0;font-size:13px;line-height:1.35;color:#c3c6ce}
-#lbNameIn,#duelTx{flex:1;min-width:0;font:inherit;font-size:18px;font-weight:700;padding:7px 10px 5px;border:2px solid var(--line);border-radius:0;background:#0e0f12;color:var(--ink);-webkit-user-select:text;user-select:text}
-#lbNameIn:focus,#duelTx:focus{outline:none;border-color:var(--yel)}
-#lbNameOk,#duelGo{flex:none;font-size:15px;font-weight:800;padding:7px 14px;border:2px solid var(--yel);border-radius:0;background:transparent;color:var(--yel);text-transform:uppercase;letter-spacing:.06em}
+#lbNameIn,#duelTx,#ligaNom,#ligaCod{flex:1;min-width:0;font:inherit;font-size:18px;font-weight:700;padding:7px 10px 5px;border:2px solid var(--line);border-radius:0;background:#0e0f12;color:var(--ink);-webkit-user-select:text;user-select:text}
+#lbNameIn:focus,#duelTx:focus,#ligaNom:focus,#ligaCod:focus{outline:none;border-color:var(--yel)}
+#lbNameOk,#duelGo,#ligaCr,#ligaEn,#ligaBtns button{flex:none;font-size:15px;font-weight:800;padding:7px 14px;border:2px solid var(--yel);border-radius:0;background:transparent;color:var(--yel);text-transform:uppercase;letter-spacing:.06em}
 #finRank{display:block;width:100%;margin:-4px 0 4px;border:0;border-left:4px solid var(--yel);background:rgba(255,204,0,.1);color:var(--ink);text-align:left;padding:7px 10px 5px;font-size:17px;font-weight:700;letter-spacing:.02em}
 #finRank b{color:var(--yel)}
 #finRank.wr{background:var(--yel);color:#0e0f12}
@@ -1184,8 +1190,12 @@ body.tlEd #controls .pad{outline:2px dashed rgba(255,255,255,.55);outline-offset
     <div class="panel weekPanel">
       <div class="weekA"><div id="weekPic"><b id="weekName"></b><span id="weekCond"></span></div><p id="weekTxt" data-i18n="weekTxt">Mismo tramo, carro y clima para todos. Corre las veces que quieras: cuenta tu mejor tiempo.</p>
         <dl id="weekMine"></dl><button id="weekGo" class="cta" data-i18n="weekGo">Correr</button></div>
-      <div class="weekB"><h3 id="weekTit"></h3><ol id="weekList" class="lbL"></ol><p id="weekMsg" aria-live="polite"></p>
+      <div class="weekB"><div class="seg" id="weekTabs"><button data-v="all"></button><button data-v="liga"></button></div><div id="weekAll"><h3 id="weekTit"></h3><ol id="weekList" class="lbL"></ol><p id="weekMsg" aria-live="polite"></p>
         <div class="duelIn"><h3 data-i18n="duelIn">¿Te retaron?</h3><div class="lbName"><input id="duelTx" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" data-i18n-aria="duelPh" aria-label="Pega aquí el código" placeholder="BTR-…"><button id="duelGo" data-i18n="duelGo">Aceptar</button></div><p id="duelMsg" aria-live="polite"></p></div></div>
+      <div id="weekLiga" hidden><div class="seg" id="ligaChips"></div><h3 id="ligaTit"></h3><ol id="ligaList" class="lbL"></ol><p id="ligaMsg" aria-live="polite"></p>
+        <div id="ligaBtns"><button id="ligaInv"></button><button id="ligaTab"></button><button id="ligaMas"></button><button id="ligaSal"></button></div>
+        <div id="ligaNew"><p id="ligaTxt"></p><h3 id="ligaCrT"></h3><div class="lbName"><input id="ligaNom" autocomplete="off" maxlength="14" spellcheck="false" enterkeyhint="go"><button id="ligaCr"></button></div>
+          <h3 id="ligaEnT"></h3><div class="lbName"><input id="ligaCod" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="LIGA-…"><button id="ligaEn"></button></div><p id="ligaErr" aria-live="polite"></p></div></div></div>
     </div>
   </section>
 
@@ -4963,7 +4973,7 @@ const HTML_T={
   hand:'Freno de mano',brake:'Freno',gas:'Gas',noglT:'No se puede mostrar el 3D',lostT:'Recuperando el 3D…',lostP:'El dispositivo liberó los gráficos. El juego se recargará solo; tus récords y ajustes están guardados.',reloadB:'Recargar',noglP:'Este navegador no tiene WebGL 2 activado. Ábrelo en una versión reciente de Chrome, Safari o Firefox.',
   aPause:'Pausa',aCam:'Cambiar cámara',aPick:'Elegir tramo',aTime:'Hora del día',aWeather:'Clima',aSeason:'Estación',pickCond:'Condiciones',winterOnly:'Este tramo solo se corre en invierno.',
   gGfx:'Gráficos',ambLbl:'Ambiente',ambFacS:'Nuevo',ambNewS:'Normal',ambOldS:'Rendimiento',ambNote:'Nuevo: sol de lado y sombras frías. Normal: cada tramo con su propia hora. Rendimiento: más sencillo, con menos público y detalles, para que corra más fluido.',gfxLbl:'Calidad',qLow:'Baja',qMed:'Media',qHigh:'Alta',qUltra:'Ultra',
-  mStart:'Iniciar',mRally:'Rally completo',mOpts:'Opciones',mHelp:'Controles',mLb:'Clasificación',lbYou:'Tu nombre en la clasificación',lbPriv:'Tu nombre y tus tiempos los ve todo el mundo: mejor un apodo. Se guardan con el tramo, el carro, tus parciales y un número al azar de este aparato, nada más. No pedimos correo ni datos personales.',lbSave:'Guardar',navHint:'↑ ↓ elegir · Enter aceptar',back:'Atrás',next:'Siguiente',pickCar:'Elige tu carro',
+  mStart:'Iniciar',mRally:'Rally completo',mOpts:'Opciones',mHelp:'Controles',mLb:'Clasificación',lbYou:'Tu nombre en la clasificación',lbPriv:'Tu nombre y tus tiempos los ve todo el mundo: mejor un apodo. Se guardan con el tramo, el carro, tus parciales y un número al azar de este aparato y las ligas en las que entres, nada más. No pedimos correo ni datos personales.',lbSave:'Guardar',navHint:'↑ ↓ elegir · Enter aceptar',back:'Atrás',next:'Siguiente',pickCar:'Elige tu carro',
   gLang:'Idioma',gDrive:'Conducción',gSound:'Sonido',kbd:'Teclado',kSpace:'Espacio',hSteer:'Girar',hGas:'Acelerar',hBrake:'Frenar',hHand:'Freno de mano',
   hReset:'Volver a la pista (+5 s)',hCam:'Cambiar cámara',hPause:'Pausa',touchT:'Pantalla táctil',
   touchP:'Flechas abajo a la izquierda para girar. Gas, freno y freno de mano abajo a la derecha. Con el acelerador automático solo tienes que frenar y girar.',
@@ -4977,7 +4987,7 @@ const HTML_T={
   hand:'Handbrake',brake:'Brake',gas:'Gas',noglT:'3D is not available',lostT:'Restoring 3D…',lostP:'The device released the graphics. The game will reload by itself; your records and settings are saved.',reloadB:'Reload',noglP:'This browser does not have WebGL 2 enabled. Open it in a recent version of Chrome, Safari or Firefox.',
   aPause:'Pause',aCam:'Change camera',aPick:'Choose a stage',aTime:'Time of day',aWeather:'Weather',aSeason:'Season',pickCond:'Conditions',winterOnly:'This stage is only run in winter.',
   gGfx:'Graphics',ambLbl:'Ambience',ambFacS:'New',ambNewS:'Normal',ambOldS:'Performance',ambNote:'New: side sun and cool shadows. Normal: each stage at its own time of day. Performance: simpler, with fewer fans and details, so it runs smoother.',gfxLbl:'Quality',qLow:'Low',qMed:'Medium',qHigh:'High',qUltra:'Ultra',
-  mStart:'Start',mRally:'Full rally',mOpts:'Options',mHelp:'Controls',mLb:'Leaderboard',lbYou:'Your leaderboard name',lbPriv:'Everyone can see your name and times, so use a nickname. We store them with the stage, car, split times and a random number for this device, nothing else. We never ask for email or personal data.',lbSave:'Save',navHint:'↑ ↓ select · Enter confirm',back:'Back',next:'Next',pickCar:'Choose your car',
+  mStart:'Start',mRally:'Full rally',mOpts:'Options',mHelp:'Controls',mLb:'Leaderboard',lbYou:'Your leaderboard name',lbPriv:'Everyone can see your name and times, so use a nickname. We store them with the stage, car, split times and a random number for this device and the leagues you join, nothing else. We never ask for email or personal data.',lbSave:'Save',navHint:'↑ ↓ select · Enter confirm',back:'Back',next:'Next',pickCar:'Choose your car',
   gLang:'Language',gDrive:'Driving',gSound:'Sound',kbd:'Keyboard',kSpace:'Space',hSteer:'Steer',hGas:'Throttle',hBrake:'Brake',hHand:'Handbrake',
   hReset:'Back on track (+5 s)',hCam:'Change camera',hPause:'Pause',touchT:'Touchscreen',
   touchP:'Arrows at the bottom left to steer. Gas, brake and handbrake at the bottom right. With auto throttle on you only need to brake and steer.',
@@ -5028,6 +5038,10 @@ Object.assign(T.es,{repCamT:'Cámara',repHeli:'Helicóptero',repSeg:'Seguimiento
 Object.assign(HTML_T.es,{repVer:'Ver repetición',repTag:'Repetición',repLen:'Cámara lenta',repSal:'Salir'});Object.assign(HTML_T.en,{repVer:'Watch replay',repTag:'Replay',repLen:'Slow motion',repSal:'Exit'});
 Object.assign(T.es,{weekEnds:'Termina en',weekBest:'Tu mejor tiempo',weekRun:'Racha',weekOne:'semana',weekMany:'semanas',weekTop:'Los más rápidos',weekFirst:'Nadie ha corrido todavía. ¡Sé el primero!',weekLocal:'La clasificación del reto todavía no está activa. Tu tiempo se guarda en este dispositivo.',weekNew:'Nuevo',weekWR:'¡Primero del reto!',weekOver:'Ese reto ya terminó',weekSee:'Ver clasificación',weekDone:'Reto completado'});
 Object.assign(T.en,{weekEnds:'Ends in',weekBest:'Your best time',weekRun:'Streak',weekOne:'week',weekMany:'weeks',weekTop:'Fastest',weekFirst:'Nobody has raced yet. Be the first!',weekLocal:'The challenge leaderboard is not active yet. Your time is saved on this device.',weekNew:'New',weekWR:'Challenge leader!',weekOver:'That challenge has ended',weekSee:'See leaderboard',weekDone:'Challenge complete'});
+Object.assign(T.es,{lgAll:'Todos',lgTab:'Ligas',lgTxt:'Crea una liga y pásales el código a tus amigos. Cada semana, el reto reparte puntos entre ustedes; a las 4 semanas hay campeón.',lgCrT:'Crear una liga',lgCrP:'Nombre de la liga',lgCr:'Crear',lgEnT:'¿Te invitaron?',lgEnP:'Pega aquí el código de la liga',lgEn:'Entrar',lgInv:'Invitar',lgShare:'Compartir tabla',lgSal:'Salir',lgSure:'¿Salir? Toca otra vez',lgWk:'Temporada {s} · semana {w} de 4',lgNo:'Sin correr esta semana',lgPts:'pts',lgSolo:'Por ahora sólo estás tú. ¡Invita a tus amigos!',lgChamp:'Campeón de la temporada pasada: {n}',lgMsgI:'Entra a mi liga «{n}» en Born to Rally',lgMsgC:'Código (pégalo en Reto semanal, Ligas)',lgMsgT:'Liga «{n}»',lgCopy:'Copiado. Pégalo en tu grupo.',lgNoCopy:'No se pudo copiar. Es esto:',lgSoon:'Las ligas todavía no están activas.',lgNew:'Nueva liga',
+ lgE:{league_name:'Ese nombre no se puede usar: de 2 a 14 letras o números.',name:'Cambia primero tu nombre de piloto en Tiempos.',league:'No existe una liga con ese código.',full:'Esa liga ya está llena (30 pilotos).',many:'Puedes estar en 5 ligas como máximo.',busy:'Ahora mismo se están creando muchas ligas. Prueba más tarde.'}});
+Object.assign(T.en,{lgAll:'Everyone',lgTab:'Leagues',lgTxt:'Create a league and send the code to your friends. Every week the challenge gives you points among yourselves; after 4 weeks there is a champion.',lgCrT:'Create a league',lgCrP:'League name',lgCr:'Create',lgEnT:'Got an invite?',lgEnP:'Paste the league code here',lgEn:'Join',lgInv:'Invite',lgShare:'Share table',lgSal:'Leave',lgSure:'Leave? Tap again',lgWk:'Season {s} · week {w} of 4',lgNo:'Not raced this week',lgPts:'pts',lgSolo:'You are alone in this league. Invite your friends!',lgChamp:'Last season’s champion: {n}',lgMsgI:'Join my league “{n}” in Born to Rally',lgMsgC:'Code (paste it in Weekly challenge, Leagues)',lgMsgT:'League “{n}”',lgCopy:'Copied. Paste it in your group chat.',lgNoCopy:'Could not copy. Here it is:',lgSoon:'Leagues are not active yet.',lgNew:'New league',
+ lgE:{league_name:'That name can’t be used: 2 to 14 letters or numbers.',name:'Change your driver name in Times first.',league:'There is no league with that code.',full:'That league is full (30 drivers).',many:'You can be in 5 leagues at most.',busy:'Too many leagues are being created right now. Try again later.'}});
 Object.assign(HTML_T.es,{oFps:'Mostrar FPS',mWeek:'Reto semanal',weekGo:'Correr',weekTxt:'Mismo tramo, carro y clima para todos. Corre las veces que quieras: cuenta tu mejor tiempo.'});
 Object.assign(HTML_T.en,{oFps:'Show FPS',mWeek:'Weekly challenge',weekGo:'Race',weekTxt:'Same stage, car and weather for everyone. Race as often as you like: your best time counts.'});
 const t=k=>T[settings.lang][k];
@@ -5854,12 +5868,42 @@ function retoFalta(w){const m=Math.max(0,Math.ceil((finSemana(w)-Date.now())/6e4
 function conReto(R,f){const o={};for(const k of ['season','night','rain','rev','car'])o[k]=settings[k];Object.assign(settings,{season:R.season,night:R.night,rain:R.rain,rev:false,car:CARS.findIndex(c=>c.id===R.car)});try{return f();}finally{Object.assign(settings,o);}}
 function retoRun(){const w=semanaDe(Date.now()),R=retoDe(w);S.rally=null;S.tut=null;S.champ=null;if(CH_OV)champRestore();const car=settings.car;champCond(R);CH_OV.car=car;settings.car=CARS.findIndex(c=>c.id===R.car);startRace(STAGES.findIndex(q=>q.id===R.stage));S.week=R;}
 let retoTok=0;
-function renderReto(){const w=semanaDe(Date.now()),R=retoDe(w),q=retoMio(w),ph=THUMB[R.stage];$('weekPic').style.backgroundImage=ph?`url(${ph})`:'';$('weekName').textContent=stName(R.stage);
+function renderReto(){if(renderWeekTabs()==='liga')ligaShow();const w=semanaDe(Date.now()),R=retoDe(w),q=retoMio(w),ph=THUMB[R.stage];$('weekPic').style.backgroundImage=ph?`url(${ph})`:'';$('weekName').textContent=stName(R.stage);
   $('weekCond').textContent=CARS.find(c=>c.id===R.car).name+' · '+conReto(R,()=>condLabel(R.stage));$('weekEnd').textContent=t('weekEnds')+' '+retoFalta(w);const n=retoRacha();
   $('weekMine').innerHTML=`<div><dt>${t('weekBest')}</dt><dd>${q?fmt(q.t):'—'}</dd></div><div><dt>${t('weekRun')}</dt><dd>${n} ${t(n===1?'weekOne':'weekMany')}</dd></div>`;
   $('weekTit').textContent=t('weekTop');$('weekList').innerHTML='';const msg=$('weekMsg'),tok=++retoTok;if(!LB.on){msg.textContent=t('weekLocal');return;}msg.textContent=t('lbLoading');
   LB.weekTop(w).then(d=>{if(tok!==retoTok)return;if(!d){msg.textContent=t('weekLocal');return;}const row=r=>`<li class="${r.me?'me':''}"><span class="rk p${r.rank}">${r.rank}</span><span class="nm">${esc(r.name)}</span><span class="tm">${fmt(r.time_ms/1000)}</span></li>`,top=d.top||[];
     $('weekList').innerHTML=top.map(row).join('')+(d.me&&d.me.rank>top.length?'<li class="gap" aria-hidden="true">⋮</li>'+row(d.me):'');if(d.total)$('weekTit').innerHTML=esc(t('weekTop'))+`<span>${d.total} ${t('lbDrivers')}</span>`;msg.textContent=top.length?'':t('weekFirst');}).catch(()=>{if(tok===retoTok)msg.textContent=t('lbOff');});}
+// ===== Ligas de amigos (ranking/supabase-v9.sql): puntos con los tiempos del reto semanal, sólo entre los de la liga =====
+let ligaTok=0,ligaMias=null,ligaVer=null,ligaSure=0;
+const ligaErr=e=>t(e&&e.status===404?'lgSoon':'lbOff'),ligaLee=tx=>{const m=/LIGA-([2-9A-HJKMNP-Z]{6})(?![0-9A-Z])/i.exec(tx||'')||/^\s*([2-9A-HJKMNP-Z]{6})\s*$/i.exec(tx||'');return m?m[1].toUpperCase():null;};
+function weekTab(v){store.set('weekTab',v);renderWeekTabs();if(v==='liga')ligaShow();}
+function renderWeekTabs(){const v=LB.on&&store.get('weekTab','all')==='liga'?'liga':'all';$('weekTabs').hidden=!LB.on;[...$('weekTabs').children].forEach(b=>{b.textContent=t(b.dataset.v==='all'?'lgAll':'lgTab');b.setAttribute('aria-pressed',String(b.dataset.v===v));});$('weekAll').hidden=v!=='all';$('weekLiga').hidden=v!=='liga';
+  for(const [id,k] of [['ligaTxt','lgTxt'],['ligaCrT','lgCrT'],['ligaCr','lgCr'],['ligaEnT','lgEnT'],['ligaEn','lgEn'],['ligaInv','lgInv'],['ligaTab','lgShare'],['ligaMas','lgNew'],['ligaSal','lgSal']])$(id).textContent=t(k);$('ligaNom').placeholder=t('lgCrP');$('ligaNom').setAttribute('aria-label',t('lgCrP'));$('ligaCod').setAttribute('aria-label',t('lgEnP'));ligaSure=0;return v;}
+// Pide mis ligas y enseña la elegida; sin ninguna (o con «+») enseña crear y entrar
+function ligaShow(){const tok=++ligaTok,limpia=()=>{ligaVer=null;$('ligaTit').hidden=$('ligaBtns').hidden=true;$('ligaList').innerHTML='';$('ligaMsg').className='';$('ligaErr').textContent='';};
+  limpia();$('ligaNew').hidden=true;$('ligaChips').hidden=true;$('ligaMsg').textContent=t('lbLoading');
+  LB.call('rally9_mine',{p_player:LB.id()}).then(L=>{if(tok!==ligaTok)return;ligaMias=Array.isArray(L)?L:[];let sel=store.get('ligaSel','');if(sel!=='+'&&!ligaMias.some(l=>l.code===sel))sel=ligaMias.length?ligaMias[0].code:'+';
+    const C=$('ligaChips');C.hidden=ligaMias.length<(sel==='+'?1:2);$('ligaMas').hidden=ligaMias.length>1;C.innerHTML=ligaMias.map(l=>`<button data-v="${esc(l.code)}">${esc(l.name)}</button>`).join('')+(ligaMias.length<5?`<button data-v="+">+</button>`:'');
+    [...C.children].forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.v===sel));if(b.dataset.v==='+')b.setAttribute('aria-label',t('lgNew'));});
+    if(sel==='+'){$('ligaMsg').textContent='';$('ligaNew').hidden=false;return;}
+    return LB.call('rally9_league',{p_player:LB.id(),p_code:sel}).then(d=>{if(tok===ligaTok)ligaPinta(d);});
+  }).catch(e=>{if(tok===ligaTok){limpia();$('ligaMsg').textContent=ligaErr(e);}});}
+function ligaPinta(d){if(d.error){$('ligaMsg').textContent=t('lgE')[d.error]||t('lbOff');return;}ligaVer=d;$('ligaTit').hidden=$('ligaBtns').hidden=false;$('ligaTit').innerHTML=`${esc(d.name)}<span>${esc(t('lgWk').replace('{s}',d.season|0).replace('{w}',d.week_no|0))}</span>`;
+  $('ligaList').innerHTML=(d.rows||[]).map(r=>`<li class="${r.me?'me':''}"><span class="rk p${r.rank|0}">${r.rank|0}</span><span class="nm">${esc(r.name)}<small>${r.week_ms>0?fmt(r.week_ms/1000):t('lgNo')}</small></span><span class="tm">${r.pts|0} ${t('lgPts')}</span></li>`).join('');
+  $('ligaMsg').textContent=d.champ&&d.champ.length?t('lgChamp').replace('{n}',d.champ.join(', ')):d.total<2?t('lgSolo'):'';$('ligaTab').hidden=d.total<2;}
+function ligaPon(fn,args,inp){const err=$('ligaErr');if(ligaPon.va)return;ligaPon.va=true;err.textContent=t('lbLoading');LB.call(fn,Object.assign({p_player:LB.id(),p_name:LB.name()},args)).then(d=>{if(d&&d.code){inp.value='';store.set('ligaSel',d.code);err.textContent='';if(menuScr==='week')ligaShow();}else err.textContent=t('lgE')[d&&d.error]||t('lbOff');}).catch(e=>{err.textContent=ligaErr(e);}).finally(()=>{ligaPon.va=false;});}
+function ligaEntra(tx){const c=ligaLee(tx);if(!c){$('ligaErr').textContent=t('lgE').league;return;}ligaPon('rally9_join',{p_code:c},$('ligaCod'));}
+function ligaManda(tx){const m=$('ligaMsg'),copia=async()=>{let ok=false;try{await navigator.clipboard.writeText(tx);ok=true;}catch(e){const a=document.createElement('textarea');a.value=tx;a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy');}catch(e){}a.remove();}m.className=ok?'':'sel';m.textContent=ok?t('lgCopy'):t('lgNoCopy')+'\n'+tx;};
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({text:tx}).catch(e=>{if(e&&e.name!=='AbortError')copia();});else copia();}
+const ligaCodTx=d=>t('lgMsgC')+':\nLIGA-'+d.code;
+function ligaTexto(d){return t('lgMsgT').replace('{n}',d.name)+' · '+t('lgWk').replace('{s}',d.season).replace('{w}',d.week_no)+'\n'+d.rows.slice(0,10).map(r=>`${r.rank}. ${r.name} · ${r.pts} ${t('lgPts')}`).join('\n')+'\n'+(JUEGO_URL?JUEGO_URL+'\n':'')+ligaCodTx(d);}
+// Después de correr el reto, el puesto en la liga elegida se suma al de todos
+function ligaMeta(sigue){const c=store.get('ligaSel','');if(!c||c==='+')return;LB.call('rally9_league',{p_player:LB.id(),p_code:c}).then(d=>{const y=(d&&d.rows||[]).find(r=>r.me);if(y&&d.total>1&&sigue()){const el=$('finRank');el.innerHTML=el.innerHTML.replace(/ ›$/,'');el.insertAdjacentHTML('beforeend',`<br>${esc(d.name)}: <b>${lbRank(y.rank)}</b> ${t('lbOf')} ${d.total|0} · ${y.pts|0} ${t('lgPts')} ›`);}}).catch(()=>{});}
+$('weekTabs').onclick=e=>{const b=e.target.closest('button');if(b)weekTab(b.dataset.v);};$('ligaMas').onclick=()=>{store.set('ligaSel','+');ligaShow();};$('ligaChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;store.set('ligaSel',v);ligaShow();};
+$('ligaCr').onclick=()=>{const n=$('ligaNom').value.replace(/\s+/g,' ').trim();if(!/^[A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ _.\-]{2,14}$/.test(n)){$('ligaErr').textContent=t('lgE').league_name;return;}ligaPon('rally9_create',{p_league:n},$('ligaNom'));};$('ligaEn').onclick=()=>ligaEntra($('ligaCod').value);
+$('ligaInv').onclick=()=>{const d=ligaVer;if(d)ligaManda(t('lgMsgI').replace('{n}',d.name)+(JUEGO_URL?': '+JUEGO_URL:'')+'\n'+ligaCodTx(d));};$('ligaTab').onclick=()=>{if(ligaVer)ligaManda(ligaTexto(ligaVer));};
+$('ligaSal').onclick=()=>{const d=ligaVer;if(!d)return;if(performance.now()-ligaSure>4000||!ligaSure){ligaSure=performance.now();$('ligaSal').textContent=t('lgSure');setTimeout(()=>{if(performance.now()-ligaSure>=4000){ligaSure=0;$('ligaSal').textContent=t('lgSal');}},4100);return;}ligaSure=0;$('ligaSal').textContent=t('lgSal');LB.call('rally9_leave',{p_player:LB.id(),p_code:d.code}).then(()=>{store.set('ligaSel','');if(menuScr==='week')ligaShow();}).catch(e=>{$('ligaMsg').textContent=ligaErr(e);});};
 const retoTag=()=>{$('weekTag').textContent=retoMio(semanaDe(Date.now()))?'':t('weekNew');};
 // Con Grecia son 12 rondas ('champ:v4'). Un campeonato a medias del de 10 sigue donde iba: las ocho primeras rondas son las mismas; quien ya había corrido
 // España 1 repite esa ronda después de Grecia. Los terminados se quedan como estaban
@@ -6027,7 +6071,7 @@ function metaCam(dt,land){const F=S.finCam,c=S.car,trk=S.trk,cam=S.cam,H=S.W.H,i
   const fx=tx-cam.eye[0],fz=tz-cam.eye[2],l=Math.hypot(fx,fz)||1,of=land?(1.55+1.0*Math.max(0,(Math.cos(c.a)*fz-Math.sin(c.a)*fx)/l))*k:0;cam.tgt=[tx+fz/l*of,gy+(land?0.85:-1.75),tz-fx/l*of];cam.up=[0,1,0];cam.y=c.h;cam.a=c.a;const fv=(land?47:74)*Math.PI/180;cam.fov=fv;F.nuevo=false;}
 // ===== Retar: un código que se manda por donde sea, sin servidor. Lleva tramo, carro, clima, tiempo y nombre =====
 const RT_A='0123456789ABCDEFGHJKMNPQRSTVWXYZ',RT_N='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÁÉÍÓÚÜÑáéíóúüñ _.-',RT_V=1,RT_ST=['bosque','nieve','asfalto','desierto','colinas','riudecanyes','finlandia','portugal','suecia','montecarlo','vallserena','grecia']; // RT_ST: números fijos, los nuevos van al final; RT_V cambia si cambia el trazado de algún tramo
-const VERSION='27.12-C';$('verNum').textContent='Born to Rally · '+VERSION; // súbela en cada entrega: sale en Opciones y junto a los FPS
+const VERSION='28.12-A';$('verNum').textContent='Born to Rally · '+VERSION; // súbela en cada entrega: sale en Opciones y junto a los FPS
 const PORTAL=''; // lo rellena tools/portal.js. En un portal de juegos no hay enlaces hacia fuera ni botón propio de pantalla completa (lo ponen ellos)
 const JUEGO_URL=PORTAL?'':(/^https:\/\/[\w-]+\.itch\.io\/[\w-]*/.exec(document.referrer||'')||[''])[0]; // en itch.io la da el propio navegador; // página del juego (la de itch.io): si está, va en el mensaje del reto
 const retoCk=b=>{let h=7;for(const c of b)h=(h*31+(c==='1'?2:1))%1021;return h;};
@@ -7287,7 +7331,7 @@ function lbFinish(total){
   const C=curCar(),wet=!!settings.rain; // los de esta pasada: los de la tabla que abre el botón
   if(S.week){const w=S.week.w;el.hidden=false;el.className='';el.dataset.board='week';el.textContent=t('lbSending');
     LB.week(w,ms(total),S.cpT.map(ms)).then(r=>{if(tok!==finTok)return;
-      if(r.rank){const wr=r.improved&&r.rank===1;el.className=wr?'wr':'';el.innerHTML=(wr?t('weekWR'):`${HTML_T[settings.lang].mWeek}: <b>${lbRank(r.rank)}</b> ${t('lbOf')} ${r.total}`+(r.improved?' · '+t('lbPb'):''))+' ›';}
+      if(r.rank){const wr=r.improved&&r.rank===1;el.className=wr?'wr':'';el.innerHTML=(wr?t('weekWR'):`${HTML_T[settings.lang].mWeek}: <b>${lbRank(r.rank)}</b> ${t('lbOf')} ${r.total}`+(r.improved?' · '+t('lbPb'):''))+' ›';ligaMeta(()=>tok===finTok);}
       else el.textContent=(r.error==='week'?t('weekOver'):r.error==='name'?t('lbNameBad'):t('lbBad'))+' ›';}).catch(falla);return;}
   let board=S.st.id,res=LB.submit(board,ms(total),S.cpT.map(ms),cond(board));
   if(R&&R.classic&&R.i>=R.list.length-1&&R.res.length===R.list.length){const times=R.res.map(r=>ms(r.t)); // sólo el rally clásico tiene tabla online
@@ -7579,15 +7623,15 @@ function setScr(s,focus=true){if(uiNew())s=uiMap(s);menuScr=s;$('menu').dataset.
 document.querySelectorAll('#menu .back').forEach(b=>b.onclick=menuBack);
 function setMenuRally(on){menuRally=on;if(S.si!==attractStage())startAttract();}
 $('btnStart').onclick=()=>{menuChamp=false;setScr('free');}; // Juego libre: primero se elige tramo único o crear rally
-$('btnWeek').onclick=()=>{setMenuRally(false);menuChamp=false;setScr('week');};$('weekGo').onclick=retoRun;retoTag();$('duelGo').onclick=()=>{const d=retoLee($('duelTx').value);$('duelMsg').textContent=d?'':t('duelBad');if(d){$('duelTx').value='';duelRun(d);}};
+$('btnWeek').onclick=()=>{setMenuRally(false);menuChamp=false;setScr('week');};$('weekGo').onclick=retoRun;retoTag();$('duelGo').onclick=()=>{if(LB.on&&/LIGA-/i.test($('duelTx').value)){const c=$('duelTx').value;$('duelTx').value='';store.set('ligaSel','+');weekTab('liga');ligaEntra(c);return;}const d=retoLee($('duelTx').value);$('duelMsg').textContent=d?'':t('duelBad');if(d){$('duelTx').value='';duelRun(d);}};
 $('btnChamp').onclick=()=>{setMenuRally(false);menuChamp=true;setScr('champ');};
 $('champGo').onclick=()=>{const p=champLoad();if(p&&p.i<CHAMP.length)champRun(p);else{menuChamp=true;setScr('diff');}};
 $('champNew').onclick=()=>{const b=$('champNew');if(!b.dataset.sure){b.dataset.sure='1';b.textContent=t('chSure');setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent=HTML_T[settings.lang].chNew;}},3000);return;}
   store.set(CH_KEY,null);menuChamp=true;setScr('diff');};$('btnOpts').onclick=()=>setScr('opts');$('btnHelp').onclick=()=>setScr('help');$('toCond').onclick=()=>setScr('cond');$('toCar').onclick=freeNext;
 function menuKey(e){if(uiKey(e))return;
   const tag=e.target.tagName;if(tag==='SELECT')return;
-  if(e.target.id==='lbNameIn'||e.target.id==='duelTx'){ // escribiendo el nombre o el código: solo Enter (guardar), Esc (salir del campo) y ↑ ↓ (moverse)
-    const ok=$(e.target.id==='duelTx'?'duelGo':'lbNameOk');if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();ok.click();}
+  const CAMPO={lbNameIn:'lbNameOk',duelTx:'duelGo',ligaNom:'ligaCr',ligaCod:'ligaEn'}[e.target.id];if(CAMPO){ // escribiendo el nombre o el código: solo Enter (guardar), Esc (salir del campo) y ↑ ↓ (moverse)
+    const ok=$(CAMPO);if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();ok.click();}
     else if(e.code==='Escape'){e.preventDefault();e.target.blur();ok.focus();}
     else if(e.code==='ArrowUp'||e.code==='ArrowDown'){e.preventDefault();navFocus(e.code.slice(5).toLowerCase(),$(SCR[menuScr]));}
     return;}
