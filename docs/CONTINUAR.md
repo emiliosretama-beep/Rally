@@ -22,7 +22,7 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 
 ## Decisiones que siguen valiendo
 
-- Estilo low-poly. Lo que más importa después de que se vea bien son los **FPS en tableta**.
+- Estilo low-poly. El autor vio una prueba más realista (hojas, corteza, piedra, grano y luz de tarde) y la descartó el 28 de diciembre: no volver a proponerla. Lo que más importa después de que se vea bien son los **FPS en tableta**.
 - 11 tramos con nombre de país; los repetidos llevan número (Finlandia 2, Suecia 2, España 2). Campeonato de **12** carreras y 6 países; Alemania y Reino Unido quedan fuera.
 - Las libreas son premios. Los arcos sólo llevan patrocinadores inventados; los letreros de cuadros junto a la meta se quedan. Sin barra de avance en carrera.
 - Hasta 1.5 m fuera de la pista no frena. 5 marchas (Coloso y Súbito Imperio, 6). El mundo va al 80 % de lo que marca el velocímetro (`RITMO`).
@@ -73,8 +73,6 @@ Proyecto de Supabase del autor con `ranking/supabase-v7.sql` **ya aplicado** y c
 3. **CrazyGames** no recibe juegos hasta el **10 de enero de 2027** y sólo desde una computadora; se envía como «Básico». Portadas y textos en `tools/crazygames/`; videos con `tools/video/portal.sh`. Volver a sacar el juego con `tools/portal.js` antes de enviarlo.
 4. **Página propia:** Cloudflare con dominio propio, conectada a GitHub. Al publicarla: `og:image` con la dirección completa, aviso de privacidad, que se instale como app y retos con enlace.
 5. Texto de la actualización para itch.io, con lo del 25 y 26 de diciembre.
-
-**Prueba realista (28 de diciembre):** `tools/realista/`, aparte de la DEV. Espera que el autor mida los FPS y diga si le gusta el estilo.
 
 **En pausa (26 de diciembre):** al autor le gustó la prueba de nieve (`tools/nieve/`, detalle en `DEV-UNIDO.md`), pero la deja para después: ya hubo muchas actualizaciones seguidas. No pasarla a la DEV ni sacar otra versión hasta que lo pida, salvo un error grave. Faltan los FPS en sus aparatos.
 
