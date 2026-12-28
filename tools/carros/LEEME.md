@@ -11,3 +11,5 @@ Hace esto: quita lo que no se ve, marca las líneas de la carrocería (`aristas.
 triángulos por carro y guarda la librea. Con `liso` como último argumento deja la forma original del GLB.
 
 Los GLB originales no están en el repositorio.
+
+**Al final, siempre:** `python3 tools/carros/comprimir.py` (sin pérdida; baja cada carro a cerca de la mitad) y `node test/comprimido.test.js antes.html despues.html`.

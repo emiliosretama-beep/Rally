@@ -262,7 +262,7 @@ Emilio pidió que cada tramo se llame como el país que lo inspiró. Los `id` no
 - Pedido por Emilio: cuatro libreas propias para el Titán (Relampo 4, Garrazo 8, Relampo 3, Relampo 20) y cuatro para el Lince (Nopalub 18, Relampo 22, Garrazo 55, Gravazul 13). Salen del repositorio `rea`, commit `951364d`; se meten con `tools/carros/libreas_r1_lince.py`. Son premios (`LIB_NEED`); ahora hay 39.
 - **27.12-B:** Emilio pidió quitar los colores lisos del Titán y del Lince. Quedan la principal y las cuatro suyas; quien tenía un color liso vuelve a la principal (`settings.libsV=3`). `LIVERIES` sigue en el código para el menú clásico de las pruebas. `rin_tras` del Titán también toma el color de rin.
 - **Error corregido, ya estaba en la 26.12-C:** en teléfono acostado, con muchas libreas ganadas, la fila empujaba «Llevarme este» fuera de la pantalla y no se podía correr con el Titán ni el Lince. Ahora la fila se desliza. Prueba: `node test/garaje-ancho.test.js`.
-- El juego pesa 15.5 MB (el tope de la página de prueba es 16 MiB): antes de meter más carros o libreas hay que aligerar.
+- Pesaba 15.5 MB (el tope de la página de prueba es 16 MiB). Desde la 28.12-B va comprimido: ver «Carros comprimidos».
 
 ## Subida a itch.io (27 de diciembre)
 
@@ -297,3 +297,10 @@ Emilio pidió que cada tramo se llame como el país que lo inspiró. Los `id` no
 - Sin cuentas: el piloto es el aparato (`lbId`). En otro aparato, o si se borran los datos del navegador, es otro piloto. Quien crea la liga no puede sacar a nadie.
 - Se piden con `LB.call` y no con `LB.pide`, para que un 404 de las ligas no apague la clasificación.
 - Descartado por ahora: tramo diario (con pocos jugadores se ve vacío) e intentos limitados (sin cuentas es fácil saltárselos).
+
+## Carros comprimidos sin pérdida (28.12-B, sólo DEV): 15.84 → 9.72 MB
+
+- `python3 tools/carros/comprimir.py`: la geometría de los carros y cabinas va con deflate (en enteros de 16 bits, con diferencias cuando ayuda) y las libreas en WebP sin pérdida. Se puede repetir y se salta lo ya hecho. **Correrlo después de meter un carro** con `meter_legend.py`. Sustituye a `aligerar.py`.
+- El juego abre cada pieza al usarla: `bina()` y el descompresor propio `infla()`, que responde al momento y no necesita `DecompressionStream` (falta en iOS anterior a 16.4). Cada carro tarda de 2 a 5 ms en la computadora de pruebas. `bina()` también acepta piezas sin comprimir.
+- `node test/comprimido.test.js antes.html despues.html` compara las 199 piezas dato por dato, cada píxel de las 67 imágenes, el descompresor contra zlib y el tiempo de carga.
+- Con esto, un carro completo como el Súbito ocupa 0.43 MB (antes, cerca de 0.9).
