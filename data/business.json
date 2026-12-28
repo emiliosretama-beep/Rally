@@ -1,5 +1,177 @@
 [
  {
+  "fecha": "2026-12-28",
+  "titulo": "San Valentín cae en domingo",
+  "resumen": "Diciembre vino flojo: Canaco espera que las ventas crezcan solo 10%, cuando lo normal es 30%. Con menos ventas, los negocios cuidan cada pedido, y ahí entra tu página. El plan sigue igual: San Valentín. En 2027 cae en domingo, así que conviene cerrar pedidos el viernes 12. Esta semana es Año Nuevo; la pregunta a la florería o pastelería va del 5 al 9 de enero.",
+  "vi": [
+   {
+    "texto": "El Imparcial (22 de diciembre): Canaco Servytur prevé que las ventas de diciembre crezcan 10% contra 2025, cuando lo habitual es 30%. Dice que 2026 fue un año complicado y que más gente compra en línea.",
+    "fuente": "https://www.elimparcial.com/dinero/2026/12/22/ventas-decembrinas-creceran-10-en-2026-por-debajo-del-aumento-habitual-de-30-canaco-servytur/"
+   },
+   {
+    "texto": "Una guía de 'link en la bio' para pastelerías (julio de 2026) dice que muchos clientes prefieren mandar mensaje que llenar un formulario, sobre todo en pedidos especiales. Sugiere un contador regresivo para cajas de San Valentín. Ojo: la escribe una empresa que vende esa herramienta y no da datos.",
+    "fuente": "https://unil.ink/blog/link-in-bio-for-bakeries-2026"
+   },
+   {
+    "texto": "Michael Grabham (julio de 2026) revisó un hilo viral de X que decía que solo 5% de los negocios usa IA más allá de ChatGPT: la cifra no tiene ningún estudio detrás. Según él, el Censo de EE. UU. da menos de 20% en empresas de 4 empleados o menos.",
+    "fuente": "https://www.michaelgrabham.com/small-business-ai-adoption-stat-fake/"
+   },
+   {
+    "texto": "YCloud, un proveedor de WhatsApp, dice que Meta cambia las tarifas de la API de WhatsApp Business desde el 1 de enero de 2027. Un bot de WhatsApp cobra por mensaje; un botón de WhatsApp en una página no usa esa API (opinión mía).",
+    "fuente": "https://www.ycloud.com/es/blog/whatsapp-api-message-pricing-update-effective-january-1-2027"
+   }
+  ],
+  "cobertura": "TikTok: solo testimonios viejos de postres y flores. Instagram por guías de 'link en la bio'. X por un hilo viral cuya cifra resultó inventada. Reddit no salió en ninguna búsqueda. YouTube: videos de 'mi primer cliente'. Las noticias de México sí dieron datos.",
+  "redes": [
+   {
+    "red": "TikTok",
+    "quien": "@grey_postres, emprendedora de mini donas",
+    "dice": "Cuenta que recibió 50 pedidos en San Valentín vendiendo mini donas decoradas.",
+    "veredicto": "cuidado",
+    "porQue": "Es un testimonio de febrero de 2024 y no se puede comprobar, pero muestra que un negocio chico puede juntar decenas de pedidos en un día. Ahí es donde una página ordena todo.",
+    "url": "https://www.tiktok.com/@grey_postres/video/7336381141961821446"
+   },
+   {
+    "red": "Instagram",
+    "quien": "Guía de 'link en la bio' para pastelerías (UniLink)",
+    "dice": "Muchos clientes prefieren mandar mensaje que llenar formularios, y sugiere un contador regresivo para la caja de San Valentín.",
+    "veredicto": "si",
+    "porQue": "Tu página manda el pedido listo a WhatsApp: tiene fotos y precios como un formulario, pero termina en un mensaje. Ojo: es publicidad de una herramienta.",
+    "url": "https://unil.ink/blog/link-in-bio-for-bakeries-2026"
+   },
+   {
+    "red": "X",
+    "quien": "Hilo viral sobre consultoría de IA a 1,000 dólares la hora",
+    "dice": "Solo 5% de los negocios usa IA más allá de ChatGPT.",
+    "veredicto": "no",
+    "porQue": "Michael Grabham revisó la cifra y no tiene estudio detrás. Ojo con los números que se hacen virales.",
+    "url": "https://www.michaelgrabham.com/small-business-ai-adoption-stat-fake/"
+   },
+   {
+    "red": "YouTube",
+    "quien": "\"How I Got My First Freelance Client (Zero Experience)\"",
+    "dice": "Consiguió su primer cliente de diseño por Behance, sin mandar mensajes en frío.",
+    "veredicto": "cuidado",
+    "porQue": "Es un solo caso. Para ti, el camino más corto es un negocio que tu familia ya conoce.",
+    "url": "https://www.youtube.com/watch?v=pyZsk2zA9sM"
+   },
+   {
+    "red": "Noticias",
+    "quien": "Canaco Servytur en El Imparcial",
+    "dice": "Las ventas de diciembre crecerán 10%, abajo del 30% habitual.",
+    "veredicto": "si",
+    "porQue": "Con un año flojo, a los negocios les importa no perder ni un pedido. Ofrece eso: pedidos ordenados, no 'tecnología'.",
+    "url": "https://www.elimparcial.com/dinero/2026/12/22/ventas-decembrinas-creceran-10-en-2026-por-debajo-del-aumento-habitual-de-30-canaco-servytur/"
+   }
+  ],
+  "oportunidades": [
+   {
+    "nombre": "Página de pedidos de San Valentín",
+    "veredicto": "si",
+    "que": "La taquería convertida en página de San Valentín: fotos, precios, cierre de pedidos el viernes 12 de febrero, anticipo y un botón que manda el pedido listo a WhatsApp.",
+    "donde": "Una florería, pastelería o chocolatería conocida que reciba muchos pedidos por mensaje.",
+    "porQue": "Diciembre vino flojo y los negocios cuidan cada pedido. Mucha gente prefiere pedir por mensaje, y tu página junta fotos y precios y termina en WhatsApp. Primero se pregunta; solo se hace si reciben muchos pedidos.",
+    "adulto": "Tu papá o mamá hace la pregunta, ofrece la página y recibe el pago. El anticipo de los clientes lo cobra el negocio.",
+    "dificultad": "Baja",
+    "tiempo": "1 tarde en enero",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "Ventas de diciembre: +10% (El Imparcial)",
+      "url": "https://www.elimparcial.com/dinero/2026/12/22/ventas-decembrinas-creceran-10-en-2026-por-debajo-del-aumento-habitual-de-30-canaco-servytur/"
+     },
+     {
+      "titulo": "Link en la bio para pastelerías (UniLink)",
+      "url": "https://unil.ink/blog/link-in-bio-for-bakeries-2026"
+     }
+    ]
+   },
+   {
+    "nombre": "Una herramienta para el negocio de alguien conocido",
+    "veredicto": "cuidado",
+    "que": "Algo chiquito que un negocio de la familia o de conocidos use de verdad: lista de pedidos, cotizaciones o recibos.",
+    "donde": "Familia o conocidos con negocio.",
+    "porQue": "Es la forma más fácil de tener un primer usuario real y algo que enseñar. Ojo: hazlo solo si San Valentín no se da, para no abrir dos frentes.",
+    "adulto": "Si hay pago, lo acuerda un adulto.",
+    "dificultad": "Baja",
+    "tiempo": "1–2 tardes",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "\"How I Got My First Freelance Client\" (YouTube)",
+      "url": "https://www.youtube.com/watch?v=pyZsk2zA9sM"
+     }
+    ]
+   },
+   {
+    "nombre": "Bots de IA para WhatsApp",
+    "veredicto": "no",
+    "que": "Hacerle a un negocio un bot que conteste solo por WhatsApp.",
+    "donde": "Negocios que ya venden por WhatsApp.",
+    "porQue": "Meta ya ofrece sus propios agentes, los mensajes por la API se cobran y las tarifas cambian el 1 de enero. Necesitas cuentas de empresa y pagos de un adulto. Una página con botón de WhatsApp es más sencilla y no cobra por mensaje.",
+    "adulto": "La cuenta de empresa y los pagos a Meta serían de un adulto.",
+    "dificultad": "Alta",
+    "tiempo": "Semanas",
+    "costo": "Pago por mensaje",
+    "links": [
+     {
+      "titulo": "Tarifas de la API de WhatsApp desde el 1 de enero de 2027 (YCloud)",
+      "url": "https://www.ycloud.com/es/blog/whatsapp-api-message-pricing-update-effective-january-1-2027"
+     }
+    ]
+   }
+  ],
+  "noVale": [
+   {
+    "nombre": "Creerle a las cifras virales sobre IA",
+    "porQue": "El '5% de los negocios' que circuló en X no tenía estudio detrás."
+   },
+   {
+    "nombre": "Cobrar caro en enero",
+    "porQue": "Diciembre creció 10% en vez de 30% y viene la cuesta de enero. Empieza sencillo y barato (opinión)."
+   },
+   {
+    "nombre": "Dejar la página para febrero",
+    "porQue": "Si sale el 10 de febrero ya es tarde: la gente pide antes y los negocios se preparan semanas antes (opinión)."
+   }
+  ],
+  "recomendacion": {
+   "idea": "Año Nuevo tranquilo; del 5 al 9 de enero, la pregunta",
+   "porQue": "El plan no cambia, y está bien: cambiar de idea cada semana es la forma más fácil de no terminar nada. San Valentín da tiempo, pero no sobra.",
+   "pasos": [
+    "Antes del 5 de enero: elige UNA florería, pastelería o chocolatería que conozca tu familia.",
+    "Del 5 al 9 de enero: tu papá o mamá les pregunta cuántos pedidos de San Valentín les llegan por mensaje y si se les pierden.",
+    "Si son muchos: escribe 'San Valentín' en la pestaña Hablar. Como el 14 cae en domingo, cerramos pedidos el viernes 12 y la página queda antes del 25 de enero."
+   ]
+  },
+  "fuentes": [
+   {
+    "titulo": "Ventas de diciembre: +10% (El Imparcial)",
+    "url": "https://www.elimparcial.com/dinero/2026/12/22/ventas-decembrinas-creceran-10-en-2026-por-debajo-del-aumento-habitual-de-30-canaco-servytur/"
+   },
+   {
+    "titulo": "Link en la bio para pastelerías (UniLink)",
+    "url": "https://unil.ink/blog/link-in-bio-for-bakeries-2026"
+   },
+   {
+    "titulo": "La cifra viral de IA que no existe (Michael Grabham)",
+    "url": "https://www.michaelgrabham.com/small-business-ai-adoption-stat-fake/"
+   },
+   {
+    "titulo": "Tarifas de la API de WhatsApp desde el 1 de enero de 2027 (YCloud)",
+    "url": "https://www.ycloud.com/es/blog/whatsapp-api-message-pricing-update-effective-january-1-2027"
+   },
+   {
+    "titulo": "Mini donas para San Valentín (TikTok)",
+    "url": "https://www.tiktok.com/@grey_postres/video/7336381141961821446"
+   },
+   {
+    "titulo": "\"How I Got My First Freelance Client\" (YouTube)",
+    "url": "https://www.youtube.com/watch?v=pyZsk2zA9sM"
+   }
+  ]
+ },
+ {
   "fecha": "2026-12-21",
   "titulo": "La rosca ya pasó; sigue San Valentín",
   "resumen": "La rosca ya no dio tiempo: las cadenas grandes venden en línea desde el 1 de diciembre y Costco cierra sus pedidos el 27. Como no supimos nada de la panadería, la cerramos sin culpa. Lo que sigue es San Valentín: en 2026 Concanaco estimó 36,200 millones de pesos, con florerías y pastelerías entre los más beneficiados. Es la misma página, adaptada y hecha con calma en enero. Esta semana, vacaciones.",
