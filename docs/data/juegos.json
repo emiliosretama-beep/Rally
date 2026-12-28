@@ -1,5 +1,189 @@
 [
  {
+  "fecha": "2026-12-28",
+  "titulo": "Ya se hacen rallies con un prompt",
+  "resumen": "En diciembre salieron más rallies de navegador. ROOST se hizo con una herramienta que arma juegos con IA y corre en PC y celular, con lluvia, rivales y contrarreloj. −34° Endless Rally es un rally nocturno sin fin en la nieve. Si cualquiera puede hacer un rally con IA, lo que vale es lo que tú ya tienes: campeonato de ida y regreso en 5 países, 11 tramos hechos a mano y copiloto. Y un dato bueno: en CrazyGames, un juego de carreras está en el top 4 de todos los tiempos.",
+  "vi": [
+   {
+    "texto": "ROOST (itch.io, 24 de diciembre): rally en un bosque de montaña con lluvia, para PC y celular, con clima, rivales y contrarreloj. Según su anuncio, se hizo con Crayon, una herramienta que arma juegos a partir de un texto.",
+    "fuente": "https://itch.io/blog/1902788/roost-rally-racing-game-in-a-rainy-mountain-forest-browser-game-for-desktop-and-phone"
+   },
+   {
+    "texto": "−34° Endless Rally (en Foundplay desde el 21 de diciembre): rally nocturno sin fin en la nieve, visto desde el asiento del piloto, gratis en el navegador. Lleva 111 partidas en Foundplay.",
+    "fuente": "https://foundplay.io/games/34-endless-rally"
+   },
+   {
+    "texto": "AppBrain sobre CrazyGames: 5,100 juegos de 1,600 desarrolladores y 10,800 millones de partidas. Racing Limits, de carreras, está en el lugar 4 con 125.6 millones de partidas.",
+    "fuente": "https://gamestats.appbrain.com/portals/crazygames"
+   },
+   {
+    "texto": "La Global Game Jam 2027 es del 25 al 31 de enero, con registro abierto desde el 1 de diciembre, y no pide experiencia. En 2026 hubo 39,197 participantes y 9,874 juegos. Se hace en sedes.",
+    "fuente": "https://www.gamespress.com/Global-Game-Jam-2027-Opens-Jammer-Registration-and-Launches-First-Ever"
+   }
+  ],
+  "cobertura": "itch.io, Foundplay y CrazyGames por páginas y estadísticas. TikTok por etiquetas de juegos diarios. Reddit solo por una guía de subreddits. X y YouTube no dieron nada nuevo. Poki sin cambios: siguen los de manejo y nieve.",
+  "redes": [
+   {
+    "red": "Foros",
+    "quien": "Anuncio de ROOST en el blog de itch.io",
+    "dice": "Rally con lluvia para PC y celular, hecho con una herramienta de IA.",
+    "veredicto": "cuidado",
+    "porQue": "Hacer un rally ya no es lo difícil. Tu ventaja es el contenido hecho a mano y llegar primero a CrazyGames.",
+    "url": "https://itch.io/blog/1902788/roost-rally-racing-game-in-a-rainy-mountain-forest-browser-game-for-desktop-and-phone"
+   },
+   {
+    "red": "Google",
+    "quien": "−34° Endless Rally en Foundplay",
+    "dice": "Rally nocturno sin fin en la nieve.",
+    "veredicto": "cuidado",
+    "porQue": "Noche y nieve, como tu Montecarlo. Tu portada tiene que dejar claro que el tuyo es un campeonato, no un camino sin fin.",
+    "url": "https://foundplay.io/games/34-endless-rally"
+   },
+   {
+    "red": "TikTok",
+    "quien": "Videos de juegos diarios como GuessDash",
+    "dice": "Creadores prueban juegos diarios nuevos, y Krillion sigue con videos de respuestas.",
+    "veredicto": "si",
+    "porQue": "Lo diario sigue jalando. Guarda el 'tramo del día' para después de enviar el juego.",
+    "url": "https://www.tiktok.com/discover/guess-dash"
+   },
+   {
+    "red": "Reddit",
+    "quien": "Guía de subreddits de juegos de navegador (Dinogame)",
+    "dice": "Recomienda r/WebGames y ordenar por lo más votado del año para ver qué gustó en 2026.",
+    "veredicto": "cuidado",
+    "porQue": "Sirve para ver qué le gusta a la gente. Publicar ahí sería con un adulto y leyendo las reglas de autopromoción.",
+    "url": "https://dinogame.gg/blog/best-browser-game-subreddits/"
+   },
+   {
+    "red": "Noticias",
+    "quien": "Global Game Jam 2027",
+    "dice": "La jam más grande del mundo, del 25 al 31 de enero, sin experiencia previa.",
+    "veredicto": "si",
+    "porQue": "Buena para conocer a otros que hacen juegos. Ojo: se hace en sedes y cae en clases; revisa con un adulto si hay una cerca o en línea y qué reglas tiene.",
+    "url": "https://www.gamespress.com/Global-Game-Jam-2027-Opens-Jammer-Registration-and-Launches-First-Ever"
+   }
+  ],
+  "oportunidades": [
+   {
+    "nombre": "Portada nevada y Born to Rally a CrazyGames",
+    "veredicto": "si",
+    "que": "Portada con Montecarlo de noche y nieve, título grande, y un video de 15–20 s que abra con un derrape. Después, envío al lanzamiento básico.",
+    "donde": "CrazyGames, donde un juego de carreras está en el top 4.",
+    "porQue": "Racing Limits tiene 125 millones de partidas: las carreras sí se juegan ahí. Tu juego pesa 1.6 MB y tiene controles táctiles. Y cada semana sale otro rally.",
+    "publicar": "Portal de desarrolladores de CrazyGames con la cuenta de un adulto.",
+    "dificultad": "Baja",
+    "tiempo": "2–3 días",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "CrazyGames en AppBrain",
+      "url": "https://gamestats.appbrain.com/portals/crazygames"
+     },
+     {
+      "titulo": "Requisitos de portadas (CrazyGames)",
+      "url": "https://docs.crazygames.com/requirements/game-covers/"
+     }
+    ]
+   },
+   {
+    "nombre": "Página de itch.io: lo que lo hace distinto",
+    "veredicto": "cuidado",
+    "que": "Arriba de tu página de itch.io, cinco líneas: campeonato de ida y regreso en 5 países, 11 tramos hechos a mano, copiloto, clima y controles táctiles.",
+    "donde": "Tu página de Born to Rally en itch.io.",
+    "porQue": "Con tantos rallies nuevos, quien entra tiene que ver en 3 segundos por qué el tuyo es distinto. Ojo: no hables mal de nadie; solo cuenta lo tuyo.",
+    "publicar": "itch.io, como ERAGames.",
+    "dificultad": "Baja",
+    "tiempo": "30 minutos",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "ROOST (blog de itch.io)",
+      "url": "https://itch.io/blog/1902788/roost-rally-racing-game-in-a-rainy-mountain-forest-browser-game-for-desktop-and-phone"
+     }
+    ]
+   },
+   {
+    "nombre": "Global Game Jam 2027",
+    "veredicto": "cuidado",
+    "que": "Hacer un juego chiquito en la Global Game Jam, del 25 al 31 de enero.",
+    "donde": "Una sede de la Global Game Jam.",
+    "porQue": "Es enorme (casi 10 mil juegos en 2026) y no pide experiencia. Ojo: cae en clases, y la sede y sus reglas se revisan con un adulto. La Gamevision 2027.1 sigue abierta hasta el 10 de enero, todavía en vacaciones.",
+    "publicar": "En la página de la Global Game Jam, con un adulto.",
+    "dificultad": "Media",
+    "tiempo": "2–7 días",
+    "costo": "$0",
+    "links": [
+     {
+      "titulo": "Global Game Jam 2027 (Gamespress)",
+      "url": "https://www.gamespress.com/Global-Game-Jam-2027-Opens-Jammer-Registration-and-Launches-First-Ever"
+     },
+     {
+      "titulo": "Gamevision 2027.1 (itch.io)",
+      "url": "https://itch.io/jam/gamevision-20271-"
+     }
+    ]
+   }
+  ],
+  "noVale": [
+   {
+    "nombre": "Competir con rallies 'rápidos' hechos con IA",
+    "porQue": "ROOST se hizo a partir de un texto. Si el tuyo se ve igual, se pierde entre ellos; lo tuyo es el campeonato hecho a mano."
+   },
+   {
+    "nombre": "Hacer un camino sin fin",
+    "porQue": "Ya lo tienen Little Rally y −34° Endless Rally."
+   },
+   {
+    "nombre": "Esperar a que Born to Rally esté 'perfecto'",
+    "porQue": "En diciembre encontré varios rallies nuevos de navegador. Tu juego ya cumple lo técnico."
+   }
+  ],
+  "recomendacion": {
+   "idea": "La portada antes de volver a clases",
+   "porQue": "Seis semanas con el mismo paso, y cada semana sale otro rally. Tu juego ya está listo por dentro; la portada son 10 minutos.",
+   "pasos": [
+    "Cuando quieras: escribe 'portada' en el chat con Claude. La hacemos con Montecarlo de noche, nieve y el título grande.",
+    "Mírala en chiquito en tu iPhone. Si se nota que es un rally, queda.",
+    "Antes de que vuelvan las clases, con tu papá o mamá: corran el SQL de las tablas TC7–TC11, creen la cuenta en CrazyGames y envíen el juego."
+   ]
+  },
+  "fuentes": [
+   {
+    "titulo": "ROOST (blog de itch.io)",
+    "url": "https://itch.io/blog/1902788/roost-rally-racing-game-in-a-rainy-mountain-forest-browser-game-for-desktop-and-phone"
+   },
+   {
+    "titulo": "−34° Endless Rally (Foundplay)",
+    "url": "https://foundplay.io/games/34-endless-rally"
+   },
+   {
+    "titulo": "CrazyGames en AppBrain",
+    "url": "https://gamestats.appbrain.com/portals/crazygames"
+   },
+   {
+    "titulo": "Global Game Jam 2027 (Gamespress)",
+    "url": "https://www.gamespress.com/Global-Game-Jam-2027-Opens-Jammer-Registration-and-Launches-First-Ever"
+   },
+   {
+    "titulo": "Gamevision 2027.1 (itch.io)",
+    "url": "https://itch.io/jam/gamevision-20271-"
+   },
+   {
+    "titulo": "Juegos diarios: GuessDash (TikTok)",
+    "url": "https://www.tiktok.com/discover/guess-dash"
+   },
+   {
+    "titulo": "Subreddits de juegos de navegador (Dinogame)",
+    "url": "https://dinogame.gg/blog/best-browser-game-subreddits/"
+   },
+   {
+    "titulo": "Requisitos de portadas (CrazyGames)",
+    "url": "https://docs.crazygames.com/requirements/game-covers/"
+   }
+  ]
+ },
+ {
   "fecha": "2026-12-21",
   "titulo": "Bruma Rally: otro rally en el celular, con copa diaria",
   "resumen": "Esta semana salió Bruma Rally en itch.io: rally gratis en el navegador de PC y celular, con nieve, bosque, montaña y desierto, una copa diaria y salas en línea. Ya hay varios rallies con tramo diario (Little Rally, RALLY52 y ahora Bruma). Revisé tu juego: Born to Rally pesa 1.6 MB y ya tiene controles táctiles, así que entra de sobra en el límite de CrazyGames para salir en celular. Técnicamente está listo; falta la portada y enviarlo.",
