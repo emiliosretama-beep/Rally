@@ -389,6 +389,13 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - El mp3 empieza con un clic: marca el principio, porque cada navegador deja un hueco distinto al abrirlo.
 - Lo comprueba `test/motor.test.js` (12 carros, sin altavoces).
 
+## Cada carro con su motor (29.12-P, sólo DEV)
+
+- El autor pidió el sonido real de cada carro, empezando por un Rally2. No hay ninguna grabación libre de un Rally2 actual; lo más cercano es un auto de rally con el micrófono en el escape (banco `rally`), y por dentro la cabina de carreras que ya estaba.
+- Nuevos bancos: `rally` (R1, Lince, Nopal, Lanza), `flat6` (Saeta) y `subaru` (Súbito: bóxer con los armónicos de un escape bóxer turbo real; los medios órdenes dan el borboteo). `seis` sigue en Coloso y Coyote: al Coloso le falta un cinco cilindros de verdad (hay un video CC BY 3.0 en Wikimedia; el 29 de diciembre rechazaba descargas por exceso de peticiones).
+- Comprobado por octavas contra tres autos de rally grabados al pasar en un rally: los modernos quedan a unos 5 dB o menos de 125 a 4000 Hz.
+- El audio de videos ajenos de YouTube no se copia; sirven de referencia si el autor manda un fragmento.
+
 ## Motor sin cortes y cabina real (29.12-O, sólo DEV)
 
 - **Se oía cortado**: medido en una vuelta (`Coloso`, Mäntymäki, 121 s), cada salto cortaba el encendido 13 veces por segundo (28 cortes) y había 422 explosiones de escape. Ahora: 0 cortes en el aire y 96 explosiones, sólo tras pisar más de 0.9 s y con 2.4 s de descanso (`car.gasT`, `car.bfC`). El audio pide además un colchón mayor (`latencyHint:'balanced'`).

@@ -9,11 +9,19 @@ Grabaciones reales de Freesound, casi todas con licencia **CC0 1.0** (dominio p�
 | Grava bajo el piso, desde dentro | https://freesound.org/s/784177/ | loganzsound |
 | Bóxer de 4 en banco de potencia, subiendo y bajando de vueltas | https://freesound.org/s/183654/ | dezoris |
 | Seis cilindros turbo en banco de potencia | https://freesound.org/s/496171/ | editboy23 |
-| Deportivo acelerando por marchas | https://freesound.org/s/457560/ | florianreichelt |
 | Cuatro cilindros de carburador, bajo el cofre | https://freesound.org/s/141240/ | lovretta |
-| Bóxer turbo bajando de vueltas | https://freesound.org/s/273334/ | ulose2piranha |
 | Limitador de salida de un bóxer turbo | https://freesound.org/s/369797/ | t33kno |
 | Explosiones de escape (antilag) | https://freesound.org/s/797835/ | modusmogulus |
+
+De la colección gratuita **#GameAudioGDC de Sonniss** (licencia leída completa el 29 de diciembre de 2026: permite usarlos en juegos, también comerciales, en proyectos ilimitados y sin dar crédito; no permite venderlos sueltos ni decir que son propios):
+
+| Uso en el juego | Grabó |
+|---|---|
+| Auto de rally con el micrófono en el escape, a fondo y soltando (`rally`) | Pole Position |
+| Seis cilindros opuestos de los setenta, a bordo (`flat6`) | Pole Position |
+| Bóxer turbo: escape a 5000 vueltas y bajada (`subaru`) | Soundholder |
+
+Los archivos originales no se guardan en el repositorio.
 
 Las marcas de los autos grabados no se nombran dentro del juego.
 

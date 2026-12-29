@@ -14,12 +14,18 @@ def une(tr,nombre,kb):
     x=np.concatenate(x);w=f'{bs}/{nombre}.wav';h=wave.open(w,'wb');h.setparams((1,2,SR,0,'NONE',''));h.writeframes((np.clip(x,-1,1)*32000).astype('<i2').tobytes());h.close()
     m=w[:-4]+'.mp3';subprocess.run(['ffmpeg','-loglevel','error','-y','-i',w,'-c:a','libmp3lame','-b:a',f'{kb}k',m],check=True);tot+=os.path.getsize(m);return pos,base64.b64encode(open(m,'rb').read()).decode()
 for k in M:
+    if k in ('boxer4','wrx'):continue # sólo es ingrediente
     d=json.load(open(f'{bs}/b_{k}/idx.json'))[k];tr=[];et=[]
     for lado in ('gas','suelto'):
-        for r,L in d.get(lado,[]):tr.append((np.load(f'{bs}/b_{k}/{k}_{lado}_{r}.npy').astype(float),1));et.append((lado,r))
-    if k=='wrx': # la grabación sólo llega a 3800: más arriba sigue el otro bóxer
-        for r,L in json.load(open(f'{bs}/b_boxer4/idx.json'))['boxer4']['suelto']:
-            if r>4400:tr.append((np.load(f'{bs}/b_boxer4/boxer4_suelto_{r}.npy').astype(float),1));et.append(('suelto',r))
+        if k=='subaru' and lado=='gas': # bóxer del banco de potencia, con los armónicos del escape de un bóxer turbo de rally a 4760 vueltas (los medios órdenes dan el borboteo)
+            x=lee(f'{src}/sub_esc5k.ogg');N=1<<19;P=np.abs(np.fft.rfft(x[:N]*np.hanning(min(N,len(x))),N))*2/N;q=39.7*N/F2;ref=np.array([P[int(q*h)-12:int(q*h)+13].max() for h in range(1,25)]);ref/=np.sqrt((ref**2).sum());L=json.load(open(f'{bs}/b_boxer4/idx.json'))['boxer4']['gas'];Z=[]
+            for r,n in L:
+                y=np.load(f'{bs}/b_boxer4/boxer4_gas_{r}.npy').astype(float);Y=np.fft.rfft(y);c=int(round(n*r/120/SR));Z.append((r,Y,c,n,np.array([abs(Y[c*h]) for h in range(1,25)])))
+            m=np.mean([z[4]/np.sqrt((z[4]**2).sum()) for z in Z if 4000<z[0]<6000],0);W=np.clip(ref/m,.18,5.6)
+            for r,Y,c,n,_ in Z:
+                o=np.arange(len(Y))/c;g=np.interp(o,np.arange(0,26),np.concatenate([[W[0]*.5],W,[1.]]));y=np.fft.irfft(Y*g,n);tr.append((y/np.sqrt((y*y).mean()),1));et.append(('gas',r))
+            continue
+        for r,L in sorted(d.get(lado,[])):tr.append((np.load(f'{bs}/b_{k}/{k}_{lado}_{r}.npy').astype(float),1));et.append((lado,r))
     pk=max(np.percentile(np.abs(b),99.95) for b,_ in tr);pos,a=une([(np.tanh(b/pk*1.1)*.8,c) for b,c in tr],k,96);o={'a':a}
     for (lado,r),p in zip(et,pos):o.setdefault(lado,[]).append([r]+p)
     D[k]=o
@@ -31,4 +37,4 @@ y=lee(f'{src}/369797.ogg')[::2];a,n,X=int(22.0*SR),int(2.3*SR),int(.25*SR);b=y[a
 pos,a=une(tr,'golpes',96);D['golpes']={'a':a,'pops':pos[:4],'lim':pos[4]}
 # grava golpeando el piso, oída desde dentro
 t0=float(os.environ.get('GRAVA','0'));y=lee(f'{src}/784177.ogg')[::2];a,n,X=int(t0*SR),int(4*SR),int(.5*SR);b=y[a:a+n+X].copy();u=np.linspace(0,1,X);l=b[X:].copy();l[-X:]=l[-X:]*np.cos(u*np.pi/2)+b[:X]*np.sin(u*np.pi/2);l/=np.percentile(np.abs(l),99.9);pos,a=une([(np.tanh(l)*.85,1)],'grava',80);D['grava']={'a':a,'lim':pos[0]}
-js='/* Motores de verdad: grabaciones de Freesound (cabina: «Interior Rally Racing Car», efksound, CC BY 3.0, cambiada; el resto CC0; ver docs/CREDITOS-SONIDO.md), cortadas por tools/motor. [vueltas, inicio, largo] */const MOTB='+json.dumps(D,separators=(',',':'))+';';open(out,'w').write(js);print('mp3 %d KB, js %d KB'%(tot/1024,len(js)/1024),{k:[len(v.get('gas',[])),len(v.get('suelto',[]))] for k,v in D.items()})
+js='/* Motores de verdad: grabaciones de Freesound y de la colección gratuita de Sonniss (cabina: «Interior Rally Racing Car», efksound, CC BY 3.0, cambiada; ver docs/CREDITOS-SONIDO.md), cortadas por tools/motor. [vueltas, inicio, largo] */const MOTB='+json.dumps(D,separators=(',',':'))+';';open(out,'w').write(js);print('mp3 %d KB, js %d KB'%(tot/1024,len(js)/1024),{k:[len(v.get('gas',[])),len(v.get('suelto',[]))] for k,v in D.items()})
