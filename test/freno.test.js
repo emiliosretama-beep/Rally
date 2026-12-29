@@ -6,7 +6,7 @@ const r=await p.evaluate(()=>{window.requestAnimationFrame=()=>0;resize();const 
   // cuántos brillos se dibujan de día, frenando
   let g=0;const D=GL.setInst;GL.setInst=(m,x,k)=>{if(x.buffer===glowData.buffer)g=k;return D.call(GL,m,x,k);};render(1/60);const conF=g;const l1=S.frL;fr=0;for(let q=0;q<150;q++){paso();const x=d();salto=Math.max(salto,Math.abs(x-ant));ant=x;}g=0;render(1/60);GL.setInst=D;o[cam]={a,min,fin:d(),salto,l0,l1,l2:S.frL,conF,sinF:g,hl:S.env.hl};}
  settings.cam=0;return o;});
-for(const c of [0,1])ok(r[c].a-r[c].min>0.8&&r[c].a-r[c].min<2.6&&Math.abs(r[c].fin-r[c].a)<0.7&&r[c].salto<0.17,(c?'cámara lejana':'cámara de atrás')+': al frenar se acerca '+(r[c].a-r[c].min).toFixed(2)+' m, sin tirones (máximo '+(100*r[c].salto).toFixed(0)+' cm por cuadro), y vuelve');
+for(const c of [0,1])ok(r[c].a-r[c].min>(c?1.6:0.5)&&(c||r[c].a-r[c].min<0.95)&&r[c].a-r[c].min<2.6&&Math.abs(r[c].fin-r[c].a)<0.7&&r[c].salto<0.17,(c?'cámara lejana':'cámara de atrás')+': al frenar se acerca '+(r[c].a-r[c].min).toFixed(2)+' m, sin tirones (máximo '+(100*r[c].salto).toFixed(0)+' cm por cuadro), y vuelve');
 ok(Math.abs(r[3].a-r[3].min)<0.35,'en cabina la cámara no se acerca: sólo cabecea con el carro ('+(100*Math.abs(r[3].a-r[3].min)).toFixed(0)+' cm)');
 ok(r[0].l0<0.01&&r[0].l1>0.95&&r[0].l2<0.02&&(r[0].hl>0||r[0].conF===4&&r[0].sinF===0),'las luces de freno se encienden al pisar y se apagan al soltar, también de día ('+r[0].conF+' brillos / '+r[0].sinF+')');
 ok(!err.length,'sin errores '+err.slice(0,3));await b.close();console.log(bad?bad+' fallos':'TODO OK');process.exit(bad?1:0);})().catch(e=>{console.log('  FALLA excepción '+e.message.slice(0,400));process.exit(1);});
