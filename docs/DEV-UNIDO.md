@@ -380,6 +380,24 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - **Trampa:** un color de vértice de 1.05 o más se dibuja como luz encendida (blanco). Topar siempre los colores.
 - Costo por software: de 0 a +9 % en Media y de 0 a +4 % en Baja; +2 % de triángulos. Falta medirlo en un teléfono de verdad.
 
+## Motores con vida (29.12-M, sólo DEV)
+
+- **Por qué sonaban planos** (medido con `OfflineAudioContext` y la misma vuelta): 100 % mono, casi nada arriba de 4 kHz, y pisar o soltar el gas casi no cambiaba el timbre. Eran 3 bucles cortos estirados.
+- Sigue siendo **todo sintetizado**, sin grabaciones ajenas. Cadena: 4 regímenes × con/sin gas (`motorBuf`, 1.35 s) → saturación (`dr`) → tubo de escape, uno por oído (`tub`, largo `tubo` en ms) → brillo según el gas (`pr`) → `f` → `eg` → `shg` (cortes).
+- Capas nuevas: admisión que ruge a golpes (`adm`), soplo del turbo con carga lenta (`sp`), inercia de vueltas (`rv`), golpe de gas al reducir (`bl`), empujón al entrar la marcha (`kick`).
+- Cortes de encendido (`corta`): al subir de marcha, a tope de vueltas (0.9 s y se calma), en la salida con el gas a fondo, y fallos con el motor golpeado.
+- `blowoff`: los de `als` ≥ 0.7 tartamudean; el resto suelta aire; sin presión no suena. `bang` tiene tres partes y sale por `cg`, así que tiene eco en el túnel y se aleja en la repetición.
+- Repetición: al irse el carro suena más el escape; al venir, la admisión y la caja.
+- Para afinar un carro: `tubo` (más largo = más grave y metálico), `adm` y `vol` en `MOT`. Lo comprueba `test/motor.test.js` (12 carros).
+- Cuesta más o menos el doble que antes, pero en el hilo de sonido: unos 2 a 4 % de un núcleo de la computadora de pruebas. En la tableta, sin medir.
+
+## Repetición: la toma aérea es la del helicóptero (29.12-M, sólo DEV)
+
+- `repEstaciones` pone toma aérea **sólo** en los trozos de `heliRuta`: primero plano `cola` (se le ve llegar) y luego `heli`, desde la posición real del aparato. En el resto no hay plano aéreo.
+- `heliPaso(fijo,corte)` lleva la posición; `heliDibuja` sólo pinta, y no lo pinta cuando la cámara va en él (`S.rep.enHeli`).
+- La cámara «Helicóptero» del botón va en él si está en ese trozo; si no, es la toma aérea de siempre.
+- El helicóptero ya se dibuja también en los modos ligeros: son dos piezas, y sin él la repetición no tendría sentido.
+
 ## Helicóptero sólo donde se ve (29.12-L, sólo DEV)
 
 - El autor: «que se vea en lugares donde no hay tantos árboles, en pendientes, barrancos, donde a huevo lo debes de ver; si no, no tiene sentido». Antes iba siempre 92 m por delante.
