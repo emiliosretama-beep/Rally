@@ -121,11 +121,10 @@ En los menús se navega con las flechas o la cruceta; Enter o A acepta y Esc o B
 
 **Interfaz con estilo de rally en todo el juego (DEV)**
 - Un solo lenguaje visual (el de los menús): negro, amarillo y rojo, cortes en ángulo, franjas y letra condensada.
-- **Controles táctiles nuevos**: dirección con placas en forma de señal de curva y chevrones dobles (se pintan de amarillo al
-  tocarlas), **pedales** de gas (borde amarillo) y freno (borde rojo) con estrías de goma que se hunden al pisarlos, y el
-  freno de mano con su palanca. Siguen midiendo 44 px o más y funcionan a la vez con varios dedos.
-- **HUD** negro en lugar de azul marino: pausa y cámara con esquina cortada, el reloj con raya roja, el minimapa y los
-  parciales a juego. *Volver a la pista* es una placa amarilla con franjas.
+- **Controles táctiles de metal**: flechas de dirección, pedales de aluminio con agujeros y palanca vertical de freno de mano
+  que se jala al tocarla. Se ponen amarillos al pisarlos, miden 44 px o más y funcionan a la vez con varios dedos.
+- **Tablero** digital con luces de revoluciones; los carros de Rally Legend llevan tacómetro redondo. Las notas del copiloto
+  van en fila, arriba al centro. *Volver a la pista* es una placa amarilla con franjas.
 - **Botones secundarios** (pausa, meta, campeonato) en ángulo con raya roja y flecha; al elegirlos, en amarillo. Las tarjetas
   de pausa y meta ya no tienen esquinas redondeadas (una regla de base mandaba sobre la de rally) y las medallas son placas.
 

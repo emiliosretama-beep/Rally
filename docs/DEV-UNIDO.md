@@ -361,6 +361,14 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - `n.num` es lo que se ve y se oye, y `n.rl` decide cuándo avisar. **`n.sev` se queda como estaba** porque coloca público, señales y árboles: así el decorado y los tiempos de los tramos de siempre no cambian.
 - `test/notas.test.js` lo comprueba en los 13 tramos, de ida y de regreso.
 
+## Tablero y botones de metal, sin minimapa (29.12-H, sólo DEV)
+
+- El autor vio tres estilos y eligió: base de **piezas de metal** (dirección, pedales, tablero digital con luces) y **tacómetro redondo sólo en los clásicos** (`claseDe(...)==='RallyLegend'` → `#clock.ana`). Antes rechazó el HUD en cuadros inclinados de colores (29.12-G): no volver a proponerlo.
+- El freno de mano es una palanca vertical (`#pal`) que gira al tocarla; la palanca acostada de la muestra no le gustó.
+- Las piezas son SVG con degradados compartidos (`#mtA`, y `#mtB` al pisar). El área del dedo es el rectángulo entero.
+- Las luces y el arco sólo se tocan cuando cambia su valor (`HUDE.rv`).
+- **Minimapa quitado** a petición del autor, con su opción (`opt_map`) y `drawMap`.
+
 ## Notas del copiloto: la curva de ahora (29.12-E) y la fila de arriba (29.12-F, sólo DEV)
 
 - **De dónde sale:** el autor grabó sus tres carreras en Portugal (29 de diciembre). Entrando a una derecha, la tarjeta ya decía «Izquierda 4»: cambiaba al entrar en la curva. Medido: dentro de una curva enseñaba **otra** el 52 a 59 % del tiempo. Con curvas sueltas casi no se notaba; con enlazadas, sí.

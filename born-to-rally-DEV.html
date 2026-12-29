@@ -466,7 +466,7 @@ body[data-mode="race"]:not(.pod) #dmgAlert{display:flex}
 @media (max-height:520px){#tut{max-width:min(460px,calc(100% - 220px));top:calc(env(safe-area-inset-top,0px) + 124px);padding:4px 12px 5px 10px;gap:2px 10px}#tut b{font-size:17px}#tut small{font-size:15px;line-height:1.25}}
 @media (orientation:portrait){#tut{top:calc(env(safe-area-inset-top,0px) + 190px)}}
 .tutHi{outline:3px solid var(--yel);outline-offset:2px}
-#controls .pad.tutHi{outline:none}#controls .pad.tutHi::before{box-shadow:0 0 0 3px var(--yel)}
+#controls .pad.tutHi{outline:none}#controls .pad.tutHi .mt{stroke:var(--yel);stroke-width:6}
 #tutSkip{pointer-events:auto;font-size:15px;min-height:44px;padding:10px 14px;white-space:nowrap;background:linear-gradient(90deg,var(--yel) 0 6px,rgba(14,15,18,.9) 6px)}
 #tutSkip::after{display:none}
 #tutReplay{margin:12px 0 0;width:min(560px,100%);flex:none;pointer-events:auto;min-height:44px}#tutReplay+.panel{margin-top:10px}
@@ -658,46 +658,56 @@ body[data-mode="race"]:not(.pod) #dmgAlert{display:flex}
 
 /* ================= DEV visual (dic 2026) ================= */
 /* velocidad grande: es lo que más se mira */
-/* ===== HUD y botones en cuadros: el mismo dibujo que las notas del copiloto =====
-   Fondo oscuro inclinado con un velo de su color (--v) y una barra abajo (--c, --b). El inclinado va en ::before, así el área del dedo sigue siendo el rectángulo entero */
-.hq,#split,#riv,#controls .pad{--c:#f3f1ea;--v:rgba(243,241,234,.07);--b:0px;position:relative;isolation:isolate;border:0;background:none;color:#fff;font-family:var(--cond)}
-.hq::before,#split::before,#riv::before,#controls .pad::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:9px;transform:skewX(-6deg);box-shadow:0 0 0 2px rgba(13,15,20,.45);
-  background:linear-gradient(0deg,var(--c) var(--b),transparent var(--b)),linear-gradient(var(--v),var(--v)),rgba(13,15,20,.72)}
-#pauseBtn,#camBtn{pointer-events:auto;width:44px;height:44px;padding:0;display:grid;place-items:center}
+/* ===== Tablero y botones de metal =====
+   Tablero: en todos los carros, digital con luces de revoluciones; en los de Rally Legend (#clock.ana), tacómetro redondo.
+   Botones: piezas de aluminio dibujadas en SVG (.mt). El área del dedo es el rectángulo entero del botón */
+.hq,#split{--e:#3b414b;position:relative;border:2px solid var(--e);border-radius:10px;background:linear-gradient(rgba(35,39,46,.94),rgba(17,20,25,.94));color:#fff;font-family:var(--cond);font-variant-numeric:tabular-nums}
+#pauseBtn,#camBtn{pointer-events:auto;box-sizing:border-box;width:44px;height:44px;padding:0;display:grid;place-items:center}
 #pauseBtn svg{width:16px;height:18px}#camBtn svg{width:23px;height:18px}
-#pauseBtn:active,#camBtn:active{--v:var(--yel)}#pauseBtn:active svg *,#camBtn:active svg *{fill:#0e0f12}
-#clock{margin-left:auto;flex:none;display:grid;justify-items:end;gap:6px;color:#fff;font-family:var(--cond);font-variant-numeric:tabular-nums}
-#time{padding:4px 12px 2px;font-size:25px;font-weight:900;line-height:1;letter-spacing:.02em}
-#vel{display:flex;gap:6px}
-#speedo{display:flex;align-items:center;justify-content:flex-end;gap:6px;height:54px;padding:0 12px 6px 11px}
-#speedo b{min-width:1.52em;text-align:right;font-size:44px;font-weight:900;line-height:1;letter-spacing:-.01em}
-#speedo span{font-size:13px;font-weight:800;opacity:.8}
-.hf{position:absolute;z-index:-1;inset:0;border-radius:9px;transform:skewX(-6deg);overflow:hidden}
-#rpm{position:absolute;left:0;right:0;bottom:0;height:8px;background:rgba(255,255,255,.16)}
-#rpm i{display:block;height:100%;clip-path:inset(0 100% 0 0);background:linear-gradient(90deg,#3fe370 0 55%,#ffd42e 55% 80%,#ff4a3d 80%)}
-#rpm.lim i{background:#ff4a3d}
-#gear{--c:#ffd42e!important;--v:rgba(255,212,46,.2)!important;--b:6px!important;box-sizing:border-box;width:46px;height:54px;padding-bottom:5px;display:grid;place-items:center;font-style:normal;font-size:38px;font-weight:900;line-height:1;color:#ffd42e!important}
-#gear.man::after{content:"M";position:absolute;left:5px;top:4px;font-size:12px;opacity:.8}
-#delta{padding:2px 9px 1px;border-radius:5px;font-size:19px;font-weight:900;line-height:1.1;color:#0e0f12}
-@media (orientation:landscape){#clock{grid-template-columns:auto auto;justify-content:end;align-items:center}#time{grid-area:1/2}#delta{grid-area:1/1}#vel,#riv{grid-column:1/3}}
-#delta:empty{display:none}#delta.up{background:#3fe370}#delta.dn{background:#ff7a6b}
-#riv{padding:4px 11px 3px;font-size:16px;font-weight:700;line-height:1.1;white-space:nowrap}#riv b{font-weight:900;color:#ffd42e;font-size:17px}#riv i{font-style:normal;font-weight:900;color:#ff7a6b}#riv.up i{color:#3fe370}#riv[hidden]{display:none}
-#split{align-self:flex-end;padding:3px 13px 2px;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s}
-#split.show{opacity:1;transform:none}#split.good{--v:#11834a}#split.bad{--v:#c42536}
-/* botones táctiles: dirección blanca, gas verde, freno rojo y freno de mano naranja. Al tocarlos se llenan de su color */
-#controls .pad{--b:7px;display:grid;place-items:center;align-content:center;gap:3px;box-sizing:border-box;padding-bottom:7px;font-weight:900;font-size:15px;line-height:1;letter-spacing:.07em;text-transform:uppercase;transition:transform .06s}
-#controls .pad::before{border-radius:14px;background-color:rgba(13,15,20,.56)}
-.pad svg{fill:none;stroke:var(--c);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.pad svg .h{fill:var(--c);stroke-width:3}
-#controls .pad.on{--b:100%;color:#0e0f12;transform:scale(.95)}#controls .pad.on svg{stroke:#0e0f12}#controls .pad.on svg .h{fill:#0e0f12}
-#controls .pad.steer{width:88px;height:84px}#bL svg,#bR svg{width:50px;height:50px}
-#controls #bGas{--c:#3fe370;--v:rgba(63,227,112,.2);width:86px;height:118px}#bGas svg{width:46px;height:62px}
-#controls #bBrake{--c:#ff5a4d;--v:rgba(255,74,61,.22);width:86px;height:92px}#bBrake svg{width:48px;height:42px}
-#controls #bHand{--c:#ff9d2e;--v:rgba(255,157,46,.2);display:flex;align-items:center;gap:8px;width:auto;height:50px;padding:0 18px 6px 15px;font-size:14px}#bHand svg{width:27px;height:27px;flex:none}
-#controls .pad.sh{--c:#ffd42e;--v:rgba(255,212,46,.16);width:50px;height:50px;font-size:28px;color:#ffd42e}#controls .pad.sh.on{color:#0e0f12}
-@media (max-height:520px){#controls .pad.steer{width:80px;height:74px}#bL svg,#bR svg{width:46px;height:46px}#controls #bGas{width:80px;height:104px}#bGas svg{width:42px;height:56px}#controls #bBrake{width:80px;height:82px}#bBrake svg{width:44px;height:38px}#controls #bHand{height:46px;font-size:13px}#controls .pad.sh{height:46px}
-  #time{font-size:22px}#speedo,#gear{height:48px}#speedo b{font-size:38px}#gear{width:42px;font-size:34px}}
-/* en vertical el reloj deja sitio a las notas: km/h debajo del número */
-@media (orientation:portrait) and (max-width:620px){#speedo{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;column-gap:6px;row-gap:0;align-content:center;height:56px;padding:0 9px 7px}#speedo b{font-size:33px;min-width:1.5em;line-height:.9}#speedo span{font-size:11px;line-height:1;text-align:right}#dmg{grid-row:1 / span 2}#gear{width:40px;height:56px;font-size:32px}#time{font-size:22px}}
+#pauseBtn:active,#camBtn:active{background:var(--yel)}#pauseBtn:active svg *,#camBtn:active svg *{fill:#0e0f12}
+#clock{margin-left:auto;flex:none;box-sizing:border-box;padding:7px 11px 5px;min-width:154px}
+#leds{display:flex;justify-content:space-between;margin-bottom:5px}
+#leds i{width:9px;height:9px;border-radius:50%;background:#2e343d}
+#leds i.on{background:#36d86a}#leds i.on:nth-child(n+5){background:#ffd21f}#leds i.on:nth-child(n+8),#leds.lim i{background:#ff3b30}
+#speedo{display:flex;align-items:baseline;gap:5px;line-height:1}
+#speedo b{min-width:1.5em;text-align:right;font-size:44px;font-weight:900;letter-spacing:-.01em}
+#speedo span{font-size:13px;font-weight:700;opacity:.75}
+#gear{margin-left:auto;padding-left:8px;position:relative;font-style:normal;font-size:38px;font-weight:900;color:#ffd21f}
+#gear.man::before{content:"M";position:absolute;left:-1px;top:2px;font-size:11px;opacity:.85}
+#tRow{display:flex;align-items:baseline;justify-content:flex-end;gap:8px;margin-top:4px;padding-top:4px;border-top:1px solid var(--e);line-height:1}
+#time{font-size:22px;font-weight:800}
+#delta{margin-right:auto;font-size:18px;font-weight:900}#delta:empty{display:none}#delta.up{color:#46e07f}#delta.dn{color:#ff7a6b}
+#riv{margin-top:4px;font-size:15px;font-weight:700;line-height:1.1;white-space:nowrap;text-align:right}#riv b{font-weight:900;color:#ffd21f;font-size:16px}#riv i{font-style:normal;font-weight:900;color:#ff7a6b}#riv.up i{color:#46e07f}#riv[hidden]{display:none}
+#dial{display:none}
+#clock.ana{--d:122px;border:0;background:none;padding:0;min-width:0;display:grid;justify-items:end}
+#clock.ana #leds{display:none}
+#clock.ana #tRow{grid-area:1/1;margin:0 2px 1px 0;padding:0;border:0;text-shadow:0 1px 4px #000c,0 0 2px #000a}#clock.ana #time{font-size:25px}
+#clock.ana #dial{grid-area:2/1;display:block;width:var(--d);height:var(--d);fill:none;stroke-width:7}
+#clock.ana #speedo{grid-area:2/1;width:var(--d);height:var(--d);box-sizing:border-box;padding-bottom:2%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+#clock.ana #gear{order:-1;margin:0;padding:0;font-size:calc(var(--d)*.42);line-height:.86;color:#fff}#clock.ana #speedo b{min-width:0;font-size:calc(var(--d)*.22);line-height:1}#clock.ana #speedo span{font-size:calc(var(--d)*.095);line-height:1}
+#clock.ana #dmg{position:absolute;left:-14px;bottom:4px}
+#clock.ana #riv{position:absolute;right:calc(var(--d) + 20px);top:calc(var(--d)*.66 + 24px);margin:0;padding:3px 9px 2px;border-radius:8px;background:rgba(17,20,25,.8)}
+#dArc{stroke:#fff;stroke-dasharray:100 200;stroke-dashoffset:100}#dial.lim #dArc{stroke:#ff3b30}
+#split{align-self:flex-end;padding:2px 12px 1px;font-size:21px;font-weight:900;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s}
+#split.show{opacity:1;transform:none}#split.good{--e:#46e07f;background:#0f7a44}#split.bad{--e:#ff7a6b;background:#b3202f}
+#controls .pad{position:relative;box-sizing:border-box;color:#15181d;font-family:var(--cond);font-weight:900;font-size:15px;line-height:1;letter-spacing:.03em;text-transform:uppercase;transition:transform .06s;display:grid;place-items:center}
+#controls .pad svg{position:absolute;inset:0;width:100%;height:100%}
+.mt{fill:url(#mtA);stroke:#0c0e12;stroke-width:3.5;stroke-linejoin:round}.ho{fill:#15181d}
+#controls .pad.on{transform:translateY(3px) scale(.96)}#controls .pad.on .mt{fill:url(#mtB)}
+#controls .pad span{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+#controls .pad.steer{width:94px;height:90px}
+#controls #bGas{width:74px;height:124px}#bGas span{bottom:11%}
+#controls #bBrake{width:100px;height:88px}#bBrake span{bottom:13%;color:#a5120c}
+#controls #bHand{width:114px;height:96px}#controls #bHand span{bottom:7.5%;font-size:12px;letter-spacing:.01em}
+#pal{transform-box:view-box;transform-origin:55px 60px;transform:rotate(20deg);transition:transform .09s}#bHand.on #pal{transform:rotate(-16deg)}#controls #bHand.on{transform:none}
+#controls .pad.sh{width:52px;height:50px;font-size:30px}#controls .pad.sh b{position:relative}
+@media (max-height:520px){#controls .pad.steer{width:86px;height:82px}#controls #bGas{width:65px;height:109px}#controls #bBrake{width:90px;height:79px}#controls #bHand{width:97px;height:82px}#controls #bHand span{font-size:10.5px}#controls #bGas span,#controls #bBrake span{font-size:14px}#controls .pad.sh{width:48px;height:46px}
+  #clock{min-width:146px;padding:6px 10px 4px}#speedo b{font-size:38px}#gear{font-size:34px}#leds{margin-bottom:3px}#clock.ana{--d:106px}}
+@media (max-height:372px) and (orientation:landscape){#controls #bGas{width:59px;height:99px}#controls #bBrake{width:82px;height:72px}#controls #bHand{width:78px;height:66px}#controls #bHand span{font-size:8.6px}#clock.ana{--d:92px}}
+@media (max-height:430px) and (orientation:landscape){body.touch .top:has(.ana)+#split{align-self:center}}
+/* en vertical el tablero deja sitio a las notas */
+@media (orientation:portrait) and (max-width:620px){#clock{min-width:128px;padding:6px 8px 4px}#leds i{width:8px;height:8px}#speedo{gap:3px}#speedo b{font-size:34px}#speedo span{font-size:11px}#gear{font-size:30px;padding-left:5px}#time{font-size:20px}#delta{font-size:15px}#tRow{gap:5px}#clock.ana{--d:100px}#clock.ana #time{font-size:22px}}
+@media (orientation:portrait) and (max-width:340px){#pace .nt[data-p="2"]{opacity:0}}
 /* Notas del copiloto: fila de cuadros arriba al centro. La de ahora, grande y con barra; a la izquierda la que ya pasó; a la derecha las que vienen.
    Cada cuadro sólo cambia de data-p: el deslizamiento es transform+opacity, sin recalcular la página */
 #pace{--t:clamp(66px,9.2vw,124px);position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);width:calc(var(--t)*3.28);height:var(--t);margin-left:calc(var(--t)*-1.42);font-family:var(--cond)}
@@ -948,9 +958,9 @@ body:not(.uiOld) .overlay .card{clip-path:none;border-radius:18px}body:not(.uiOl
 @media (max-width:840px) and (orientation:landscape){.garDock{column-gap:8px}#garDials div,#garDials svg{width:50px}#garDials{gap:2px}#garLiv{gap:3px}#garGo{padding:0 12px 0 8px;font-size:17px;gap:6px}#garGo .ic{width:22px;height:22px}}@media (min-width:801px) and (max-width:840px) and (orientation:landscape){#garName{font-size:34px}#garSpec,#garTag{font-size:14px}}
 @media (max-width:760px) and (orientation:landscape){.uiStart{gap:10px}.uiModes{gap:6px}#uiPlay>i{width:70px;height:70px}#uiPlay>i::after{left:27px;top:18px;border-width:17px 0 17px 27px}#uiPlay b{font-size:34px}#uiPlay small{display:none}#uiRally{padding:8px 13px;min-width:0}.uiModes b{font-size:16px!important}.ruta i{width:9px;height:9px;margin-right:10px}.ruta i:not(:last-child)::after{left:9px;top:3.5px;width:10px}#uiRally small{display:none}#uiChamp,#uiWeek,#uiRally{min-height:66px}}
 /* ===== Botones táctiles en vertical: todo cabe y nada se toca, de 320 px en adelante, también con cambio manual ===== */
-@media (orientation:portrait) and (max-width:540px){#controls{--u:min(calc((100vw - 28px - 24px - 18px)/100),4.1px)}.cluster.left{gap:8px}.pedals{gap:10px}.hrow{gap:8px}
- #controls .pad.steer{width:calc(var(--u)*23.5);height:max(72px,calc(var(--u)*23))}#controls #bBrake{width:calc(var(--u)*25);height:92px}#controls #bGas{width:calc(var(--u)*28);height:116px}
- #controls #bHand{padding:0 14px 0 12px}#controls .hrow:has(.sh:not([hidden])) #bHand{font-size:0;gap:0;padding:0 16px}}
+@media (orientation:portrait) and (max-width:540px){#controls{--u:min(calc((100vw - 28px - 24px - 18px)/100),4.1px)}.cluster.left{gap:8px}.pedals{gap:10px}.hrow{gap:8px;margin-left:-90px}
+ #controls .pad.steer{width:calc(var(--u)*24);height:max(66px,calc(var(--u)*23))}#controls #bBrake{width:calc(var(--u)*29);height:max(68px,calc(var(--u)*25.5))}#controls #bGas{width:calc(var(--u)*21);height:max(96px,calc(var(--u)*35))}
+ #controls #bHand{width:min(114px,calc(var(--u)*34));height:min(96px,calc(var(--u)*28.6))}#controls #bHand span{font-size:min(12px,calc(var(--u)*3.55))}#controls #bGas span,#controls #bBrake span{font-size:min(15px,calc(var(--u)*4.6))}}
 /* editor de botones */
 body.tlEd #controls{display:flex!important;z-index:61}body.tlEd #hud,body.tlEd #menu{visibility:hidden}
 body.tlEd #controls .pad{outline:2px dashed rgba(255,255,255,.55);outline-offset:3px;cursor:grab}body.tlEd #controls .pad.sel{outline:3px solid var(--yel)}
@@ -1306,24 +1316,25 @@ body.tlEd #controls .pad{outline:2px dashed rgba(255,255,255,.55);outline-offset
       <button id="tutSkip" class="btn2" data-i18n="tutSkip" hidden>Saltar</button>
     </div>
     <div id="pace"><div id="paceRow" aria-hidden="true"></div><span id="paceTx" aria-live="polite"></span></div>
-    <div id="clock">
-      <div id="time" class="hq">0:00,00</div>
-      <div id="vel"><div id="speedo" class="hq"><div class="hf"><div id="rpm"><i></i></div></div><svg id="dmg" viewBox="0 0 14 24" aria-hidden="true" style="display:none"><rect class="cab" x="4.2" y="7.2" width="5.6" height="9.6" rx="1.2"/><rect id="dF" x="2" y="0.6" width="10" height="5.4" rx="2.2"/><rect id="dB" x="2" y="18" width="10" height="5.4" rx="1.6"/><rect id="dL" x="0.4" y="7" width="3" height="10" rx="1"/><rect id="dR" x="10.6" y="7" width="3" height="10" rx="1"/></svg><b id="kmh">0</b><span>km/h</span></div><i id="gear" class="hq">1</i></div>
-      <div id="delta"></div>
-      <div id="riv" class="hq" hidden></div>
+    <div id="clock" class="hq">
+      <div id="leds"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <svg id="dial" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="rgba(10,12,16,.62)"/><path d="M25.4 94.6A49 49 0 1 1 94.6 94.6" stroke="rgba(255,255,255,.22)"/><path d="M108.6 66.1A49 49 0 0 1 94.6 94.6" stroke="#ff3b30"/><path id="dArc" pathLength="100" d="M25.4 94.6A49 49 0 1 1 94.6 94.6"/></svg>
+      <div id="speedo"><svg id="dmg" viewBox="0 0 14 24" aria-hidden="true" style="display:none"><rect class="cab" x="4.2" y="7.2" width="5.6" height="9.6" rx="1.2"/><rect id="dF" x="2" y="0.6" width="10" height="5.4" rx="2.2"/><rect id="dB" x="2" y="18" width="10" height="5.4" rx="1.6"/><rect id="dL" x="0.4" y="7" width="3" height="10" rx="1"/><rect id="dR" x="10.6" y="7" width="3" height="10" rx="1"/></svg><b id="kmh">0</b><span>km/h</span><i id="gear">1</i></div>
+      <div id="tRow"><div id="delta"></div><div id="time">0:00,00</div></div>
+      <div id="riv" hidden></div>
     </div>
   </div>
-  <div id="split" class="hq"></div>
+  <div id="split"></div>
 </div>
 
 <div id="controls" aria-hidden="true">
   <div class="cluster left">
-    <div class="pad steer" id="bL"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M37 22 H18"/><path class="h" d="M20 11 L6 22 L20 33 Z"/></svg></div>
-    <div class="pad steer" id="bR"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M7 22 H26"/><path class="h" d="M24 11 L38 22 L24 33 Z"/></svg></div>
+    <div class="pad steer" id="bL"><svg viewBox="0 0 96 92" aria-hidden="true"><defs><linearGradient id="mtA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".45" stop-color="#aab1ba"/><stop offset=".55" stop-color="#cfd5db"/><stop offset="1" stop-color="#7d858f"/></linearGradient><linearGradient id="mtB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset=".5" stop-color="#ffcc00"/><stop offset="1" stop-color="#d99a00"/></linearGradient><linearGradient id="mtC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#14171c"/><stop offset=".35" stop-color="#4a525d"/><stop offset="1" stop-color="#0f1115"/></linearGradient></defs><path class="mt" d="M62 8L20 46L62 84L74 70L48 46L74 22Z"/></svg></div>
+    <div class="pad steer" id="bR"><svg viewBox="0 0 96 92" aria-hidden="true"><path class="mt" d="M34 8L76 46L34 84L22 70L48 46L22 22Z"/></svg></div>
   </div>
   <div class="cluster right">
-    <div class="hrow"><div class="pad sh" id="bDn">−</div><div class="pad sh" id="bUp">+</div><div class="pad" id="bHand"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 39 H27"/><path d="M12 38 L23 25"/><path stroke-width="11" d="M25 22 L35 10"/></svg><span data-i18n="hand">Freno de mano</span></div></div>
-    <div class="pedals"><div class="pad pedal" id="bBrake"><svg viewBox="0 0 48 42" aria-hidden="true"><rect x="4" y="5" width="40" height="32" rx="8"/><path d="M15 16 H33 M15 26 H33"/></svg><span data-i18n="brake">Freno</span></div><div class="pad pedal" id="bGas"><svg viewBox="0 0 42 58" aria-hidden="true"><rect x="8" y="4" width="26" height="46" rx="8"/><path d="M17 16 H25 M17 27 H25 M17 38 H25"/></svg><span data-i18n="gas">Gas</span></div></div>
+    <div class="hrow"><div class="pad sh" id="bDn"><svg viewBox="0 0 52 50" aria-hidden="true"><rect class="mt" x="3" y="3" width="46" height="44" rx="9"/></svg><b>−</b></div><div class="pad sh" id="bUp"><svg viewBox="0 0 52 50" aria-hidden="true"><rect class="mt" x="3" y="3" width="46" height="44" rx="9"/></svg><b>+</b></div><div class="pad" id="bHand"><svg viewBox="0 0 110 92" aria-hidden="true"><g id="pal"><rect class="mt" x="49" y="22" width="12" height="42" rx="3"/><circle class="ho" cx="55" cy="46" r="2.6"/><rect x="43.5" y="1.5" width="23" height="36" rx="9" fill="url(#mtC)" stroke="#0c0e12" stroke-width="3"/><path d="M46 12H64M46 19H64M46 26H64" stroke="#0c0e12" stroke-width="2.4"/><rect x="45" y="33" width="20" height="6" rx="2" fill="#e8352b" stroke="#0c0e12" stroke-width="2"/></g><path d="M36 70L43 54Q44 51 47 51H63Q66 51 67 54L74 70Z" fill="#3a414b" stroke="#0c0e12" stroke-width="3"/><circle cx="55" cy="60" r="3.6" fill="#cfd5db"/><path class="mt" d="M13 67H97Q101 67 102 71L106 85Q107 90 102 90H8Q3 90 4 85L8 71Q9 67 13 67Z"/></svg><span data-i18n="hand">Freno de mano</span></div></div>
+    <div class="pedals"><div class="pad pedal" id="bBrake"><svg viewBox="0 0 96 84" aria-hidden="true"><path class="mt" d="M14 3H82Q92 3 91 13L87 71Q86 81 77 81H19Q10 81 9 71L5 13Q4 3 14 3Z"/><circle class="ho" cx="24" cy="21" r="4.6"/><circle class="ho" cx="24" cy="43" r="4.6"/><circle class="ho" cx="48" cy="21" r="4.6"/><circle class="ho" cx="48" cy="43" r="4.6"/><circle class="ho" cx="72" cy="21" r="4.6"/><circle class="ho" cx="72" cy="43" r="4.6"/></svg><span data-i18n="brake">Freno</span></div><div class="pad pedal" id="bGas"><svg viewBox="0 0 70 118" aria-hidden="true"><path class="mt" d="M16 3H56Q64 3 63 12L58 106Q57 115 48 115H22Q13 115 12 106L7 12Q6 3 14 3Z"/><circle class="ho" cx="24" cy="19" r="4.6"/><circle class="ho" cx="24" cy="38" r="4.6"/><circle class="ho" cx="24" cy="57" r="4.6"/><circle class="ho" cx="24" cy="76" r="4.6"/><circle class="ho" cx="46" cy="19" r="4.6"/><circle class="ho" cx="46" cy="38" r="4.6"/><circle class="ho" cx="46" cy="57" r="4.6"/><circle class="ho" cx="46" cy="76" r="4.6"/></svg><span data-i18n="gas">Gas</span></div></div>
   </div>
 </div>
 <div id="tlEd" hidden role="dialog" aria-modal="true"><div><p id="tlTx" data-i18n="tlTx"></p><nav><button id="tlMenos" aria-label="−">−</button><button id="tlMas" aria-label="+">+</button><button id="tlRe" data-i18n="tlRe"></button><button id="tlOk" data-i18n="tlOk"></button></nav></div></div>
@@ -6432,7 +6443,7 @@ function metaCam(dt,land){const F=S.finCam,c=S.car,trk=S.trk,cam=S.cam,H=S.W.H,i
   const fx=tx-cam.eye[0],fz=tz-cam.eye[2],l=Math.hypot(fx,fz)||1,of=land?(1.55+1.0*Math.max(0,(Math.cos(c.a)*fz-Math.sin(c.a)*fx)/l))*k:0;cam.tgt=[tx+fz/l*of,gy+(land?0.85:-1.75),tz-fx/l*of];cam.up=[0,1,0];cam.y=c.h;cam.a=c.a;const fv=(land?47:74)*Math.PI/180;cam.fov=fv;F.nuevo=false;}
 // ===== Retar: un código que se manda por donde sea, sin servidor. Lleva tramo, carro, clima, tiempo y nombre =====
 const RT_A='0123456789ABCDEFGHJKMNPQRSTVWXYZ',RT_N='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÁÉÍÓÚÜÑáéíóúüñ _.-',RT_V=1,RT_ST=['bosque','nieve','asfalto','desierto','colinas','riudecanyes','finlandia','portugal','suecia','montecarlo','vallserena','grecia','xisto','cerdeiro']; // RT_ST: números fijos, los nuevos van al final; RT_V cambia si cambia el trazado de algún tramo
-const VERSION='29.12-G';$('verNum').textContent='Born to Rally · '+VERSION; // súbela en cada entrega: sale en Opciones y junto a los FPS
+const VERSION='29.12-H';$('verNum').textContent='Born to Rally · '+VERSION; // súbela en cada entrega: sale en Opciones y junto a los FPS
 const PORTAL=''; // lo rellena tools/portal.js. En un portal de juegos no hay enlaces hacia fuera ni botón propio de pantalla completa (lo ponen ellos)
 const JUEGO_URL=PORTAL?'':(/^https:\/\/[\w-]+\.itch\.io\/[\w-]*/.exec(document.referrer||'')||[''])[0]; // en itch.io la da el propio navegador; // página del juego (la de itch.io): si está, va en el mensaje del reto
 const retoCk=b=>{let h=7;for(const c of b)h=(h*31+(c==='1'?2:1))%1021;return h;};
@@ -7495,9 +7506,10 @@ function updateHUD(){
   setTxt('time',fmt(S.mode==='finish'?S.finishTotal:S.t+S.pen));
   const rev=(car.vf||0)<-3,kmh=Math.round(Math.abs(car.vf||0)*PX2KMH);setTxt('kmh',String(kmh));
   const g=car.gearN||1;setTxt('gear',rev?'R':String(g));HUDE.gear.classList.toggle('man',!!settings.manual);
-  {const r=clamp(((car.rpm||0.3)-0.25)/0.79,0,1),el=HUDE.rpm||(HUDE.rpm=$('rpm'));if(!HUDE.rpmI)HUDE.rpmI=el.firstChild;
-   const cp='inset(0 '+((1-r)*100).toFixed(1)+'% 0 0)';if(HUDE.rpmI._cp!==cp){HUDE.rpmI._cp=cp;HUDE.rpmI.style.clipPath=cp;}
-   el.classList.toggle('lim',(car.rpm||0)>=0.985&&!car.air&&Math.floor(S.clock*12)%2===0);}
+  {const r=clamp(((car.rpm||0.3)-0.25)/0.79,0,1),an=claseDe(settings.car)==='RallyLegend',lim=(car.rpm||0)>=0.985&&!car.air&&Math.floor(S.clock*12)%2===0;
+   if(HUDE.ana!==an){HUDE.ana=an;$('clock').classList.toggle('ana',an);HUDE.rv=null;}
+   const v=an?Math.round(r*100):Math.round(r*10);if(HUDE.rv!==v){HUDE.rv=v;if(an)setSty('dArc','strokeDashoffset',String(100-v));else{const L=$('leds').children;for(let k=0;k<10;k++)L[k].className=k<v?'on':'';}}
+   $(an?'dial':'leds').classList.toggle('lim',lim);}
   if(S.dmgShown!==S.dmg.v){const el=$('dmg'),D=S.dmg,first=S.dmgShown<0;S.dmgShown=S.dmg.v;el.style.display=!settings.damage||D.v===0?'none':'';
     const col=v=>v<0.02?'':v<0.35?'#ffd84a':v<0.7?'#ff8a2a':'#ff3b30';
     $('dF').style.fill=col(D.f);$('dB').style.fill=col(D.b);$('dL').style.fill=col(D.l);$('dR').style.fill=col(D.r);
