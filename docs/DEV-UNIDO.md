@@ -590,3 +590,15 @@ El autor pidió seguir con los mapas y hacerlos todos. Cada uno sigue el orden d
 - Pantalla de Piloto: los 24 tramos por país, con bandera y nombre propio; en pantallas anchas, dos columnas sin deslizar. Son 48 medallas (ida y regreso).
 - Col des Corneilles: el regreso se recortaba 366 m porque la meta no cabía entre el pueblo y la garganta; ahora hay sitio al salir del pueblo y mide casi lo que la ida (3.40 y 3.44 km).
 - Pruebas al día con 24 tramos. En `vivo`, las piezas de cerca se piden por kilómetro (180) y a los tramos de menos de 1.6 km se les pide una salida del helicóptero, no dos: sólo sale donde hay vista libre.
+
+## 29.12-AG: premios para las 48 medallas
+
+Las metas eran de cuando había 14 tramos: la más cara pedía 14 medallas de 48. Ahora:
+
+- **Cada medalla trae un premio.** 1 a 14, la librea fácil de cada carro (menos la 5 y la 10); 18, 24, 30, 36 y 48, otras libreas; en las demás, 10 colores de rines, 4 de faros y 4 de llamas de escape (`EXTRAS`), que sirven en los doce carros, se pintan por código y no pesan.
+- **Una librea por país** (`['p','fi']`): las seis medallas de sus tres tramos, ida y regreso. El resto pide platas (4 a 40), oros (3 a 30) o un campeonato.
+- **Apartadas para los carros nuevos**: 5, 10, 15 y 20 medallas para los carros; 17, 22, 26, 31, 35, 39, 41, 44 y 46 para nueve de sus dieciséis libreas. Las otras siete irán con platas, oros o campeonatos.
+- **Nadie pierde lo ganado**: `prgEco` calcula una sola vez lo que se tenía con las metas de antes (`LIB_ANTES`) y lo guarda en `PRG.own`. No quitar `LIB_ANTES`: la versión estable usa esas metas.
+- En Premios: primero lo ganado y luego lo más cercano. Rines, faros y llamas se ponen tocando la tarjeta y se quitan tocándola otra vez (`settings.ext`).
+- El color de la luz de los faros es ahora el uniforme `uHC`; sin premio puesto es el de siempre.
+- Prueba: `test/metas.test.js` (`PARTE=1..4` para correrla en partes a la vez).
