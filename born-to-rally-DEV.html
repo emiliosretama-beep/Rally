@@ -5625,22 +5625,22 @@ const Musica={on:false,paso:0,sig:0,nivel(){return settings.sound?0.52*(settings
   if(sec===2&&comp%8===7&&s>=12||sec===1&&comp===15&&s>=8)this.ruido(t,0.09,0.06+0.012*s,'bandpass',900+s*160,1);}};
 
 // Motores: grabaciones reales de aceleraciones (un auto de rally con el micrófono en el escape, un seis opuestos de los setenta, un bóxer turbo...), cortadas en bucles a vueltas fijas (MOTB, ver tools/motor). Aquí sólo se
-// eligen, se estiran un poco y se mezclan. b y s: grabación con gas y suelto; k y ks: vueltas de la grabación por cada vuelta del carro (con otro número
+// eligen, se estiran un poco y se mezclan. n: cilindros del carro; b y s: grabación con gas y suelto; k y ks: vueltas de la grabación por cada vuelta del carro (con otro número
 // de cilindros cambia el tono); eq: [Hz, dB, Hz, dB]; max: vueltas a tope; turbo: soplo; als: petardeo al soltar el gas; comp: compresor, sin descarga. cb: vueltas de la
 // grabación hecha DENTRO de un auto de rally, para la cámara de cabina (0: otro número de cilindros, usa la suya apagada por la carrocería)
 const MOT={
- r1:{cb:1.0,b:'rally',s:'rally',k:0.77,ks:0.7,eq:[130,-2,1500,4],max:8000,vol:1,turbo:1.1,als:0.9},
- lince:{cb:1.05,b:'rally',s:'rally',k:0.83,ks:0.74,eq:[220,-3,2600,6],max:8300,vol:1,turbo:0.8,als:0.75},
- r2:{cb:0.97,b:'rally',s:'rally',k:0.73,ks:0.68,eq:[120,2,1000,3],max:7600,vol:1,turbo:0.7,als:0.4},
- lanza:{cb:0.93,b:'rally',s:'rally',k:0.69,ks:0.64,eq:[100,4,600,2],max:7300,vol:1,turbo:1,als:0.3},
- fiera:{cb:0.82,b:'turbo4',s:'rally',k:0.7,ks:0.6,eq:[140,3,1500,2],max:7400,vol:1,turbo:0.8,als:0.2},
- lino:{cb:0.86,b:'turbo4',s:'rally',k:0.76,ks:0.66,eq:[160,-3,1900,3],max:7800,vol:1,turbo:0.35,als:0.08},
- rayo:{cb:0.95,b:'cuatro',s:'rally',k:0.92,ks:0.72,eq:[130,-4,2200,4],max:7500,vol:1,turbo:0.4,als:0.08},
- centella:{cb:0.99,b:'cuatro',s:'rally',k:0.86,ks:0.66,eq:[120,0,1700,4],max:8200,vol:1,turbo:1,comp:13,als:0.35},
- coloso:{cb:0,b:'seis',s:'seis',k:0.84,ks:0.84,eq:[130,4,1100,4],max:8300,vol:1,turbo:1.5,als:1},
- saeta:{cb:0,b:'flat6',s:'flat6',k:0.9,ks:0.9,eq:[180,2,2200,3],max:8600,vol:1,turbo:0,als:0.12},
- coyote:{cb:0,b:'seis',s:'seis',k:1,ks:1,eq:[110,6,2500,3],max:8000,vol:1,turbo:0,als:0.18},
- subito:{cb:0.88,b:'subaru',s:'subaru',k:0.95,ks:0.95,eq:[75,-5,900,1],max:7000,vol:1,turbo:1.1,als:0.75}};
+ r1:{n:4,cb:1.0,b:'rally',s:'rally',k:0.77,ks:0.7,eq:[130,-2,1500,4],max:8000,vol:1,turbo:1.1,als:0.9},
+ lince:{n:4,cb:1.05,b:'rally',s:'rally',k:0.83,ks:0.74,eq:[220,-3,2600,6],max:8300,vol:1,turbo:0.8,als:0.75},
+ r2:{n:4,cb:0.97,b:'rally',s:'rally',k:0.73,ks:0.68,eq:[120,2,1000,3],max:7600,vol:1,turbo:0.7,als:0.4},
+ lanza:{n:4,cb:0.93,b:'rally',s:'rally',k:0.69,ks:0.64,eq:[100,4,600,2],max:7300,vol:1,turbo:1,als:0.3},
+ fiera:{n:3,cb:0.82,b:'turbo4',s:'rally',k:0.7,ks:0.6,eq:[140,3,1500,2],max:7400,vol:1,turbo:0.8,als:0.2},
+ lino:{n:3,cb:0.86,b:'turbo4',s:'rally',k:0.76,ks:0.66,eq:[160,-3,1900,3],max:7800,vol:1,turbo:0.35,als:0.08},
+ rayo:{n:4,cb:0.95,b:'cuatro',s:'rally',k:0.92,ks:0.72,eq:[130,-4,2200,4],max:7500,vol:1,turbo:0.4,als:0.08},
+ centella:{n:4,cb:0.99,b:'cuatro',s:'rally',k:0.86,ks:0.66,eq:[120,0,1700,4],max:8200,vol:1,turbo:1,comp:13,als:0.35},
+ coloso:{n:5,cb:0,b:'seis',s:'seis',k:0.84,ks:0.84,eq:[130,4,1100,4],max:8300,vol:1,turbo:1.5,als:1},
+ saeta:{n:6,cb:0,b:'flat6',s:'flat6',k:0.9,ks:0.9,eq:[180,2,2200,3],max:8600,vol:1,turbo:0,als:0.12},
+ coyote:{n:6,cb:0,b:'seis',s:'seis',k:1,ks:1,eq:[110,6,2500,3],max:8000,vol:1,turbo:0,als:0.18},
+ subito:{n:4,cb:0.88,b:'subaru',s:'subaru',k:0.95,ks:0.95,eq:[75,-5,900,1],max:7000,vol:1,turbo:1.1,als:0.75}};
 // Público: una treintena de voces que hablan y gritan, más palmas sueltas (6 s en estéreo, se repite sin costura)
 function publicoBuf(c){const sr=22050,L=sr*6,b=c.createBuffer(2,L,sr),l=b.getChannelData(0),r=b.getChannelData(1),rnd=mulberry32(404),VO_=[[700,1150],[520,900],[450,1800],[620,1050],[330,900]];
   for(let v=0;v<30;v++){const f0=(rnd()<0.6?105+rnd()*70:190+rnd()*110),pan=rnd(),[F1,F2]=VO_[Math.floor(rnd()*5)],T=new Float32Array(257);for(let h=1;h<=14;h++){const f=f0*h*1.35,a=(Math.exp(-Math.pow((f-F1)/170,2))+0.5*Math.exp(-Math.pow((f-F2)/240,2))+0.05)/Math.sqrt(h);for(let i=0;i<257;i++)T[i]+=a*Math.sin(2*Math.PI*h*i/256);}
