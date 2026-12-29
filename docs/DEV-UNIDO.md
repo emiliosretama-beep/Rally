@@ -389,6 +389,13 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - El mp3 empieza con un clic: marca el principio, porque cada navegador deja un hueco distinto al abrirlo.
 - Lo comprueba `test/motor.test.js` (12 carros, sin altavoces).
 
+## Frenada de cine (29.12-V, sólo DEV)
+
+- El autor aprobó los sonidos de Rally1 y Rally2 («quedó bien, me gusta»). Pidió truenos 20 % más bajos por fuera y 30 % en cabina, **menos en los Rally2**, que suben 10 % en las cámaras de fuera y en cabina se quedan igual (`tf` en `MOT`; `TF` para los demás).
+- Al frenar, en las dos cámaras de fuera, la cámara se acerca (`S.frK`, 1.2 a 1.7 m), baja un poco y cierra el ángulo; entra en unas décimas y se suelta más despacio. Con la vibración apagada, menos de la mitad. En cabina y capó no cambia.
+- Luces de freno (`S.frL`): núcleo vivo y halo en las calaveras, también de día y en la repetición. Un halo más grande pintaba de rojo todo el carro.
+- Lo comprueba `test/freno.test.js`.
+
 ## Truenos al frenar y sin patrones (29.12-U, sólo DEV)
 
 - El autor: al frenar sonaba a carro de calle desacelerando en primera; quiere el estallido, el «trrr». Medido en las frenadas de sus cuatro videos: al soltar, el escape da **una explosión por ciclo del motor** (cada 15 a 20 ms), seca y casi en silencio entre una y otra, en ráfagas con pausas.
