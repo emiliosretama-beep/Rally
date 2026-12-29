@@ -66,6 +66,8 @@ Proyecto de Supabase del autor con `ranking/supabase-v7.sql` **ya aplicado** y c
 
 ## Pendiente
 
+- **Página en itch.io:** https://eragames.itch.io/born-to-rally (para `tools/itch/publicar.txt`: `eragames/born-to-rally`). El 28 de diciembre no salía al buscar el nombre; falta que el autor lo mire en Google y revise la visibilidad.
+
 - **Ligas de amigos (28.12-A) , carros comprimidos (28.12-B) y arreglo de lo borroso en teléfono (28.12-C; la estable y la de itch.io tienen el error):** esperan que el autor las pruebe y dé el visto bueno para la estable. **Falta aplicar `ranking/supabase-v9.sql`**; hasta entonces el juego dice que no están activas.
 
 0. **Súbito Imperio:** ya está en la estable (27.12-C), con la foto y ficha en `web/` y los textos en 12 carros. La v8 ya está en Supabase. El autor confirmó el 28 de diciembre que ya está en itch.io. La página privada de pruebas admite 16 MiB; la DEV pesa 9.7 MB.
