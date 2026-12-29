@@ -327,4 +327,23 @@ Emilio pidió que cada tramo se llame como el país que lo inspiró. Los `id` no
 
 ### Lo que sigue: 3 tramos por país
 
-El autor pidió corto, medio y largo en cada país (24 en total; hoy 11), con referencias reales, pueblos más grandes, gente más variada y más detalle en todos. Plan: un país piloto completo, su visto bueno y luego los demás. Cada tramo nuevo necesita trazado, medallas, notas, foto, límites del servidor (SQL) y pruebas.
+El autor pidió corto, medio y largo en cada país (24 en total), con referencias reales, pueblos más grandes, gente más variada y más detalle en todos. Portugal es el piloto (29.12-B, 13 tramos). Con su visto bueno, los otros 11; **la tabla mundial de todos los nuevos se hace en un solo SQL al final** (hasta entonces `nuevo:true` y `hasBoard` los deja sin tabla).
+
+## Portugal con tres tramos y más detalle en todos (29.12-B, sólo DEV)
+
+**Tramos nuevos** (`tools/tramos/defs7.js` comprueba el trazado y dibuja el mapa):
+- `xisto` · Vale do Xisto · corto, 1.5 km: pinar, dos horquillas, túnel de eucaliptos, aldea de pizarra empedrada y puente. Idea: los tramos cortos y cerrados de la zona de Lousã.
+- `portugal` · Serra das Fragas · medio, 2.4 km: el de siempre, sin tocar su trazado. Idea: Fafe.
+- `cerdeiro` · Monte Cerdeiro · largo, 4.3 km: villa de granito, viñas, puente, tres horquillas, sierra a fondo, salto con público, carretera de asfalto y otro pueblo. Idea: Amarante, el más largo del rally real, con mezcla de caminos.
+- El recorrido y los nombres son inventados. Heredan de Portugal estaciones, luz y sonidos (`LOOK`, `SEASON_FX`, `AMB`). No entran en el campeonato ni en el reto semanal. En `FREE` van al final y en `RT_ST` también, para no mover los números de lo que ya existe.
+- `nextFree`: en un país con tres tramos, después de cada uno viene el siguiente de ese país.
+- Propiedades nuevas de un tramo: `pais`, `aldeas:[[m0,m1,filas,calle]]`, `roofs`, `pizarra`, `nuevo`.
+
+**Detalle en todos** (`genDetalle`, `detPieza`, `detCasa`, `detDibuja`):
+- Barrios de hasta 52 casas detrás de cada pueblo o aldea; coches aparcados, puestos, mesas, farolas, huertos, tendederos, tendido eléctrico, rebaños con cerca, tractores, autocaravanas y puestos de comida detrás del público.
+- Lo propio de cada país: hórreos y cruceiro (pt), árbol de mayo (de), cabina roja (uk), caballo de madera (se), barca (fi), tinajas (gr).
+- Se decide en `genDecorCD` con su propio azar, no en el dibujo: **lo sólido es igual en cualquier calidad**. Nada sólido a menos de 5 m del borde, salvo las mesas de la plaza (4.6 m).
+- Va en mallas por zonas de 120 m; lo pequeño sólo se pinta cerca (`detLejos`: 80 m en Baja, 170 en Media, 260 en Alta).
+- Gente: 8 cuerpos (`FAN_T`), 5 cosas en la cabeza (`FAN_G`) y 6 tonos de piel. Con frío, gorros. De paso se corrigió que a los tranquilos les rebotaba la cabeza separada del cuerpo.
+- Helicóptero de la televisión delante del carro (`heliDibuja`); se quita si el aparato va justo.
+- Costo por cuadro medido por software: de +2 a +12 % en Media y de +3 a +7 % en Baja. Falta medirlo en un teléfono de verdad.

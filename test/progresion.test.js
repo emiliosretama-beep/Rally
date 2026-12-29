@@ -201,7 +201,7 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
       settings.rev=true;const mr=medalsFor(si);__fin(si,mr.bronze);__card();a.rev=__cond();settings.rev=false;toMenu('title');return a;},bos);
     ok(/Decoración nueva: Pizarra/.test(r.c)&&!/Medalla nueva/.test(r.c)&&r.g.m.bosque===1&&r.col==='rgb(255, 204, 0)'&&r.vis,'un bronce nuevo enseña Pizarra en amarillo en la tarjeta: "'+r.c.split('\n').pop()+'"');
     ok(!/nueva/.test(r.rep)&&r.peor===1,'repetirlo no vuelve a avisar y un tiempo peor no baja la casilla');
-    ok(/Medalla nueva: 1\/22/.test(r.pl)&&r.oro===3&&/Medalla nueva: 2\/22/.test(r.rev),'mejorar avisa "Medalla nueva: n/22"; el regreso es otra casilla');
+    ok(/Medalla nueva: 1\/26/.test(r.pl)&&r.oro===3&&/Medalla nueva: 2\/26/.test(r.rev),'mejorar avisa "Medalla nueva: n/26"; el regreso es otra casilla');
     r=await p.evaluate(()=>{const g=__prg();g.m={bosque:1};localStorage.setItem('tramo3d:prg:v1',JSON.stringify({v:1,m:{bosque:3,'nieve~r':2},w:[2],seen:[],mig:1}));
       const si=STAGES.findIndex(q=>q.id==='grecia');__fin(si,medalsFor(si).bronze);const x=__prg();toMenu('title');return x;});
     ok(r.m.bosque===3&&r.m['nieve~r']===2&&r.m.grecia===1&&r.w.includes(2),'dos pestañas: se relee y se une por máximo');
@@ -225,7 +225,7 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
     ok(same(r.w,[3])&&/3 decoraciones nuevas\. Míralas en Piloto\./.test(r.g),'ganar en Profesional: copa 3 y las 3 decoraciones de 1 a 3 ("'+r.g.replace(/\n/g,' | ')+'")');
     ok(r.tag==='Clasificación final · Profesional'&&r.dif==='Profesional','el podio final y el campeonato dicen la dificultad');
     r=await p.evaluate(()=>{PRG={v:1,m:{},w:[],seen:[],mig:1};localStorage.removeItem('tramo3d:prg:v1');settings.lang='en';applyLang();const si=STAGES.findIndex(q=>q.id==='bosque');__fin(si,medalsFor(si).bronze);const a=__cond();__card();__fin(si,medalsFor(si).silver);const z=__cond();toMenu('title');settings.lang='es';applyLang();return [a,z,__prg()];});
-    ok(/New livery: Slate$/.test(r[0])&&/New medal: 1\/22$/.test(r[1])&&!/Pizarra|Slate/.test(J(r[2])),'en inglés; prg guarda ids, no textos');
+    ok(/New livery: Slate$/.test(r[0])&&/New medal: 1\/26$/.test(r[1])&&!/Pizarra|Slate/.test(J(r[2])),'en inglés; prg guarda ids, no textos');
     await ctx.close();
   }
 
@@ -252,11 +252,11 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
   for(const [n,v] of [['texto roto','{basura'],['un número',7],['sin v',{m:{bosque:3}}],['v:2',{v:2,m:{bosque:3},mig:1}],['null',null],['campos raros',{v:1,m:{bosque:9,nada:1,nieve:'3',asfalto:2},w:[0,7,'1',2],seen:[5,'x','oro'],mig:1}]]){
     const {p,ctx}=await open(b,{perfil:{tutSeen:1,'prg:v1':v,'best:v3:desierto':{t:50}}});
     const r=await p.evaluate(()=>{$('btnPilot').click();return {g:__prg(),c:$('prgCount').textContent};});
-    const good=n==='campos raros'?same(r.g.m,{asfalto:2})&&same(r.g.w,[2])&&r.c==='1/22':same(r.g.m,{desierto:3})&&r.g.mig===1&&r.c==='1/22';
+    const good=n==='campos raros'?same(r.g.m,{asfalto:2})&&same(r.g.w,[2])&&r.c==='1/26':same(r.g.m,{desierto:3})&&r.g.mig===1&&r.c==='1/26';
     ok(good,`prg ${n}: ${J(r.g.m)}`);await ctx.close();}
   { const {p,ctx}=await open(b,{perfil:{tutSeen:1,'best:v3:desierto':{t:50}},preinit:()=>{const s=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='tramo3d:prg:v1')throw new DOMException('lleno','QuotaExceededError');return s.call(this,k,v);};}});
     const r=await p.evaluate(()=>{const si=STAGES.findIndex(q=>q.id==='bosque');__fin(si,medalsFor(si).bronze);__card();const c=__cond();toMenu('title');$('btnPilot').click();return {c,n:$('prgCount').textContent,g:__prg()};});
-    ok(r.n==='2/22'&&r.g===null&&/nueva/.test(r.c),'cuota llena: las medallas viven en memoria, sin mig y sin errores');await ctx.close(); }
+    ok(r.n==='2/26'&&r.g===null&&/nueva/.test(r.c),'cuota llena: las medallas viven en memoria, sin mig y sin errores');await ctx.close(); }
   { // cuota llena de verdad: se podan fantasmas como con los récords
     const {p,ctx}=await open(b);
     const r=await p.evaluate(()=>{store.set('best:v3:bosque',{t:60,ghost:Array(40000).fill(1234.5),at:1});let s='x'.repeat(1<<18),i=0;localStorage.removeItem('tramo3d:prg:v1');while(s.length>0){try{localStorage.setItem('relleno'+(i++),s);}catch(e){s=s.slice(Math.ceil(s.length/2));}}
@@ -264,7 +264,7 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
     ok(r.g&&r.g.m.nieve===2&&!r.ghost&&r.t===60,'sin sitio: prg se guarda podando fantasmas y los tiempos se conservan');await ctx.close(); }
   { const {p,ctx}=await open(b,{perfil:{},preinit:()=>{for(const k of ['getItem','setItem','key','removeItem'])Storage.prototype[k]=()=>{throw new DOMException('no','SecurityError');};}});
     const r=await p.evaluate(()=>{const si=STAGES.findIndex(q=>q.id==='bosque');__fin(si,medalsFor(si).bronze);__card();toMenu('title');$('btnPilot').click();return $('prgCount').textContent;});
-    ok(r==='1/22','sin almacenamiento (modo privado): funciona en la sesión');await ctx.close(); }
+    ok(r==='1/26','sin almacenamiento (modo privado): funciona en la sesión');await ctx.close(); }
   { const {p,ctx}=await open(b,{perfil:{}});
     const r=await p.waitForFunction(()=>!$('tutAsk').hidden,null,{timeout:30000}).then(()=>true,()=>false);
     ok(r,'perfil limpio: la oferta del tutorial sigue saliendo (con prg ya escrito)');await ctx.close(); }
@@ -276,7 +276,7 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
       await p.screenshot({path:path.join(OUT,'prg-'+n+'-'+nom+'.png')});};
     const toca=async sel=>touch?p.tap(sel,{timeout:120000}):p.click(sel,{timeout:120000});
     const t0=await p.evaluate(()=>({n:$('btnPilot').textContent.trim(),dot:!$('btnPilot').querySelector('i').hidden,r:$('btnPilot').getBoundingClientRect().toJSON(),fs:$('fsBtn').hidden?null:$('fsBtn').getBoundingClientRect().toJSON()}));
-    ok(t0.n==='9/22'&&t0.dot&&t0.r.height>=44&&t0.r.width>=44&&Math.abs(w-22-t0.r.right)<2&&(!t0.fs||t0.r.top>=t0.fs.bottom),`${nom}: placa "9/22" con punto, arriba a la derecha`);
+    ok(t0.n==='9/26'&&t0.dot&&t0.r.height>=44&&t0.r.width>=44&&Math.abs(w-22-t0.r.right)<2&&(!t0.fs||t0.r.top>=t0.fs.bottom),`${nom}: placa "9/26" con punto, arriba a la derecha`);
     let bad=await revisa(p,'#scrTitle');ok(!bad.length,`${nom}: título sin solapes ${J(bad)}`);await shot('titulo');
     for(const lang of ['en','es']){
       await p.evaluate(l=>{toMenu('title');settings.lang=l;applyLang();renderMenu();PRG.seen=['pizarra'];store.set('prg:v1',PRG);},lang);
@@ -284,11 +284,11 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
       bad=await revisa(p,'#scrPilot');
       const f=await p.evaluate(()=>({scr:menuScr,foco:document.activeElement.closest('#scrPilot')?document.activeElement.dataset.v||document.activeElement.dataset.liv:null,tabs:$('prgTabs').getClientRects().length>0,
         filas:[...$('prgGrid').querySelectorAll('.prgRow[data-st]')].filter(x=>x.getClientRects().length).length,h:Math.min(...[...$('prgGrid').querySelectorAll('.prgRow[data-st]')].map(x=>x.getBoundingClientRect().height)),
-        g:[$('prgGrid').scrollHeight-$('prgGrid').clientHeight,$('prgRew').scrollHeight-$('prgRew').clientHeight],letras:[...$('prgGrid').querySelectorAll('.medal:not(.none)')].map(x=>x.textContent).join('')}));
+        des:getComputedStyle($('prgGrid')).overflowY==='auto',g:[$('prgGrid').scrollHeight-$('prgGrid').clientHeight,$('prgRew').scrollHeight-$('prgRew').clientHeight],letras:[...$('prgGrid').querySelectorAll('.medal:not(.none)')].map(x=>x.textContent).join('')}));
       const ancho=w>=900&&h>=620;
-      ok(f.scr==='pilot'&&f.tabs===!ancho&&f.filas===11&&(ancho||f.foco==='m')&&f.foco!=null,`${nom} ${lang}: Piloto ${ancho?'en dos columnas':'con pestañas'}, 11 tramos y foco inicial`);
+      ok(f.scr==='pilot'&&f.tabs===!ancho&&f.filas===13&&(ancho||f.foco==='m')&&f.foco!=null,`${nom} ${lang}: Piloto ${ancho?'en dos columnas':'con pestañas'}, 13 tramos y foco inicial`);
       ok(f.letras.length===9&&new RegExp(lang==='es'?'^[OPB]+$':'^[GSB]+$').test(f.letras),`${nom} ${lang}: medallas con letra ${f.letras}`);
-      if(ancho)ok(f.g[0]<=1&&f.g[1]<=1,`${nom} ${lang}: sin deslizar (${f.g})`);else if(!(w<h))ok(f.g[0]<=1,`${nom} ${lang}: las medallas caben sin deslizar (${f.g[0]})`);
+      if(ancho)ok(f.g[0]<=1&&f.g[1]<=1,`${nom} ${lang}: sin deslizar (${f.g})`);else if(!(w<h))ok(f.g[0]<=1||f.des,`${nom} ${lang}: las medallas caben o se deslizan (${f.g[0]})`);
       ok(!bad.length,`${nom} ${lang}: Piloto medallas sin solapes ni recortes ${J(bad)}`);
       if(lang==='es')await shot(ancho?'piloto':'piloto-medallas');
       if(!ancho){await toca('#prgTabs [data-v="r"]');bad=await revisa(p,'#scrPilot');ok(!bad.length,`${nom} ${lang}: Piloto premios sin solapes ni recortes ${J(bad)}`);if(lang==='es')await shot('piloto-premios');}

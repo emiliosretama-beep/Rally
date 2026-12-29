@@ -84,7 +84,7 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   const {p,ctx}=await open(b,srv);
 
   console.log('1. Envío: 11 tramos x 12 carros x seco/mojado');
-  const combos=await p.evaluate(()=>FREE.map(i=>({si:i,id:STAGES[i].id})));
+  const combos=await p.evaluate(()=>FREE.filter(hasBoard).map(i=>({si:i,id:STAGES[i].id})));
   const CID=await p.evaluate(()=>CARS.map(c=>c.id)),esperado=[];
   for(const c of combos)for(let car=0;car<12;car++)for(const wet of [false,true]){
     const n=await p.evaluate(([si,car,wet])=>{settings.car=car;settings.rain=wet;return __fin(si);},[c.si,car,wet]);
