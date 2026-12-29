@@ -389,6 +389,13 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - El mp3 empieza con un clic: marca el principio, porque cada navegador deja un hueco distinto al abrirlo.
 - Lo comprueba `test/motor.test.js` (12 carros, sin altavoces).
 
+## Motor sin cortes y cabina real (29.12-O, sólo DEV)
+
+- **Se oía cortado**: medido en una vuelta (`Coloso`, Mäntymäki, 121 s), cada salto cortaba el encendido 13 veces por segundo (28 cortes) y había 422 explosiones de escape. Ahora: 0 cortes en el aire y 96 explosiones, sólo tras pisar más de 0.9 s y con 2.4 s de descanso (`car.gasT`, `car.bfC`). El audio pide además un colchón mayor (`latencyHint:'balanced'`).
+- **Cabina**: sale de una grabación hecha dentro de un auto de rally (banco `cabina`), con grava real bajo el piso (`grava`) y la carrocería quitando agudos (`Snd.cl`). Los carros de 5 y 6 cilindros usan su motor, apagado. Al cambiar de cámara, `Snd.engine` vuelve a llamar a `motor(id,cab)`.
+- Comparado por octavas con la grabación real: de 125 a 4000 Hz queda a unos 5 dB o menos en casi todas.
+- El autor es piloto: su oído manda. Pidió acercarse a videos reales de cada carro. Los videos sirven de referencia para medir; su audio no se copia.
+
 ## Repetición: la toma aérea es la del helicóptero (29.12-M, sólo DEV)
 
 - `repEstaciones` pone toma aérea **sólo** en los trozos de `heliRuta`: primero plano `cola` (se le ve llegar) y luego `heli`, desde la posición real del aparato. En el resto no hay plano aéreo.

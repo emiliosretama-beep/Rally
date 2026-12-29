@@ -3,13 +3,17 @@ Se sigue el tono del motor a lo largo de una aceleración, se 'plancha' en ángu
 uso: python3 banco.py carpeta_grabaciones salida [motor ...]      necesita numpy y ffmpeg"""
 import sys,os,json,subprocess,numpy as np
 SR=44100;F2=SR*2
-# orden: vueltas de cigüeñal por las que se multiplica el tono que se sigue; g/s: con gas y suelto, puntos (segundo, Hz)
+# por lado, una lista de trozos: (grabación, orden, puntos (segundo, Hz) de la línea que se sigue, vueltas desde y hasta, largo del bucle en segundos)
+# orden: cuántas veces por vuelta del cigüeñal late esa línea
 M={
- 'boxer4':dict(gas=('183654',2,[(5.1,74),(23.2,249)]),suelto=('183654',2,[(23.45,240),(24.45,146),(25.1,110),(26.2,72)])),
- 'seis':dict(gas=('496171',3,[(11.4,161),(18.3,184),(20.5,239),(22.7,291),(25.35,418)]),suelto=('496171',3,[(25.75,395),(27.1,245),(28.7,118)])),
- 'diez':dict(gas=('457560',2.5,[(0.85,95),(1.98,190),(2.6,220),(3.5,322)]),suelto=None),
- 'cuatro':dict(gas=('141240',2,[(44.6,114),(49.4,193)]),suelto=None),
- 'wrx':dict(gas=None,suelto=('273334',2,[(25.35,152),(26.5,96),(27.4,60)])),
+ 'boxer4':dict(gas=[('183654',2,[(5.1,74),(23.2,249)],2280,7300,1)],suelto=[('183654',2,[(23.45,240),(24.45,146),(25.1,110),(26.2,72)],2200,6100,.6)]),
+ 'seis':dict(gas=[('496171',3,[(11.4,161),(18.3,184),(20.5,239),(22.7,291),(25.35,418)],3300,8150,1)],suelto=[('496171',3,[(25.75,395),(27.1,245),(28.7,118)],2430,7700,.6)]),
+ 'diez':dict(gas=[('457560',2.5,[(0.85,95),(1.98,190),(2.6,220),(3.5,322)],2350,7500,1)]),
+ 'cuatro':dict(gas=[('141240',2,[(44.6,114),(49.4,193)],3500,5650,1)]),
+ 'wrx':dict(suelto=[('273334',2,[(25.35,152),(26.5,96),(27.4,60)],1850,3900,.6)]),
+ 'turbo4':dict(gas=[('669622',2,[(3.65,104),(4.4,152),(5.3,216)],3150,4100,.7),('669622',2,[(5.95,141),(7.8,207)],4250,6200,.9)]),
+ 'cabina':dict(gas=[('193679',2,[(89.5,80),(90.1,140),(90.75,225)],2700,3500,.4),('193679',2,[(57.35,128),(59.7,179),(62.1,232)],3850,6900,1),('193679',2,[(93.9,216),(96.3,270)],7300,8000,.9)],
+   suelto=[('193679',2,[(76,64),(84,64)],1920,1920,1.6),('193679',2,[(49.85,185),(50.2,122),(50.7,77)],2500,5000,.4),('193679',2,[(48.75,234),(49.68,197)],5950,6950,.55)]),
 }
 def lee(f):
     r=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(F2),'-f','f32le','-'],capture_output=True);return np.frombuffer(r.stdout,np.float32).astype(float)
@@ -38,8 +42,8 @@ def sigue(x,ord_,an):
     for bw in (6,4,3):
         z=y*np.exp(-2j*np.pi*ord_*fase);w=int(F2/bw/2);k=np.hanning(2*w+1);k/=k.sum();L=1<<int(np.ceil(np.log2(n+2*w+1)));z=np.fft.ifft(np.fft.fft(z,L)*np.fft.fft(k,L))[w:w+n];d=np.unwrap(np.angle(z));fase=fase+paso(d,w//2)/(2*np.pi*ord_)
     return y,fase
-def bucles(x,ord_,an,rpms,dur):
-    y,fase=sigue(x,ord_,an);fr=np.gradient(paso(fase,400))*F2*60;out=[];lo,hi=np.percentile(fr,2),np.percentile(fr,98);ref=None
+def bucles(x,ord_,an,rpms,dur,ref=None):
+    y,fase=sigue(x,ord_,an);fr=np.gradient(paso(fase,400))*F2*60;out=[];lo,hi=np.percentile(fr,2),np.percentile(fr,98)
     for R in rpms:
         if R<lo*.93 or R>hi*1.07:continue
         i=int(np.argmin(np.abs(paso(fr,2000)-R)));cic=max(4,int(round(dur*R/120)));X=max(2,int(round(cic*.28)));tot=(cic+X)*2;c=fase[i];p0=np.clip(c-tot/2,fase[0]+.01,fase[-1]-tot-.01)
@@ -54,13 +58,17 @@ def bucles(x,ord_,an,rpms,dur):
             cc=np.fft.irfft(np.fft.rfft(m)*np.conj(np.fft.rfft(ref)));s=int(cc.argmax());b=np.roll(b,-int(round(s/512*L/cic)));m=np.roll(m,-s);par=cc.max()
         else:par=1
         ref=m;b-=b.mean();b/=np.sqrt((b*b).mean());real=float(fr[min(len(fr)-1,max(0,i))]);out.append((R,b,par,real))
-    return out
+    return out,ref
 if __name__=='__main__':
     src,sal=sys.argv[1:3];os.makedirs(sal,exist_ok=True);idx={}
     for k in (sys.argv[3:] or M):
         for lado in ('gas','suelto'):
-            if not M[k][lado]:continue
-            f,o,an=M[k][lado];x=lee(f'{src}/{f}.ogg');k0=max(0,int((min(a[0] for a in an)-1)*F2));x=x[k0:int((max(a[0] for a in an)+1)*F2)];an=[(a[0]-k0/F2,a[1]) for a in an];lo,hi=an[0][1]/o*60,an[-1][1]/o*60;lo,hi=min(lo,hi),max(lo,hi);n=max(3,int(round(np.log(hi/lo)/np.log(1.16)))+1);R=np.geomspace(lo*1.03,hi*.97,n)
-            for r,b,par,real in bucles(x,o,an,R,.95 if lado=='gas' else .42):
-                nm=f'{k}_{lado}_{int(r)}';np.save(f'{sal}/{nm}.npy',b.astype(np.float32));idx.setdefault(k,{}).setdefault(lado,[]).append([int(r),len(b)]);print(nm,'%.2f s'%(len(b)/SR),'a la par %.2f'%par,'real %d'%real)
+            ref=None
+            for f,o,an,lo,hi,dur in M[k].get(lado,[]):
+                x=lee(f'{src}/{f}.ogg');k0=max(0,int((an[0][0]-1)*F2));x=x[k0:int((an[-1][0]+1)*F2)];an=[(a[0]-k0/F2,a[1]) for a in an];n=1 if lo==hi else max(2,int(round(np.log(hi/lo)/np.log(1.15)))+1)
+                L,ref=bucles(x,o,an,np.geomspace(lo,hi,n),dur,ref)
+                for r,b,par,real in L:
+                    nm=f'{k}_{lado}_{int(r)}';np.save(f'{sal}/{nm}.npy',b.astype(np.float32));idx.setdefault(k,{}).setdefault(lado,[]).append([int(r),len(b)])
+                    # vaivén: cuánto sube y baja el volumen dentro del bucle, en dB (si es alto, se oye 'cortado')
+                    e=np.sqrt(paso(np.concatenate([b,b,b])**2,int(.02*SR)))[len(b):2*len(b)];print(nm,'%.2f s'%(len(b)/SR),'a la par %.2f'%par,'real %d'%real,'vaiven %.1f dB'%np.std(20*np.log10(e)))
     json.dump(idx,open(f'{sal}/idx.json','w'))
