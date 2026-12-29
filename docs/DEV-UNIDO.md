@@ -641,7 +641,7 @@ Las metas eran de cuando había 14 tramos: la más cara pedía 14 medallas de 48
 - `tools/ver/foto-clase.js` hace la foto de una categoría con el garaje del juego (horizontal y vertical); se guarda en JPG de calidad 80.
 - Con seis categorías se achicaron un poco números y textos en teléfonos; revisado en 667×375, 844×390, 1180×820, 390×844 y 360×640.
 
-## 29.12-AN: carpa de asistencia, campeonato por dificultad, carro girando y ligas más claras
+## 29.12-AN y AO: carpa de asistencia, campeonato por dificultad, carro girando y ligas más claras
 
 Cuatro cosas pedidas por el autor después de probar la AM:
 
@@ -650,4 +650,5 @@ Cuatro cosas pedidas por el autor después de probar la AM:
 - **Carro en 3D en la pantalla del tramo** (`MiniC`): gira en el hueco `#outVer`, sobre el botón de cambiar carro. Se dibuja en la misma pasada que el mundo con otra ventana y otra cámara, y deja las matrices como estaban.
 - **Ligas y retos para quien llega**: pestañas «Todo el mundo» y «Con amigos», tres pasos numerados, «Crear mi liga» o «Tengo un código», y un solo campo que acepta el código de una liga (`LIGA-`) o el de un reto (`BTR-`). Con la liga recién creada, «Invitar» es el botón grande. El campeonato explica de qué va antes de empezar.
 - Se intentó ver fotos de asistencias en Wikimedia, pero limitó las peticiones (429): la carpa está hecha sin fotos de referencia.
+- AO: en teléfonos acostados la tarjeta de asistencia se pasaba de alto y cortaba un botón; ahora los dos botones van lado a lado.
 - Prueba: `test/carpa.test.js` (`PARTE=1..4`).
