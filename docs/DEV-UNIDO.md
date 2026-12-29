@@ -392,7 +392,8 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 ## Voz nueva del copiloto en español (29.12-T, sólo DEV)
 
 - La eligió el autor en el chat de voces («Gemini C») y ahí autorizó meterla **sólo en la DEV**. **No pasarla a la estable ni a itch.io** hasta que él decida: los términos de Google no aclaran si esos audios pueden ir en un juego publicado. Reservas con licencia libre en `tools/voces/pruebas/`.
-- 67 clips (`tools/voces/gemini-c`). Las uniones dicen «para» en vez de «y», también en el texto escrito (`t('chain')`).
+- **Los audios no van en el repositorio, que es público**: el autor pidió quitarlos. La DEV del repositorio lleva la voz de antes; la página privada, la nueva, puesta con `python3 tools/voces/pon_voz.py vo-es.json born-to-rally-DEV.html salida.html`. No subir nunca una copia con esa voz.
+- 67 clips. Las uniones dicen «para» en vez de «y», también en el texto escrito (`t('chain')`).
 - El copiloto ya canta «Túnel» en español (`vozTun`, `notasVoz`, `noteKeys`). En inglés falta grabar esa palabra y no se canta.
 - Pendiente: `test/medir-notas.js` da FALLA con la voz vieja y con la nueva (pide 700 notas por ritmo y salen unas 630; las tardías pasan apenas del 4 %). No es de la voz: hay que revisar el umbral.
 
