@@ -432,7 +432,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
     await q.waitForFunction(()=>typeof S!=='undefined'&&S.mode==='menu'&&!!S.W,null,{timeout:30000});
     // todas las claves que pueden salir en cualquier tramo, de ida y de regreso, existen en los dos idiomas
     const cov=await q.evaluate(()=>{const need=new Set(['go','finish','record','rally','champ','champEnd','caution','chain']);const keep=[settings.stage,settings.rev];
-      for(const rev of [false,true])for(let i=0;i<STAGES.length;i++){settings.stage=i;settings.rev=rev;startRace();const N=S.trk.notes;
+      for(const rev of [false,true])for(let i=0;i<STAGES.length;i++){settings.stage=i;settings.rev=rev;startRace();const N=S.trk.notes.filter(n=>!n.tun); // «túnel» depende de la voz: lo mira tunel.test.js
         N.forEach((n,k)=>{noteKeys(n).forEach(x=>need.add(x));const nx=N[k+1];if(nx&&!n.into){const g=(nx.s-n.e)*PX2M;if(g>=38)need.add('d'+Math.min(200,Math.round(g/10)*10));}});}
       [settings.stage,settings.rev]=keep;toMenu('title');
       const miss=l=>[...need].filter(k=>!VO_DATA[l]||!VO_DATA[l][k]);return {n:need.size,es:miss('es'),en:miss('en')};});
