@@ -4,7 +4,7 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 
 ## Dónde está todo
 
-- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **29.12-AG** sólo en la DEV (menús por país, Portugal con tres tramos y más detalle en todos); la 28.12-C (ligas, carros comprimidos y arreglo de lo borroso) se entregó para itch.io; la estable es la 27.12-C (Súbito Imperio) ; itch.io también tiene la 27.12-C (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
+- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **29.12-AH** sólo en la DEV (menús por país, Portugal con tres tramos y más detalle en todos); la 28.12-C (ligas, carros comprimidos y arreglo de lo borroso) se entregó para itch.io; la estable es la 27.12-C (Súbito Imperio) ; itch.io también tiene la 27.12-C (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
 - **`born-to-rally-DEV.html`** es la fuente y se edita directamente (9.7 MB, un solo HTML con WebGL2 y sin librerías).
 - **`index.html`** en esta rama es la **estable**: la 27.12-C. La anterior está en `respaldos/born-to-rally-ESTABLE-27.12-B.html`.
 - La rama `main` sirve **otra aplicación** (Business AI) en GitHub Pages. No pisarla.
@@ -93,6 +93,6 @@ Ideas ofrecidas y sin autorizar: fantasmas online, modo foto.
 
 - Los 12 carros de ahora se quedan **abiertos para todos**: descartó ponerles candado. Los premios grandes serán carros nuevos; las libreas quedan como premio chico.
 - Se pidieron cuatro al chat de los carros y llegan uno por uno. Nombres elegidos por el autor: **Mítico VI**, **Lino 206** (hermano mayor del Lino 208), **Yarará R1** y **Yarará R2** (Rally2, el cuarto, pedido después). Ojo: en los filtros de Tiempos los carros largos salen sólo con la primera palabra; los dos Lino necesitan el número. Aquí toca sonido, manejo, desbloqueo y límites de la tabla.
-- **Desbloqueo** (29.12-AG, ver `DEV-UNIDO.md`): Yarará R2 con 5 medallas, Mítico VI con 10, Lino 206 con 15 y Yarará R1 con 20. Cada uno trae **cuatro libreas** (lo pidió el autor); nueve van en 17, 22, 26, 31, 35, 39, 41, 44 y 46 medallas. Al meterlos, actualizar la lista de apartadas en `test/metas.test.js`. Peso: cada librea ronda 77 KB; con cuatro carros completos el archivo puede pasar de 16.78 MB (tope de la página privada), así que habrá que cargar los carros aparte.
+- **Desbloqueo** (29.12-AG, ver `DEV-UNIDO.md`): Yarará R2 con 5 medallas, Mítico VI con 10, Lino 206 con 15 y Yarará R1 con 20. Cada uno trae **cuatro libreas** (lo pidió el autor); nueve van en 17, 22, 26, 31, 35, 39, 41, 44 y 46 medallas. El **Yarará R1 ya está dentro** (29.12-AH, con sonido prestado); usó 20, 22, 35 y 44 medallas y 28 platas. Al meter los otros, actualizar la lista de apartadas en `test/metas.test.js`. Peso: cada librea ronda 77 KB; con cuatro carros completos el archivo puede pasar de 16.78 MB (tope de la página privada), así que habrá que cargar los carros aparte.
 - Idea ofrecida para después: pilotos rivales por país (ya están en `RIVALS`), a los que se les gana contra su fantasma.
 

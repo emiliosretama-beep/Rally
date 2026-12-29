@@ -602,3 +602,14 @@ Las metas eran de cuando había 14 tramos: la más cara pedía 14 medallas de 48
 - En Premios: primero lo ganado y luego lo más cercano. Rines, faros y llamas se ponen tocando la tarjeta y se quitan tocándola otra vez (`settings.ext`).
 - El color de la luz de los faros es ahora el uniforme `uHC`; sin premio puesto es el de siempre.
 - Prueba: `test/metas.test.js` (`PARTE=1..4` para correrla en partes a la vez).
+
+## 29.12-AH: Yarará R1, el primer carro que se gana
+
+- Carro 13 (`yarara1`, índice 12 de `CARS`, al final para no mover ajustes): Rally1, 505 CV, 1255 kg. El piloto automático tarda lo mismo que con Titán y Lince (0.3 % de diferencia o menos): es premio, no ventaja.
+- **Se gana con 20 medallas** (`need` en `CARS`; `pk` es su número entre los premios, `car:3`, y no se cambia). Sus cuatro libreas: 22, 35 y 44 medallas, y 28 platas.
+- En el garaje se ve completo, con candado, «Se gana con 20 medallas» y el avance; no se puede llevar. Al salir de ahí vuelve el último carro propio (`carroOk`). En Premios, su tarjeta lleva al garaje.
+- `nuevo:true`: sin tabla mundial ni filtro en Tiempos hasta que esté su SQL (v10). Al hacerlo, quitar la marca.
+- **Sonido prestado del Lince**: falta medir su video.
+- Se metió con `legend_carros.py`, `legend_libreas.py` y `legend_cabinas.py` (con `yarara1 yarara1`), `meter_legend.py` y `comprimir.py`. Las luces traseras se ponen a mano en `carros.json` (`cala`): el modelo no separa la calavera de la barra roja.
+- Peso: 13.94 → 14.42 MB con cabina y cinco libreas, sin sonido propio.
+- Falta que el autor lo vea antes de pasarlo a la estable.
