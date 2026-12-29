@@ -389,6 +389,14 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - El mp3 empieza con un clic: marca el principio, porque cada navegador deja un hueco distinto al abrirlo.
 - Lo comprueba `test/motor.test.js` (12 carros, sin altavoces).
 
+## Rally1 medido contra videos reales (29.12-S, sólo DEV)
+
+- La mezcla de la 29.12-R le gustó («ya se oye bien»). Mandó dos grabaciones de pantalla de dos Rally1, por fuera, desde atrás y a bordo. Mismo proceso que el Rally2; de ellas sólo quedan números en `medidas.json`.
+- Bancos `r1a`/`r1ac` (Titán) y `r1b`/`r1bc` (Lince). Giran más alto que un Rally2: cambian cerca de 7700 vueltas y caen a unas 6300 (`max` 8700).
+- Por dentro casi no se oye la caja en los videos: `sil` 0.35, muy por debajo del Rally2.
+- Por octavas, de 125 a 4000 Hz, los dos quedan a unos 5 dB o menos de la referencia, por fuera y en cabina; casi todo a 3 o menos.
+- Los bancos de cabina van a 64 kbps (casi no tienen agudos). El juego pesa unos 13 MB; si hace falta aligerar, los bancos de sonido son 3 MB.
+
 ## Manda el carro, y silbido por marchas (29.12-R, sólo DEV)
 
 - El autor oía más a la gente y al copiloto que al carro. Medido junto a mucho público: **la gente sonaba 6 dB más que el carro**, y cada vez que hablaba el copiloto `Snd.duck` le quitaba 40 % a todo, también al motor (el copiloto quedaba 13 a 18 dB por encima).

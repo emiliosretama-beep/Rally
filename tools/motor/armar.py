@@ -26,20 +26,20 @@ for k in M:
                 o=np.arange(len(Y))/c;g=np.interp(o,np.arange(0,26),np.concatenate([[W[0]*.5],W,[1.]]));y=np.fft.irfft(Y*g,n);tr.append((y/np.sqrt((y*y).mean()),1));et.append(('gas',r))
             continue
         for r,L in sorted(d.get(lado,[])):tr.append((np.load(f'{bs}/b_{k}/{k}_{lado}_{r}.npy').astype(float),1));et.append((lado,r))
-    pk=max(np.percentile(np.abs(b),99.95) for b,_ in tr);pos,a=une([(np.tanh(b/pk*1.1)*.8,c) for b,c in tr],k,96);o={'a':a}
+    pk=max(np.percentile(np.abs(b),99.95) for b,_ in tr);pos,a=une([(np.tanh(b/pk*1.1)*.8,c) for b,c in tr],k,64 if k=='cabina' else 96);o={'a':a}
     for (lado,r),p in zip(et,pos):o.setdefault(lado,[]).append([r]+p)
     D[k]=o
-# Rally2: los mismos bucles reales, moldeados con las medidas de un Rally2 (medidas.json, ver parecer.py)
+# Rally2 y Rally1: los mismos bucles reales, moldeados con las medidas de cada uno (medidas.json, ver parecer.py)
 from parecer import moldea
 MED=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'medidas.json')))
-for nm,base,med,q in (('r2a','rally','r2a_fuera',1.2),('r2b','rally','r2b_fuera',1.2),('r2ac','cabina','r2a_cabina',1),('r2bc','cabina','r2b_cabina',1)):
+for nm,base,med,q in (('r2a','rally','r2a_fuera',1.2),('r2b','rally','r2b_fuera',1.2),('r2ac','cabina','r2a_cabina',1),('r2bc','cabina','r2b_cabina',1),('r1a','rally','r1a_fuera',1.4),('r1b','rally','r1b_fuera',1.4),('r1ac','cabina','r1a_cabina',1.08),('r1bc','cabina','r1b_cabina',1.08)):
     d=json.load(open(f'{bs}/b_{base}/idx.json'))[base];tr=[];et=[]
     for lado in ('gas','suelto'):
         for r,n in sorted(d[lado]):
             v=int(r*q)
-            if v<1900 or v>7700:continue
+            if v<1900 or v>8700:continue
             b=np.load(f'{bs}/b_{base}/{base}_{lado}_{r}.npy').astype(float);m=int(round(n/q));b=np.interp(np.arange(m)*n/m,np.arange(n+1),np.append(b,b[0]));tr.append((moldea(b,v,MED[med],lado),1));et.append((lado,v))
-    pk=max(np.percentile(np.abs(b),99.95) for b,_ in tr);pos,a=une([(np.tanh(b/pk*1.1)*.8,c) for b,c in tr],nm,96);o={'a':a}
+    pk=max(np.percentile(np.abs(b),99.95) for b,_ in tr);pos,a=une([(np.tanh(b/pk*1.1)*.8,c) for b,c in tr],nm,64 if nm.endswith('c') else 96);o={'a':a}
     for (lado,v),p in zip(et,pos):o.setdefault(lado,[]).append([v]+p)
     D[nm]=o
 # silbido de una caja de rally de verdad: se sigue su línea, se deja a tono fijo (2200 Hz) y conserva su temblor
