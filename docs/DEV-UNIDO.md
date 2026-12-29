@@ -313,3 +313,18 @@ Emilio pidió que cada tramo se llame como el país que lo inspiró. Los `id` no
 - El mapa ya no mide la página en cada cuadro. El JavaScript usa 2 a 4 ms por cuadro con el procesador frenado 4 veces: no es el cuello de botella.
 - `test/calidad-auto.test.js` simula teléfonos con la gráfica sobrada; con la 28.12-B fallan 5 comprobaciones. La lentitud de la prueba ahora depende de la calidad: antes suponía un aparato igual de lento con cualquiera.
 - Se comprobó simulando el reloj; el autor confirmó en su teléfono, el 28 de diciembre, que ya se ve bien (sin captura del contador de FPS).
+
+## Menús por país y primera vez (29.12-A, sólo DEV)
+
+- El autor sentía los menús poco intuitivos para quien llega por primera vez. Antes: 6 toques hasta correr, 22 botones en la pantalla del tramo y siempre en inglés.
+- **Jugar → país → tramo → ¡A correr!** `PAISES` (8 países, cada uno con sus tramos del más corto al más largo), `LUGAR` (nombre propio de cada tramo), pantallas `scrPais` y `scrOut`. Con tres tramos salen «Corto», «Medio» y «Largo». Para sumar un tramo: `PAISES`, `LUGAR` y lo de siempre.
+- **Primera vez** (`uiNuevo`): sin ventanas; el primer Jugar entra a la carrera guiada y al terminar se elige país. La oferta `tutAsk` sólo queda en el menú clásico de las pruebas.
+- El carro ya viene puesto; se cambia desde el tramo («Cambiar carro») o con «Garaje» en la portada. Estación, hora, clima y sentido van en «Condiciones», con palabras.
+- **Idioma:** el del aparato (español o inglés), una sola vez (`langDev`). Lo elegido en Opciones se respeta (`langSet`). Cambia lo decidido en noviembre (siempre en inglés).
+- Meta: con medalla, lo grande es «Siguiente tramo»; sin medalla, «Repetir». Pausa y meta usan las formas redondas de los menús.
+- `test/menus.test.js` recorre todo en seis tamaños, español e inglés, y con teclado. `etapa1` pasa a correrse con `$C`.
+- En clasificación, campeonato y reto los tramos siguen llamándose como el país (`stName`).
+
+### Lo que sigue: 3 tramos por país
+
+El autor pidió corto, medio y largo en cada país (24 en total; hoy 11), con referencias reales, pueblos más grandes, gente más variada y más detalle en todos. Plan: un país piloto completo, su visto bueno y luego los demás. Cada tramo nuevo necesita trazado, medallas, notas, foto, límites del servidor (SQL) y pruebas.
