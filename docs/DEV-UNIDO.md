@@ -389,6 +389,13 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - El mp3 empieza con un clic: marca el principio, porque cada navegador deja un hueco distinto al abrirlo.
 - Lo comprueba `test/motor.test.js` (12 carros, sin altavoces).
 
+## Voz nueva del copiloto en español (29.12-T, sólo DEV)
+
+- La eligió el autor en el chat de voces («Gemini C») y ahí autorizó meterla **sólo en la DEV**. **No pasarla a la estable ni a itch.io** hasta que él decida: los términos de Google no aclaran si esos audios pueden ir en un juego publicado. Reservas con licencia libre en `tools/voces/pruebas/`.
+- 67 clips (`tools/voces/gemini-c`). Las uniones dicen «para» en vez de «y», también en el texto escrito (`t('chain')`).
+- El copiloto ya canta «Túnel» en español (`vozTun`, `notasVoz`, `noteKeys`). En inglés falta grabar esa palabra y no se canta.
+- Pendiente: `test/medir-notas.js` da FALLA con la voz vieja y con la nueva (pide 700 notas por ritmo y salen unas 630; las tardías pasan apenas del 4 %). No es de la voz: hay que revisar el umbral.
+
 ## Rally1 medido contra videos reales (29.12-S, sólo DEV)
 
 - La mezcla de la 29.12-R le gustó («ya se oye bien»). Mandó dos grabaciones de pantalla de dos Rally1, por fuera, desde atrás y a bordo. Mismo proceso que el Rally2; de ellas sólo quedan números en `medidas.json`.
