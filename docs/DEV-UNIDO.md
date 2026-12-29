@@ -380,16 +380,14 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - **Trampa:** un color de vértice de 1.05 o más se dibuja como luz encendida (blanco). Topar siempre los colores.
 - Costo por software: de 0 a +9 % en Media y de 0 a +4 % en Baja; +2 % de triángulos. Falta medirlo en un teléfono de verdad.
 
-## Motores con vida (29.12-M, sólo DEV)
+## Motores de verdad (29.12-N, sólo DEV)
 
-- **Por qué sonaban planos** (medido con `OfflineAudioContext` y la misma vuelta): 100 % mono, casi nada arriba de 4 kHz, y pisar o soltar el gas casi no cambiaba el timbre. Eran 3 bucles cortos estirados.
-- Sigue siendo **todo sintetizado**, sin grabaciones ajenas. Cadena: 4 regímenes × con/sin gas (`motorBuf`, 1.35 s) → saturación (`dr`) → tubo de escape, uno por oído (`tub`, largo `tubo` en ms) → brillo según el gas (`pr`) → `f` → `eg` → `shg` (cortes).
-- Capas nuevas: admisión que ruge a golpes (`adm`), soplo del turbo con carga lenta (`sp`), inercia de vueltas (`rv`), golpe de gas al reducir (`bl`), empujón al entrar la marcha (`kick`).
-- Cortes de encendido (`corta`): al subir de marcha, a tope de vueltas (0.9 s y se calma), en la salida con el gas a fondo, y fallos con el motor golpeado.
-- `blowoff`: los de `als` ≥ 0.7 tartamudean; el resto suelta aire; sin presión no suena. `bang` tiene tres partes y sale por `cg`, así que tiene eco en el túnel y se aleja en la repetición.
-- Repetición: al irse el carro suena más el escape; al venir, la admisión y la caja.
-- Para afinar un carro: `tubo` (más largo = más grave y metálico), `adm` y `vol` en `MOT`. Lo comprueba `test/motor.test.js` (12 carros).
-- Cuesta más o menos el doble que antes, pero en el hilo de sonido: unos 2 a 4 % de un núcleo de la computadora de pruebas. En la tableta, sin medir.
+- El sonido fabricado se probó dos veces y no sirvió: el autor dijo que sonaba plano y, con más capas (29.12-M), «muy electrónico, no parece motor de verdad». **No volver a proponer motores sintetizados.**
+- Ahora son **grabaciones reales CC0** (lista en `docs/CREDITOS-SONIDO.md`). `tools/motor/banco.py` sigue el tono del motor a lo largo de una aceleración, la plancha en ángulo de cigüeñal y corta bucles de ciclos enteros cada ~15 % de vueltas; los vecinos quedan a la par.
+- En el juego (`MOTB`, unos 0.8 MB): `Snd.banco` abre la grabación, `Snd.motor` pone a girar todos los bucles a la vez y `Snd.engine` funde los dos más cercanos a las vueltas, con gas y suelto. Cinco grabaciones para doce carros: cambian por `k` (tono), `eq` y la mezcla en `MOT`.
+- Se quitaron los tonos puros (silbido de caja y de turbo). Quedan: soplo del turbo, corte al subir de marcha, golpe de gas al reducir, corte de encendido a tope, limitador real en la salida y explosiones reales (`Snd.pops`).
+- El mp3 empieza con un clic: marca el principio, porque cada navegador deja un hueco distinto al abrirlo.
+- Lo comprueba `test/motor.test.js` (12 carros, sin altavoces).
 
 ## Repetición: la toma aérea es la del helicóptero (29.12-M, sólo DEV)
 
