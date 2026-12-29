@@ -369,6 +369,17 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - Una granja (`farms`) puesta por dentro de una esquina cae encima del camino: probar siempre el tramo con el piloto antes de darlo por bueno.
 - `nuevo:true`: sin tabla mundial hasta el SQL. Hereda estaciones, luz y sonidos de `finlandia`. Oro con el Lince: 67 s.
 
+## El tramo vivo (29.12-K, todos los tramos, sólo DEV)
+
+- **Por qué:** el autor dijo que los tramos se veían «muertos» y pidió que correr fuera divertido y vivo, con más detalles y más textura en la tierra. En calidad de teléfono: el camino era liso con dos rayas, los 6 m junto al camino estaban casi vacíos y nada reaccionaba al carro. Poner más cosas al fondo no lo arregla.
+- **Tierra** (`roadCanvasGravel`, 512x1024): huellas que serpentean, montones de grava, piedras con sombra, baches, manchas húmedas y orillas mordidas por la hierba. El tono cambia a lo largo del tramo. Suelo nuevo con briznas, tréboles y terrones (`groundCanvas`). **Nieve y asfalto siguen con su textura de antes.**
+- **Orillas** (`vivDecor`, `VIV_G`): piedras, helechos, flores, ramas y hongos según el país y la zona, unas 7 piezas por metro en tierra. Celdas de 30 m, sólo se pintan cerca (`VIV_D`).
+- **Reacciona:** la hierba se acuesta al paso (`uPas` en el sombreador), los charcos salpican y suenan (`vivPasa`, `Snd.agua`), las bandadas levantan el vuelo y los animales del país huyen monte adentro (`vivBichos`).
+- **Gente** en grupitos donde no había nadie en 60 m.
+- Es sólo dibujo y con azar propio. `test/vivo.test.js` comprueba que ningún animal pise el camino, que los charcos estén dentro y que nada brille solo.
+- **Trampa:** un color de vértice de 1.05 o más se dibuja como luz encendida (blanco). Topar siempre los colores.
+- Costo por software: de 0 a +9 % en Media y de 0 a +4 % en Baja; +2 % de triángulos. Falta medirlo en un teléfono de verdad.
+
 ## Grava de Finlandia (29.12-J, sólo DEV)
 
 - **Mäntymäki ya no tiene suelo de triángulos** (el estilo "facetas" de prueba): al autor no le gustó. Se borraron `facRoad`, `facTono`, `facPiso` y `facCanvas`; quedan su luz y los pinos por pisos. No volver a proponerlo.
