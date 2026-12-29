@@ -26,7 +26,7 @@ def une(tr,nombre,kb):
     x=np.concatenate(x);w=f'{bs}/{nombre}.wav';h=wave.open(w,'wb');h.setparams((1,2,SR,0,'NONE',''));h.writeframes((np.clip(x,-1,1)*32000).astype('<i2').tobytes());h.close()
     m=w[:-4]+'.mp3';subprocess.run(['ffmpeg','-loglevel','error','-y','-i',w,'-c:a','libmp3lame','-b:a',f'{kb}k',m],check=True);tot+=os.path.getsize(m);return pos,base64.b64encode(open(m,'rb').read()).decode()
 for k in M:
-    if k in ('boxer4','wrx'):continue # sólo es ingrediente
+    if k in ('boxer4','wrx','turbo4'):continue # sólo es ingrediente, o ya nadie lo usa
     d=json.load(open(f'{bs}/b_{k}/idx.json'))[k];tr=[];et=[]
     for lado in ('gas','suelto'):
         if k=='subaru' and lado=='gas': # bóxer del banco de potencia, con los armónicos del escape de un bóxer turbo de rally a 4760 vueltas (los medios órdenes dan el borboteo)
@@ -44,7 +44,9 @@ for k in M:
 # Rally2 y Rally1: los mismos bucles reales, moldeados con las medidas de cada uno (medidas.json, ver parecer.py)
 from parecer import moldea
 MED=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'medidas.json')))
-for nm,base,med,q in (('r2a','rally','r2a_fuera',1.2),('r2b','rally','r2b_fuera',1.2),('r2ac','cabina','r2a_cabina',1),('r2bc','cabina','r2b_cabina',1),('r1a','rally','r1a_fuera',1.4),('r1b','rally','r1b_fuera',1.4),('r1ac','cabina','r1a_cabina',1.08),('r1bc','cabina','r1b_cabina',1.08),('r3a','seis','r3a_fuera',1),('r3ac','seis','r3a_cabina',1)): # el Rally3 es de tres cilindros: la mitad de un seis
+CARROS=(('r2a','rally','r2a_fuera',1.2),('r2b','rally','r2b_fuera',1.2),('r2ac','cabina','r2a_cabina',1),('r2bc','cabina','r2b_cabina',1),('r1a','rally','r1a_fuera',1.4),('r1b','rally','r1b_fuera',1.4),('r1ac','cabina','r1a_cabina',1.08),('r1bc','cabina','r1b_cabina',1.08),('r3a','seis','r3a_fuera',1),('r3ac','seis','r3a_cabina',1),('r4a','seis','r4a_fuera',1.08),('r4ac','seis','r4a_cabina',1.08),('r4b','rally','r4b_fuera',1.02),('r4bc','cabina','r4b_cabina',1)) # el Rally3 es de tres cilindros: la mitad de un seis
+def carro(z):
+    nm,base,med,q=z;antes=tot
     d=json.load(open(f'{bs}/b_{base}/idx.json'))[base];tr=[];et=[]
     for lado in ('gas','suelto'):
         for r,n in sorted(d[lado]):
@@ -53,7 +55,10 @@ for nm,base,med,q in (('r2a','rally','r2a_fuera',1.2),('r2b','rally','r2b_fuera'
             b=np.load(f'{bs}/b_{base}/{base}_{lado}_{r}.npy').astype(float);m=int(round(n/q));b=np.interp(np.arange(m)*n/m,np.arange(n+1),np.append(b,b[0]));tr.append((moldea(b,v,MED[med],lado),1));et.append((lado,v))
     tr=[(plancha(b),c) for b,c in tr];pk=max(np.percentile(np.abs(b),99.95) for b,_ in tr);pos,a=une([(np.tanh(b/pk*1.1)*.8,c) for b,c in tr],nm,64 if nm.endswith('c') else 96);o={'a':a}
     for (lado,v),p in zip(et,pos):o.setdefault(lado,[]).append([v]+p)
-    D[nm]=o
+    return nm,o,tot-antes
+from multiprocessing import Pool
+with Pool(4) as P: # uno por núcleo
+    for nm,o,t in P.map(carro,CARROS,1):D[nm]=o;tot+=t
 # silbido de una caja de rally de verdad: se sigue su línea, se deja a tono fijo (2200 Hz) y conserva su temblor
 x=lee(f'{src}/volvo_int.ogg')[int(40*F2):int(50*F2)];n=16384;w=np.hanning(n);fr=np.arange(n//2+1)*F2/n;q=(fr>2140)&(fr<2300);S=[];h=2048
 for i in range(0,len(x)-n,h):

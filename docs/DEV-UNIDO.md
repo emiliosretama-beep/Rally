@@ -509,3 +509,11 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - **Opciones > Cámara al frenar** (`brakeCam`, encendida): apagada, la cámara no se acerca; las luces de freno siguen.
 - **Copiloto con un poco de casco**, sólo en español: se aplica en `VO.casco`, sin tocar los audios, y el volumen de la voz va después del efecto. Suena igual de fuerte que antes.
 - Prueba nueva: `test/opciones-sonido.test.js`; `test/freno.test.js` cubre también el interruptor.
+
+## 29.12-Y — Rally4: Lino y Rayo medidos contra video
+
+- **Lino** (tres cilindros, `r4a_fuera`/`r4a_cabina`) y **Rayo** (cuatro cilindros, `r4b_fuera`/`r4b_cabina`): cada uno con su propio sonido por fuera y a bordo, medido en los videos del autor. Sólo se toman números, nunca el audio.
+- Truenos al soltar: en los videos el Lino truena por fuera (unas 20 explosiones por segundo) y el Rayo más o menos la mitad de fuerte; a bordo casi no se oyen en ninguno. Fuerza por fuera: Rally2 0.46, Lino 0.27, Fiera 0.24, Rayo 0.15.
+- Se quitó el banco `turbo4`, que ya no usaba ningún carro. `armar.py` trabaja en paralelo (10 s en vez de más de un minuto) y los demás carros quedan idénticos.
+- `test/motor.test.js`: la caída al soltar en cabina se medía con una sola soltada de 0.4 s y dependía del azar de las ráfagas (de 5 a 8 dB también en la 29.12-X); ahora promedia seis, con el mismo límite.
+- El juego pesa 14.1 MB: conviene aligerar los sonidos antes de pasarlo a la estable.
