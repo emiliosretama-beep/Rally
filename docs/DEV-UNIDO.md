@@ -361,10 +361,15 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - `n.num` es lo que se ve y se oye, y `n.rl` decide cuándo avisar. **`n.sev` se queda como estaba** porque coloca público, señales y árboles: así el decorado y los tiempos de los tramos de siempre no cambian.
 - `test/notas.test.js` lo comprueba en los 13 tramos, de ida y de regreso.
 
-## Tarjeta del copiloto: la curva de ahora y la que sigue (29.12-E, todos los tramos, sólo DEV)
+## Notas del copiloto: la curva de ahora (29.12-E) y la fila de arriba (29.12-F, sólo DEV)
 
 - **De dónde sale:** el autor grabó sus tres carreras en Portugal (29 de diciembre). Entrando a una derecha, la tarjeta ya decía «Izquierda 4»: cambiaba al entrar en la curva. Medido: dentro de una curva enseñaba **otra** el 52 a 59 % del tiempo. Con curvas sueltas casi no se notaba; con enlazadas, sí.
-- **Ahora** lo grande es la curva de enfrente hasta pasar el 70 % de ella (`TARJ_SUELTA`) y la siguiente va en su propia tira negra (`sigTarjeta`, desde `TARJ_SIG` metros). Número con color: rojo (horquilla y 2), naranja (3), ocre (4), verde (5 y 6). Arriba, una barra se vacía en los últimos 110 m.
+- **Cuál es la de ahora:** la curva de enfrente hasta pasar el 70 % de ella (`TARJ_SUELTA`, `noteShow`).
+- **La fila (29.12-F):** el autor pidió las notas arriba al centro, como en los simuladores de rally; la tarjeta amarilla ya no existe. `filaNotas` dibuja cuadros en `#pace`: a la izquierda, tenue, la que ya pasó; la de ahora, grande y con barra que se vacía en los últimos 110 m; a la derecha, hasta dos más si están a menos de `NOTA_VE` metros. El último cuadro es la bandera de meta.
+  - El número de la esquina son los **metros que faltan desde el carro**, en todos los cuadros.
+  - Color por lo cerrada (`NOTA_C`): de rojo (horquilla y 1) a verde (6). Insignias: `!` ojo, `✻` hielo o nieve, `••` grava, `+` larga.
+  - Hay seis cuadros que se reciclan (`NT_POOL`) y sólo cambian de `data-p`: el deslizamiento es CSS (transform y opacity). Se repintan escondidos, tres notas antes.
+  - En vertical cabe entre los botones y el reloj, sin la que ya pasó. `#paceTx` lleva el texto para lectores de pantalla.
 - En la primera parte de la curva el error bajó a 0-2 % (Mäntymäki 5 %, por rasantes que caen dentro de una curva). `test/notas.test.js` lo comprueba.
 - Los cables de la luz ya no cruzan el camino: en las horquillas pasaban frente a la cámara.
 - `ORO_K` de los tres de Portugal: el autor sacó oro chocando dos veces. Con el Lince, oro a 72.5, 93 y 148.5 s.

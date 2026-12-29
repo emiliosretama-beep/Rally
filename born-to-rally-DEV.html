@@ -390,19 +390,6 @@ body[data-mode="race"] #hud,body[data-mode="race"] #controls{display:flex}
 .lbtns{display:flex;flex-direction:column;gap:8px;flex:none}
 #pauseBtn,#camBtn{pointer-events:auto;width:42px;height:42px;border-radius:12px;border:0;background:var(--hud);display:grid;place-items:center}
 #pauseBtn svg{width:16px;height:18px}#camBtn svg{width:22px;height:17px}
-#pace.jump{background-color:#9fe07a}
-#pace{flex:1 1 auto;max-width:280px;display:grid;grid-template-columns:44px 1fr;align-items:center;column-gap:8px;
-  background:var(--paper) repeating-linear-gradient(180deg,transparent 0 21px,rgba(27,37,86,.13) 21px 22px);
-  color:var(--paperInk);border-radius:4px 10px 10px 4px;padding:6px 12px 6px 8px;
-  box-shadow:0 4px 0 rgba(0,0,0,.18),inset 4px 0 0 #d7263d;transform:rotate(-1.2deg);font-family:var(--hand)}
-#pace.hot{background-color:#ffb43a}
-#paceArrow{width:44px;height:50px;grid-row:span 2}
-#paceArrow path{fill:none;stroke:var(--paperInk);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-#paceArrow #arrowHead{fill:var(--paperInk);stroke-width:2}
-#paceMain{font-weight:700;font-size:23px;line-height:1.05}
-#paceSub{font-size:16px;line-height:1.1;opacity:.85}
-#paceNext{grid-column:2;font-size:15px;line-height:1.1;opacity:.8;min-height:0}
-#paceNext:empty{display:none}
 #clock{margin-left:auto;flex:none;text-align:right;background:var(--hud);color:var(--hudInk);border-radius:12px;padding:5px 11px 6px;min-width:112px}
 #time{font-size:30px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.01em}
 #speedo{display:flex;align-items:baseline;justify-content:flex-end;gap:4px;margin-top:3px;font-size:14px;font-weight:500;opacity:.92}
@@ -735,24 +722,40 @@ body[data-mode="race"]:not(.pod) #dmgAlert{display:flex}
 #speedo b{font-size:46px;font-weight:900;line-height:.9;letter-spacing:-.01em}
 #gear{font-size:22px;font-weight:900;border-radius:0;color:#0e0f12;background:var(--yel);padding:1px 8px 0;align-self:center}
 #rpm{height:7px;border-radius:0}
-/* número de la curva enorme, para leerlo de reojo */
-#pace{grid-template-columns:44px minmax(0,1fr) auto;max-width:330px}
-#paceMain,#paceSub,#paceNext{grid-column:2}
-#paceSev{grid-column:3;grid-row:1 / span 3;align-self:center;font-family:var(--cond);font-weight:900;font-size:66px;line-height:.8;padding:6px 2px 0 4px;letter-spacing:-.03em}
-#paceSev:empty{display:none}
-/* color por lo cerrada: rojo (horquilla, 1 y 2), naranja (3), ocre (4), verde (5 y 6); el mismo en la curva de ahora y en la que sigue */
-#pace,#paceNext{--nc:#1b2556}#pace[data-n="1"],#pace[data-n="2"],#paceNext[data-n="1"],#paceNext[data-n="2"]{--nc:#c01018}#pace[data-n="3"],#paceNext[data-n="3"]{--nc:#d2480c}#pace[data-n="4"],#paceNext[data-n="4"]{--nc:#8f6200}#pace[data-n="5"],#paceNext[data-n="5"]{--nc:#4a7a14}#pace[data-n="6"],#paceNext[data-n="6"]{--nc:#14713a}
-#pace{position:relative;overflow:hidden}
-#paceSev{grid-row:1 / span 2;background:var(--nc);color:#fff;border-radius:7px;padding:5px 9px 3px;margin:2px 0 2px 6px}
-#paceBar{position:absolute;left:4px;right:0;top:0;height:5px;background:var(--nc);transform-origin:0 50%;transform:scaleX(0)}
-#paceNext{grid-column:1 / -1;display:flex;align-items:center;gap:7px;margin:5px -12px -6px -4px;padding:3px 10px 3px 12px;background:#17181d;color:#fff;opacity:1;font-size:16px;font-weight:700}
-#paceNext svg{width:22px;height:25px;flex:none}#paceNext svg path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}#paceNext svg .h{fill:#fff;stroke-width:2}
-#paceNext span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#paceNext b{font-family:var(--cond);font-weight:900;font-size:24px;line-height:1;background:var(--nc);border-radius:5px;padding:2px 9px 1px}
+/* Notas del copiloto: fila de cuadros arriba al centro. La de ahora, grande y con barra; a la izquierda la que ya pasó; a la derecha las que vienen.
+   Cada cuadro sólo cambia de data-p: el deslizamiento es transform+opacity, sin recalcular la página */
+#pace{--t:clamp(66px,9.2vw,124px);position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);width:calc(var(--t)*3.28);height:var(--t);margin-left:calc(var(--t)*-1.42);font-family:var(--cond)}
+#paceTx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nt{--c:#fff;position:absolute;left:0;top:0;width:var(--t);height:var(--t);transform-origin:0 100%;transition:transform .28s cubic-bezier(.2,.8,.3,1),opacity .22s;opacity:0;transform:translateX(calc(var(--t)*3.4)) scale(.4)}
+.nt[data-p="0"]{opacity:1;transform:translateX(calc(var(--t)*.74))}
+.nt[data-p="1"]{opacity:.94;transform:translateX(calc(var(--t)*1.87)) scale(.72)}
+.nt[data-p="2"]{opacity:.74;transform:translateX(calc(var(--t)*2.7)) scale(.56)}
+.nt[data-p="-1"]{opacity:.42;transform:translateX(0) scale(.6)}
+.nt[data-p="-2"]{transform:translateX(calc(var(--t)*-.3)) scale(.5)}
+.nt .f{position:absolute;inset:0;border-radius:9px;transform:skewX(-6deg);background:rgba(13,15,20,.74);overflow:hidden}
+.nt .f::before{content:"";position:absolute;inset:0;background:var(--c);opacity:.2}
+.nt[data-p="0"] .f{box-shadow:0 0 0 2px rgba(13,15,20,.55)}
+.nt.ya .f::before{opacity:.42}
+.nt .b{position:absolute;left:0;right:0;bottom:0;height:9%;background:var(--c);transform-origin:0 50%;opacity:.55}
+.nt[data-p="0"] .b{opacity:1}
+.nt svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.nt svg path{fill:none;stroke:var(--c);stroke-width:5.6;stroke-linecap:round;stroke-linejoin:round}.nt svg .h{fill:var(--c);stroke-width:2}
+.nt .fin path{stroke-width:3}.nt .fin .h{stroke-width:0}
+.nt svg text{fill:var(--c);font:900 33px var(--cond);paint-order:stroke;stroke:rgba(13,15,20,.8);stroke-width:4px;stroke-linejoin:round}
+.nt .g{position:absolute;right:-9%;top:-9%;min-width:32%;height:32%;box-sizing:border-box;padding:0 5%;border-radius:99px;display:grid;place-items:center;font:900 calc(var(--t)*.24)/1 var(--cond);color:#fff;background:#d0111b;box-shadow:0 0 0 2px rgba(13,15,20,.8)}
+.nt .g:empty,.nt .m:empty{display:none}
+.nt .g.hi{background:#1277c4}.nt .g.gr{background:#8a5a22}.nt .g.la{background:#30343e}
+.nt .m{position:absolute;right:-7%;bottom:-13%;padding:0 6%;border-radius:4px;font:800 calc(var(--t)*.23)/1.25 var(--cond);font-variant-numeric:tabular-nums;color:#0e0f12;background:#f3f1ea}
+.nt[data-p="1"] .m,.nt[data-p="2"] .m{font-size:calc(var(--t)*.29)}
+.nt[data-p="-1"] .m,.nt[data-p="-1"] .g{display:none}
+/* en vertical la fila cabe entre los botones y el reloj: sin la que ya pasó */
+@media (orientation:portrait) and (max-width:620px){#pace{--t:min(64px,15.6vw);left:calc(62px - var(--t)*.74);margin-left:0}.nt[data-p="-1"]{opacity:0}}
+@media (prefers-reduced-motion:reduce){.nt{transition:none}}
 #cd{top:max(112px,15vh);line-height:1;font-weight:900;font-size:min(30vw,24vh,170px);color:var(--yel);-webkit-text-stroke:.09em #0e0f12;paint-order:stroke fill;text-shadow:0 .05em 0 #0e0f12}
 @media (orientation:landscape){#intro{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 34px)}}
-@media (orientation:portrait){#cd{top:37%}body #skipBtn{bottom:calc(env(safe-area-inset-bottom,0px) + 268px);white-space:nowrap}#intro{width:calc(100% - 40px);max-width:360px;box-sizing:border-box}#intro small{font-size:13px;letter-spacing:.04em}#pace{grid-template-columns:36px minmax(0,1fr) auto;column-gap:6px;padding:6px 8px 6px 6px}#paceArrow{width:36px;height:42px}#paceSev{font-size:52px}#paceMain{font-size:20px}#paceSub,#paceNext{font-size:14px}
+@media (orientation:portrait){#cd{top:37%}body #skipBtn{bottom:calc(env(safe-area-inset-bottom,0px) + 268px);white-space:nowrap}#intro{width:calc(100% - 40px);max-width:360px;box-sizing:border-box}#intro small{font-size:13px;letter-spacing:.04em}
   #clock{min-width:118px;padding:6px 9px 8px}#speedo{font-size:13px}#speedo b{font-size:38px}#gear{font-size:18px;padding:1px 6px 0;margin-left:2px}}
-@media (max-height:520px) and (orientation:landscape){#cd{top:98px;font-size:24vh}#intro{bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}#speedo b{font-size:40px}#time{font-size:22px}#paceSev{font-size:58px}}
+@media (max-height:520px) and (orientation:landscape){#cd{top:98px;font-size:24vh}#intro{bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}#speedo b{font-size:40px}#time{font-size:22px}}
 /* foto real de cada tramo */
 .stage .thumb.ph{height:92px;background-size:cover;background-position:50% 30%}
 .stage .thumb.ph::before{display:none}
@@ -1327,14 +1330,7 @@ body.tlEd #controls .pad{outline:2px dashed rgba(255,255,255,.55);outline-offset
       <button id="camBtn" data-i18n-aria="aCam" aria-label="Cambiar cámara"><svg viewBox="0 0 24 18"><rect x="1" y="4" width="16" height="12" rx="2.5" fill="#fff"/><path d="M17 8 L23 4.5 L23 15.5 L17 12 Z" fill="#fff"/><circle cx="7" cy="2.6" r="2.2" fill="#fff"/><circle cx="12.5" cy="2.6" r="2.2" fill="#fff"/></svg></button>
       <button id="tutSkip" class="btn2" data-i18n="tutSkip" hidden>Saltar</button>
     </div>
-    <div id="pace" aria-live="polite">
-      <svg id="paceArrow" viewBox="0 0 44 50" aria-hidden="true"><path id="arrowLine" d=""/><path id="arrowHead" d=""/></svg>
-      <div id="paceMain"></div>
-      <div id="paceSub"></div>
-      <div id="paceNext"></div>
-      <b id="paceSev" aria-hidden="true"></b>
-      <i id="paceBar" aria-hidden="true"></i>
-    </div>
+    <div id="pace"><div id="paceRow" aria-hidden="true"></div><span id="paceTx" aria-live="polite"></span></div>
     <div id="clock">
       <div id="time">0:00,00</div>
       <div id="speedo"><svg id="dmg" viewBox="0 0 14 24" aria-hidden="true" style="display:none"><rect class="cab" x="4.2" y="7.2" width="5.6" height="9.6" rx="1.2"/><rect id="dF" x="2" y="0.6" width="10" height="5.4" rx="2.2"/><rect id="dB" x="2" y="18" width="10" height="5.4" rx="1.6"/><rect id="dL" x="0.4" y="7" width="3" height="10" rx="1"/><rect id="dR" x="10.6" y="7" width="3" height="10" rx="1"/></svg><b id="kmh">0</b><span>km/h</span><i id="gear">1</i></div>
@@ -5440,7 +5436,7 @@ Object.assign(T.es,{tutName:'Aprende a correr',tutAskT:'¿Primera vez?',tutAskP:
  tutDriveH:'Acelera y gira',tutDriveT:'Mantén Gas y gira con las flechas.',tutDriveK:'Acelera con ↑ o W. Gira con ← → o A D.',tutDriveP:'Acelera con RT. Gira con el stick izquierdo.',
  tutAutoT:'El carro acelera solo. Gira con las flechas.',tutAutoK:'El carro acelera solo. Gira con ← → o A D.',tutAutoP:'El carro acelera solo. Gira con el stick izquierdo.',
  tutShiftT:'Cambias tú: toca + para subir de marcha.',tutShiftK:'Cambias tú: E sube y Q baja de marcha.',tutShiftP:'Cambias tú: RB sube y LB baja de marcha.',
- tutNoteH:'Escucha al copiloto',tutNote:'1 es muy cerrada y 6 casi recta. La flecha marca el lado.',
+ tutNoteH:'Escucha al copiloto',tutNote:'1 es muy cerrada y 6 casi recta. Abajo, los metros que faltan.',
  tutBrakeH:'Frena antes',tutBrakeT:'Toca Freno ahora, en recta. Luego gira.',tutBrakeK:'Frena ahora con ↓ o S, en recta. Luego gira.',tutBrakeP:'Frena ahora con LT, en recta. Luego gira.',
  tutHandH:'Horquilla',tutHandT:'Frena, gira y toca el freno de mano un momento.',tutHandK:'Frena, gira y pulsa Espacio un momento.',tutHandP:'Frena, gira y pulsa A un momento.',
  tutBackH:'¿Fuera de pista?',tutBackT:'Toca Volver a la pista. Cuesta 5 segundos.',tutBackK:'Pulsa R para volver. Cuesta 5 segundos.',tutBackP:'Pulsa View para volver. Cuesta 5 segundos.',
@@ -5450,7 +5446,7 @@ Object.assign(T.en,{tutName:'Learn to rally',tutAskT:'First time?',tutAskP:'A sh
  tutDriveH:'Gas and steer',tutDriveT:'Hold Gas and steer with the arrows.',tutDriveK:'Gas with ↑ or W. Steer with ← → or A D.',tutDriveP:'Gas with RT. Steer with the left stick.',
  tutAutoT:'The car accelerates by itself. Steer with the arrows.',tutAutoK:'The car accelerates by itself. Steer with ← → or A D.',tutAutoP:'The car accelerates by itself. Steer with the left stick.',
  tutShiftT:'You shift: tap + to shift up.',tutShiftK:'You shift: E up, Q down.',tutShiftP:'You shift: RB up, LB down.',
- tutNoteH:'Listen to your co-driver',tutNote:'1 is very tight, 6 is almost flat. The arrow shows the way.',
+ tutNoteH:'Listen to your co-driver',tutNote:'1 is very tight, 6 is nearly straight. Below, metres to go.',
  tutBrakeH:'Brake early',tutBrakeT:'Tap Brake now, on the straight. Then turn.',tutBrakeK:'Brake now with ↓ or S, on the straight. Then turn.',tutBrakeP:'Brake now with LT, on the straight. Then turn.',
  tutHandH:'Hairpin',tutHandT:'Brake, turn and tap the handbrake briefly.',tutHandK:'Brake, turn and press Space briefly.',tutHandP:'Brake, turn and press A briefly.',
  tutBackH:'Off the road?',tutBackT:'Tap Back to track. It costs 5 seconds.',tutBackK:'Press R to get back. It costs 5 seconds.',tutBackP:'Press View to get back. It costs 5 seconds.',
@@ -6463,7 +6459,7 @@ function metaCam(dt,land){const F=S.finCam,c=S.car,trk=S.trk,cam=S.cam,H=S.W.H,i
   const fx=tx-cam.eye[0],fz=tz-cam.eye[2],l=Math.hypot(fx,fz)||1,of=land?(1.55+1.0*Math.max(0,(Math.cos(c.a)*fz-Math.sin(c.a)*fx)/l))*k:0;cam.tgt=[tx+fz/l*of,gy+(land?0.85:-1.75),tz-fx/l*of];cam.up=[0,1,0];cam.y=c.h;cam.a=c.a;const fv=(land?47:74)*Math.PI/180;cam.fov=fv;F.nuevo=false;}
 // ===== Retar: un código que se manda por donde sea, sin servidor. Lleva tramo, carro, clima, tiempo y nombre =====
 const RT_A='0123456789ABCDEFGHJKMNPQRSTVWXYZ',RT_N='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÁÉÍÓÚÜÑáéíóúüñ _.-',RT_V=1,RT_ST=['bosque','nieve','asfalto','desierto','colinas','riudecanyes','finlandia','portugal','suecia','montecarlo','vallserena','grecia','xisto','cerdeiro']; // RT_ST: números fijos, los nuevos van al final; RT_V cambia si cambia el trazado de algún tramo
-const VERSION='29.12-E';$('verNum').textContent='Born to Rally · '+VERSION; // súbela en cada entrega: sale en Opciones y junto a los FPS
+const VERSION='29.12-F';$('verNum').textContent='Born to Rally · '+VERSION; // súbela en cada entrega: sale en Opciones y junto a los FPS
 const PORTAL=''; // lo rellena tools/portal.js. En un portal de juegos no hay enlaces hacia fuera ni botón propio de pantalla completa (lo ponen ellos)
 const JUEGO_URL=PORTAL?'':(/^https:\/\/[\w-]+\.itch\.io\/[\w-]*/.exec(document.referrer||'')||[''])[0]; // en itch.io la da el propio navegador; // página del juego (la de itch.io): si está, va en el mensaje del reto
 const retoCk=b=>{let h=7;for(const c of b)h=(h*31+(c==='1'?2:1))%1021;return h;};
@@ -7039,7 +7035,7 @@ function noteAct(n,d,v){const u=v/RITMO;let q=n.s-d; // segundos hasta tener que
 const noteSpd=spd=>Math.max(spd,S.noteV,90)*RITMO*(S.tut?S.tutK:1); // lo que avanza de verdad por segundo
 // Tarjeta: lo grande es SIEMPRE la curva que tienes enfrente o en la que vas, hasta pasar esta parte de ella; la siguiente va aparte, abajo.
 // Antes cambiaba al entrar en la curva y, con curvas enlazadas, más de la mitad del tiempo enseñaba otra (video del autor, 29 de diciembre)
-const TARJ_SUELTA=0.7,TARJ_SIG=190; // TARJ_SIG: metros a los que se enseña la siguiente
+const TARJ_SUELTA=0.7,NOTA_VE=300; // NOTA_VE: metros a los que asoman las notas que vienen
 function noteShow(d){const notes=S.trk.notes,N=notes.length;let i=S.showI||0;
   while(i<N&&d>=notes[i].s+(notes[i].e-notes[i].s)*(notes[i].dir?TARJ_SUELTA:1))i++;
   return S.showI=i;}
@@ -7483,9 +7479,11 @@ function drawGhost(lp){
 // ---------- HUD ----------
 const ARROW_TH=[0,2.25,1.8,1.4,1.05,0.72,0.42];
 function arrowPath(n){
+  if(n.fin)return {d:'M9 48 L9 5 M9 6 L41 6 L41 30 L9 30',head:'M9 6h8v8h-8Z M25 6h8v8h-8Z M17 14h8v8h-8Z M33 14h8v8h-8Z M9 22h8v8h-8Z M25 22h8v8h-8Z'};
+  if(n.iceOnly||n.snowOnly)return {d:'M22 6 L22 44 M5.5 15.5 L38.5 34.5 M38.5 15.5 L5.5 34.5 M17 9 L22 14 L27 9 M17 41 L22 36 L27 41',head:''};
   if(n.jump)return {d:'M5 46 C14 46 15 33 22 33 C29 33 30 46 39 46 M22 27 L22 13',head:'M15 15 L22 5 L29 15 Z'};
   if(n.tun)return {d:'M7 46 L7 27 C7 6 37 6 37 27 L37 46 M22 44 L22 31',head:'M16 33 L22 23 L28 33 Z'};
-  if(n.crest)return {d:'M3 44 C13 44 14 28 22 28 C30 28 31 44 41 44 M22 22 L22 12',head:'M16 14 L22 5 L28 14 Z'};
+  if(n.crest)return {d:'M2 34 C12 12 32 12 42 34',head:''};
   const th=n.hair?3.0:ARROW_TH[n.num||n.sev],dir=n.dir;let x=22,y=27,a=-Math.PI/2;let d='M22 46 L22 27';
   const steps=12,L=n.hair?20:19;
   for(let i=0;i<steps;i++){a+=dir*th/steps;x+=Math.cos(a)*L/steps;y+=Math.sin(a)*L/steps;d+=` L${x.toFixed(1)} ${y.toFixed(1)}`;}
@@ -7496,9 +7494,27 @@ let paceKey='';
 const HUDE={};
 function setTxt(id,s){const el=HUDE[id]||(HUDE[id]=$(id));if(el._t!==s){el._t=s;el.textContent=s;}}
 function setSty(id,prop,s){const el=HUDE[id]||(HUDE[id]=$(id));if(el['_'+prop]!==s){el['_'+prop]=s;el.style[prop]=s;}}
-// la curva que sigue, en su propia tira: flecha, nombre y número con su color
-function sigTarjeta(n,into){const e=$('paceNext');if(!n){e.textContent='';return;}const p=arrowPath(n),u=n.sev&&!n.hair,x=noteText(n);e.dataset.n=n.sev?n.hair?1:n.num||n.sev:'';
-  e.innerHTML=`<svg viewBox="0 0 44 50" aria-hidden="true"><path d="${p.d}"/><path d="${p.head}" class="h"/></svg><span>${into?t('into'):t('then')}${(u?x.replace(/ \d/,''):x).toLowerCase()}</span>${u?`<b>${n.num||n.sev}</b>`:''}`;}
+// Color por lo cerrada que es: de rojo (horquilla y 1) a verde (6). El mismo en el cuadro grande y en los que vienen
+const NOTA_C=['#ffd84a','#ff4a3d','#ff6d2e','#ff9d2e','#ffd42e','#b9ea33','#3fe370'],NT_POOL=[],NT_N=6;
+const notaMeta={fin:true,dir:0,sev:0};
+function notaPinta(e,n){const p=arrowPath(n),u=n.sev&&!n.hair?n.num||n.sev:0,tf=u?`translate(${n.dir>0?13:20} 2) scale(1.12)`:n.hair?`translate(${n.dir>0?-7:-1} -9) scale(1.5)`:'translate(5 1) scale(1.22)';
+  e.style.setProperty('--c',n.fin||n.tun?'#fff':n.iceOnly||n.snowOnly?'#8fd6ff':NOTA_C[n.hair?1:u]);
+  const g=n.ice||n.snow?['✻','hi']:n.caution?['!','']:n.grav?['••','gr']:n.long?['+','la']:['',''];
+  e.innerHTML=`<i class="f"><i class="b"></i></i><svg viewBox="0 0 64 64"><g${n.fin?' class="fin"':''} transform="${tf}"><path d="${p.d}"/><path d="${p.head}" class="h"/></g>${u?`<text x="6" y="55">${u}</text>`:''}</svg><b class="g ${g[1]}">${g[0]}</b><b class="m"></b>`;
+  e._b=e.querySelector('.b');e._m=e.querySelector('.m');e._mt=e._bt='';}
+// i: la nota de ahora. El cuadro de la nota k vive en NT_POOL[k%6]: se pinta escondido a la derecha y va avanzando hasta salir por la izquierda
+function filaNotas(notes,i,d,fin){const N=notes.length;
+  if(!NT_POOL.length)for(let k=0;k<NT_N;k++){const e=document.createElement('div');e.className='nt';e._k=-9;NT_POOL.push(e);$('paceRow').append(e);}
+  if(paceKey===''){for(const e of NT_POOL){e._k=-9;e._p='';e.dataset.p='9';}paceKey='-';}
+  for(let k=i-2;k<=i+3;k++){const e=NT_POOL[((k%NT_N)+NT_N)%NT_N],n=k<0||k>N?null:k===N?notaMeta:notes[k];
+    if(e._k!==k){e._k=k;if(n)notaPinta(e,n);else e.innerHTML='';}
+    const q=k-i,s=n?k===N?fin:n.s:0,m=(s-d)*PX2M,p=!n||q===3||q>0&&m>NOTA_VE?'9':q===-1&&(d-n.e)*PX2M>45?'-2':String(q);
+    if(e._p!==p){e._p=p;e.dataset.p=p;}
+    if(!n||p==='9'||q<0)continue;
+    const mt=m>4?String(Math.max(10,Math.round(m/10)*10)):'';if(e._mt!==mt){e._mt=mt;e._m.textContent=mt;e.classList.toggle('ya',!mt);}
+    if(!q){const b='scaleX('+(mt?clamp(m/110,0,1):1).toFixed(2)+')';if(e._bt!==b){e._bt=b;e._b.style.transform=b;}}else if(e._bt){e._bt='';e._b.style.transform='';}}
+  const key=settings.lang+i;if(key!==paceKey){paceKey=key;const n=notes[i],n2=notes[i+1];$('paceTx').textContent=n?noteText(n)+(n.caution?', '+t('cautionShort').replace(/[^\p{L} ]+/gu,'').trim():'')+(n2&&(n.into||(n2.s-d)*PX2M<NOTA_VE)?', '+t('then')+noteText(n2).toLowerCase():''):t('toFinish');
+    const D=$('pace').dataset;D.i=i;D.n=n?n.sev&&!n.hair?n.num||n.sev:'':'';}}
 function updateHUD(){
   Snd.rain(S.env&&S.env.rain&&!S.env.snowfall&&settings.sound&&S.mode!=='menu'&&S.mode!=='pause'?0.06:0);
   if(S.mode==='menu')return;
@@ -7514,16 +7530,7 @@ function updateHUD(){
     $('dF').style.fill=col(D.f);$('dB').style.fill=col(D.b);$('dL').style.fill=col(D.l);$('dR').style.fill=col(D.r);
     if(!first&&D.v){el.classList.remove('hit');void el.getBoundingClientRect();el.classList.add('hit');}}
   const notes=trk.notes,i=noteShow(d);
-  let key,main,sub,next='';
-  if(i<notes.length){const n=notes[i],dist=(n.s-d)*PX2M;
-    main=noteText(n);sub=(n.caution?t('cautionShort'):'')+(dist>4?t('inM')+' '+Math.max(10,Math.round(dist/10)*10)+' m':t('now'));
-    const n2=notes[i+1],d2=n2?(n2.s-d)*PX2M:1e9;if(n2&&(n.into||d2<TARJ_SIG))next=String(i+1);setSty('paceBar','transform','scaleX('+clamp(dist/110,0,1).toFixed(2)+')');
-    key='n'+i+sub+next;
-    if(key!==paceKey){paceKey=key;$('paceMain').textContent=n.sev&&!n.hair?main.replace(/ \d/,''):main;$('paceSev').textContent=n.sev&&!n.hair?n.num||n.sev:'';$('paceSub').textContent=sub;$('pace').dataset.n=n.sev?n.hair?1:n.num||n.sev:'';sigTarjeta(next?n2:null,n.into);
-      const p=arrowPath(n);$('arrowLine').setAttribute('d',p.d);$('arrowHead').setAttribute('d',p.head);$('paceArrow').style.visibility='visible';
-      $('pace').classList.toggle('hot',(!n.jump&&!n.crest&&(n.num||n.sev)<=2)||n.caution);$('pace').classList.toggle('jump',!!(n.jump||n.crest));}
-  } else {const dist=Math.max(0,(trk.finishD-d)*PX2M);key='f'+Math.round(dist/10);
-    if(key!==paceKey){paceKey=key;$('paceMain').textContent=t('toFinish');$('paceSev').textContent='';$('paceSub').textContent=dist>4?t('finishIn')+' '+Math.round(dist/10)*10+' m':t('finishNow');sigTarjeta(null);$('pace').dataset.n='';setSty('paceBar','transform','scaleX(0)');$('paceArrow').style.visibility='hidden';$('pace').classList.remove('hot','jump');}}
+  filaNotas(notes,i,d,trk.finishD);
   const vf=Math.max(0,car.vf||0),gs=S.st.maxSpeed/5.4;let rpm=car.air&&S.lastInp.gas?0.95:(car.rpm||0.3)*0.85+0.12;
   if(rev&&!car.air)rpm=0.25+Math.min(1,-(car.vf||0)/150)*0.6;
   if(S.mode==='countdown')rpm=S.lastInp.gas?0.7+Math.random()*0.2:0.15;
