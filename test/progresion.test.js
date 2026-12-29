@@ -286,7 +286,7 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
         filas:[...$('prgGrid').querySelectorAll('.prgRow[data-st]')].filter(x=>x.getClientRects().length).length,h:Math.min(...[...$('prgGrid').querySelectorAll('.prgRow[data-st]')].map(x=>x.getBoundingClientRect().height)),
         des:getComputedStyle($('prgGrid')).overflowY==='auto',g:[$('prgGrid').scrollHeight-$('prgGrid').clientHeight,$('prgRew').scrollHeight-$('prgRew').clientHeight],letras:[...$('prgGrid').querySelectorAll('.medal:not(.none)')].map(x=>x.textContent).join('')}));
       const ancho=w>=900&&h>=620;
-      ok(f.scr==='pilot'&&f.tabs===!ancho&&f.filas===14&&(ancho||f.foco==='m')&&f.foco!=null,`${nom} ${lang}: Piloto ${ancho?'en dos columnas':'con pestañas'}, 14 tramos y foco inicial`);
+      ok(f.scr==='pilot'&&f.tabs===!ancho&&f.filas===24&&(ancho||f.foco==='m')&&f.foco!=null,`${nom} ${lang}: Piloto ${ancho?'en dos columnas':'con pestañas'}, 24 tramos y foco inicial`);
       ok(f.letras.length===9&&new RegExp(lang==='es'?'^[OPB]+$':'^[GSB]+$').test(f.letras),`${nom} ${lang}: medallas con letra ${f.letras}`);
       if(ancho)ok(f.g[0]<=1&&f.g[1]<=1,`${nom} ${lang}: sin deslizar (${f.g})`);else if(!(w<h))ok(f.g[0]<=1||f.des,`${nom} ${lang}: las medallas caben o se deslizan (${f.g[0]})`);
       ok(!bad.length,`${nom} ${lang}: Piloto medallas sin solapes ni recortes ${J(bad)}`);

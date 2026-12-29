@@ -42,6 +42,7 @@ CE:[
  ['#salto',2,.5],['S',66],['#queda2',-5,.5],['S',66],['A',-26,84],['W',44],['A',50,34],['A',-44,38],['S',28],
  ['#descida',-11,.8],['A',66,20],['A',-38,28],['S',34],['A',-146,11.5],['S',62],['K',20,40],['A',142,11.5],['S',58],['A',-58,20],['A',44,26],['S',34],['A',-140,11.5],['S',54],['K',26,46],
  ['#meta',-5],['W',50],['A',40,42],['A',-54,24],['S',104]]};
+Object.assign(D,require('./defs8.js'));const SOLO=process.env.SOLO&&process.env.SOLO.split(',');
 // ['W',m]: ondulación a fondo que no se canta: tres arcos muy abiertos ('K') que vuelven al mismo rumbo, cada vez hacia un lado
 const T={};for(const k in D){let sg=1;T[k]=D[k].flatMap(q=>{if(q[0]!=='W')return [q];const R=Math.max(90,q[1]*2.2),t=Math.round(q[1]/4/R*1800/Math.PI)/10;sg=-sg;return [['K',sg*t,R],['K',-2*sg*t,R],['K',sg*t,R]].map(v=>[v[0],Math.round(v[1]*10)/10,Math.round(v[2])]);});}
 const len=q=>q[0]==='S'?q[1]:Math.abs(q[1])*Math.PI/180*q[2];
@@ -50,7 +51,7 @@ const info=k=>{const L=T[k],M={},G=[];let s=0;for(const q of L){if(q[0][0]==='#'
  const g0=x=>{let g=G[0][1];for(const [a,b] of G)if(x>=a)g=b;return x>s?0:x<50?0:g;},g=x=>{let t=0;for(let u=-45;u<=45;u+=9)t+=g0(x+u);return t/11;};
  const P=[[0,0]];let h=0;const on=x=>{let g=G[0][2];for(const [a,,b] of G)if(x>=a)g=b;return x<60||x>s-40?0:g;},o=x=>{let t=0;for(let u=-40;u<=40;u+=10)t+=on(x+u);return t/9*(0.62*Math.sin(x/21+.7)+0.5*Math.sin(x/34+2.1));};for(let x=0;x<s+240;x+=1){h+=g(x)+o(x);if((x+1)%30===0)P.push([x+1,h]);}const mn=Math.min(...P.map(p=>p[1]));return {L,M,s,prof:P.map(([x,y])=>[x,Math.round((y-mn+60)*10)/10])};};
 module.exports={T,info};
-if(require.main===module)for(const k in T){const {L,M,s,prof}=info(k),C=L.filter(q=>q[0][0]!=='#'),A=C.filter(q=>q[0]==='A'),R=C.filter(q=>q[0]==='S').reduce((a,q)=>a+q[1],0);
+if(require.main===module)for(const k in T){if(SOLO&&!SOLO.includes(k))continue;const {L,M,s,prof}=info(k),C=L.filter(q=>q[0][0]!=='#'),A=C.filter(q=>q[0]==='A'),R=C.filter(q=>q[0]==='S').reduce((a,q)=>a+q[1],0);
  console.log(k,JSON.stringify(M));console.log(`  recta ${(R/s*100).toFixed(0)}% | ondulado ${(C.filter(q=>q[0]==='K').reduce((a,q)=>a+len(q),0)/s*100).toFixed(0)}% | curvas/km ${(A.length/s*1000).toFixed(1)} | enlazadas ${C.filter((q,i)=>i&&q[0]==='A'&&C[i-1][0]!=='S').length}/${A.length} | horquillas ${A.filter(q=>Math.abs(q[1])>120).length} | desnivel ${(Math.max(...prof.map(p=>p[1]))-Math.min(...prof.map(p=>p[1]))).toFixed(0)} m`);
  let x=0,y=0,h=0;const Q=[[0,0,0]];for(const q of [...C,['S',240]]){const l=len(q),n=Math.max(1,Math.round(l*2)),d=q[0]==='S'?0:q[1]*Math.PI/180/n;for(let i=0;i<n;i++){h+=d;x+=Math.cos(h)*l/n;y+=Math.sin(h)*l/n;Q.push([x,y,Q[Q.length-1][2]+l/n]);}}
  const N=[];for(let i=0;i<Q.length;i+=6)for(let j=i+150;j<Q.length;j+=6){const D=Math.hypot(Q[i][0]-Q[j][0],Q[i][1]-Q[j][1]);if(D<33)N.push([D,Q[i][2],Q[j][2]]);}N.sort((p,q)=>p[0]-q[0]);

@@ -559,3 +559,28 @@ Explosiones por segundo al soltar, contadas igual en los videos y en el juego (R
 
 - El Coloso pierde las ráfagas y gana el chiflido del turbo contra el aire (`chifla`): dos o tres silbidos de una décima que caen de 3300 a 2600 Hz al soltar y al subir de marcha.
 - En `MOT`: `trr:0` quita las ráfagas, `pop`/`pv` ponen truenos sueltos, `pet` baja el petardeo tras pisar un buen rato y `chi` activa el chiflido. Los Rally1 a Rally4 no cambian.
+
+## 29.12-AE — tres tramos por país: diez nuevos (24 en total)
+
+El autor pidió seguir con los mapas y hacerlos todos. Cada uno sigue el orden de momentos de un tramo real; curvas, nombres y lugares son inventados.
+
+| Tramo | id | País | Largo | Referencia | Lo que se recuerda |
+|---|---|---|---|---|---|
+| Björkheden | `bjork` | Suecia | 1.5 km | Vargåsen | lago helado y salto con derecha rápida |
+| Col de la Brise | `brise` | Montecarlo | 1.3 km | Sisteron–Thoard | col con hielo, meta en el pueblo |
+| Col des Corneilles | `corneilles` | Montecarlo | 3.4 km | La Bollène–Sospel | garganta, lazos, balcón |
+| Weinhalde | `weinhalde` | Alemania | 1.5 km | viñedos del Mosela | cuatro horquillas entre viñas, río |
+| Steinplatte | `steinplatte` | Alemania | 3.6 km | Panzerplatte | hormigón, cruces de 90°, piedras a los lados |
+| Kakia Petra | `kakia` | Grecia | 1.2 km | Loutraki | junto al mar, subida rota |
+| Elatos | `elatos` | Grecia | 3.3 km | Elatia y Tarzan | pueblo empedrado, cornisa, lago |
+| Terra Blanca | `terra` | España | 3.2 km | La Fatarella–Vilalba | tierra y asfalto en el mismo tramo |
+| Cwm Oer | `cwm` | Reino Unido | 1.3 km | Sweet Lamb | la hondonada, el vado, dos saltos |
+| Coed Mawr | `coed` | Reino Unido | 3.5 km | Hafren y Dyfi | bosque a fondo, embalse, molinos |
+
+- Trazados en `tools/tramos/defs8.js` (los comprueba `SOLO=BJ,BR node tools/tramos/defs7.js`) y fichas en `tools/tramos/fichas8.js`, que genera el código que va después de `STAGES`. No editar ese bloque en el juego.
+- `MADRE`/`idM`: de qué tramo hereda cada uno la luz, las estaciones, el cielo y los sonidos. Para otro tramo nuevo basta con sumarlo ahí.
+- Piezas nuevas: `hinkel` (piedras de un metro a los dos lados cada 4.6 m, chocan) y `vado` (agua que cruza el camino y salpica).
+- `nuevo:true`: sin tabla mundial hasta el SQL v10. No entran en el campeonato ni en el reto semanal. Después del largo, «Siguiente» lleva al corto del país siguiente.
+- Björkheden se podía ganar a fondo sin frenar (lo vio `test/sin-frenar.test.js`): se cerraron cuatro curvas.
+- Costo por cuadro en Media, por software: de 322 a 550 mil triángulos de media; los de antes, de 413 a 490 mil. Terra Blanca es el más cargado (se bajó su densidad). Falta verlo en tableta.
+- Pruebas: `test/tramos-nuevos.test.js` (nueva); `vivo`, `orilla`, `suelo`, `notas`, `meta`, `sin-frenar` y `tramos` ya cubren los 24.
