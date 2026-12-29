@@ -389,6 +389,15 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - El mp3 empieza con un clic: marca el principio, porque cada navegador deja un hueco distinto al abrirlo.
 - Lo comprueba `test/motor.test.js` (12 carros, sin altavoces).
 
+## Rally2 medido contra videos reales (29.12-Q, sólo DEV)
+
+- Al autor no le convenció ningún Rally1 a Rally4 de la 29.12-P. Mandó dos grabaciones de pantalla con dos Rally2, a bordo y por fuera. Se midieron y **su audio no se usó ni se guardó**: sólo quedan números en `tools/motor/medidas.json`.
+- `tools/motor/parecer.py`: `mide` saca la fuerza de cada medio orden y el ruido por frecuencia, según las vueltas y con o sin gas; `moldea` pone eso en nuestros bucles reales. `armar.py` hace con ello `r2a`/`r2ac` (Nopal, fuera y cabina) y `r2b`/`r2bc` (Lanza).
+- Lo medido: cambian a unas 6300 vueltas y caen a unas 5000 (por eso `max` bajó a 7150 y 7350); por dentro manda el zumbido de 250 Hz y lo demás va 10 dB o más por debajo; **la caja silba con la velocidad** (unos 27 Hz por km/h), no con las vueltas.
+- El silbido (`silbo`, campo `sil` en `MOT`) es de la caja de un auto de rally real, a tono fijo y con su temblor.
+- Resultado por octavas de 63 a 4000 Hz: Nopal por fuera a 5 dB o menos (casi todo a 1 o 2). La cabina se acerca más que antes, con hasta 8 dB de diferencia en agudos.
+- Faltan Rally1 (Titán, Lince), Rally3 (Fiera) y Rally4 (Rayo, Lino): mismo proceso con los videos que mande.
+
 ## Cada carro con su motor (29.12-P, sólo DEV)
 
 - El autor pidió el sonido real de cada carro, empezando por un Rally2. No hay ninguna grabación libre de un Rally2 actual; lo más cercano es un auto de rally con el micrófono en el escape (banco `rally`), y por dentro la cabina de carreras que ya estaba.
