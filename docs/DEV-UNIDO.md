@@ -544,3 +544,18 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - **Coloso** (S1 E2): el exterior ya es medido (`q5_fuera`), antes era deducido. **Centella** (037, `c4_*`), **Saeta** (Stratos, seis en V, `v6_*`) y **Coyote** (911 SC RS, seis opuestos, `f6_*`): por fuera y a bordo. Ojo: Saeta es el Stratos y Coyote el 911 (ver la tabla de Rally Legend); antes el Saeta usaba la grabación del bóxer y el Coyote la del seis en línea, al revés.
 - **Súbito**: se queda como estaba (exterior medido, cabina deducida), ya aprobado. El video a bordo del Impreza de rally trae 5 s con la voz del copiloto encima y no sirve para medir; el de un WRX de calle a bordo da un balance muy parecido al deducido.
 - `parecer.py` mide también seis cilindros. Los doce carros tienen banco propio por fuera y en cabina; las grabaciones genéricas (`rally`, `cabina`, `seis`, `flat6`, `cuatro`, `subaru`) quedan sólo como ingrediente y ya no van dentro del juego.
+
+## 29.12-AD — truenos de los clásicos como en los videos
+
+Explosiones por segundo al soltar, contadas igual en los videos y en el juego (Rally1 real: 5.5 a 6.9):
+
+| Carro | Video | 29.12-AC | 29.12-AD |
+|---|---|---|---|
+| Súbito | 6.8 | 9.6 | igual (sí lleva antilag) |
+| Coloso | 2.4 a 2.7 | 9.9 | unas 3, sueltas |
+| Centella | 1.3 (lo mismo que con gas) | 1.7 | 0.9 |
+| Saeta | 0.4 | 0.5 | 0.4 |
+| Coyote | 2.3 suaves | 0.7 | 1.3 suaves |
+
+- El Coloso pierde las ráfagas y gana el chiflido del turbo contra el aire (`chifla`): dos o tres silbidos de una décima que caen de 3300 a 2600 Hz al soltar y al subir de marcha.
+- En `MOT`: `trr:0` quita las ráfagas, `pop`/`pv` ponen truenos sueltos, `pet` baja el petardeo tras pisar un buen rato y `chi` activa el chiflido. Los Rally1 a Rally4 no cambian.

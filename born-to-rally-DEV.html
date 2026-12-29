@@ -5631,6 +5631,8 @@ const Musica={on:false,paso:0,sig:0,nivel(){return settings.sound?0.52*(settings
 // de cilindros cambia el tono); eq: [Hz, dB, Hz, dB]; max: vueltas a tope; turbo: soplo; als: petardeo al soltar el gas; comp: compresor, sin descarga. cb: vueltas de la
 // grabación hecha DENTRO de un auto de rally, para la cámara de cabina (0: otro número de cilindros, usa la suya apagada por la carrocería);
 // cbk: su propio banco de cabina; sil: silbido de la caja de dientes rectos
+// trr:0: sin antilag de ráfagas aunque truene; pop y pv: truenos sueltos por segundo al soltar y su fuerza; pet: cuánto petardea tras pisar un buen rato (1 si no se dice);
+// chi: el turbo chifla al soltar («stu-tu-tu»). Todo contado en los videos de cada carro
 // tf: fuerza de los truenos [por fuera, en cabina], a gusto del autor
 const TF=[0.8,0.7],MOT={
  r1:{n:4,cb:1,cbk:'r1ac',sil:0.35,b:'r1a',s:'r1a',k:1,ks:1,eq:[120,0,1000,0],max:8700,vol:2.1,turbo:1.1,als:1},
@@ -5640,10 +5642,10 @@ const TF=[0.8,0.7],MOT={
  fiera:{n:3,cb:1,cbk:'r3ac',b:'r3a',s:'r3a',k:1,ks:1,eq:[120,0,1000,0],max:6900,vol:1,turbo:0.8,als:0.3},
  lino:{n:3,cb:1,cbk:'r4ac',b:'r4a',s:'r4a',k:1,ks:1,eq:[120,0,1000,0],max:7000,vol:1.3,turbo:0.5,als:0.32,tf:[0.85,0.25]},
  rayo:{n:4,cb:1,cbk:'r4bc',sil:0.35,b:'r4b',s:'r4b',k:1,ks:1,eq:[120,0,1000,0],max:7100,vol:1.6,turbo:0.5,als:0.27,tf:[0.55,0.2]},
- centella:{n:4,cb:1,cbk:'c4c',b:'c4',s:'c4',k:1,ks:1,eq:[120,0,1000,0],max:8000,vol:1.5,turbo:1,comp:13,als:0.35},
- coloso:{n:5,cb:1,cbk:'q5c',b:'q5',s:'q5',k:1,ks:1,eq:[120,0,1000,0],max:8100,vol:1.35,turbo:1.5,als:1},
- saeta:{n:6,cb:1,cbk:'v6c',b:'v6',s:'v6',k:1,ks:1,eq:[120,0,1000,0],max:8200,vol:1.65,turbo:0,als:0.12},
- coyote:{n:6,cb:1,cbk:'f6c',b:'f6',s:'f6',k:1,ks:1,eq:[120,0,1000,0],max:8000,vol:1.3,turbo:0,als:0.18},
+ centella:{n:4,cb:1,cbk:'c4c',b:'c4',s:'c4',k:1,ks:1,eq:[120,0,1000,0],max:8000,vol:1.5,turbo:1,comp:13,als:0.12,pet:0.25},
+ coloso:{n:5,cb:1,cbk:'q5c',b:'q5',s:'q5',k:1,ks:1,eq:[120,0,1000,0],max:8100,vol:1.35,turbo:1.5,als:0.6,trr:0,pop:1.8,pv:0.75,chi:1},
+ saeta:{n:6,cb:1,cbk:'v6c',b:'v6',s:'v6',k:1,ks:1,eq:[120,0,1000,0],max:8200,vol:1.65,turbo:0,als:0.05,pet:0.12},
+ coyote:{n:6,cb:1,cbk:'f6c',b:'f6',s:'f6',k:1,ks:1,eq:[120,0,1000,0],max:8000,vol:1.3,turbo:0,als:0.15,pet:0.5,pop:2.4,pv:0.5},
  subito:{n:4,cb:1,cbk:'bxc',b:'bx',s:'bx',k:1,ks:1,eq:[120,0,1000,0],max:7000,vol:1.3,turbo:1.1,als:0.75}};
 // Público: una treintena de voces que hablan y gritan, más palmas sueltas (6 s en estéreo, se repite sin costura)
 function publicoBuf(c){const sr=22050,L=sr*6,b=c.createBuffer(2,L,sr),l=b.getChannelData(0),r=b.getChannelData(1),rnd=mulberry32(404),VO_=[[700,1150],[520,900],[450,1800],[620,1050],[330,900]];
@@ -5735,6 +5737,7 @@ const Snd={ctx:null,
   if(M.trr){const suelto=on&&gas<0.15&&!air&&spd>0.1&&r>0.42;if(!suelto){this.trE=false;this.trT=0;}else if(t>this.trT){this.trE=!this.trE;this.trT=t+(this.trE?0.14+Math.random()*0.42:0.03+Math.random()*0.15);}
    M.trr.s.playbackRate.setTargetAtTime(R/6000*D,t,0.02);M.trr.g.gain.setTargetAtTime(suelto?m.als*clamp((r-0.42)/0.22,0,1)*(frena?1.5:1)*(this.trE?1:0.22)*(cab?0.80:1.05)*(m.tf||TF)[cab?1:0]:0,t,suelto?0.006:0.02);}
 
+  if(m.pop){if(!(on&&gas<0.15&&!air&&spd>0.1&&r>0.42))this.popT=t+0.05+Math.random()*0.25;else if(t>(this.popT||0)){this.popT=t-Math.log(1-Math.random()*0.97)/(m.pop*(frena?1.35:1));this.bang(m.pv*(0.55+Math.random()*0.8));}}
   this.cl.frequency.setTargetAtTime(cab?m.cbk?7000:2600:20000,t,0.05);
   // silbido de la caja: sube con el motor dentro de cada marcha, se corta en el cambio y vuelve a subir; soltando no suena, y en una recta larga se va apagando
   if(M.silbo){if(spd<0.08)this.camT=t-0.2;const g=S.car&&S.car.gearN||3,ti=t-(this.camT||-9),sube=clamp((r-0.56)/0.34,0,1),v=on&&spd>0.08&&ti>0.12?Math.pow(sube,1.4)*ca*ca*(1-0.65*clamp((ti-2.2)/2.5,0,1)):0;M.silbo.s.playbackRate.setTargetAtTime(R/60*(19+2.2*g)/2200*D,t,0.03);M.silbo.g.gain.setTargetAtTime(v*m.sil*(cab?0.042:0.007),t,v>0?0.09:0.018);}
@@ -5770,7 +5773,7 @@ const Snd={ctx:null,
   for(const k in this.bk||{})if(![m.b,m.s,m.cbk,'golpes','grava','silbo'].includes(k))delete this.bk[k];
   const den=cab&&m.cb>0,M=this.mot={id,cab:!!cab,c:m,gas:[],sue:[],todo:[],lim:null};['q1','q2'].forEach((q,i)=>{this[q].frequency.setTargetAtTime(m.eq[i*2],t,0.02);this[q].gain.setTargetAtTime(m.eq[i*2+1]*(den?0.4:1),t,0.02);});
   this.listo=Promise.all([this.banco(den?m.cbk||m.b:m.b),this.banco(den?m.cbk||m.b:m.s),this.banco('golpes'),cab?this.banco('grava'):0,m.sil?this.banco('silbo'):0]).then(([a,b,g,gr,si])=>{this.pops=g.pops;if(this.mot!==M)return;const t0=c.currentTime+0.02,pon=(buf,sal)=>{const s=c.createBufferSource();s.buffer=buf;s.loop=true;s.connect(sal);s.start(t0);M.todo.push(s);return s;},
-    haz=(l,sal)=>l.map(({r,b})=>{const g=c.createGain();g.gain.value=0;g.connect(sal);return {r,g,s:pon(b,g)};});M.gas=haz(a.gas,this.dr);M.sue=haz(b.suelto.length?b.suelto:b.gas,this.sl);if(m.turbo&&!m.comp)M.lim=pon(g.lim,this.lg);if(m.als>0.25&&!m.comp){const q=c.createGain();q.gain.value=0;q.connect(this.eg);M.trr={g:q,s:pon(g.trr,q)};}if(si){const g=c.createGain();g.gain.value=0;g.connect(this.cg);M.silbo={g,s:pon(si.lim,g)};}if(gr){const g=c.createGain();g.gain.value=0;g.connect(this.cg);M.grava={g,s:pon(gr.lim,g)};}}).catch(()=>{});},
+    haz=(l,sal)=>l.map(({r,b})=>{const g=c.createGain();g.gain.value=0;g.connect(sal);return {r,g,s:pon(b,g)};});M.gas=haz(a.gas,this.dr);M.sue=haz(b.suelto.length?b.suelto:b.gas,this.sl);if(m.turbo&&!m.comp)M.lim=pon(g.lim,this.lg);if(m.als>0.25&&!m.comp&&m.trr!==0){const q=c.createGain();q.gain.value=0;q.connect(this.eg);M.trr={g:q,s:pon(g.trr,q)};}if(si){const g=c.createGain();g.gain.value=0;g.connect(this.cg);M.silbo={g,s:pon(si.lim,g)};}if(gr){const g=c.createGain();g.gain.value=0;g.connect(this.cg);M.grava={g,s:pon(gr.lim,g)};}}).catch(()=>{});},
  // público que se oye al pasar: v 0..1 según cuánta gente hay cerca, pan -1..1
  gente(v,pan){if(!this.ctx||!this.pg)return;const t=this.ctx.currentTime,cab=settings.cam===3&&!camExt()&&S.mode!=='menu';this.pg.gain.setTargetAtTime(v*(cab?0.05:S.mode==='run'||S.mode==='countdown'?0.18:0.32)*(this.hab?0.6:1),t,0.18);this.pf.frequency.setTargetAtTime(cab?1300:2200+v*4200,t,0.2);if(this.pp)this.pp.pan.setTargetAtTime(clamp(pan,-0.8,0.8),t,0.12);
   if(v>0.3&&t>(this.pTo||0)){this.pTo=t+1.4+Math.random()*3.4;this.aficion(v*(cab?0.14:0.34),pan);}},
@@ -5780,7 +5783,7 @@ const Snd={ctx:null,
  // cambio de marcha: el motor se corta un instante y suena la caja
  corta(v,d){const t=this.ctx.currentTime,g=this.shg.gain;g.cancelScheduledValues(t);g.setTargetAtTime(v,t,0.004);g.setTargetAtTime(1,t+d,0.009);},
  shift(up){if(!this.ctx||!settings.sound)return;const m=this.mot&&this.mot.c||MOT.r2,cab=this.mot&&this.mot.cab;this.camT=this.ctx.currentTime;
-  if(up){this.corta(0.30,0.045);this.kick=1;if(Math.random()<0.1+m.als*0.35)this.bang(0.2+0.2*m.als,0.03);}else{this.bl=1;if(m.als>0.25&&!m.comp){const n=1+(Math.random()<m.als?1:0)+(Math.random()<m.als*0.5?1:0);let e=0.01+Math.random()*0.03;for(let i=0;i<n;i++){this.bang(0.4+Math.random()*0.45,e);e+=0.035+Math.random()*0.08;}}}
+  if(up){if(m.chi&&this.sp>0.3)this.blowoff(0.75);this.corta(0.30,0.045);this.kick=1;if(Math.random()<0.1+m.als*0.35)this.bang(0.2+0.2*m.als,0.03);}else{this.bl=1;if(m.als>0.25&&!m.comp){const n=1+(Math.random()<m.als?1:0)+(Math.random()<m.als*0.5?1:0);let e=0.01+Math.random()*0.03;for(let i=0;i<n;i++){this.bang(0.4+Math.random()*0.45,e);e+=0.035+Math.random()*0.08;}}}
   const al=()=>0.82+Math.random()*0.36;
   this.burst(190,1.2,cab?0.26:0.17,0.05,'bandpass',95,this.cg);this.burst(1250*al(),0.9,(cab?0.15:0.07)*al(),0.022,'bandpass',0,this.cg);if(up)this.burst(900*al(),0.9,(cab?0.09:0.04)*al(),0.02,'bandpass',0,this.cg,0.045+Math.random()*0.02);},
  // ráfaga de ruido filtrado con caída rápida
@@ -5790,9 +5793,12 @@ const Snd={ctx:null,
   s.connect(f);f.connect(g);g.connect(sal||this.master);s.start(t,Math.random());s.stop(t+dur+0.05);},
  // válvula de descarga del turbo al soltar gas
  // cuanta más presión llevaba, más se oye; los de rally duro no la sueltan por la válvula y el aire tartamudea contra el turbo
- blowoff(k){if(!this.ctx||!settings.sound)return;const c=this.ctx,t=c.currentTime,m=this.mot&&this.mot.c||MOT.r2,p=k?clamp(this.sp*1.5,0,1):0.9;if(p<0.3||t<this.boT)return;this.boT=t+0.45;const v=(k||1)*p;
+ blowoff(k){if(!this.ctx||!settings.sound)return;const c=this.ctx,t=c.currentTime,m=this.mot&&this.mot.c||MOT.r2,p=k?clamp(this.sp*1.5,0,1):0.9;if(p<0.3||t<this.boT)return;this.boT=t+0.45;const v=(k||1)*p;if(m.chi){this.chifla(v);return;}
   if(m.als<0.7||!k){this.burst(3400,1.1,0.10*v,0.12+0.26*p,'bandpass',1200,this.cg);return;}
   const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),n=4+Math.round(p*5);s.buffer=this.nbuf;f.type='bandpass';f.Q.value=2.2;f.frequency.setValueAtTime(2500,t);f.frequency.exponentialRampToValueAtTime(1050,t+n*0.045);g.gain.setValueAtTime(0,t);let q=t;for(let i=0;i<n;i++){g.gain.setTargetAtTime(0.17*v*(1-i/(n+1)),q,0.004);g.gain.setTargetAtTime(0,q+0.014,0.008);q+=0.034+i*0.0026;}s.connect(f);f.connect(g);g.connect(this.cg);s.start(t,Math.random());s.stop(q+0.05);},
+ // el aire vuelve contra el turbo y silba dos o tres veces, cada una más grave: de 3300 a 2600 Hz en una décima (medido en el video del Coloso)
+ chifla(v){const c=this.ctx,n=2+(v>0.45?1:0),cab=this.mot&&this.mot.cab;let q=c.currentTime+0.01;for(let i=0;i<n;i++){const s=c.createBufferSource(),g=c.createGain(),f0=(3300-170*i)*(0.96+Math.random()*0.08),d=0.085+Math.random()*0.02,w=(cab?0.55:1)*v*(1-0.27*i);s.buffer=this.nbuf;g.gain.setValueAtTime(0.0001,q);g.gain.exponentialRampToValueAtTime(1,q+0.008);g.gain.setValueAtTime(1,q+d*0.55);g.gain.exponentialRampToValueAtTime(0.0001,q+d+0.03);g.connect(this.cg);
+  for(const [Q_,a] of [[34,2.6],[1.1,0.10]]){const b=c.createBiquadFilter(),h=c.createGain();b.type='bandpass';b.Q.value=Q_;b.frequency.setValueAtTime(f0,q);b.frequency.exponentialRampToValueAtTime(f0*0.8,q+d);h.gain.value=a*w*0.66;s.connect(b);b.connect(h);h.connect(g);}s.start(q,Math.random());s.stop(q+d+0.06);q+=0.118+Math.random()*0.012;}},
  // petardeo del escape: golpe grave + chasquido
  agua(v){if(!this.ctx||!settings.sound||!this.nbuf)return;const c=this.ctx,t=c.currentTime;for(const [f0,f1,d,g0] of [[900,260,0.34,0.5],[3600,1500,0.22,0.22]]){const s=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain();s.buffer=this.nbuf;b.type='bandpass';b.Q.value=0.7;b.frequency.setValueAtTime(f0,t);b.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(g0*v,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);s.connect(b);b.connect(g);g.connect(this.master);s.start(t,Math.random());s.stop(t+d+0.03);}},
  aleteo(v,pan){if(!this.ctx||!settings.sound||!this.nbuf)return;const c=this.ctx,t=c.currentTime,s=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain();s.buffer=this.nbuf;s.loop=true;b.type='bandpass';b.frequency.value=1500;b.Q.value=0.8;g.gain.setValueAtTime(0,t);for(let k=0;k<11;k++){g.gain.setValueAtTime(0.13*v*(1-k/12),t+k*0.07);g.gain.linearRampToValueAtTime(0.01,t+k*0.07+0.05);}s.connect(b);b.connect(g);let n=g;if(c.createStereoPanner){n=c.createStereoPanner();n.pan.value=pan;g.connect(n);}n.connect(this.master);s.start(t,Math.random());s.stop(t+0.85);},
@@ -6608,7 +6614,7 @@ function metaCam(dt,land){const F=S.finCam,c=S.car,trk=S.trk,cam=S.cam,H=S.W.H,i
   const fx=tx-cam.eye[0],fz=tz-cam.eye[2],l=Math.hypot(fx,fz)||1,of=land?(1.55+1.0*Math.max(0,(Math.cos(c.a)*fz-Math.sin(c.a)*fx)/l))*k:0;cam.tgt=[tx+fz/l*of,gy+(land?0.85:-1.75),tz-fx/l*of];cam.up=[0,1,0];cam.y=c.h;cam.a=c.a;const fv=(land?47:74)*Math.PI/180;cam.fov=fv;F.nuevo=false;}
 // ===== Retar: un código que se manda por donde sea, sin servidor. Lleva tramo, carro, clima, tiempo y nombre =====
 const RT_A='0123456789ABCDEFGHJKMNPQRSTVWXYZ',RT_N='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÁÉÍÓÚÜÑáéíóúüñ _.-',RT_V=1,RT_ST=['bosque','nieve','asfalto','desierto','colinas','riudecanyes','finlandia','portugal','suecia','montecarlo','vallserena','grecia','xisto','cerdeiro','aalto']; // RT_ST: números fijos, los nuevos van al final; RT_V cambia si cambia el trazado de algún tramo
-const VERSION='29.12-AC';$('verNum').textContent='Born to Rally · '+VERSION+' · Cabin sound: “Interior Rally Racing Car” by efksound, CC BY 3.0 · Backfire: sound 873008 by klankbeeld, CC BY 4.0 (freesound.org), both edited'; // súbela en cada entrega: sale en Opciones y junto a los FPS
+const VERSION='29.12-AD';$('verNum').textContent='Born to Rally · '+VERSION+' · Cabin sound: “Interior Rally Racing Car” by efksound, CC BY 3.0 · Backfire: sound 873008 by klankbeeld, CC BY 4.0 (freesound.org), both edited'; // súbela en cada entrega: sale en Opciones y junto a los FPS
 const PORTAL=''; // lo rellena tools/portal.js. En un portal de juegos no hay enlaces hacia fuera ni botón propio de pantalla completa (lo ponen ellos)
 const JUEGO_URL=PORTAL?'':(/^https:\/\/[\w-]+\.itch\.io\/[\w-]*/.exec(document.referrer||'')||[''])[0]; // en itch.io la da el propio navegador; // página del juego (la de itch.io): si está, va en el mensaje del reto
 const retoCk=b=>{let h=7;for(const c of b)h=(h*31+(c==='1'?2:1))%1021;return h;};
@@ -7140,7 +7146,7 @@ function efectos(inp,dt){vivPasa(inp,dt);
     const gt=car.gasT||0,sue=(car.prevGas||0)>0.5&&g<0.1&&(car.vf||0)>140&&!car.air,m=MOT[curCar().id];car.gasT=g>0.5?gt+dt:0;car.bfC=Math.max(0,(car.bfC||0)-dt);
     if(sue&&gt>0.4&&m&&m.turbo>0.45&&!m.comp&&Math.random()<(m.als>0.6?0.45:0.9))Snd.blowoff(m.turbo*(0.5+Math.random()*0.4));
     // sólo tras pisar un buen rato, y con descanso: antes salían unas tres por segundo y tapaban el motor
-    if(sue&&gt>0.9&&(car.rpm||0)>0.6&&!car.bfC){car.bfC=2.4;car.bfN=1+Math.floor(Math.random()*2)+(m&&Math.random()<m.als?1+Math.floor(Math.random()*2):0);car.bfT=0.03+Math.random()*0.07;}
+    if(sue&&gt>0.9&&(car.rpm||0)>0.6&&!car.bfC&&!(m&&m.pet<1&&Math.random()>m.pet)){car.bfC=2.4;car.bfN=1+Math.floor(Math.random()*2)+(m&&Math.random()<m.als?1+Math.floor(Math.random()*2):0);car.bfT=0.03+Math.random()*0.07;}
     car.prevGas=g;
     if(car.bfN>0){car.bfT-=dt;if(car.bfT<=0){car.bfN--;car.bfT=0.06+Math.random()*0.15;Snd.bang(0.35+Math.random()*0.4);addFlame(car);}}}
   // Motor dañado: humo
