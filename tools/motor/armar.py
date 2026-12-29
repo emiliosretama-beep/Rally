@@ -44,7 +44,7 @@ for k in M:
 # Rally2 y Rally1: los mismos bucles reales, moldeados con las medidas de cada uno (medidas.json, ver parecer.py)
 from parecer import moldea
 MED=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'medidas.json')))
-for nm,base,med,q in (('r2a','rally','r2a_fuera',1.2),('r2b','rally','r2b_fuera',1.2),('r2ac','cabina','r2a_cabina',1),('r2bc','cabina','r2b_cabina',1),('r1a','rally','r1a_fuera',1.4),('r1b','rally','r1b_fuera',1.4),('r1ac','cabina','r1a_cabina',1.08),('r1bc','cabina','r1b_cabina',1.08)):
+for nm,base,med,q in (('r2a','rally','r2a_fuera',1.2),('r2b','rally','r2b_fuera',1.2),('r2ac','cabina','r2a_cabina',1),('r2bc','cabina','r2b_cabina',1),('r1a','rally','r1a_fuera',1.4),('r1b','rally','r1b_fuera',1.4),('r1ac','cabina','r1a_cabina',1.08),('r1bc','cabina','r1b_cabina',1.08),('r3a','seis','r3a_fuera',1),('r3ac','seis','r3a_cabina',1)): # el Rally3 es de tres cilindros: la mitad de un seis
     d=json.load(open(f'{bs}/b_{base}/idx.json'))[base];tr=[];et=[]
     for lado in ('gas','suelto'):
         for r,n in sorted(d[lado]):

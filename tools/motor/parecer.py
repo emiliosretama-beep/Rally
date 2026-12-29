@@ -1,14 +1,15 @@
 """Mide cómo está hecho el sonido de un motor de referencia (cuánta fuerza tiene cada armónico y cuánto ruido hay en cada frecuencia, por vueltas) y
 moldea con eso los bucles propios. De la referencia sólo salen números: su audio no se guarda ni se usa.
-uso: python3 parecer.py medidas.json nombre=archivo.wav@desde-hasta,desde-hasta ..."""
+uso: python3 parecer.py medidas.json nombre[:cilindros]=archivo.wav@desde-hasta,desde-hasta ..."""
 import sys,json,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from banco import lee,paso,F2,SR
 N=8192;W=np.hanning(N);HZ=F2/2/N;K=44;GR=[0,5000,5900,1e9];BN=np.geomspace(30,17000,56)
-def pista(x,lo=55,hi=140):
+PESO={4:((1,.5),(1.5,.3),(2,1.5),(2.5,.3),(3,.4),(4,1),(6,.6)),3:((.5,.2),(1,.6),(1.5,1.5),(2,.3),(3,1.2),(4.5,.9),(6,.3)),5:((1,.3),(1.5,.3),(2,.3),(2.5,1.5),(5,1),(7.5,.6))}
+def pista(x,lo=55,hi=140,cil=4):
     """vueltas del cigüeñal (por segundo) a lo largo de la grabación, por suma de armónicos y el camino más suave"""
     n=8192;h=736;y=paso(x,2)[::4];w=np.hanning(n);fr=F2/4/(2*n);g=np.geomspace(lo,hi,160);S=[]
     for i in range(0,len(y)-n,h):
-        p=np.log(np.abs(np.fft.rfft(y[i:i+n]*w,2*n))+1e-3);p-=np.convolve(p,np.ones(81)/81,'same');S.append(sum(a*p[np.round(g*k/fr).astype(int)] for k,a in ((1,.5),(1.5,.3),(2,1.5),(2.5,.3),(3,.4),(4,1),(6,.6))))
+        p=np.log(np.abs(np.fft.rfft(y[i:i+n]*w,2*n))+1e-3);p-=np.convolve(p,np.ones(81)/81,'same');S.append(sum(a*p[np.round(g*k/fr).astype(int)] for k,a in PESO[cil]))
     S=np.array(S);J=np.arange(160);pen=.14*np.minimum(np.abs(J[:,None]-J[None]),25);D=S[0];B=[]
     for s in S[1:]:q=D[None]-pen;a=q.argmax(1);B.append(a);D=q.max(1)+s
     p=[int(D.argmax())]
@@ -25,8 +26,8 @@ def ruido(P,fc):
     for b in BN:
         q=(f>b/1.09)&(f<b*1.09);v=P[q&lejos];r.append(np.median(v) if len(v) else np.median(P[q]) if q.any() else P[int(b/HZ)])
     return np.array(r)
-def mide(x,tr=None):
-    t,fc=pista(x) if tr is None else tr;y=paso(x,1)[::2];sr=F2/2;R={}
+def mide(x,tr=None,cil=4):
+    t,fc=pista(x,cil=cil) if tr is None else tr;y=paso(x,1)[::2];sr=F2/2;R={}
     for i in range(3,len(t)-3):
         a=int(t[i]*sr)-N//2
         if a<0 or a+N>len(y):continue
@@ -56,10 +57,10 @@ def moldea(b,r,ref,lado):
 if __name__=='__main__':
     o={}
     for a in sys.argv[2:]:
-        nm,r=a.split('=');f,t=r.split('@');x=lee(f);v=[]
+        nm,r=a.split('=');nm,cil=(nm.split(':')+['4'])[:2];f,t=r.split('@');x=lee(f);v=[]
         for q in t.split(','):
             z=q.split('-');v.append(x[int(float(z[0])*F2):int(float(z[1])*F2)])
-        P=[mide(q) for q in v];o[nm]=P[0]
+        P=[mide(q,cil=int(cil)) for q in v];o[nm]=P[0]
         for q in P[1:]:
             for k,d in q.items():
                 if k not in o[nm] or d['n']>o[nm][k]['n']:o[nm][k]=d

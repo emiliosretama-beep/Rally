@@ -4,7 +4,7 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 
 ## Dónde está todo
 
-- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **29.12-W** sólo en la DEV (menús por país, Portugal con tres tramos y más detalle en todos); la 28.12-C (ligas, carros comprimidos y arreglo de lo borroso) se entregó para itch.io; la estable es la 27.12-C (Súbito Imperio) ; itch.io también tiene la 27.12-C (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
+- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **29.12-X** sólo en la DEV (menús por país, Portugal con tres tramos y más detalle en todos); la 28.12-C (ligas, carros comprimidos y arreglo de lo borroso) se entregó para itch.io; la estable es la 27.12-C (Súbito Imperio) ; itch.io también tiene la 27.12-C (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
 - **`born-to-rally-DEV.html`** es la fuente y se edita directamente (9.7 MB, un solo HTML con WebGL2 y sin librerías).
 - **`index.html`** en esta rama es la **estable**: la 27.12-C. La anterior está en `respaldos/born-to-rally-ESTABLE-27.12-B.html`.
 - La rama `main` sirve **otra aplicación** (Business AI) en GitHub Pages. No pisarla.
@@ -68,7 +68,7 @@ Proyecto de Supabase del autor con `ranking/supabase-v7.sql` **ya aplicado** y c
 
 ## Pendiente
 
-- **Motores con grabaciones reales y cabina de verdad (29.12-S; Rally1 y Rally2 ya medidos contra videos, faltan Rally3 y Rally4) y repetición con helicóptero (29.12-M):** falta que el autor los oiga y diga qué carro cambiar. Los sintetizados los rechazó.
+- **Motores con grabaciones reales y cabina de verdad (29.12-S; Rally1, Rally2 y Rally3 ya medidos contra videos, falta Rally4) y repetición con helicóptero (29.12-M):** falta que el autor los oiga y diga qué carro cambiar. Los sintetizados los rechazó.
 - **Tramo vivo (29.12-K) y más ligero (29.12-L):** al autor le gustó; falta que confirme en su tableta y su iPhone que ya no da tirones; después, lo mismo para la textura de nieve y asfalto.
 - **Tramos por país (29.12-J):** Portugal, notas, tablero y botones aprobados por el autor. Finlandia ya tiene tres; **falta su visto bueno**. Quedan 10 tramos: Suecia 1, Montecarlo 2, Alemania 2, Grecia 2, Reino Unido 2 y España 1. Al final, un solo SQL con todas las tablas nuevas.
 - **Dos jugadores en vivo:** lo pidió un seguidor en TikTok (29 de diciembre). Hoy sólo existe el fantasma propio. Propuesto y sin autorizar: primero el fantasma del amigo en ligas y retos, después carrera en vivo.

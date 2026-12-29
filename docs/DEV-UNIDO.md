@@ -501,3 +501,11 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - `ORO_K` de los tres de Portugal: el autor sacó oro chocando dos veces. Con el Lince, oro a 72.5, 93 y 148.5 s.
 - `test/medir-notas.js` comparaba con otra lista de notas en los tramos con túnel (daba 16 % tarde en Montecarlo sin ser cierto); corregido.
 
+## 29.12-X — Rally3, volumen del motor, cámara al frenar y casco del copiloto
+
+- **Fiera (Rally3):** medida contra el video del autor, por fuera y a bordo (`r3a_fuera`, `r3a_cabina` en `tools/motor/medidas.json`). Es de tres cilindros: `parecer.py` ya mide 3, 4 y 5 cilindros y la grabación de base es la del seis en línea (mismo orden de encendido, 1.5 y 3). Casi sin silbido de caja y truena menos que un Rally2 al soltar. Del video sólo se toman números, nunca el audio.
+- La cabina del video viene muy apagada (cámara dentro del casco): se devolvieron hasta 13 dB de agudos para que se entienda el motor.
+- **Opciones > Volumen del motor** (`carVol`, 80 % = lo de siempre): baja o sube todo lo que hace el carro (motor, caja, grava, derrape, truenos) sin tocar música, gente ni copiloto.
+- **Opciones > Cámara al frenar** (`brakeCam`, encendida): apagada, la cámara no se acerca; las luces de freno siguen.
+- **Copiloto con un poco de casco**, sólo en español: se aplica en `VO.casco`, sin tocar los audios, y el volumen de la voz va después del efecto. Suena igual de fuerte que antes.
+- Prueba nueva: `test/opciones-sonido.test.js`; `test/freno.test.js` cubre también el interruptor.
