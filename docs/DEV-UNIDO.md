@@ -612,4 +612,14 @@ Las metas eran de cuando había 14 tramos: la más cara pedía 14 medallas de 48
 - **Sonido prestado del Lince**: falta medir su video.
 - Se metió con `legend_carros.py`, `legend_libreas.py` y `legend_cabinas.py` (con `yarara1 yarara1`), `meter_legend.py` y `comprimir.py`. Las luces traseras se ponen a mano en `carros.json` (`cala`): el modelo no separa la calavera de la barra roja.
 - Peso: 13.94 → 14.42 MB con cabina y cinco libreas, sin sonido propio.
-- Falta que el autor lo vea antes de pasarlo a la estable.
+- **Se va a cambiar**: al autor no le gustaron la forma ni las libreas de los dos Yarará y pidió rehacerlos al chat de los carros. El modelo de ahora es provisional; el Yarará R2 no se ha metido.
+
+## 29.12-AJ: Mítico VI y Lino 206
+
+- Dos Rally Legend 4×4 turbo que se ganan: **Mítico VI** (`mitico`, 290 CV) con **10 medallas** y **Lino 206** (`lino206`, 300 CV) con **15**. El piloto automático tarda lo mismo que con el Súbito (0.976 a 0.982 del Nopal).
+- Libreas: Mítico, 17 y 39 medallas, 9 oros y 20 platas; Lino 206, 26 y 41 medallas, 15 oros y 16 platas. Quedan apartadas 5, 31 y 46 medallas para el Yarará R2.
+- **Sonidos prestados** (del Nopal y del Lanza) y sin tabla mundial, como el Yarará R1.
+- En la lista de categorías los clásicos pierden el año (dos cifras), pero «Lino 206» conserva su número porque hay otro Lino.
+- Peso: 15.25 MB. Cada carro suma cerca de 0.42 MB, y el sonido propio 0.29 más: con el Yarará R2 y los cuatro sonidos se pasa de 16.78 MB. Antes de eso, cargar los carros aparte.
+- `test/suspension.test.js` usaba un salto de Portugal que desapareció al rediseñar el tramo: ahora usa el del metro 829 de Harjuvaara.
+- `test/carros.test.js` quita el tope de la calidad automática antes de mirar los efectos: con el equipo ocupado fallaba sin motivo.

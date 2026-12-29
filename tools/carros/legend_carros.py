@@ -8,7 +8,7 @@ CAR = {'centella': 'lancia_037_legend', 'coloso': 'audi_quattro_s1_legend', 'sae
 if len(sys.argv) > 3: CAR = {sys.argv[3]: sys.argv[4]}  # un solo carro: id y nombre del GLB
 EM = {'faro_luz': [1.75, 1.75, 1.65], 'calavera': [1.2, .10, .09], 'luz_roja': [1.3, .1, .08], 'luz_naranja': [1.25, .5, .08]}
 AQUI = pathlib.Path(sys.argv[2]); Z = pathlib.Path(sys.argv[1]); LJ = json.loads((Z / 'libreas/libreas.json').read_text())
-DE = {'centella': 'montecarlo83', 'coloso': 'sanremo85', 'saeta': 'verde', 'coyote': 'marino', 'subito': '98', 'yarara1': 'blanca'}  # la de equipo
+DE = {'centella': 'montecarlo83', 'coloso': 'sanremo85', 'saeta': 'verde', 'coyote': 'marino', 'subito': '98', 'yarara1': 'blanca', 'mitico': 'roja', 'lino206': 'plata'}  # la de equipo
 srgb = lambda c: c * 12.92 if c <= .0031308 else 1.055 * c ** (1 / 2.4) - .055
 b64 = lambda a: base64.b64encode(a.tobytes()).decode()
 out = {}
