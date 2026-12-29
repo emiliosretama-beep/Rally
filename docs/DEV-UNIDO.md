@@ -327,14 +327,18 @@ Emilio pidió que cada tramo se llame como el país que lo inspiró. Los `id` no
 
 ### Lo que sigue: 3 tramos por país
 
-El autor pidió corto, medio y largo en cada país (24 en total), con referencias reales, pueblos más grandes, gente más variada y más detalle en todos. Portugal es el piloto (29.12-B, 13 tramos). Con su visto bueno, los otros 11; **la tabla mundial de todos los nuevos se hace en un solo SQL al final** (hasta entonces `nuevo:true` y `hasBoard` los deja sin tabla).
+El autor pidió corto, medio y largo en cada país (24 en total), con referencias reales, pueblos más grandes, gente más variada y más detalle en todos. Portugal es el piloto (29.12-C, 13 tramos). Con su visto bueno, los otros 11; **la tabla mundial de todos los nuevos se hace en un solo SQL al final** (hasta entonces `nuevo:true` y `hasBoard` los deja sin tabla).
 
 ## Portugal con tres tramos y más detalle en todos (29.12-B, sólo DEV)
 
-**Tramos nuevos** (`tools/tramos/defs7.js` comprueba el trazado y dibuja el mapa):
-- `xisto` · Vale do Xisto · corto, 1.5 km: pinar, dos horquillas, túnel de eucaliptos, aldea de pizarra empedrada y puente. Idea: los tramos cortos y cerrados de la zona de Lousã.
-- `portugal` · Serra das Fragas · medio, 2.4 km: el de siempre, sin tocar su trazado. Idea: Fafe.
-- `cerdeiro` · Monte Cerdeiro · largo, 4.3 km: villa de granito, viñas, puente, tres horquillas, sierra a fondo, salto con público, carretera de asfalto y otro pueblo. Idea: Amarante, el más largo del rally real, con mezcla de caminos.
+**Los tres trazados** (`tools/tramos/defs7.js` comprueba ritmo, cruces y perfil, y dibuja los mapas). Al autor no le gustó el primer diseño (29.12-B): era recta-curva-recta, ninguna curva enlazada y 69 a 75 % de recta. Rehechos en la **29.12-C**, siguiendo el orden de momentos de las guías reales (AutoSport.pt y DirtFish):
+- `xisto` · Vale do Xisto · corto, 1.5 km (Lousã): curva tras curva subiendo entre árboles, la cresta, cascada de cinco horquillas con la aldea a la vista, dos esquinas empedradas entre las casas y el salto del puente.
+- `portugal` · Serra das Fragas · medio, 2.4 km (Fafe): eucaliptos, la aldea, la sierra pelada casi a fondo, primer salto, bajada en horquillas, cruce de asfalto, horquilla en subida, rápidas y el gran salto a 300 m de la meta. **Cambia el trazado del tramo que ya se corre en itch.io**: récords `@4` y `sinTabla:true` hasta el SQL.
+- `cerdeiro` · Monte Cerdeiro · largo, 3.8 km (Amarante): bosque ancho con ritmo, horquilla, puente, subida, la villa, 800 m de asfalto, horquilla de asfalto a tierra, la cresta, los peñascos, el gran salto y la bajada más empinada con la meta en plena frenada.
+- Recta: 47, 35 y 31 %. Curvas enlazadas: 16, 19 y 35.
+- Tipo nuevo de trazado `['K',grados,radio]`: ondulación a fondo que no es recta ni se canta (en `defs7.js`, `['W',m]`).
+- Tipo nuevo de paisaje: `pelado` (sin árboles y suelo de brezo en las zonas `moor`), `penedos` (peñascos de 5 a 11 m junto al camino) y `sideH` (hasta dónde sube o baja la ladera; antes siempre 38 m).
+- **Antes de subirlo a itch.io:** el SQL tiene que dar tabla nueva a `portugal` (como se hizo con `rally2`), porque los tiempos de antes son de otro trazado, y revisar el reto semanal, que también usa `portugal`.
 - El recorrido y los nombres son inventados. Heredan de Portugal estaciones, luz y sonidos (`LOOK`, `SEASON_FX`, `AMB`). No entran en el campeonato ni en el reto semanal. En `FREE` van al final y en `RT_ST` también, para no mover los números de lo que ya existe.
 - `nextFree`: en un país con tres tramos, después de cada uno viene el siguiente de ese país.
 - Propiedades nuevas de un tramo: `pais`, `aldeas:[[m0,m1,filas,calle]]`, `roofs`, `pizarra`, `nuevo`.

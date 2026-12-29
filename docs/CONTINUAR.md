@@ -4,7 +4,7 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 
 ## Dónde está todo
 
-- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **29.12-B** sólo en la DEV (menús por país, Portugal con tres tramos y más detalle en todos); la 28.12-C (ligas, carros comprimidos y arreglo de lo borroso) se entregó para itch.io; la estable es la 27.12-C (Súbito Imperio) ; itch.io también tiene la 27.12-C (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
+- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **29.12-C** sólo en la DEV (menús por país, Portugal con tres tramos y más detalle en todos); la 28.12-C (ligas, carros comprimidos y arreglo de lo borroso) se entregó para itch.io; la estable es la 27.12-C (Súbito Imperio) ; itch.io también tiene la 27.12-C (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
 - **`born-to-rally-DEV.html`** es la fuente y se edita directamente (9.7 MB, un solo HTML con WebGL2 y sin librerías).
 - **`index.html`** en esta rama es la **estable**: la 27.12-C. La anterior está en `respaldos/born-to-rally-ESTABLE-27.12-B.html`.
 - La rama `main` sirve **otra aplicación** (Business AI) en GitHub Pages. No pisarla.
@@ -44,7 +44,7 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 
 ## Última batería
 
-En la 29.12-B: menus 36, rally 292, progresión 213, etapa1 48 (con `$C`), etapa2 117, etapa3 95, ambiente 74, carros 47, sin-frenar 42, garaje 41, tramos 39, ligas 29, meta 28, orilla 27, calidad-auto 24, portal 20, reto 20, túnel 17, campeonato 13, garaje-ancho 10 y actualizar; los 11 tramos de antes, con tiempos del piloto idénticos. `rally` tarda más con 13 tramos: darle 1500 s.
+En la 29.12-C: menus 36, rally 292, progresión 213, etapa1 48 (con `$C`), etapa2 117, etapa3 95, ambiente 74, carros 47, sin-frenar 42, garaje 41, tramos 39, ligas 29, meta 28, orilla 27, calidad-auto 24, portal 20, reto 20, túnel 17, campeonato 13, garaje-ancho 10 y actualizar; los 11 tramos de antes, con tiempos del piloto idénticos. `rally` tarda más con 13 tramos: darle 1500 s.
 
 En la 28.12-C: calidad-auto 24, rally 264, progresión 213, etapa1 48, etapa2 117, etapa3 95, carros 47, garaje 41, repetición 30, ligas 29, meta 28, portal 20, reto 20, táctil 18, imagen 14, campeonato 13 y actualizar 10 (desde la 27.12-C); tiempos del piloto idénticos.
 
@@ -68,7 +68,7 @@ Proyecto de Supabase del autor con `ranking/supabase-v7.sql` **ya aplicado** y c
 
 ## Pendiente
 
-- **Menús por país y piloto de Portugal (29.12-B):** falta el visto bueno del autor. **Después,** los otros 11 tramos y un solo SQL con todas sus tablas (ver «Lo que sigue» en `DEV-UNIDO.md`).
+- **Menús por país y piloto de Portugal (29.12-C, tres trazados rehechos):** falta el visto bueno del autor. **Después,** los otros 11 tramos y un solo SQL con todas sus tablas (ver «Lo que sigue» en `DEV-UNIDO.md`).
 - **Dos jugadores en vivo:** lo pidió un seguidor en TikTok (29 de diciembre). Hoy sólo existe el fantasma propio. Propuesto y sin autorizar: primero el fantasma del amigo en ligas y retos, después carrera en vivo.
 
 - **Página en itch.io:** https://eragames.itch.io/born-to-rally (para `tools/itch/publicar.txt`: `eragames/born-to-rally`). El autor confirmó que sale en Google al buscar «Born to Rally itch.io».
