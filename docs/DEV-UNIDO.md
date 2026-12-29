@@ -532,3 +532,9 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - Defecto confirmado: `frame()` pedía el cuadro siguiente al final, así que cualquier error dentro de un cuadro dejaba la imagen congelada para siempre. Ahora `frame()` envuelve a `cuadro()`: el error se apunta (`Falla`), se vuelve a lanzar aparte para que lo vean las pruebas, y el juego sigue. Si falla 20 cuadros seguidos sale un aviso con versión, tramo, carro, cámara, calidad y el texto del error.
 - En carrera se guarda cada 2 s por dónde va (`tramo3d:vivo`). Si la página muere o se cuelga, la siguiente vez sale en Opciones, junto a la versión («Corte: ...»). También el último error.
 - Prueba nueva: `test/no-se-congela.test.js` (con la 29.12-Z falla).
+
+## 29.12-AB — el Coloso ya no se traba al frenar de noche
+
+- Causa del trabón de la 29.12-Z, encontrada con el aviso de la 29.12-AA y la captura del autor (`offset is out of bounds` en `put`, Coloso, asfalto, de noche): las luces de freno de la 29.12-U suman dos brillos por piloto trasero y `glowData` sólo tenía 12 lugares. El Coloso lleva 14 de noche o en túnel. Los otros once llegan a 12 como mucho.
+- `glowData` pasa a 64 y `flameData` a 96, y ninguno escribe fuera aunque se pase.
+- Prueba nueva: `test/luces-noche.test.js`, los doce carros frenando de noche en las cuatro cámaras. `test/freno.test.js` sólo probaba de día y con el Nopal.
