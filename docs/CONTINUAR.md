@@ -66,7 +66,7 @@ Proyecto de Supabase del autor con `ranking/supabase-v7.sql` **ya aplicado** y c
 
 ## Pendiente
 
-- **Página en itch.io:** https://eragames.itch.io/born-to-rally (para `tools/itch/publicar.txt`: `eragames/born-to-rally`). El 28 de diciembre no salía al buscar el nombre; falta que el autor lo mire en Google y revise la visibilidad.
+- **Página en itch.io:** https://eragames.itch.io/born-to-rally (para `tools/itch/publicar.txt`: `eragames/born-to-rally`). El autor confirmó que sale en Google al buscar «Born to Rally itch.io».
 
 - **Ligas de amigos (28.12-A) , carros comprimidos (28.12-B) y arreglo de lo borroso en teléfono (28.12-C; la estable y la de itch.io tienen el error):** esperan que el autor las pruebe y dé el visto bueno para la estable. **Falta aplicar `ranking/supabase-v9.sql`**; hasta entonces el juego dice que no están activas.
 
