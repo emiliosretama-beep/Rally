@@ -24,7 +24,7 @@ async function open(b,{vp={width:844,height:390},touch=true,quieto=true}={}){
   await p.goto(URL);
   await p.waitForFunction(()=>typeof S!=='undefined'&&S.mode==='menu'&&!!S.W,null,{timeout:90000});
   await p.waitForFunction(()=>!document.getElementById('era-splash'),null,{timeout:30000}).catch(()=>{});
-  await p.evaluate(q=>{settings.gfx='baja';applyGfx();settings.lang='es';applyLang();settings.damage=true;
+  await p.evaluate(q=>{settings.gfx='baja';applyGfx();settings.lang='es';applyLang();settings.damage=true;settings.dif=2; // Amateur: 12 tramos, dos por país
     if(q)window.requestAnimationFrame=()=>0;
     window.__cuadros=n=>{for(let i=0;i<(n||5);i++){tick(FIX);updateHUD();}};
     // corre el tramo en curso con el piloto automático; justo antes de la meta pone el daño pedido
@@ -61,7 +61,7 @@ const guardado=(i,extra)=>Object.assign({v:4,seed:1,car:1,i,res:Array.from({leng
       const nums=[svCost({eng:2,steer:5,rear:0}),svCost({eng:3,steer:2,rear:3}),svCost({eng:5,steer:1,rear:0}),svCost({eng:3,steer:3,rear:1})];
       const d={f:.3,b:.3,l:.2,r:.4},copia=JSON.stringify(d);svApply(d,{eng:3,steer:6,rear:3});
       const raro=[svClean({f:NaN,b:-1,l:5,r:null}),svClean({f:'x',b:5,l:.019,r:Infinity}),svClean(null),svClean(undefined),svClean('x'),svClean({})];
-      return {cost,ap,nums,intacta:JSON.stringify(d)===copia,raro,const:[SV_CAP,SV_MIN,SV_COST,SV_AFTER]};});
+      return {cost,ap,nums,intacta:JSON.stringify(d)===copia,raro,const:[SV_CAP,SV_MIN,SV_COST,CHAMP.map((_,i)=>i).filter(i=>svToca({v:4,i}))]};});
     ok(J(r.cost)==='[26,41,57]','los tres ejemplos cuestan 26, 41 y 57 min ('+r.cost+')');
     ok(same(r.ap[0],CERO),'tramo bueno: se arregla todo');
     ok(J(r.nums)==='[30,29,29,29]','opciones de 2.3: 30, 29, 29 y 29 min ('+r.nums+')');
@@ -69,7 +69,7 @@ const guardado=(i,extra)=>Object.assign({v:4,seed:1,car:1,i,res:Array.from({leng
     ok(same(r.ap[3],{b:.6,l:.3,r:.1})&&same(r.ap[4],{f:.2,b:.5,l:.1,r:.1}),'tramo malo: la dirección baja primero el lado más dañado ('+J(r.ap[4])+')');
     ok(r.intacta,'svApply no cambia la entrada');
     ok(same(r.raro[0],{l:.5})&&same(r.raro[1],{b:.6})&&r.raro.slice(2).every(x=>same(x,CERO)),'corruptos (NaN, -1, 5, null, "x", <0.02) se sanean');
-    ok(J(r.const)===J([{f:.5,l:.5,r:.5,b:.6},30,{eng:5,steer:4,rear:2},[2,4,6,8,10]]),'constantes SV_CAP, SV_MIN, SV_COST y SV_AFTER');
+    ok(J(r.const)===J([{f:.5,l:.5,r:.5,b:.6},30,{eng:5,steer:4,rear:2},[2,4,6,8,10]]),'constantes SV_CAP, SV_MIN, SV_COST y asistencia al cambiar de país');
     await ctx.close();
   }
 

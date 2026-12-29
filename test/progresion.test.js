@@ -101,7 +101,8 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
     ok(c.dif==='Leyenda'&&/Continuar/.test(c.go)&&s.mode==='countdown'&&s.dif===undefined,'un campeonato sin dif a medias dice "Leyenda", continúa y no se le inventa dificultad');
     const env=()=>sent.map(x=>J(x));
     sent.length=0;
-    for(const d of [1,4])await B.p.evaluate(d=>{toMenu('title');settings.dif=d;settings.car=1;store.set(CH_KEY,null);champStartNew();__meta(80);},d);
+    await B.p.evaluate(()=>{toMenu('title');settings.dif=1;settings.car=1;store.set(CH_KEY,null);champStartNew();__meta(80);});await B.p.waitForTimeout(1200);ok(!sent.some(x=>/submit/.test(x.fn)),'un tramo sin tabla mundial (Col de la Brise) no manda tiempos en el campeonato');sent.length=0;
+    for(const d of [1,4])await B.p.evaluate(d=>{toMenu('title');settings.dif=d;settings.car=1;const q={v:4,seed:5,car:1,dif:d,i:0,res:[],rt:[]};store.set(CH_KEY,q);champRun(q);__meta(80);},d); // con el calendario de antes: Col des Lacets sí tiene tabla
     await B.p.waitForTimeout(1500);
     const subs=sent.filter(x=>/submit/.test(x.fn)).map(x=>{const o=Object.assign({},x.body);return o;});
     ok(subs.length===2&&same(subs[0],subs[1]),'el envío online es idéntico en Debutante y en Leyenda ('+subs.length+' envíos)');
@@ -220,7 +221,7 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
       store.set(CH_KEY,{v:4,seed:1,car:1,dif:3,i:1,res:[{t:80}],rt:[otros]});champRun(champLoad());__meta(200);const s=__cond();__card();
       PRG.m={bosque:1};store.set(CH_KEY,{v:4,seed:1,car:1,dif:3,i:11,res:Array(11).fill({t:10}),rt:Array(11).fill(otros)});champRun(champLoad());__meta(10);const g=__cond(),tag=S.podQ[1].tag;__card();
       toMenu('champ');return {a,s,g,tag,w:__prg().w,title:$('finTitle').textContent,dif:$('champDif').textContent};});
-    ok(/Campeonato 1\/12\nDecoración nueva|Campeonato 1\/12\nMedalla nueva/.test(r.a),'campeonato, tramo normal: la línea sobrevive ("'+r.a.replace(/\n/g,' | ')+'")');
+    ok(/Campeonato 1\/18\nDecoración nueva|Campeonato 1\/18\nMedalla nueva/.test(r.a),'campeonato, tramo normal: la línea sobrevive ("'+r.a.replace(/\n/g,' | ')+'")');
     ok(/Carro intacto/.test(r.s)&&/Campeonato 2\/12/.test(r.s),'con "Coche intacto" la tarjeta conserva sus líneas ("'+r.s.replace(/\n/g,' | ')+'")');
     ok(same(r.w,[3])&&/3 decoraciones nuevas\. Míralas en Piloto\./.test(r.g),'ganar en Profesional: copa 3 y las 3 decoraciones de 1 a 3 ("'+r.g.replace(/\n/g,' | ')+'")');
     ok(r.tag==='Clasificación final · Profesional'&&r.dif==='Profesional','el podio final y el campeonato dicen la dificultad');

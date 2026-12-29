@@ -4,7 +4,7 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 
 ## Dónde está todo
 
-- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **29.12-AM** sólo en la DEV (menús por país, Portugal con tres tramos y más detalle en todos); la 28.12-C (ligas, carros comprimidos y arreglo de lo borroso) se entregó para itch.io; la estable es la 27.12-C (Súbito Imperio) ; itch.io también tiene la 27.12-C (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
+- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **29.12-AN** sólo en la DEV (menús por país, Portugal con tres tramos y más detalle en todos); la 28.12-C (ligas, carros comprimidos y arreglo de lo borroso) se entregó para itch.io; la estable es la 27.12-C (Súbito Imperio) ; itch.io también tiene la 27.12-C (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
 - **`born-to-rally-DEV.html`** es la fuente y se edita directamente (9.7 MB, un solo HTML con WebGL2 y sin librerías).
 - **`index.html`** en esta rama es la **estable**: la 27.12-C. La anterior está en `respaldos/born-to-rally-ESTABLE-27.12-B.html`.
 - La rama `main` sirve **otra aplicación** (Business AI) en GitHub Pages. No pisarla.

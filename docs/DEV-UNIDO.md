@@ -640,3 +640,14 @@ Las metas eran de cuando había 14 tramos: la más cara pedía 14 medallas de 48
 - Al sumar una categoría hay que tocar: `CLASES`, `CLASE_FOTO`, `catN` y `clsL` (español e inglés), los colores y el número de columnas y filas de `#catL`, y `#lbCls`.
 - `tools/ver/foto-clase.js` hace la foto de una categoría con el garaje del juego (horizontal y vertical); se guarda en JPG de calidad 80.
 - Con seis categorías se achicaron un poco números y textos en teléfonos; revisado en 667×375, 844×390, 1180×820, 390×844 y 360×640.
+
+## 29.12-AN: carpa de asistencia, campeonato por dificultad, carro girando y ligas más claras
+
+Cuatro cosas pedidas por el autor después de probar la AM:
+
+- **Campeonato según la dificultad** (`CH_CAL`): Debutante, 6 tramos (el corto de cada país); Amateur, 12 (corto y medio); Profesional, 18 (los tres; el largo con lluvia o nevada); Leyenda, 18 con lluvia, de noche o las dos cosas, y 20 minutos de asistencia en lugar de 30. Los campeonatos nuevos llevan `cal:2`; los que ya iban a medias no lo tienen y siguen con el calendario de 12 de antes (`CHAMP`, no borrarlo). La asistencia va al cambiar de país (`svToca`).
+- **Carpa** (`Carpa`): al reparar en el campeonato se ve el carro en burros, con llantas quitadas y seis personas del equipo con los colores del carro. Lo quitado depende del daño que falta: al reparar la dirección vuelve la llanta de adelante, y la trasera la de atrás; lo último que se toca trabaja más rápido y suelta chispas. Suelo según el país siguiente (nieve, tierra o pasto) y de noche si el tramo lo es. 6500 triángulos, se libera al salir. La tarjeta `#service` ocupa media pantalla, como la de meta.
+- **Carro en 3D en la pantalla del tramo** (`MiniC`): gira en el hueco `#outVer`, sobre el botón de cambiar carro. Se dibuja en la misma pasada que el mundo con otra ventana y otra cámara, y deja las matrices como estaban.
+- **Ligas y retos para quien llega**: pestañas «Todo el mundo» y «Con amigos», tres pasos numerados, «Crear mi liga» o «Tengo un código», y un solo campo que acepta el código de una liga (`LIGA-`) o el de un reto (`BTR-`). Con la liga recién creada, «Invitar» es el botón grande. El campeonato explica de qué va antes de empezar.
+- Se intentó ver fotos de asistencias en Wikimedia, pero limitó las peticiones (429): la carpa está hecha sin fotos de referencia.
+- Prueba: `test/carpa.test.js` (`PARTE=1..4`).
