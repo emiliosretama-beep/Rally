@@ -11,6 +11,8 @@ Grabaciones reales de Freesound, casi todas con licencia **CC0 1.0** (dominio p�
 | Seis cilindros turbo en banco de potencia | https://freesound.org/s/496171/ | editboy23 |
 | Cuatro cilindros de carburador, bajo el cofre | https://freesound.org/s/141240/ | lovretta |
 | Limitador de salida de un bóxer turbo | https://freesound.org/s/369797/ | t33kno |
+| Truenos grandes, **CC BY 4.0**, cambiado (crédito en Opciones y en itch.io) | https://freesound.org/s/873008/ | klankbeeld |
+| Explosiones sueltas de una subida de montaña | https://freesound.org/s/814880/ | monte32 |
 | Explosiones de escape (antilag) | https://freesound.org/s/797835/ | modusmogulus |
 
 De la colección gratuita **#GameAudioGDC de Sonniss** (licencia leída completa el 29 de diciembre de 2026: permite usarlos en juegos, también comerciales, en proyectos ilimitados y sin dar crédito; no permite venderlos sueltos ni decir que son propios):

@@ -389,6 +389,14 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - El mp3 empieza con un clic: marca el principio, porque cada navegador deja un hueco distinto al abrirlo.
 - Lo comprueba `test/motor.test.js` (12 carros, sin altavoces).
 
+## Truenos al frenar y sin patrones (29.12-U, sólo DEV)
+
+- El autor: al frenar sonaba a carro de calle desacelerando en primera; quiere el estallido, el «trrr». Medido en las frenadas de sus cuatro videos: al soltar, el escape da **una explosión por ciclo del motor** (cada 15 a 20 ms), seca y casi en silencio entre una y otra, en ráfagas con pausas.
+- `Snd.truenos` arma una pista de 7 s con 46 explosiones reales sueltas (`chis`), una por ciclo, con huecos y acentos al azar; `Snd.engine` la abre al soltar con el motor alto, más si frena (`frena`), y baja el motor arrastrado. Las reducciones traen además uno a tres truenos grandes. El reparto por octavas de cada explosión sigue lo medido en cinco frenadas.
+- Fuerza por `als`: Rally1 1 y 0.95; Rally2 0.42 y 0.4. **El autor lo quiere muy fuerte en Rally1 y claramente menos en Rally2.**
+- **Patrones repetidos:** el bucle del Titán volvía calcado (0.86 de 1). Ahora `plancha` (armar.py) iguala cada banda a lo largo del bucle y `Snd.baraja` lo alarga a 3 a 5 s con ciclos en desorden. En una vuelta de verdad, el parecido entre trozos bajó de 0.34 a 0.19.
+- Sólo queda abierta en memoria la grabación del carro de ahora (unos 20 MB).
+
 ## Voz nueva del copiloto en español (29.12-T, sólo DEV)
 
 - La eligió el autor en el chat de voces («Gemini C») y ahí autorizó meterla **sólo en la DEV**. **No pasarla a la estable ni a itch.io** hasta que él decida: los términos de Google no aclaran si esos audios pueden ir en un juego publicado. Reservas con licencia libre en `tools/voces/pruebas/`.

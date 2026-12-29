@@ -3,6 +3,18 @@ uso: python3 armar.py carpeta_grabaciones carpeta_con_b_<motor> motor-data.js"""
 import sys,os,json,glob,base64,subprocess,wave,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from banco import lee,paso,F2,SR,M
 src,bs,out=sys.argv[1:4];G=int(.07*SR);D={};tot=0
+def plancha(b,fuerza=.9):
+    """quita los cambios de color dentro de un bucle: cada banda queda igual de fuerte de principio a fin. Son los que se reconocen cuando vuelve"""
+    n=len(b);N=1024;H=256;m=int(np.ceil(n/H));p=np.round(np.arange(m)*n/m).astype(int);w=np.hanning(N+1)[:N];X=np.array([np.fft.rfft(b[(k+np.arange(N)-N//2)%n]*w) for k in p]);f=np.fft.rfftfreq(N,1/SR);ed=np.geomspace(60,18000,19);G=np.ones((m,len(ed)+1))
+    B=np.digitize(f,ed)
+    for q in range(len(ed)+1):
+        i=B==q
+        if not i.any():continue
+        e=np.sqrt((np.abs(X[:,i])**2).mean(1)+1e-12);e=np.array([np.mean(e[(np.arange(t-3,t+4))%m]) for t in range(m)]);G[:,q]=np.clip((np.sqrt((e**2).mean())/e)**fuerza,.2,5)
+    c=np.concatenate([[40],np.sqrt(ed[1:]*ed[:-1]),[19000]]);c=np.concatenate([[30],c])[:G.shape[1]];y=np.zeros(n);u=np.zeros(n)
+    for k in range(m):
+        z=np.fft.irfft(X[k]*np.exp(np.interp(np.log(np.maximum(f,20)),np.log(np.maximum.accumulate(c)+np.arange(len(c))*1e-6),np.log(G[k]))))*w;i=(p[k]+np.arange(N)-N//2)%n;np.add.at(y,i,z);np.add.at(u,i,w*w)
+    y/=np.maximum(u,1e-6);return y/np.sqrt((y*y).mean())*np.sqrt((b*b).mean())
 def une(tr,nombre,kb):
     """un clic marca el principio (cada navegador deja un hueco distinto al abrir un mp3); cada bucle va con sus bordes repetidos"""
     global tot
@@ -26,7 +38,7 @@ for k in M:
                 o=np.arange(len(Y))/c;g=np.interp(o,np.arange(0,26),np.concatenate([[W[0]*.5],W,[1.]]));y=np.fft.irfft(Y*g,n);tr.append((y/np.sqrt((y*y).mean()),1));et.append(('gas',r))
             continue
         for r,L in sorted(d.get(lado,[])):tr.append((np.load(f'{bs}/b_{k}/{k}_{lado}_{r}.npy').astype(float),1));et.append((lado,r))
-    pk=max(np.percentile(np.abs(b),99.95) for b,_ in tr);pos,a=une([(np.tanh(b/pk*1.1)*.8,c) for b,c in tr],k,64 if k=='cabina' else 96);o={'a':a}
+    tr=[(plancha(b),c) for b,c in tr];pk=max(np.percentile(np.abs(b),99.95) for b,_ in tr);pos,a=une([(np.tanh(b/pk*1.1)*.8,c) for b,c in tr],k,64 if k=='cabina' else 96);o={'a':a}
     for (lado,r),p in zip(et,pos):o.setdefault(lado,[]).append([r]+p)
     D[k]=o
 # Rally2 y Rally1: los mismos bucles reales, moldeados con las medidas de cada uno (medidas.json, ver parecer.py)
@@ -39,7 +51,7 @@ for nm,base,med,q in (('r2a','rally','r2a_fuera',1.2),('r2b','rally','r2b_fuera'
             v=int(r*q)
             if v<1900 or v>8700:continue
             b=np.load(f'{bs}/b_{base}/{base}_{lado}_{r}.npy').astype(float);m=int(round(n/q));b=np.interp(np.arange(m)*n/m,np.arange(n+1),np.append(b,b[0]));tr.append((moldea(b,v,MED[med],lado),1));et.append((lado,v))
-    pk=max(np.percentile(np.abs(b),99.95) for b,_ in tr);pos,a=une([(np.tanh(b/pk*1.1)*.8,c) for b,c in tr],nm,64 if nm.endswith('c') else 96);o={'a':a}
+    tr=[(plancha(b),c) for b,c in tr];pk=max(np.percentile(np.abs(b),99.95) for b,_ in tr);pos,a=une([(np.tanh(b/pk*1.1)*.8,c) for b,c in tr],nm,64 if nm.endswith('c') else 96);o={'a':a}
     for (lado,v),p in zip(et,pos):o.setdefault(lado,[]).append([v]+p)
     D[nm]=o
 # silbido de una caja de rally de verdad: se sigue su línea, se deja a tono fijo (2200 Hz) y conserva su temblor
@@ -57,7 +69,32 @@ x=lee(f'{src}/797835.ogg')[::2];tr=[]
 for t in (1.58,2.19,5.29,1.23):
     a=int((t-.012)*SR);b=x[a:a+int(.34*SR)].copy();b/=np.abs(b).max();b*=np.minimum(1,np.arange(len(b))/200)*np.exp(-np.arange(len(b))/SR*7);b[-800:]*=np.linspace(1,0,800);tr.append((b*.9,0))
 y=lee(f'{src}/369797.ogg')[::2];a,n,X=int(22.0*SR),int(2.3*SR),int(.25*SR);b=y[a:a+n+X].copy();u=np.linspace(0,1,X);l=b[X:].copy();l[-X:]=l[-X:]*np.cos(u*np.pi/2)+b[:X]*np.sin(u*np.pi/2);l/=np.percentile(np.abs(l),99.9);tr.append((np.tanh(l)*.85,1))
-pos,a=une(tr,'golpes',96);D['golpes']={'a':a,'pops':pos[:4],'lim':pos[4]}
+# explosiones sueltas de dos escapes de verdad (antilag y subida de montaña): el juego las dispara una por ciclo al soltar el gas
+ch=[]
+for f,t0,t1,n in (('797835',.2,.75,14),('797835',1.0,2.9,8),('797835',4.6,8.2,8),('814880',44.9,47.2,16)):
+    x=lee(f'{src}/{f}.ogg')[int(t0*F2):int(t1*F2)];y=x-paso(x,int(F2/180));e=paso(np.abs(y),int(.002*F2));q=e.copy();P=[]
+    for _ in range(60):
+        i=int(q.argmax())
+        if q[i]<e.max()*.12 or len(P)>=n:break
+        q[max(0,i-int(.011*F2)):i+int(.011*F2)]=0
+        if int(.004*F2)<i<len(x)-int(.06*F2):P.append(i)
+    for i in P:
+        a=i-int(.0035*F2);sig=min([p for p in P if p>i+int(.008*F2)]+[i+int(.055*F2)])-int(.004*F2);b=y[a:min(sig,a+int(.05*F2))][::2].copy();m=len(b);b*=np.minimum(1,np.arange(m)/50)*np.minimum(1,(m-np.arange(m))/(m*.4));b/=np.abs(b).max()+1e-9;ch.append((b*.9,0))
+# al micrófono de esas dos les faltaba el chasquido: se les da el reparto por octavas medido en cinco frenadas de Rally1 y Rally2 (dB)
+OC=np.array([31,63,125,250,500,1000,2000,4000,8000,16000]);META=np.array([-28,-12,-3,-3,-2,-1,-4,-10,-19,-34]);NF=8192;fq=np.fft.rfftfreq(NF,1/SR);oct_=lambda P:np.array([10*np.log10(P[(fq>=o/1.414)&(fq<o*1.414)].sum()+1e-9) for o in OC])
+ch2=[]
+for b,_ in ch:
+    m=len(b);y=np.concatenate([np.zeros(200),b])
+    for _ in range(3): # cada uno por separado, en tres pasadas
+        g=META-oct_(np.abs(np.fft.rfft(y,NF))**2);g=np.clip(g-np.median(g[2:8]),-20,20);y=np.fft.irfft(np.fft.rfft(y,NF)*10**(np.interp(np.log(np.maximum(fq,20)),np.log(OC),g)/20),NF)[:m+260]
+    y=y[140:140+m+60];y*=np.minimum(1,np.arange(len(y))/40)*np.minimum(1,(len(y)-np.arange(len(y)))/(len(y)*.35));ch2.append((np.tanh(y/np.abs(y).max()*1.6)*.9,0))
+ch=ch2
+# los truenos grandes: cuatro de antilag y tres de un escape de calle con mapa de explosiones (CC BY 4.0)
+x=lee(f'{src}/873008.ogg');y=x-paso(x,int(F2/150));e=paso(np.abs(y),int(.004*F2));gr=[]
+for t in (4.18,4.32,4.60,5.21):
+    i=int((t-.05)*F2)+int(e[int((t-.05)*F2):int((t+.05)*F2)].argmax());a=i-int(.006*F2);b=x[a:a+int(.42*F2)][::2].copy();m=len(b);b*=np.minimum(1,np.arange(m)/60)*np.exp(-np.arange(m)/SR*6)*np.minimum(1,(m-np.arange(m))/(m*.3));gr.append((b/np.abs(b).max()*.9,0))
+tr=tr[:4]+gr+tr[4:]
+pos,a=une(tr+ch,'golpes',112);D['golpes']={'a':a,'pops':pos[:8],'lim':pos[8],'chis':pos[9:]};print('explosiones',len(ch),'%.0f ms de media'%(1000*np.mean([len(c[0]) for c in ch])/SR))
 # grava golpeando el piso, oída desde dentro
 t0=float(os.environ.get('GRAVA','0'));y=lee(f'{src}/784177.ogg')[::2];a,n,X=int(t0*SR),int(4*SR),int(.5*SR);b=y[a:a+n+X].copy();u=np.linspace(0,1,X);l=b[X:].copy();l[-X:]=l[-X:]*np.cos(u*np.pi/2)+b[:X]*np.sin(u*np.pi/2);L_=np.fft.rfft(l);fq=np.arange(len(L_))*SR/len(l);l=np.fft.irfft(L_*(fq/(fq+110))**3,len(l));l/=np.percentile(np.abs(l),99.9);pos,a=une([(np.tanh(l)*.85,1)],'grava',80);D['grava']={'a':a,'lim':pos[0]}
 js='/* Motores de verdad: grabaciones de Freesound y de la colección gratuita de Sonniss (cabina: «Interior Rally Racing Car», efksound, CC BY 3.0, cambiada; ver docs/CREDITOS-SONIDO.md), cortadas por tools/motor. [vueltas, inicio, largo] */const MOTB='+json.dumps(D,separators=(',',':'))+';';open(out,'w').write(js);print('mp3 %d KB, js %d KB'%(tot/1024,len(js)/1024),{k:[len(v.get('gas',[])),len(v.get('suelto',[]))] for k,v in D.items()})
