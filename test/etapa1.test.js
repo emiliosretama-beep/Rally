@@ -202,11 +202,11 @@ const RUN_TUT=()=>{
       for(const lang of ['es','en'])for(const key of ['1','2','3','4','5i']){settings.lang=lang;settings.manual=true;lastDev='T';
         U.L=tutMake(key);U.L.n=U.L.n||1;U.drawn='';tutDraw(U);$('tut').hidden=false;
         const r=boxes();
-        for(const id of ['pace','clock','controls']){const el=$(id);const q=el.getBoundingClientRect();if(!q.width||!q.height)continue;
+        for(const id of ['pace','clock','bL','bR','bGas','bBrake','bHand','bUp','bDn']){const el=$(id);const q=el.getBoundingClientRect();if(!q.width||!q.height)continue;
           const hit=r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top;if(hit)bad.push(lang+' '+key+' tapa #'+id);}
       }
       S.tut=null;$('tut').hidden=true;document.body.dataset.mode=keep;return bad;});
-    ok(worst.length===0,'en '+vp.width+'x'+vp.height+' el aviso no tapa #pace, #clock ni #controls'+(worst.length?': '+worst.slice(0,4).join('; '):''));
+    ok(worst.length===0,'en '+vp.width+'x'+vp.height+' el aviso no tapa las notas, el tablero ni ningún botón'+(worst.length?': '+worst.slice(0,4).join('; '):''));
     allErrs.push(...errs);await ctx.close();
   }
 
