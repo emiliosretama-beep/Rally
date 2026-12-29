@@ -612,7 +612,7 @@ Las metas eran de cuando había 14 tramos: la más cara pedía 14 medallas de 48
 - **Sonido prestado del Lince**: falta medir su video.
 - Se metió con `legend_carros.py`, `legend_libreas.py` y `legend_cabinas.py` (con `yarara1 yarara1`), `meter_legend.py` y `comprimir.py`. Las luces traseras se ponen a mano en `carros.json` (`cala`): el modelo no separa la calavera de la barra roja.
 - Peso: 13.94 → 14.42 MB con cabina y cinco libreas, sin sonido propio.
-- **Se va a cambiar**: al autor no le gustaron la forma ni las libreas de los dos Yarará y pidió rehacerlos al chat de los carros. El modelo de ahora es provisional; el Yarará R2 no se ha metido.
+- **Se va a cambiar**: al autor no le gustaron la forma ni las libreas de los dos Yarará y pidió rehacerlos al chat de los carros. Rehechos en la 29.12-AL.
 
 ## 29.12-AJ: Mítico VI y Lino 206
 
@@ -623,3 +623,20 @@ Las metas eran de cuando había 14 tramos: la más cara pedía 14 medallas de 48
 - Peso: 15.25 MB. Cada carro suma cerca de 0.42 MB, y el sonido propio 0.29 más: con el Yarará R2 y los cuatro sonidos se pasa de 16.78 MB. Antes de eso, cargar los carros aparte.
 - `test/suspension.test.js` usaba un salto de Portugal que desapareció al rediseñar el tramo: ahora usa el del metro 829 de Harjuvaara.
 - `test/carros.test.js` quita el tope de la calidad automática antes de mirar los efectos: con el equipo ocupado fallaba sin motivo.
+
+## 29.12-AL: los dos Yarará rehechos
+
+- El autor pidió rehacerlos y dio el visto bueno a los nuevos. El **R1** cambió entero (carro, cabina y libreas; el acomodo de la textura es otro, no mezclar con los anteriores) y conserva sus metas.
+- **Yarará R2** (`yarara2`, Rally2, 290 CV): se gana con **5 medallas** y corre como el Nopal y el Lanza (0.997 a 1.001). La principal es la blanca y tiene cuatro para ganar, elegidas por el autor sobre las fotos: Gravazul 11 (14 platas), Relampo 20 (31 medallas), Nopalub 27 (46) y ERAGames 28 (18 oros). Descartó la roja, la clásica y la montaña.
+- Con esto **las 48 medallas traen premio**: 81 en total (4 carros, 59 libreas y 18 rines, faros y llamas). Lo revisa `test/metas.test.js`.
+- En estos dos modelos `calavera` es el fondo oscuro y lo que prende es `luz_roja`: `legend_carros.py` ya lo trata aparte, y `cala` se pone a mano.
+- La librea arcoíris es distinta de cada lado a propósito.
+- Los cuatro carros nuevos siguen con sonido prestado y sin tabla mundial. Peso: 15.67 MB; con los cuatro sonidos propios (unos 0.29 cada uno) serían cerca de 16.83 y no cabrían en la página privada (16.78). Cargarlos aparte obliga a repartir el juego en varios archivos (.zip en itch.io): **preguntar antes al autor**.
+
+## 29.12-AM: categoría Rally 2000s
+
+- Pedida por el autor: **Súbito Imperio, Lino 206 y Mítico VI** salen de Legend y forman `Rally2000s`, entre Rally 4 y Legend. Legend se queda con Coloso, Centella, Saeta y Coyote. No cambia manejo, premios ni tiempos: la tabla mundial del Súbito va por carro, no por categoría.
+- Conservan el tacómetro redondo de los Legend (en el Súbito ya estaba aprobado).
+- Al sumar una categoría hay que tocar: `CLASES`, `CLASE_FOTO`, `catN` y `clsL` (español e inglés), los colores y el número de columnas y filas de `#catL`, y `#lbCls`.
+- `tools/ver/foto-clase.js` hace la foto de una categoría con el garaje del juego (horizontal y vertical); se guarda en JPG de calidad 80.
+- Con seis categorías se achicaron un poco números y textos en teléfonos; revisado en 667×375, 844×390, 1180×820, 390×844 y 360×640.

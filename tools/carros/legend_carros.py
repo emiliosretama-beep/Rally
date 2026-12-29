@@ -8,7 +8,7 @@ CAR = {'centella': 'lancia_037_legend', 'coloso': 'audi_quattro_s1_legend', 'sae
 if len(sys.argv) > 3: CAR = {sys.argv[3]: sys.argv[4]}  # un solo carro: id y nombre del GLB
 EM = {'faro_luz': [1.75, 1.75, 1.65], 'calavera': [1.2, .10, .09], 'luz_roja': [1.3, .1, .08], 'luz_naranja': [1.25, .5, .08]}
 AQUI = pathlib.Path(sys.argv[2]); Z = pathlib.Path(sys.argv[1]); LJ = json.loads((Z / 'libreas/libreas.json').read_text())
-DE = {'centella': 'montecarlo83', 'coloso': 'sanremo85', 'saeta': 'verde', 'coyote': 'marino', 'subito': '98', 'yarara1': 'blanca', 'mitico': 'roja', 'lino206': 'plata'}  # la de equipo
+DE = {'centella': 'montecarlo83', 'coloso': 'sanremo85', 'saeta': 'verde', 'coyote': 'marino', 'subito': '98', 'yarara1': 'blanca', 'mitico': 'roja', 'lino206': 'plata', 'yarara2': 'blanca'}  # la de equipo
 srgb = lambda c: c * 12.92 if c <= .0031308 else 1.055 * c ** (1 / 2.4) - .055
 b64 = lambda a: base64.b64encode(a.tobytes()).decode()
 out = {}
@@ -20,6 +20,7 @@ for k, name in CAR.items():
         return np.frombuffer(B, t, a['count'] * w, v.get('byteOffset', 0) + a.get('byteOffset', 0)).reshape(-1, w)
     mats = [m['name'] for m in j['materials']]; cols = {}
     for m in j['materials']: cols[m['name']] = EM.get(m['name']) or [round(srgb(c), 3) for c in m['pbrMetallicRoughness'].get('baseColorFactor', [1, 1, 1])[:3]]
+    if k.startswith('yarara'): cols['calavera'] = [round(srgb(c), 3) for c in next(m for m in j['materials'] if m['name'] == 'calavera')['pbrMetallicRoughness'].get('baseColorFactor', [1, 1, 1])[:3]]  # en estos dos es el fondo oscuro; lo que prende es luz_roja
     for m in ('plastico', 'negro', 'junta', 'carbono', 'malla', 'llanta'):  # el negro puro se come la forma con la luz del juego
         if m in cols: cols[m] = [max(c, .055) for c in cols[m]]
     def junta(node):

@@ -10,8 +10,9 @@ L = {'centella': ('lancia_037_legend', [('tricolor', 'Turbo Taco 4'), ('negra', 
      'subito': (sys.argv[4] if len(sys.argv) > 4 else '', [('roja', 'Relampo 7'), ('2004', 'ERAGames 1'), ('99', 'Frenazzo 5'), ('95', 'Nopalub 4')]),
      'yarara1': (sys.argv[4] if len(sys.argv) > 4 else '', [('negra', 'Relampo 17'), ('roja', 'Garrazo 1'), ('finlandia', 'Frenazzo 97'), ('camuflaje', 'ERAGames 21')]),
      'mitico': (sys.argv[4] if len(sys.argv) > 4 else '', [('blanca', 'Garrazo 5'), ('tigre', 'Relampo 2'), ('rombos', 'Nopalub 30'), ('plata', 'ERAGames 85')]),
-     'lino206': (sys.argv[4] if len(sys.argv) > 4 else '', [('roja', 'Garrazo 3'), ('sanremo', 'Relampo 15'), ('amarilla', 'Frenazzo 64'), ('mexico', 'ERAGames 6')])}
-L = {k: v for k, v in L.items() if (k == sys.argv[3] if len(sys.argv) > 3 else k not in ('subito', 'yarara1', 'mitico', 'lino206'))}
+     'lino206': (sys.argv[4] if len(sys.argv) > 4 else '', [('roja', 'Garrazo 3'), ('sanremo', 'Relampo 15'), ('amarilla', 'Frenazzo 64'), ('mexico', 'ERAGames 6')]),
+     'yarara2': (sys.argv[4] if len(sys.argv) > 4 else '', [('verde', 'Gravazul 11'), ('turquesa', 'Relampo 20'), ('nopal', 'Nopalub 27'), ('arcoiris', 'ERAGames 28')])}
+L = {k: v for k, v in L.items() if (k == sys.argv[3] if len(sys.argv) > 3 else k not in ('subito', 'yarara1', 'mitico', 'lino206', 'yarara2'))}
 J = json.loads((Z / 'libreas/libreas.json').read_text()); out = {}
 for k, (auto, ls) in L.items():
     out[k] = []

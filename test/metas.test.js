@@ -7,11 +7,11 @@ const abre=async(prg,set,vp)=>{const p=await b.newPage({viewport:vp||{width:844,
 const va=n=>!process.env.PARTE||process.env.PARTE===String(n);let p,r;
 // 1. jugador nuevo
 if(va(1)){p=await abre(null);
-r=await p.evaluate(()=>{const T=prgTodos(),N=T.map(L=>L.need),o={n:T.length,tot:PRG_SLOT_N,own:prgOwned().length,rep:N.map(String).filter((x,i,a)=>x[0]!=='c'&&a.indexOf(x)!==i),mal:N.filter(n=>n[0]==='p'?!prgPais(n[1]):n[0]==='c'?n[1]<1||n[1]>4:n[1]<1||n[1]>PRG_SLOT_N).map(String),res:N.filter(n=>n[0]==='m'&&[5,31,46].includes(n[1])).length,hue:[...Array(48)].map((_,i)=>i+1).filter(k=>!N.some(n=>n[0]==='m'&&n[1]===k)).join(),pais:PAISES.filter(P=>!N.some(n=>n[0]==='p'&&n[1]===P.id)).map(P=>P.id),
+r=await p.evaluate(()=>{const T=prgTodos(),N=T.map(L=>L.need),o={n:T.length,tot:PRG_SLOT_N,own:prgOwned().length,rep:N.map(String).filter((x,i,a)=>x[0]!=='c'&&a.indexOf(x)!==i),mal:N.filter(n=>n[0]==='p'?!prgPais(n[1]):n[0]==='c'?n[1]<1||n[1]>4:n[1]<1||n[1]>PRG_SLOT_N).map(String),hue:[...Array(48)].map((_,i)=>i+1).filter(k=>!N.some(n=>n[0]==='m'&&n[1]===k)).join(),pais:PAISES.filter(P=>!N.some(n=>n[0]==='p'&&n[1]===P.id)).map(P=>P.id),
   sin:CARS.filter(C=>!C.need&&!LIBREAS[C.id].some(L=>L.need&&L.need[0]==='m'&&L.need[1]<=14)).map(C=>C.id),libre:Object.values(LIBREAS).flat().filter(L=>!L.need).length};
  const ids=[...STAGES.map(q=>q.id),...STAGES.map(q=>q.id+'~r')],cu=[];PRG.m={};for(let i=0;i<ids.length;i++){PRG.m[ids[i]]=1;cu.push(prgOwned().length);}o.bronces=cu;for(const k of ids)PRG.m[k]=3;PRG.w=[1,2,3,4];o.todo=prgOwned().length;return o;});
-ok(r.n===76&&r.libre===0&&!r.mal.length,`${r.n} premios con una meta que existe ${r.mal}`);ok(!r.rep.length,'ninguna meta de medallas repetida '+r.rep);ok(r.own===0,'un jugador nuevo empieza sin premios');
-ok(!r.pais.length,'los ocho países tienen su librea '+r.pais);ok(!r.sin.length,'cada carro tiene una librea fácil (14 medallas o menos; los que se ganan, aparte) '+r.sin);ok(r.res===0&&r.hue==='5,31,46','cada medalla trae premio, salvo las 3 apartadas para el carro que falta y sus libreas: '+r.hue);
+ok(r.n===81&&r.libre===0&&!r.mal.length,`${r.n} premios con una meta que existe ${r.mal}`);ok(!r.rep.length,'ninguna meta de medallas repetida '+r.rep);ok(r.own===0,'un jugador nuevo empieza sin premios');
+ok(!r.pais.length,'los ocho países tienen su librea '+r.pais);ok(!r.sin.length,'cada carro tiene una librea fácil (14 medallas o menos; los que se ganan, aparte) '+r.sin);ok(!r.hue,'las 48 medallas traen premio '+r.hue);
 ok(r.todo===r.n,'con todo ganado se tienen todas');{let h=0,m=0;r.bronces.forEach((x,i)=>{h=i&&x===r.bronces[i-1]?h+1:0;m=Math.max(m,h);});ok(r.bronces[47]>r.bronces[23]&&r.bronces[47]<r.n&&m<=2,`sólo con bronces: ${[1,12,24,36,48].map(k=>k+' medallas→'+r.bronces[k-1]).join(', ')}; racha más larga sin premio: ${m}`);}
 ok(!p.err.length,'sin errores '+p.err.slice(0,2));await p.close();
 }
@@ -27,7 +27,7 @@ r=await p.evaluate(()=>{const a=PRG.own.length;for(const k of ['aalto','bjork','
 if(va(3)){const W={v:1,m:{},w:[],seen:[],mig:1,eco:1};for(const k of ['bjork','nieve','suecia'])W.m[k]=W.m[k+'~r']=1;for(const k of ['aalto','bosque'])W.m[k]=1;
 for(const [w,h,l] of [[844,390,'es'],[390,844,'en'],[1180,820,'es']]){p=await abre(W,{libs:{subito:2},car:11,lang:l},{width:w,height:h});
  r=await p.evaluate(()=>{prgOpen();prgTab('r');const c=[...$('prgRew').children],t=x=>x.textContent;return {p:libDe('subito').id,n:c.length,uno:c.filter(x=>x.getAttribute('aria-disabled')==='false').length,orden:c.map(x=>x.getAttribute('aria-disabled')).join(),fi:t(c.find(x=>/Finl/.test(t(x))&&/6/.test(t(x)))||c[0]),sale:c.filter(x=>x.scrollWidth>x.clientWidth+1||[...x.querySelectorAll('b,small')].some(q=>q.scrollWidth>q.clientWidth+1)).length,ancho:document.documentElement.scrollWidth<=innerWidth};});
- ok(r.p==='subito:1','la librea de Suecia sigue puesta al abrir');ok(r.n===76&&!/true.*false/.test(r.orden)&&/2\/6/.test(r.fi),`${w}×${h} ${l}: primero las ${r.uno} ganadas y en Finlandia se lee «${r.fi}»`);ok(!r.sale&&r.ancho,'los textos caben '+r.sale);
+ ok(r.p==='subito:1','la librea de Suecia sigue puesta al abrir');ok(r.n===81&&!/true.*false/.test(r.orden)&&/2\/6/.test(r.fi),`${w}×${h} ${l}: primero las ${r.uno} ganadas y en Finlandia se lee «${r.fi}»`);ok(!r.sale&&r.ancho,'los textos caben '+r.sale);
  if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+`/metas-${w}.png`});ok(!p.err.length,'sin errores '+p.err.slice(0,2));await p.close();}
 }
 // 4. rines, faros y llamas: se ponen tocando la tarjeta, valen en todos los carros y se quitan tocando otra vez

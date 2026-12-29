@@ -137,7 +137,7 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   ok(s.rows[0].small==='Verano · De noche'&&!/Rally/.test(s.rows[0].small),'la fila solo lleva condiciones ('+s.rows[0].small+')');
   ok(s.rows[0].nm.startsWith('<img')&&await p.evaluate(()=>!window.__xss&&!$('lbList').querySelector('img')),'un nombre con HTML se escapa');
   const aj=s.aj;let bien=true;
-  for(const [sel,k,campo,valor] of [['#lbTabs',1,'p_stage','nieve'],['#lbCls',0,'p_cars',null],['#lbCls',1,'p_cars',['r1','lince']],['#lbCar',1,'p_cars',['lince']],['#lbCar',1,'p_cars',['r1','lince']],['#lbCls',3,'p_cars',['fiera']],['#lbCls',5,'p_cars',['coloso','centella','subito','saeta','coyote']],['#lbCar',4,'p_cars',['coyote']],['#lbCls',4,'p_cars',['lino','rayo']],['#lbCar',0,'p_cars',['lino']],['#lbWet',1,'p_wet',true],['#lbTabs',6,'p_stage',null],['#lbWet',0,'p_wet',false]]){
+  for(const [sel,k,campo,valor] of [['#lbTabs',1,'p_stage','nieve'],['#lbCls',0,'p_cars',null],['#lbCls',1,'p_cars',['r1','lince']],['#lbCar',1,'p_cars',['lince']],['#lbCar',1,'p_cars',['r1','lince']],['#lbCls',3,'p_cars',['fiera']],['#lbCls',5,'p_cars',['subito']],['#lbCls',6,'p_cars',['coloso','centella','saeta','coyote']],['#lbCar',3,'p_cars',['coyote']],['#lbCls',4,'p_cars',['lino','rayo']],['#lbCar',0,'p_cars',['lino']],['#lbWet',1,'p_wet',true],['#lbTabs',6,'p_stage',null],['#lbWet',0,'p_wet',false]]){
     const n=srv.de('rally6_top').length;
     await p.evaluate(()=>{LB.cache={};});await p.click(`${sel} button >> nth=${k}`);await until(()=>srv.de('rally6_top').length>n);await lista(p,2);
     const x=srv.de('rally6_top').pop().body,v=valor===null&&campo==='p_stage'?await p.evaluate(()=>LB_BOARDS[6]):valor;s=await lb(p);
