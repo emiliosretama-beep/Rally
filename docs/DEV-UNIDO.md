@@ -369,6 +369,12 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - Una granja (`farms`) puesta por dentro de una esquina cae encima del camino: probar siempre el tramo con el piloto antes de darlo por bueno.
 - `nuevo:true`: sin tabla mundial hasta el SQL. Hereda estaciones, luz y sonidos de `finlandia`. Oro con el Lince: 67 s.
 
+## Grava de Finlandia (29.12-J, sólo DEV)
+
+- **Mäntymäki ya no tiene suelo de triángulos** (el estilo "facetas" de prueba): al autor no le gustó. Se borraron `facRoad`, `facTono`, `facPiso` y `facCanvas`; quedan su luz y los pinos por pisos. No volver a proponerlo.
+- **Color:** la grava se veía gris (Harjuvaara, Aaltokangas) o naranja (Mäntymäki). Medido en videos de reconocimiento del Rally de Finlandia 2026: café arena mate, tono 30-34° y saturación 0.21-0.41. Ahora las tres dan unos 32° y 0.4-0.5 ya iluminadas. La luz del juego sube mucho la saturación: comparar siempre la imagen final, no el color del código.
+- Sólo cambia el dibujo; la física y los tiempos son los mismos.
+
 ## Tablero y botones de metal, sin minimapa (29.12-H, sólo DEV)
 
 - El autor vio tres estilos y eligió: base de **piezas de metal** (dirección, pedales, tablero digital con luces) y **tacómetro redondo sólo en los clásicos** (`claseDe(...)==='RallyLegend'` → `#clock.ana`). Antes rechazó el HUD en cuadros inclinados de colores (29.12-G): no volver a proponerlo.
