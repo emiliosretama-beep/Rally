@@ -3,7 +3,16 @@
 // Reglas: curvas enlazadas que se cierran o se abren, cada recta con un motivo y algo que recordar cada 300 m.
 // Los metros se cuentan desde marcas (#nombre). ['#nombre', pendiente %, sube y baja %] fija el relieve a partir de ahí.
 // Uso: node tools/tramos/defs7.js [salida.json]  → ritmo, cruces y perfil; SVG=ruta dibuja los mapas
+// AA = Aaltokangas (Finlandia, corto): orden de momentos de Ruuhimäki según la guía de DirtFish: camino estrecho y rápido, un trozo de asfalto,
+// bosque otra vez y, ya en el camino principal, cinco saltos seguidos a fondo con el último encima de la meta.
 const D={
+AA:[
+ ['#metsa',2,.7],['W',54],['A',34,46],['A',-42,34],['S',18],['A',54,25],['A',-36,44],['W',34],['A',-62,20],['A',46,30],['S',20],['A',38,38],['A',-50,23],['S',34],
+ ['#kyla',1,.4],['A',82,13.5],['S',62],['K',-16,80],['S',46],['K',14,90],['S',34],['A',84,13],['S',32],
+ ['#jarvi',-4,.8],['A',44,32],['A',-60,21],['W',34],['A',50,27],['A',-40,36],['S',20],['A',62,18],['A',-34,50],['W',40],['A',-48,26],['S',36],
+ ['#risteys',1,.3],['A',-82,14],['S',58],
+ ['#aallot',0,0],['K',-10,150],['S',62],['A',20,120],['S',58],['K',-8,160],['S',54],['A',-22,110],['S',58],['K',10,150],['S',60],['A',18,130],['S',46],
+ ['#meta',0,0],['S',116]],
 XI:[
  ['#souto',7],['W',50],['A',34,34],['A',-46,25],['A',42,30],['S',18],['A',-64,19],['A',32,38],['W',30],['A',50,23],['A',-34,36],['A',-34,21],['S',20],['A',68,18],['W',32],
  ['#crista',3],['W',56],['A',26,54],['A',44,24],['S',22],['A',-58,20],['A',38,28],['S',30],

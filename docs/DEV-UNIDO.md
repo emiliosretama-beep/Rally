@@ -361,6 +361,14 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - `n.num` es lo que se ve y se oye, y `n.rl` decide cuándo avisar. **`n.sev` se queda como estaba** porque coloca público, señales y árboles: así el decorado y los tiempos de los tramos de siempre no cambian.
 - `test/notas.test.js` lo comprueba en los 13 tramos, de ida y de regreso.
 
+## Finlandia con tres tramos: Aaltokangas (29.12-I, sólo DEV)
+
+- Portugal quedó aprobado por el autor (29 de diciembre) y pidió seguir con Finlandia. Ya tenía mediano (`bosque`, Mäntymäki, 2.4 km) y largo (`finlandia`, Harjuvaara, 3.4 km): faltaba el **corto**, `aalto` · Aaltokangas, 1.6 km. Los otros dos no cambian.
+- Sigue el orden de Ruuhimäki según la guía de DirtFish: camino estrecho y rápido, un trozo de asfalto (aquí, la calle de un pueblo de madera), bosque junto al lago y, en el camino principal, **cinco saltos seguidos a fondo** cada 88 m, con el grande 52 m antes de la meta. Curvas, nombre y lugar son inventados.
+- Trazado `AA` en `tools/tramos/defs7.js`. Las olas del final son perfil (±1.2 m) más `kicks` crecientes (0.75 a 1.9 m). El piloto automático vuela en los cinco (0.3 a 1.2 s) y no se sale, ni de regreso.
+- Una granja (`farms`) puesta por dentro de una esquina cae encima del camino: probar siempre el tramo con el piloto antes de darlo por bueno.
+- `nuevo:true`: sin tabla mundial hasta el SQL. Hereda estaciones, luz y sonidos de `finlandia`. Oro con el Lince: 67 s.
+
 ## Tablero y botones de metal, sin minimapa (29.12-H, sólo DEV)
 
 - El autor vio tres estilos y eligió: base de **piezas de metal** (dirección, pedales, tablero digital con luces) y **tacómetro redondo sólo en los clásicos** (`claseDe(...)==='RallyLegend'` → `#clock.ana`). Antes rechazó el HUD en cuadros inclinados de colores (29.12-G): no volver a proponerlo.
@@ -372,6 +380,7 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 ## Notas del copiloto: la curva de ahora (29.12-E) y la fila de arriba (29.12-F, sólo DEV)
 
 - **De dónde sale:** el autor grabó sus tres carreras en Portugal (29 de diciembre). Entrando a una derecha, la tarjeta ya decía «Izquierda 4»: cambiaba al entrar en la curva. Medido: dentro de una curva enseñaba **otra** el 52 a 59 % del tiempo. Con curvas sueltas casi no se notaba; con enlazadas, sí.
+- El parcial no debe chocar con el freno de mano: `.lbtns` va fuera del flujo (con «Saltar» lo empujaba). Lo comprueba `test/notas.test.js`.
 - **Cuál es la de ahora:** la curva de enfrente hasta pasar el 70 % de ella (`TARJ_SUELTA`, `noteShow`).
 - **La fila (29.12-F):** el autor pidió las notas arriba al centro, como en los simuladores de rally; la tarjeta amarilla ya no existe. `filaNotas` dibuja cuadros en `#pace`: a la izquierda, tenue, la que ya pasó; la de ahora, grande y con barra que se vacía en los últimos 110 m; a la derecha, hasta dos más si están a menos de `NOTA_VE` metros. El último cuadro es la bandera de meta.
   - El número de la esquina son los **metros que faltan desde el carro**, en todos los cuadros.

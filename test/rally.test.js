@@ -187,7 +187,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
     const res={plates,tile,done:S.mode==='finish',card:!$('finish').hidden&&$('podium').hidden,rank:!$('finRank').hidden,sent,cps:S.cpT.length,next:$('nextBtn').textContent,
       gold:medalsFor(settings.stage).gold,boards:LB_BOARDS.join(','),rally:RALLY.map(i=>STAGES[i].id).join(',')};
     window.lbFinish=lf;[settings.stage,settings.season,settings.car,settings.lang]=keep;applyLang();toMenu('title');return res;});
-  ok(fr.plates.length===13&&fr.plates[6]==='TC7 Montecarlo'&&fr.plates[10]==='TC11 España'&&fr.plates[12]==='TC13 Portugal 3',`el modo libre tiene los 13 tramos (${fr.plates.slice(6).join(', ')})`);
+  ok(fr.plates.length===14&&fr.plates[6]==='TC7 Montecarlo'&&fr.plates[10]==='TC11 España'&&fr.plates[12]==='TC13 Portugal 3'&&fr.plates[13]==='TC14 Finlandia 3',`el modo libre tiene los 14 tramos (${fr.plates.slice(6).join(', ')})`);
   ok(fr.tile&&fr.done&&fr.card&&fr.gold>0,`Col des Lacets se elige y se corre en el modo libre (oro ${fr.gold}s), con su tarjeta de meta y sin podio`);
   ok(fr.rank&&fr.sent===1&&fr.cps===66,`los tramos del campeonato van a su tabla online (Col des Lacets, con sus ${fr.cps} puntos de control)`);
   ok(fr.boards==='bosque,nieve,asfalto,grecia,colinas,riudecanyes,montecarlo,suecia,finlandia,vallserena,rally'&&fr.rally==='bosque,nieve,asfalto,grecia,colinas',`la clasificación tiene los 10 tramos con tabla (los de Portugal, al aplicar su SQL) y el Rally completo sigue con los suyos (${fr.rally})`);
@@ -229,7 +229,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
       settings.season=sea;settings.night=night;settings.rain=rain;n++;
       try{startRace(i);render(1/60);if(S.si!==i)throw new Error('no cambió de tramo');}catch(e){bad.push(STAGES[i].id+' '+sea+(night?' noche':' día')+(rain?' lluvia':'')+': '+e.message);}}
     [settings.stage,settings.season,settings.night,settings.rain]=keep;toMenu('title');return {n,bad};});
-  ok(cnd.n===172&&cnd.bad.length===0,`los 13 tramos cargan y se dibujan en sus ${cnd.n} condiciones`+(cnd.bad.length?' — fallan: '+cnd.bad.slice(0,4).join(' | '):''));
+  ok(cnd.n===188&&cnd.bad.length===0,`los 14 tramos cargan y se dibujan en sus ${cnd.n} condiciones`+(cnd.bad.length?' — fallan: '+cnd.bad.slice(0,4).join(' | '):''));
 
   console.log('6j. Tramos de ida y regreso');
   // el regreso: el mismo tramo al revés, con su salida, su meta y su STOP donde caben (sin tocar casas, muros ni agua)
@@ -242,13 +242,13 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
         oldGone:!R.view.items.some(o=>o.t==='fin'&&Math.hypot(o.x*K-F.tent.x,o.y*K-F.tent.z)<1)&&!(R.run.solids||[]).some(o=>o.fin&&Math.hypot(o.x-F.tent.x,o.z-F.tent.z)<1),
         chev:chevF===0?chevR.length===0:chevR.length>0&&chevR.every(o=>o.yaw!==undefined)});}
     return out;});
-  ok(rv.every(r=>r.fit&&r.order),'el regreso de los 13 tramos tiene salida, meta y STOP en orden, y la meta, la carpa y los carteles caben sin tocar casas, muros ni agua');
+  ok(rv.every(r=>r.fit&&r.order),'el regreso de los 14 tramos tiene salida, meta y STOP en orden, y la meta, la carpa y los carteles caben sin tocar casas, muros ni agua');
   ok(rv.every(r=>r.dl>=0&&r.dl<=350),'cada regreso mide casi lo que la ida: '+rv.map(r=>r.id+' −'+r.dl+' m').join(', '));
   ok(rv.every(r=>r.tail>=55),'tras el STOP del regreso quedan al menos 55 m de carretera (el que menos, '+Math.min(...rv.map(r=>r.tail))+' m)');
   ok(rv.every(r=>r.flip&&r.notes&&r.start),'las curvas van al revés (la última de la ida es la primera del regreso, hacia el otro lado) con todas sus notas, y la salida queda 200 m después de la meta de la ida');
   ok(rv.every(r=>r.oldGone&&r.boards===5),'la meta de la ida no se queda en el regreso (ni su carpa ni sus postes invisibles) y el regreso tiene su meta, su cartel de 100 m y su STOP');
   ok(rv.every(r=>r.chev),'las señales de curva de Montecarlo se ponen de cara al coche del regreso');
-  // el piloto automático hace el regreso de los 13 tramos en el juego de verdad (con choques): llega, se para en el STOP y no se envía nada online
+  // el piloto automático hace el regreso de los 14 tramos en el juego de verdad (con choques): llega, se para en el STOP y no se envía nada online
   const rr=await p.evaluate(()=>{const res=[];const keep=[settings.car,settings.rev],sub=LB.submit;let subs=0;LB.submit=function(){subs++;return sub.apply(this,arguments);};
     playerInput=function(){return botInput(S.car,S.st,S.trk,1.4);};
     for(let i=0;i<STAGES.length;i++){settings.car=1;settings.stage=i;settings.rev=true;startRace();

@@ -1,4 +1,4 @@
-// El número del copiloto dice la verdad en los 13 tramos, de ida y de regreso: sale de la velocidad a la que se puede pasar (numeraNotas).
+// El número del copiloto dice la verdad en los 14 tramos, de ida y de regreso: sale de la velocidad a la que se puede pasar (numeraNotas).
 // Uso: GAME=archivo.html node test/notas.test.js
 const {chromium}=require('playwright'),path=require('path');const F=path.resolve(process.env.GAME||path.join(__dirname,'..','born-to-rally-DEV.html'));let mal=0;const ok=(c,t)=>{if(!c)mal++;console.log((c?'  OK   ':'  FALLA ')+t);};
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:320,height:180}}),err=[];p.on('pageerror',e=>err.push(e.message));await p.route(/^https?:/,r=>r.abort());await p.addInitScript(()=>localStorage.setItem('tramo3d:tutSeen','1'));await p.goto('file://'+F);await p.waitForFunction(()=>typeof S!=='undefined'&&S.mode==='menu'&&!!S.W,null,{timeout:60000});
