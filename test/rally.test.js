@@ -117,10 +117,10 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   console.log('6c. Portugal: grava suelta, salto grande, molinos y público');
   const pt=await p.evaluate(()=>{const si=STAGES.findIndex(q=>q.id==='portugal'),keep=[settings.season,settings.night,settings.car];settings.season='primavera';settings.night=false;settings.car=1;
     const c=getStage(si),trk=c.trk,d=c.decor,N=trk.Nd||trk.N;let armco=0;for(let i=0;i<N;i++)for(const sd of [0,1])if(d.kind[i*2+sd]===1)armco++;
-    const jump=trk.notes.find(n=>n.jump&&n.big),js=Math.round(2143/PX2M/SP);
+    const jump=trk.notes.find(n=>n.jump&&n.big),js=Math.round(2012/PX2M/SP);
     const fansJ=d.fans.filter(f=>{const dx=f.x-trk.xs[js],dy=f.y-trk.ys[js];return Math.hypot(dx,dy)*PX2M<60;}).length;
     // la trazada limpia en el centro y la grava suelta junto al borde
-    startRace(si);const i0=Math.round(2100/PX2M/SP);playerInput=function(){return {steer:0,gas:1,brake:0,hand:0};};
+    startRace(si);const i0=Math.round(1975/PX2M/SP);playerInput=function(){return {steer:0,gas:1,brake:0,hand:0};};
     S.car=init3D(newCar(S.trk,i0));S.mode='run';S.cd=0;tick(FIX);const mid=S.car.onLoose;
     const a=trk.as[i0],e=S.st.roadW/2*0.9;S.car=init3D(newCar(S.trk,i0));S.car.x-=Math.sin(a)*e;S.car.y+=Math.cos(a)*e;tick(FIX);const edge=S.car.onLoose;
     // el salto grande: el piloto automático vuela más de 0,8 s y aterriza sin golpe

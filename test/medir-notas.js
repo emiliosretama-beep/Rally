@@ -25,10 +25,10 @@ const PIL=[['rapido (Rally 1)',0,1e9],['normal (Rally 2)',1,1e9],['70 km/h',1,24
           if(ns[seg]!=null&&!/^d\d/.test(k)){const L=log[ns[seg]]||(log[ns[seg]]={a:now/1000+a});L.b=now/1000+t;}});
         fin={t:now+t*1000,f:onend};return t;};
       window.__run=(si,rev,car,cap)=>{settings.car=car;settings.rev=rev;log={};dicho=new Set();fin=null;Voice.stop();startRace(si);
-        const N=S.trk.notes,vis={},arr={},sal={},br=[];let j=0,e=0,n=0;
+        const N=typeof notasVoz==='function'?notasVoz(S.trk):S.trk.notes,vis={},arr={},sal={},br=[];let j=0,e=0,n=0;
         playerInput=()=>{const q=botInput(S.car,S.st,S.trk,1.4);if((S.car.vf||0)>cap)q.gas=0;if((S.car.vf||0)>cap*1.15)q.brake=1;return q;};
         while(S.mode!=='finish'&&n++<120*600){now+=1000*FIX;if(fin&&now>=fin.t){const f=fin.f;fin=null;f();}tick(FIX);
-          const T=now/1000,d=S.car.ti*SP;{let i;if(typeof noteShow==='function')i=noteShow(d);else{i=S.noteI;while(i<N.length&&N[i].e<d)i++;}if(vis[i]==null)vis[i]=T;}if(S.mode==='run'&&S.lastInp.brake)br.push(T);
+          const T=now/1000,d=S.car.ti*SP;{let i;if(typeof noteShow==='function')i=N.indexOf(S.trk.notes[noteShow(d)]);else{i=S.noteI;while(i<N.length&&N[i].e<d)i++;}if(vis[i]==null)vis[i]=T;}if(S.mode==='run'&&S.lastInp.brake)br.push(T);
           while(j<N.length&&N[j].s<=d){arr[j]=T;j++;}while(e<N.length&&N[e].e<=d){sal[e]=T;e++;}}
         return N.map((q,i)=>{if(!arr[i]||q.s<S.trk.startD)return null;const A=arr[i],act=q.sev&&br.find(x=>x>A-4&&x>(sal[i-1]||0)&&x<=A)||A,L=log[i];
           return {sev:q.sev,hair:q.hair,i,ant:L?A-L.b:null,mar:L?act-L.b:null,fren:A-act,ficha:vis[i]==null?-1:act-vis[i]};}).filter(Boolean);};

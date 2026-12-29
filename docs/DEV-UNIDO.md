@@ -338,6 +338,7 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - Recta: 47, 35 y 31 %. Curvas enlazadas: 16, 19 y 35.
 - Tipo nuevo de trazado `['K',grados,radio]`: ondulación a fondo que no es recta ni se canta (en `defs7.js`, `['W',m]`).
 - Tipo nuevo de paisaje: `pelado` (sin árboles y suelo de brezo en las zonas `moor`), `penedos` (peñascos de 5 a 11 m junto al camino) y `sideH` (hasta dónde sube o baja la ladera; antes siempre 38 m).
+- **29.12-D, por lo que dijo el autor (plano, valle vacío, notas mal medidas):** más curvas medias, el camino sube y baja todo el tiempo (tercer dato de cada marca en `defs7.js`), `relieve` (montes desde la cuneta), `valle` (parcelas de colores, bosquetes, caseríos y rebaños donde el monte queda más de 11 m por debajo del camino) y `agua` (embalse a esa altura). El borde del mundo se hunde para que no se vea el corte.
 - **Antes de subirlo a itch.io:** el SQL tiene que dar tabla nueva a `portugal` (como se hizo con `rally2`), porque los tiempos de antes son de otro trazado, y revisar el reto semanal, que también usa `portugal`.
 - El recorrido y los nombres son inventados. Heredan de Portugal estaciones, luz y sonidos (`LOOK`, `SEASON_FX`, `AMB`). No entran en el campeonato ni en el reto semanal. En `FREE` van al final y en `RT_ST` también, para no mover los números de lo que ya existe.
 - `nextFree`: en un país con tres tramos, después de cada uno viene el siguiente de ese país.
@@ -351,3 +352,21 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - Gente: 8 cuerpos (`FAN_T`), 5 cosas en la cabeza (`FAN_G`) y 6 tonos de piel. Con frío, gorros. De paso se corrigió que a los tranquilos les rebotaba la cabeza separada del cuerpo.
 - Helicóptero de la televisión delante del carro (`heliDibuja`); se quita si el aparato va justo.
 - Costo por cuadro medido por software: de +2 a +12 % en Media y de +3 a +7 % en Baja. Falta medirlo en un teléfono de verdad.
+
+## Números del copiloto: dicen la velocidad, no el radio (29.12-D, todos los tramos, sólo DEV)
+
+- **El defecto:** `sevOf` miraba sólo el radio del centro del camino y todo lo de más de 31 m era "6". El 56 % de las curvas de Portugal (y más de un tercio de las demás) cantaba "6" para velocidades de 56 a 141 km/h; una curva corta de radio chico cantaba "4" y se pasaba casi a fondo.
+- **Ahora** `numeraNotas`: `trazadaDe` calcula la línea de menor curvatura dentro del camino (usa el ancho y une las enlazadas; de 3 a 40 ms por tramo) y el número sale del radio más cerrado de esa línea en el centro de la curva, sin bajar del radio del camino ni pasar de 1.7 veces ese radio. Cortes en `NUM_R`: 11, 17, 27, 42 y 72 m.
+- Velocidad real mediana de un piloto que corta las curvas: 2 = 57 km/h, 3 = 71, 4 = 94, 5 = 112, 6 = 133.
+- `n.num` es lo que se ve y se oye, y `n.rl` decide cuándo avisar. **`n.sev` se queda como estaba** porque coloca público, señales y árboles: así el decorado y los tiempos de los tramos de siempre no cambian.
+- `test/notas.test.js` lo comprueba en los 13 tramos, de ida y de regreso.
+
+## Tarjeta del copiloto: la curva de ahora y la que sigue (29.12-E, todos los tramos, sólo DEV)
+
+- **De dónde sale:** el autor grabó sus tres carreras en Portugal (29 de diciembre). Entrando a una derecha, la tarjeta ya decía «Izquierda 4»: cambiaba al entrar en la curva. Medido: dentro de una curva enseñaba **otra** el 52 a 59 % del tiempo. Con curvas sueltas casi no se notaba; con enlazadas, sí.
+- **Ahora** lo grande es la curva de enfrente hasta pasar el 70 % de ella (`TARJ_SUELTA`) y la siguiente va en su propia tira negra (`sigTarjeta`, desde `TARJ_SIG` metros). Número con color: rojo (horquilla y 2), naranja (3), ocre (4), verde (5 y 6). Arriba, una barra se vacía en los últimos 110 m.
+- En la primera parte de la curva el error bajó a 0-2 % (Mäntymäki 5 %, por rasantes que caen dentro de una curva). `test/notas.test.js` lo comprueba.
+- Los cables de la luz ya no cruzan el camino: en las horquillas pasaban frente a la cámara.
+- `ORO_K` de los tres de Portugal: el autor sacó oro chocando dos veces. Con el Lince, oro a 72.5, 93 y 148.5 s.
+- `test/medir-notas.js` comparaba con otra lista de notas en los tramos con túnel (daba 16 % tarde en Montecarlo sin ser cierto); corregido.
+
