@@ -312,4 +312,4 @@ Emilio pidió que cada tramo se llame como el país que lo inspiró. Los `id` no
 - `esc:v1` pasa a `esc:v2`: lo que recordó la versión con el error no se usa.
 - El mapa ya no mide la página en cada cuadro. El JavaScript usa 2 a 4 ms por cuadro con el procesador frenado 4 veces: no es el cuello de botella.
 - `test/calidad-auto.test.js` simula teléfonos con la gráfica sobrada; con la 28.12-B fallan 5 comprobaciones. La lentitud de la prueba ahora depende de la calidad: antes suponía un aparato igual de lento con cualquiera.
-- Es una simulación del reloj: falta confirmarlo en el teléfono del autor con el contador de FPS.
+- Se comprobó simulando el reloj; el autor confirmó en su teléfono, el 28 de diciembre, que ya se ve bien (sin captura del contador de FPS).
