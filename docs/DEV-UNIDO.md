@@ -380,6 +380,21 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - **Trampa:** un color de vértice de 1.05 o más se dibuja como luz encendida (blanco). Topar siempre los colores.
 - Costo por software: de 0 a +9 % en Media y de 0 a +4 % en Baja; +2 % de triángulos. Falta medirlo en un teléfono de verdad.
 
+## Helicóptero sólo donde se ve (29.12-L, sólo DEV)
+
+- El autor: «que se vea en lugares donde no hay tantos árboles, en pendientes, barrancos, donde a huevo lo debes de ver; si no, no tiene sentido». Antes iba siempre 92 m por delante.
+- `heliRuta(W,trk)` recorre el tramo una vez (de 20 a 130 ms, en la cuenta regresiva), traza la línea de la cámara al aparato contra árboles, casas y terreno (`W.altos`) y elige trozos despejados, con preferencia por el lado donde el terreno cae. Al menos dos por tramo y como mucho el 45 % del recorrido.
+- Ahí va a 44 m, 15 m a un lado y 10.5 m por encima (`HELI`); entra y sale apartándose. Tiene sonido de rotor (`AmbS.rotor`).
+- Medido en los 14 tramos con la cámara de persecución: siempre dentro de la pantalla y sin nada delante del 95 al 100 % de las veces.
+
+## Tirones sueltos en la tableta (29.12-L, todos los tramos, sólo DEV)
+
+- El autor notó tirones ligeros en su tableta con la 29.12-K. Medido cuadro por cuadro (`gl.draw*` apagado): el procesador trabaja igual que antes (0.6 ms) y no se compila nada a media carrera. Era la gráfica al límite. **Falta confirmarlo en su tableta.**
+- **Desperdicio que ya venía de antes:** `vis` sólo descartaba lo de detrás de la cámara, no lo de los lados; y el decorado iba en bloques de 230 m, así que la sombra cercana (18 m) dibujaba bloques enteros.
+- **Ahora:** `vis` usa también los planos izquierdo y derecho de la vista, los bloques son de 150 m con su círculo exacto, lo bajo (`m.bajo`) no se pinta más allá de la niebla y las aves y animales se estrenan en la cuenta regresiva.
+- En Media, Aaltokangas pasó de 536 mil a 328 mil triángulos y de 371 a 299 llamadas; en Baja, de 316 a 178 mil. Queda por debajo de lo que costaba antes del tramo vivo.
+- Se comprobó comparando imágenes de las dos versiones: sólo cambian bordes sueltos de un píxel. Ojo: las siluetas del fondo asoman entre la niebla; si se recorta la distancia, desaparecen (se vio en el lago de Suecia).
+
 ## Grava de Finlandia (29.12-J, sólo DEV)
 
 - **Mäntymäki ya no tiene suelo de triángulos** (el estilo "facetas" de prueba): al autor no le gustó. Se borraron `facRoad`, `facTono`, `facPiso` y `facCanvas`; quedan su luz y los pinos por pisos. No volver a proponerlo.
