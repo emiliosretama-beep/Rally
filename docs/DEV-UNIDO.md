@@ -525,3 +525,10 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - Sonidos a 64 kbps por fuera y 56 en cabina (antes 96 y 64): el balance de graves y agudos no cambia y el ruido de la compresión queda al menos 7 dB bajo el motor en los agudos y 15 o más en el resto, como en las cabinas que ya había. El juego baja de 14.1 a 13.7 MB aun con cuatro bancos nuevos. Las libreas ya estaban al mínimo sin pérdida.
 - Faltan Centella, Saeta y Coyote. YouTube pide verificación a ratos y Wikimedia limita las consultas: no se saltan esos controles.
 - `test/opciones-sonido.test.js` va por http: abriendo el archivo directo, el navegador de pruebas a veces entrega el almacén vacío al recargar (antes de que corra el juego). Por http, 16 de 16.
+
+## 29.12-AA — un error ya no congela el juego
+
+- El autor reportó que en la 29.12-Z, al empezar un tramo, la pantalla se traba y ya no responde. **No se pudo reproducir** en el navegador de pruebas (14 tramos, 12 carros, táctil, dentro de un marco, con el procesador frenado al triple): la causa concreta sigue sin conocerse.
+- Defecto confirmado: `frame()` pedía el cuadro siguiente al final, así que cualquier error dentro de un cuadro dejaba la imagen congelada para siempre. Ahora `frame()` envuelve a `cuadro()`: el error se apunta (`Falla`), se vuelve a lanzar aparte para que lo vean las pruebas, y el juego sigue. Si falla 20 cuadros seguidos sale un aviso con versión, tramo, carro, cámara, calidad y el texto del error.
+- En carrera se guarda cada 2 s por dónde va (`tramo3d:vivo`). Si la página muere o se cuelga, la siguiente vez sale en Opciones, junto a la versión («Corte: ...»). También el último error.
+- Prueba nueva: `test/no-se-congela.test.js` (con la 29.12-Z falla).
