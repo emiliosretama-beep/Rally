@@ -7,3 +7,7 @@ itch-salida/
 itch-version.txt
 itch-destino.txt
 dist-pwa/
+
+# voz con licencia sin aclarar: no subir
+tools/voces/gemini-c/*.json
+tools/voces/gemini-c/clips/
