@@ -389,6 +389,13 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - El mp3 empieza con un clic: marca el principio, porque cada navegador deja un hueco distinto al abrirlo.
 - Lo comprueba `test/motor.test.js` (12 carros, sin altavoces).
 
+## Manda el carro, y silbido por marchas (29.12-R, sólo DEV)
+
+- El autor oía más a la gente y al copiloto que al carro. Medido junto a mucho público: **la gente sonaba 6 dB más que el carro**, y cada vez que hablaba el copiloto `Snd.duck` le quitaba 40 % a todo, también al motor (el copiloto quedaba 13 a 18 dB por encima).
+- Ahora: motor más fuerte y parejo entre los doce (`vol`), público 0.18 por fuera y 0.05 en cabina, cornetas más bajas y espaciadas, y `duck` sólo baja 10 % (al público, más: `Snd.hab`). El carro queda unos 14 dB sobre la gente por fuera y más de 20 por dentro; el copiloto, unos 5 a 8 dB sobre el carro.
+- **Silbido de la caja:** le gustó, pero muy marcado y continuo. Ahora sube con las vueltas dentro de cada marcha, se corta en el cambio, vuelve a subir, se apaga en rectas largas y no suena al soltar (`camT`). En los videos el silbido es continuo; se hizo como él lo pidió.
+- El cambio suena con dos golpes secos («ta, ta»).
+
 ## Rally2 medido contra videos reales (29.12-Q, sólo DEV)
 
 - Al autor no le convenció ningún Rally1 a Rally4 de la 29.12-P. Mandó dos grabaciones de pantalla con dos Rally2, a bordo y por fuera. Se midieron y **su audio no se usó ni se guardó**: sólo quedan números en `tools/motor/medidas.json`.
