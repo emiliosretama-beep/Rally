@@ -541,8 +541,8 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 
 ## 29.12-AC — clásicos medidos contra los videos del autor
 
-- **Coloso** (S1 E2): el exterior ya es medido (`q5_fuera`), antes era deducido. **Centella** (037, `c4_*`), **Saeta** (Stratos, seis en V, `v6_*`) y **Coyote** (911 SC RS, seis opuestos, `f6_*`): por fuera y a bordo. Ojo: Saeta es el Stratos y Coyote el 911 (ver la tabla de Rally Legend); antes el Saeta usaba la grabación del bóxer y el Coyote la del seis en línea, al revés.
-- **Súbito**: se queda como estaba (exterior medido, cabina deducida), ya aprobado. El video a bordo del Impreza de rally trae 5 s con la voz del copiloto encima y no sirve para medir; el de un WRX de calle a bordo da un balance muy parecido al deducido.
+- **Coloso**: el exterior ya es medido (`q5_fuera`), antes era deducido. **Centella** (`c4_*`), **Saeta** (seis en V, `v6_*`) y **Coyote** (seis opuestos, `f6_*`): por fuera y a bordo. Antes el Saeta usaba la grabación del bóxer y el Coyote la del seis en línea, al revés.
+- **Súbito**: se queda como estaba (exterior medido, cabina deducida), ya aprobado. El video a bordo trae 5 s con la voz del copiloto encima y no sirve para medir; otro a bordo da un balance muy parecido al deducido.
 - `parecer.py` mide también seis cilindros. Los doce carros tienen banco propio por fuera y en cabina; las grabaciones genéricas (`rally`, `cabina`, `seis`, `flat6`, `cuatro`, `subaru`) quedan sólo como ingrediente y ya no van dentro del juego.
 
 ## 29.12-AD — truenos de los clásicos como en los videos

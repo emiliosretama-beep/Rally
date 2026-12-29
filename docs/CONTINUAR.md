@@ -88,3 +88,10 @@ Proyecto de Supabase del autor con `ranking/supabase-v7.sql` **ya aplicado** y c
 **En pausa (26 de diciembre):** al autor le gustó la prueba de nieve (`tools/nieve/`, detalle en `DEV-UNIDO.md`), pero la deja para después: ya hubo muchas actualizaciones seguidas. No pasarla a la DEV ni sacar otra versión hasta que lo pida, salvo un error grave. Faltan los FPS en sus aparatos.
 
 Ideas ofrecidas y sin autorizar: fantasmas online, modo foto.
+
+## Carros nuevos para desbloquear (pedido por el autor el 29 de diciembre)
+
+- Los 12 carros de ahora se quedan **abiertos para todos**: descartó ponerles candado. Los premios grandes serán carros nuevos; las libreas quedan como premio chico.
+- Se pidieron tres al chat de los carros y llegan uno por uno. Los nombres inventados los elige el autor. Aquí toca sonido, manejo, desbloqueo y límites de la tabla.
+- Idea ofrecida para después: pilotos rivales por país (ya están en `RIVALS`), a los que se les gana contra su fantasma.
+
