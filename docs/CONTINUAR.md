@@ -92,6 +92,6 @@ Ideas ofrecidas y sin autorizar: fantasmas online, modo foto.
 ## Carros nuevos para desbloquear (pedido por el autor el 29 de diciembre)
 
 - Los 12 carros de ahora se quedan **abiertos para todos**: descartó ponerles candado. Los premios grandes serán carros nuevos; las libreas quedan como premio chico.
-- Se pidieron tres al chat de los carros y llegan uno por uno. Nombres elegidos por el autor: **Mítico VI**, **Lino 206** (hermano mayor del Lino 208) y **Yarará R1**. Ojo: en los filtros de Tiempos los carros largos salen sólo con la primera palabra; los dos Lino necesitan el número. Aquí toca sonido, manejo, desbloqueo y límites de la tabla.
+- Se pidieron cuatro al chat de los carros y llegan uno por uno. Nombres elegidos por el autor: **Mítico VI**, **Lino 206** (hermano mayor del Lino 208), **Yarará R1** y **Yarará R2** (Rally2, el cuarto, pedido después). Ojo: en los filtros de Tiempos los carros largos salen sólo con la primera palabra; los dos Lino necesitan el número. Aquí toca sonido, manejo, desbloqueo y límites de la tabla.
 - Idea ofrecida para después: pilotos rivales por país (ya están en `RIVALS`), a los que se les gana contra su fantasma.
 
