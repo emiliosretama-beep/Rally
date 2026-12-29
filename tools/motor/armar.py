@@ -2,7 +2,7 @@
 uso: python3 armar.py carpeta_grabaciones carpeta_con_b_<motor> motor-data.js"""
 import sys,os,json,glob,base64,subprocess,wave,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from banco import lee,paso,F2,SR,M
-src,bs,out=sys.argv[1:4];G=int(.07*SR);D={};tot=0
+src,bs,out=sys.argv[1:4];G=int(.07*SR);D={};tot=0;KF,KC=64,56 # kbps por fuera y en cabina: el ruido de la compresión queda bien por debajo del motor, sobre todo hasta 4 kHz
 def plancha(b,fuerza=.9):
     """quita los cambios de color dentro de un bucle: cada banda queda igual de fuerte de principio a fin. Son los que se reconocen cuando vuelve"""
     n=len(b);N=1024;H=256;m=int(np.ceil(n/H));p=np.round(np.arange(m)*n/m).astype(int);w=np.hanning(N+1)[:N];X=np.array([np.fft.rfft(b[(k+np.arange(N)-N//2)%n]*w) for k in p]);f=np.fft.rfftfreq(N,1/SR);ed=np.geomspace(60,18000,19);G=np.ones((m,len(ed)+1))
@@ -38,13 +38,13 @@ for k in M:
                 o=np.arange(len(Y))/c;g=np.interp(o,np.arange(0,26),np.concatenate([[W[0]*.5],W,[1.]]));y=np.fft.irfft(Y*g,n);tr.append((y/np.sqrt((y*y).mean()),1));et.append(('gas',r))
             continue
         for r,L in sorted(d.get(lado,[])):tr.append((np.load(f'{bs}/b_{k}/{k}_{lado}_{r}.npy').astype(float),1));et.append((lado,r))
-    tr=[(plancha(b),c) for b,c in tr];pk=max(np.percentile(np.abs(b),99.95) for b,_ in tr);pos,a=une([(np.tanh(b/pk*1.1)*.8,c) for b,c in tr],k,64 if k=='cabina' else 96);o={'a':a}
+    tr=[(plancha(b),c) for b,c in tr];pk=max(np.percentile(np.abs(b),99.95) for b,_ in tr);pos,a=une([(np.tanh(b/pk*1.1)*.8,c) for b,c in tr],k,KC if k=='cabina' else KF);o={'a':a}
     for (lado,r),p in zip(et,pos):o.setdefault(lado,[]).append([r]+p)
     D[k]=o
 # Rally2 y Rally1: los mismos bucles reales, moldeados con las medidas de cada uno (medidas.json, ver parecer.py)
 from parecer import moldea
 MED=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'medidas.json')))
-CARROS=(('r2a','rally','r2a_fuera',1.2),('r2b','rally','r2b_fuera',1.2),('r2ac','cabina','r2a_cabina',1),('r2bc','cabina','r2b_cabina',1),('r1a','rally','r1a_fuera',1.4),('r1b','rally','r1b_fuera',1.4),('r1ac','cabina','r1a_cabina',1.08),('r1bc','cabina','r1b_cabina',1.08),('r3a','seis','r3a_fuera',1),('r3ac','seis','r3a_cabina',1),('r4a','seis','r4a_fuera',1.08),('r4ac','seis','r4a_cabina',1.08),('r4b','rally','r4b_fuera',1.02),('r4bc','cabina','r4b_cabina',1)) # el Rally3 es de tres cilindros: la mitad de un seis
+CARROS=(('r2a','rally','r2a_fuera',1.2),('r2b','rally','r2b_fuera',1.2),('r2ac','cabina','r2a_cabina',1),('r2bc','cabina','r2b_cabina',1),('r1a','rally','r1a_fuera',1.4),('r1b','rally','r1b_fuera',1.4),('r1ac','cabina','r1a_cabina',1.08),('r1bc','cabina','r1b_cabina',1.08),('r3a','seis','r3a_fuera',1),('r3ac','seis','r3a_cabina',1),('r4a','seis','r4a_fuera',1.08),('r4ac','seis','r4a_cabina',1.08),('r4b','rally','r4b_fuera',1.02),('r4bc','cabina','r4b_cabina',1),('q5','seis','q5_fuera',1.06),('q5c','seis','q5_cabina',1.06),('bx','boxer4','bx_fuera',1.1),('bxc','cabina','bx_cabina',1)) # el Rally3 es de tres cilindros: la mitad de un seis
 def carro(z):
     nm,base,med,q=z;antes=tot
     d=json.load(open(f'{bs}/b_{base}/idx.json'))[base];tr=[];et=[]
@@ -53,7 +53,7 @@ def carro(z):
             v=int(r*q)
             if v<1900 or v>8700:continue
             b=np.load(f'{bs}/b_{base}/{base}_{lado}_{r}.npy').astype(float);m=int(round(n/q));b=np.interp(np.arange(m)*n/m,np.arange(n+1),np.append(b,b[0]));tr.append((moldea(b,v,MED[med],lado),1));et.append((lado,v))
-    tr=[(plancha(b),c) for b,c in tr];pk=max(np.percentile(np.abs(b),99.95) for b,_ in tr);pos,a=une([(np.tanh(b/pk*1.1)*.8,c) for b,c in tr],nm,64 if nm.endswith('c') else 96);o={'a':a}
+    tr=[(plancha(b),c) for b,c in tr];pk=max(np.percentile(np.abs(b),99.95) for b,_ in tr);pos,a=une([(np.tanh(b/pk*1.1)*.8,c) for b,c in tr],nm,KC if nm.endswith('c') else KF);o={'a':a}
     for (lado,v),p in zip(et,pos):o.setdefault(lado,[]).append([v]+p)
     return nm,o,tot-antes
 from multiprocessing import Pool

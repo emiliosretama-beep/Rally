@@ -517,3 +517,11 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 - Se quitó el banco `turbo4`, que ya no usaba ningún carro. `armar.py` trabaja en paralelo (10 s en vez de más de un minuto) y los demás carros quedan idénticos.
 - `test/motor.test.js`: la caída al soltar en cabina se medía con una sola soltada de 0.4 s y dependía del azar de las ráfagas (de 5 a 8 dB también en la 29.12-X); ahora promedia seis, con el mismo límite.
 - El juego pesa 14.1 MB: conviene aligerar los sonidos antes de pasarlo a la estable.
+
+## 29.12-Z — Coloso y Súbito medidos, y sonidos más ligeros
+
+- **Coloso** (cinco cilindros): la cabina se midió de un video a bordo (`q5_cabina`); el exterior (`q5_fuera`) se dedujo. **Súbito** (bóxer): el exterior se midió (`bx_fuera`) y la cabina (`bx_cabina`) se dedujo. De los videos sólo se toman números.
+- `tools/motor/derivar.py`: cuando sólo hay una de las dos medidas, saca la otra con la diferencia típica entre fuera y cabina de los cinco carros que tienen ambas (es muy parecida en todos).
+- Sonidos a 64 kbps por fuera y 56 en cabina (antes 96 y 64): el balance de graves y agudos no cambia y el ruido de la compresión queda al menos 7 dB bajo el motor en los agudos y 15 o más en el resto, como en las cabinas que ya había. El juego baja de 14.1 a 13.7 MB aun con cuatro bancos nuevos. Las libreas ya estaban al mínimo sin pérdida.
+- Faltan Centella, Saeta y Coyote. YouTube pide verificación a ratos y Wikimedia limita las consultas: no se saltan esos controles.
+- `test/opciones-sonido.test.js` va por http: abriendo el archivo directo, el navegador de pruebas a veces entrega el almacén vacío al recargar (antes de que corra el juego). Por http, 16 de 16.
