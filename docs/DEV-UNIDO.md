@@ -584,3 +584,9 @@ El autor pidió seguir con los mapas y hacerlos todos. Cada uno sigue el orden d
 - Björkheden se podía ganar a fondo sin frenar (lo vio `test/sin-frenar.test.js`): se cerraron cuatro curvas.
 - Costo por cuadro en Media, por software: de 322 a 550 mil triángulos de media; los de antes, de 413 a 490 mil. Terra Blanca es el más cargado (se bajó su densidad). Falta verlo en tableta.
 - Pruebas: `test/tramos-nuevos.test.js` (nueva); `vivo`, `orilla`, `suelo`, `notas`, `meta`, `sin-frenar` y `tramos` ya cubren los 24.
+
+## 29.12-AF — medallas por país y regreso de Corneilles
+
+- Pantalla de Piloto: los 24 tramos por país, con bandera y nombre propio; en pantallas anchas, dos columnas sin deslizar. Son 48 medallas (ida y regreso).
+- Col des Corneilles: el regreso se recortaba 366 m porque la meta no cabía entre el pueblo y la garganta; ahora hay sitio al salir del pueblo y mide casi lo que la ida (3.40 y 3.44 km).
+- Pruebas al día con 24 tramos. En `vivo`, las piezas de cerca se piden por kilómetro (180) y a los tramos de menos de 1.6 km se les pide una salida del helicóptero, no dos: sólo sale donde hay vista libre.
