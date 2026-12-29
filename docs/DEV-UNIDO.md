@@ -304,3 +304,12 @@ Emilio pidió que cada tramo se llame como el país que lo inspiró. Los `id` no
 - El juego abre cada pieza al usarla: `bina()` y el descompresor propio `infla()`, que responde al momento y no necesita `DecompressionStream` (falta en iOS anterior a 16.4). Cada carro tarda de 2 a 5 ms en la computadora de pruebas. `bina()` también acepta piezas sin comprimir.
 - `node test/comprimido.test.js antes.html despues.html` compara las 199 piezas dato por dato, cada píxel de las 67 imágenes, el descompresor contra zlib y el tiempo de carga.
 - Con esto, un carro completo como el Súbito ocupa 0.43 MB (antes, cerca de 0.9).
+
+## Borroso en teléfono sin motivo (arreglado en la 28.12-C, sólo DEV)
+
+- Síntoma del autor: en celular «a veces se ve muy trabado y borroso, como pixeles». La calidad automática bajaba hasta Baja a 0.65x y ahí se quedaba, aunque la gráfica fuera sobrada. Pasaba con el tope de 30 cuadros (bajo consumo) si se perdía alguno, y siempre que el freno no era la gráfica. Además se recordaba tres días.
+- Ahora bajar es una prueba: mide segundo y medio, baja a la resolución mínima y, si no gana al menos un 10 % de cuadros, vuelve a la nítida y espera 20, 60 y 180 s antes de probar otra vez (`Elas.pr`, `Elas.inutil`). Con los escalones igual: si no mejora un 7 %, regresa y no prueba otro en 90 s (`escPrueba`). Si la GPU está ocupada de verdad al empezar cada cuadro, baja enseguida, como antes.
+- `esc:v1` pasa a `esc:v2`: lo que recordó la versión con el error no se usa.
+- El mapa ya no mide la página en cada cuadro. El JavaScript usa 2 a 4 ms por cuadro con el procesador frenado 4 veces: no es el cuello de botella.
+- `test/calidad-auto.test.js` simula teléfonos con la gráfica sobrada; con la 28.12-B fallan 5 comprobaciones. La lentitud de la prueba ahora depende de la calidad: antes suponía un aparato igual de lento con cualquiera.
+- Es una simulación del reloj: falta confirmarlo en el teléfono del autor con el contador de FPS.

@@ -4,7 +4,7 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 
 ## Dónde está todo
 
-- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **28.12-B** sólo en la DEV (ligas de amigos y carros comprimidos sin pérdida); la estable es la 27.12-C (Súbito Imperio) ; itch.io también tiene la 27.12-C (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
+- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **28.12-C** sólo en la DEV (ligas de amigos, carros comprimidos y arreglo de lo borroso en teléfono); la estable es la 27.12-C (Súbito Imperio) ; itch.io también tiene la 27.12-C (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
 - **`born-to-rally-DEV.html`** es la fuente y se edita directamente (9.7 MB, un solo HTML con WebGL2 y sin librerías).
 - **`index.html`** en esta rama es la **estable**: la 27.12-C. La anterior está en `respaldos/born-to-rally-ESTABLE-27.12-B.html`.
 - La rama `main` sirve **otra aplicación** (Business AI) en GitHub Pages. No pisarla.
@@ -44,6 +44,8 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 
 ## Última batería
 
+En la 28.12-C: calidad-auto 24, rally 264, progresión 213, etapa1 48, etapa2 117, etapa3 95, carros 47, garaje 41, repetición 30, ligas 29, meta 28, portal 20, reto 20, táctil 18, imagen 14, campeonato 13 y actualizar 10 (desde la 27.12-C); tiempos del piloto idénticos.
+
 En la 28.12-B: comprimido 199 piezas idénticas, carros 47, garaje 41, garaje-ancho 10, suspensión 26, ligas 29, rally 264, progresión 213, etapa1 48, etapa2 117, etapa3 95, repetición 30, meta 28, portal 20, reto 20, imagen 14, campeonato 13 y actualizar 10 (desde la 27.12-C); tiempos del piloto idénticos.
 
 En la 28.12-A: ligas 29 (`node test/ligas.test.js`, necesita PostgreSQL 16 local y root), `sql-v9` 32, rally 264, progresión 213, etapa1 48, etapa2 117, etapa3 95, garaje 41, repetición 30, meta 28, portal 20, reto 20, táctil 18, campeonato 13, actualizar 10 (desde la 27.12-C), pausa-menu 5 y botones; tiempos del piloto idénticos.
@@ -64,7 +66,7 @@ Proyecto de Supabase del autor con `ranking/supabase-v7.sql` **ya aplicado** y c
 
 ## Pendiente
 
-- **Ligas de amigos (28.12-A) y carros comprimidos (28.12-B):** esperan que el autor las pruebe y dé el visto bueno para la estable. **Falta aplicar `ranking/supabase-v9.sql`**; hasta entonces el juego dice que no están activas.
+- **Ligas de amigos (28.12-A) , carros comprimidos (28.12-B) y arreglo de lo borroso en teléfono (28.12-C; la estable y la de itch.io tienen el error):** esperan que el autor las pruebe y dé el visto bueno para la estable. **Falta aplicar `ranking/supabase-v9.sql`**; hasta entonces el juego dice que no están activas.
 
 0. **Súbito Imperio:** ya está en la estable (27.12-C), con la foto y ficha en `web/` y los textos en 12 carros. La v8 ya está en Supabase. El autor confirmó el 28 de diciembre que ya está en itch.io. La página privada de pruebas admite 16 MiB; la DEV pesa 9.7 MB.
 

@@ -6,18 +6,22 @@ await p.goto('file://'+path.resolve(process.argv[2]||path.resolve(__dirname,'..'
 const r=await p.evaluate(()=>{const real=requestAnimationFrame;window.requestAnimationFrame=()=>0;render=()=>{};tick=()=>{};updateHUD=()=>{};drawMap=()=>{};let now=performance.now()+1e4;
   const corre=(f,seg)=>{const ms=typeof f==='function'?f:()=>f;let t=0,k=0,min=9;while(t<seg*1000){const d=ms(k++);now+=d;t+=d;frame(now);min=Math.min(min,PR*Post.esc);}return {q:gfxLevel(),PR:PR*Post.esc,min,tope:!!S.tope30,lig:S.ligero||0};};
   const cero=()=>{S.tope30=false;S.antes=null;settings.gfx='alta';escCero();applyGfx();perfT=perfN=perfEsp=0;Gpu.q.length=0;frame(now+=16);};const o={};Gpu.on=false;
-  cero();o.ini={q:gfxLevel(),PR:PR*Post.esc};o.tope=corre(1000/30,40);o.quita=corre(1000/60,20);cero();o.lento=corre(k=>38+(k%5)*2,40);cero();o.bien=corre(1000/60,20);cero();corre(1000/30,40);o.topeLento=corre(k=>44+(k%4),30);
+  cero();o.ini={q:gfxLevel(),PR:PR*Post.esc};o.tope=corre(1000/30,40);o.quita=corre(1000/60,20);const pesa=()=>{const e=escalones()[escI];return (e.q>1?1:e.q===1?(e.lig>1?.6:e.lig?.7:.8):.45)*(.45+.55*(PR*Post.esc)**2/2.25);};cero();o.lento=corre(k=>(80+(k%5)*3)*pesa(),40);cero();o.sordo=corre(k=>38+(k%5)*2,60);cero();o.bien=corre(1000/60,20);cero();corre(1000/30,40);o.topeLento=corre(k=>(70+(k%4))*pesa(),30);
   // GPU saturada: el navegador llama a frame() a 60 pero cada cuadro tarda ms(calidad) en verse (lo que pasaba en Safari de Mac)
   const L=()=>escalones()[escI],gpu=f=>{Gpu.on=true;Gpu.q=[];let fin=0,vistos=0,cola=0,saltos=0;Gpu.mira=function(t){while(this.q.length&&t>=this.q[0]){this.q.shift();this.hechos++;Elas.h++;vistos++;}return this.q.length<2;};Gpu.marca=function(t){fin=Math.max(fin,t)+f(L());this.q.push(fin);cola=Math.max(cola,this.q.length);};return ()=>{const v=vistos;vistos=0;return {v,cola};};};
-  cero();o.pausa=[];corre(1000/60,2);corre(5000,5);corre(1000/60,2);o.pausa=escI;cero();corre(800,20);o.lentisimo=escI;
+  cero();o.pausa=[];corre(1000/60,2);corre(5000,5);corre(1000/60,2);o.pausa=escI;cero();{let t=0;while(t<40){const d=900*pesa();now+=d;t+=d/1000;frame(now);}}o.lentisimo=escI;
   const F=(a)=>e=>(e.q>1?a:e.q===1?(e.lig>1?a*0.35:e.lig?a*0.42:a*0.55):a*0.2)*(PR*Post.esc)**2/2.25,anda=(seg,cada)=>{const t=[],g=gpu(e=>F0(e));for(let k=0;k<seg;k++){if(cada)cada(k);corre(1000/60,1);t.push(g().v);}return t;};let F0=F(180);
-  cero();store.set('esc:v1',null);o.gpu={fps:anda(14)};o.gpu.fin=L();o.gpu.res=+(PR*Post.esc).toFixed(2);o.gpu.cola=Gpu.q.length;o.gpu.guardado=store.get('esc:v1',null);
+  cero();store.set('esc:v2',null);o.gpu={fps:anda(14)};o.gpu.fin=L();o.gpu.res=+(PR*Post.esc).toFixed(2);o.gpu.cola=Gpu.q.length;o.gpu.guardado=store.get('esc:v2',null);
   // un punto cargado del tramo (la GPU pasa de 14 a 27 ms durante 4 s): no cambia la calidad, sólo cede resolución y la recupera
   cero();const res=[];o.pico={fps:anda(26,k=>{F0=F(k>=4&&k<8?27:13.5);res.push(+(PR*Post.esc).toFixed(2));}),res,i:escI};
   // GPU justa (18 ms con todo): se estabiliza sin subir y bajar todo el rato
   cero();const r2=[];F0=F(18);o.justa={fps:anda(30,()=>r2.push(+(PR*Post.esc).toFixed(2))),res:r2,i:escI};
   cero();F0=()=>6;o.gpuBien={fps:Math.round(anda(15).reduce((a,b)=>a+b)/15),i:escI,res:PR*Post.esc};
-  cero();F0=()=>6;S.mode='menu';escPon(3);anda(60);o.sube=escI;store.set('esc:v1',{g:'alta',i:3,t:Date.now()});escI=0;escRecuerda();o.rec=escI;store.set('esc:v1',{g:'alta',i:3,t:Date.now()-4e8});escCero();applyGfx();escRecuerda();o.viejo=escI;return o;});
+  cero();F0=()=>6;S.mode='menu';escPon(3);anda(60);o.sube=escI;store.set('esc:v2',{g:'alta',i:3,t:Date.now()});escI=0;escRecuerda();o.rec=escI;store.set('esc:v2',{g:'alta',i:3,t:Date.now()-4e8});escCero();applyGfx();escRecuerda();o.viejo=escI;
+  // teléfono real: la gráfica va sobrada (5 a 8 ms) y lo que frena es otra cosa. La imagen no se puede quedar borrosa
+  S.mode='run';o.tel={};const tel=(n,ms)=>{const rnd=mulberry32(5);S.tope30=false;S.antes=null;settings.gfx='media';escCero();applyGfx();perfT=perfN=perfEsp=0;gpu(()=>5+3*(PR*Post.esc)**2/2.25);const f=PR*Post.esc;let t=0,mal=0,k=0;while(t<120000){const d=ms(k++,rnd);now+=d;t+=d;frame(now);if(PR*Post.esc<f*.8||gfxLevel()!=='media')mal+=d;}o.tel[n]={borroso:Math.round(mal/1200),fin:PR*Post.esc===f&&gfxLevel()==='media'};};
+  tel('tope de 30 con cuadros perdidos',(k,r)=>r()<1/10?1000/15:1000/30);tel('tope de 30 con temblor',(k,r)=>1000/30+(r()-.5)*6);tel('procesador a 45',(k,r)=>r()<1/3?1000/30:1000/60);tel('procesador a 38',(k,r)=>24+r()*5);return o;});
+for(const k in r.tel)ok(r.tel[k].borroso<=12&&r.tel[k].fin,k+', con la gráfica sobrada: borroso '+r.tel[k].borroso+' % del tiempo y termina nítido');ok(r.sordo.q===r.ini.q&&r.sordo.PR===r.ini.PR,'si bajar no sirve de nada, vuelve a la calidad elegida '+JSON.stringify(r.sordo));
 ok(r.tope.tope&&r.tope.q===r.ini.q&&r.tope.PR===r.ini.PR,'30 cuadros fijos: detecta el tope y conserva la calidad '+JSON.stringify(r.tope));
 ok(!r.quita.tope&&r.quita.PR===r.ini.PR,'al quitar el tope vuelve a vigilar '+JSON.stringify(r.quita));
 ok(!r.lento.tope&&r.lento.q==='baja'&&r.lento.PR<=1,'si va lento de verdad, baja '+JSON.stringify(r.lento));
