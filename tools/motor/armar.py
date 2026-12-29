@@ -2,7 +2,7 @@
 uso: python3 armar.py carpeta_grabaciones carpeta_con_b_<motor> motor-data.js"""
 import sys,os,json,glob,base64,subprocess,wave,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from banco import lee,paso,F2,SR,M
-src,bs,out=sys.argv[1:4];G=int(.07*SR);D={};tot=0;KF,KC=64,56 # kbps por fuera y en cabina: el ruido de la compresión queda bien por debajo del motor, sobre todo hasta 4 kHz
+src,bs,out=sys.argv[1:4];G=int(.07*SR);D={};tot=0;SIN_MEDIR=();KF,KC=64,56 # kbps por fuera y en cabina: el ruido de la compresión queda bien por debajo del motor, sobre todo hasta 4 kHz
 def plancha(b,fuerza=.9):
     """quita los cambios de color dentro de un bucle: cada banda queda igual de fuerte de principio a fin. Son los que se reconocen cuando vuelve"""
     n=len(b);N=1024;H=256;m=int(np.ceil(n/H));p=np.round(np.arange(m)*n/m).astype(int);w=np.hanning(N+1)[:N];X=np.array([np.fft.rfft(b[(k+np.arange(N)-N//2)%n]*w) for k in p]);f=np.fft.rfftfreq(N,1/SR);ed=np.geomspace(60,18000,19);G=np.ones((m,len(ed)+1))
@@ -26,7 +26,7 @@ def une(tr,nombre,kb):
     x=np.concatenate(x);w=f'{bs}/{nombre}.wav';h=wave.open(w,'wb');h.setparams((1,2,SR,0,'NONE',''));h.writeframes((np.clip(x,-1,1)*32000).astype('<i2').tobytes());h.close()
     m=w[:-4]+'.mp3';subprocess.run(['ffmpeg','-loglevel','error','-y','-i',w,'-c:a','libmp3lame','-b:a',f'{kb}k',m],check=True);tot+=os.path.getsize(m);return pos,base64.b64encode(open(m,'rb').read()).decode()
 for k in M:
-    if k in ('boxer4','wrx','turbo4'):continue # sólo es ingrediente, o ya nadie lo usa
+    if k not in SIN_MEDIR:continue # todos los carros usan ya la suya medida: las genéricas quedan de ingrediente
     d=json.load(open(f'{bs}/b_{k}/idx.json'))[k];tr=[];et=[]
     for lado in ('gas','suelto'):
         if k=='subaru' and lado=='gas': # bóxer del banco de potencia, con los armónicos del escape de un bóxer turbo de rally a 4760 vueltas (los medios órdenes dan el borboteo)
@@ -44,7 +44,7 @@ for k in M:
 # Rally2 y Rally1: los mismos bucles reales, moldeados con las medidas de cada uno (medidas.json, ver parecer.py)
 from parecer import moldea
 MED=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'medidas.json')))
-CARROS=(('r2a','rally','r2a_fuera',1.2),('r2b','rally','r2b_fuera',1.2),('r2ac','cabina','r2a_cabina',1),('r2bc','cabina','r2b_cabina',1),('r1a','rally','r1a_fuera',1.4),('r1b','rally','r1b_fuera',1.4),('r1ac','cabina','r1a_cabina',1.08),('r1bc','cabina','r1b_cabina',1.08),('r3a','seis','r3a_fuera',1),('r3ac','seis','r3a_cabina',1),('r4a','seis','r4a_fuera',1.08),('r4ac','seis','r4a_cabina',1.08),('r4b','rally','r4b_fuera',1.02),('r4bc','cabina','r4b_cabina',1),('q5','seis','q5_fuera',1.06),('q5c','seis','q5_cabina',1.06),('bx','boxer4','bx_fuera',1.1),('bxc','cabina','bx_cabina',1)) # el Rally3 es de tres cilindros: la mitad de un seis
+CARROS=(('r2a','rally','r2a_fuera',1.2),('r2b','rally','r2b_fuera',1.2),('r2ac','cabina','r2a_cabina',1),('r2bc','cabina','r2b_cabina',1),('r1a','rally','r1a_fuera',1.4),('r1b','rally','r1b_fuera',1.4),('r1ac','cabina','r1a_cabina',1.08),('r1bc','cabina','r1b_cabina',1.08),('r3a','seis','r3a_fuera',1),('r3ac','seis','r3a_cabina',1),('r4a','seis','r4a_fuera',1.08),('r4ac','seis','r4a_cabina',1.08),('r4b','rally','r4b_fuera',1.02),('r4bc','cabina','r4b_cabina',1),('q5','seis','q5_fuera',1.06),('q5c','seis','q5_cabina',1.06),('bx','boxer4','bx_fuera',1.1),('bxc','cabina','bx_cabina',1),('v6','seis','v6_fuera',1.02),('v6c','seis','v6_cabina',1.02),('f6','flat6','f6_fuera',1),('f6c','flat6','f6_cabina',1),('c4','rally','c4_fuera',1.28),('c4c','cabina','c4_cabina',1.04)) # el Rally3 es de tres cilindros: la mitad de un seis
 def carro(z):
     nm,base,med,q=z;antes=tot
     d=json.load(open(f'{bs}/b_{base}/idx.json'))[base];tr=[];et=[]

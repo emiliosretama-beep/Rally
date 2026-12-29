@@ -4,7 +4,7 @@ uso: python3 parecer.py medidas.json nombre[:cilindros]=archivo.wav@desde-hasta,
 import sys,json,os,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from banco import lee,paso,F2,SR
 N=8192;W=np.hanning(N);HZ=F2/2/N;K=44;GR=[0,5000,5900,1e9];BN=np.geomspace(30,17000,56)
-PESO={4:((1,.5),(1.5,.3),(2,1.5),(2.5,.3),(3,.4),(4,1),(6,.6)),3:((.5,.2),(1,.6),(1.5,1.5),(2,.3),(3,1.2),(4.5,.9),(6,.3)),5:((1,.3),(1.5,.3),(2,.3),(2.5,1.5),(5,1),(7.5,.6))}
+PESO={4:((1,.5),(1.5,.3),(2,1.5),(2.5,.3),(3,.4),(4,1),(6,.6)),3:((.5,.2),(1,.6),(1.5,1.5),(2,.3),(3,1.2),(4.5,.9),(6,.3)),5:((1,.3),(1.5,.3),(2,.3),(2.5,1.5),(5,1),(7.5,.6)),6:((.5,.2),(1,.3),(1.5,.7),(2,.2),(3,1.6),(4.5,.6),(6,1),(9,.4))}
 def pista(x,lo=55,hi=140,cil=4):
     """vueltas del cigüeñal (por segundo) a lo largo de la grabación, por suma de armónicos y el camino más suave"""
     n=8192;h=736;y=paso(x,2)[::4];w=np.hanning(n);fr=F2/4/(2*n);g=np.geomspace(lo,hi,160);S=[]
