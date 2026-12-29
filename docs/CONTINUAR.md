@@ -4,7 +4,7 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 
 ## Dónde está todo
 
-- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **28.12-B** sólo en la DEV (ligas de amigos y carros comprimidos sin pérdida); la estable es la 27.12-C (Súbito Imperio) e itch.io tiene la 26.12-C (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
+- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **28.12-B** sólo en la DEV (ligas de amigos y carros comprimidos sin pérdida); la estable es la 27.12-C (Súbito Imperio) ; itch.io también tiene la 27.12-C (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
 - **`born-to-rally-DEV.html`** es la fuente y se edita directamente (9.7 MB, un solo HTML con WebGL2 y sin librerías).
 - **`index.html`** en esta rama es la **estable**: la 27.12-C. La anterior está en `respaldos/born-to-rally-ESTABLE-27.12-B.html`.
 - La rama `main` sirve **otra aplicación** (Business AI) en GitHub Pages. No pisarla.
@@ -66,10 +66,10 @@ Proyecto de Supabase del autor con `ranking/supabase-v7.sql` **ya aplicado** y c
 
 - **Ligas de amigos (28.12-A) y carros comprimidos (28.12-B):** esperan que el autor las pruebe y dé el visto bueno para la estable. **Falta aplicar `ranking/supabase-v9.sql`**; hasta entonces el juego dice que no están activas.
 
-0. **Súbito Imperio:** ya está en la estable (27.12-C), con la foto y ficha en `web/` y los textos en 12 carros. La v8 ya está en Supabase. Falta que el autor suba esta versión a itch.io. La página privada de pruebas admite 16 MiB; la DEV pesa 9.7 MB.
+0. **Súbito Imperio:** ya está en la estable (27.12-C), con la foto y ficha en `web/` y los textos en 12 carros. La v8 ya está en Supabase. El autor confirmó el 28 de diciembre que ya está en itch.io. La página privada de pruebas admite 16 MiB; la DEV pesa 9.7 MB.
 
 1. **Confirmar en la tableta** que no haya rayas en el suelo en Ultra (se corrigió la causa más probable, sin poder reproducirla). El salto al volver a la pista ya lo dio por bueno el autor. En los videos, mirar siempre el número junto a los FPS.
-2. Hecho: el autor subió la 26.12-C a itch.io el 26 de diciembre. Falta la 27.12-C, que además corrige el botón del garaje en teléfono.
+2. Hecho: el autor subió la 26.12-C a itch.io el 26 de diciembre. La 27.12-C la subió el 28.
 3. **CrazyGames** no recibe juegos hasta el **10 de enero de 2027** y sólo desde una computadora; se envía como «Básico». Portadas y textos en `tools/crazygames/`; videos con `tools/video/portal.sh`. Volver a sacar el juego con `tools/portal.js` antes de enviarlo.
 4. **Página propia:** Cloudflare con dominio propio, conectada a GitHub. Al publicarla: `og:image` con la dirección completa, aviso de privacidad, que se instale como app y retos con enlace.
 5. Texto de la actualización para itch.io, con lo del 25 y 26 de diciembre.
