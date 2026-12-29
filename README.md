@@ -264,7 +264,6 @@ En los menús se navega con las flechas o la cruceta; Enter o A acepta y Esc o B
 - Los controles táctiles sólo aparecen en pantallas táctiles.
 
 **Interfaz de carrera**
-- Minimapa que gira con el coche: carretera por delante, parciales, saltos, meta y fantasma.
 - Barra de revoluciones que parpadea en el corte de encendido.
 - Diferencia en vivo con tu mejor tiempo, cada 40 m.
 - Cartel de presentación del tramo durante la cuenta atrás.
