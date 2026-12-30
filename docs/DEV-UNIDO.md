@@ -679,3 +679,21 @@ La segunda auditoría (30.12-B) dio 7.6 de 10; la primera, 7.2. El autor pidió 
 - **El primer premio es para el carro inicial**: la medalla 1 da una pintura del Fiera (`fiera:0`) y la del Nopal (`r2:0`) pasó a las 6 medallas. `PRG.eco` sube a 2: a quien ya tenía la del Nopal con la meta de antes no se le quita.
 - **El rival estrella se explica antes de correr** (`estHoja`, `#outDuel`): dónde, qué se gana, qué tiempo hay que vencer con el carro elegido y que su fantasma va en la pista. El fondo se oscurece y tocar fuera la cierra sin arrancar nada. `estMs` calcula el tiempo sin tocar los ajustes.
 - **Fotos** de Monte Cerdeiro (en grava; es la de la tarjeta de Portugal), Steinplatte (la de Alemania) y Rebental, con el pueblo de entramado. Van en `thumb-data`, de 520×222.
+
+## 30.12-D: sonido propio para los cuatro carros nuevos
+
+El autor mandó un video con los cuatro, por fuera y en cabina. Sólo se midió (`tools/motor/medidas.json`: `mi_*`, `l6_*`, `y1_*`, `y2_*`); los bucles se arman con las grabaciones libres de siempre (`tools/motor/armar.py`) y no llevan audio del video.
+
+- Mítico VI y Lino 206: cuatro cilindros con banco `rally`; el Lino 206 truena suelto (`trr:0`), como en el video. Yarará R1: truena como Rally1. Yarará R2: tres cilindros, truena más suave.
+- El tono queda casi siempre a menos de 4 dB por octava de lo medido, por fuera y en cabina. `vc` (nuevo en `MOT`) ajusta sólo el volumen de la cabina.
+- El archivo pasa de 15.8 a 17.0 MB, pero se empieza a jugar igual de pronto: cada motor baja con su carro.
+
+## 30.12-E: Personalizar
+
+Idea del autor: «un botón de personalizar en el garaje, y en inglés Customize». Antes, los rines, faros y llamas sólo se ponían desde Premios, sin ver el carro.
+
+- `#garPer` abre `#garCus`: Pintura, Rines, Faros y Llamas (`CUS`, `cusX`, `cusPon`). La pintura (`#garLiv`) se mudó ahí. El carro se acerca y se acomoda solo; con Faros se prenden y con Llamas truena para ver el color (`Gar.luces`).
+- **Cada carro guarda lo suyo**: `settings.extC[carro][tipo]` manda sobre `settings.ext`, que sigue siendo lo de todos. `null` en `extC` es «de serie». «Ponerlo en todos» y «Usar» en Premios escriben en `ext` y borran lo de cada carro (`extTodos`). Lo que un jugador ya tenía puesto no cambia.
+- Lo que falta por ganar se puede **probar**: se ve en el carro y dice cómo se gana, pero vive en `garPrb`, no se guarda y se borra al cerrar, cambiar de carro o salir del garaje.
+- El punto rojo del botón avisa de premios sin estrenar y se quita al abrir la hoja.
+- Prueba nueva: `personalizar`. `garaje-ancho` mide ahora con la hoja abierta.
