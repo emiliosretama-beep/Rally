@@ -1,6 +1,6 @@
 // Guarda el juego para que abra sin internet. VERSION la pone tools/pwa/construir.js y cambia con cada juego distinto:
 // el navegador nota que este archivo cambió, baja la versión nueva completa y la usa la siguiente vez que se abre.
-const VERSION = '30.12-P-6683d1c1', CACHE = 'born-to-rally-' + VERSION;
+const VERSION = '30.12-P-d1b1c049', CACHE = 'born-to-rally-' + VERSION;
 const ARCHIVOS = ['./', 'manifest.json', 'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/icono-maskable-512.png', 'iconos/apple-touch-icon.png'];
 
 self.addEventListener('install', e => e.waitUntil((async () => {
