@@ -964,6 +964,9 @@ body.tlEd #controls .pad{outline:2px dashed rgba(255,255,255,.55);outline-offset
 #outGo b{white-space:nowrap}@media (max-width:740px) and (orientation:landscape){#outGo i{display:none}#outGo{padding:0 16px;font-size:20px}#champDif{display:none}}
 @media (orientation:portrait){#outMap{position:relative;left:auto;top:auto;width:min(62vw,320px);height:min(24vh,200px);margin:14px auto 0}}
 #intro em{display:block;font-style:normal;font-weight:800;font-size:19px;color:#fff;margin-top:3px}#intro em:empty{display:none}
+/* en vertical el botón de correr nunca se sale: el mapa cede el alto que falte (navegador de Instagram, teléfonos chicos) */
+@media (orientation:portrait){#scrOut>.uiBar,#scrOut>.outHead,#scrOut>.outDock{flex:none}#scrOut>#outMap{flex:0 1 min(24vh,200px);height:auto;min-height:0;margin:10px auto}#scrOut>#outMap svg{position:absolute;inset:0}}
+@media (orientation:portrait) and (max-height:620px){#scrOut>#outMap{display:none}#outBest{display:none}#outName{font-size:min(9vw,38px)!important}#scrOut .outRow{gap:8px 10px}#outGo{height:54px!important;margin-top:0!important}}
 </style>
 </head>
 <body data-mode="menu">
@@ -6027,7 +6030,7 @@ function metaCam(dt,land){const F=S.finCam,c=S.car,trk=S.trk,cam=S.cam,H=S.W.H,i
   const fx=tx-cam.eye[0],fz=tz-cam.eye[2],l=Math.hypot(fx,fz)||1,of=land?(1.55+1.0*Math.max(0,(Math.cos(c.a)*fz-Math.sin(c.a)*fx)/l))*k:0;cam.tgt=[tx+fz/l*of,gy+(land?0.85:-1.75),tz-fx/l*of];cam.up=[0,1,0];cam.y=c.h;cam.a=c.a;const fv=(land?47:74)*Math.PI/180;cam.fov=fv;F.nuevo=false;}
 // ===== Retar: un código que se manda por donde sea, sin servidor. Lleva tramo, carro, clima, tiempo y nombre =====
 const RT_A='0123456789ABCDEFGHJKMNPQRSTVWXYZ',RT_N='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÁÉÍÓÚÜÑáéíóúüñ _.-',RT_V=1,RT_ST=['bosque','nieve','asfalto','desierto','colinas','riudecanyes','finlandia','portugal','suecia','montecarlo','vallserena','grecia']; // RT_ST: números fijos, los nuevos van al final; RT_V cambia si cambia el trazado de algún tramo
-const VERSION='27.12-C';$('verNum').textContent='Born to Rally · '+VERSION; // súbela en cada entrega: sale en Opciones y junto a los FPS
+const VERSION='27.12-D';$('verNum').textContent='Born to Rally · '+VERSION; // súbela en cada entrega: sale en Opciones y junto a los FPS
 const PORTAL=''; // lo rellena tools/portal.js. En un portal de juegos no hay enlaces hacia fuera ni botón propio de pantalla completa (lo ponen ellos)
 const JUEGO_URL=PORTAL?'':(/^https:\/\/[\w-]+\.itch\.io\/[\w-]*/.exec(document.referrer||'')||[''])[0]; // en itch.io la da el propio navegador; // página del juego (la de itch.io): si está, va en el mensaje del reto
 const retoCk=b=>{let h=7;for(const c of b)h=(h*31+(c==='1'?2:1))%1021;return h;};

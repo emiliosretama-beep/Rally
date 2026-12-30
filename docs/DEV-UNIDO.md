@@ -706,7 +706,7 @@ El autor grabó su iPhone (393×738 útiles dentro del visor): el botón quedaba
 - El resumen del Rally de 5 desliza su lista y deja a la vista «Empezar rally» (se salía hasta 360 px).
 - «Saltar» espera a que se quite el letrero del tutorial, y el nombre del paisaje sale abajo en Opciones.
 - Prueba nueva: `alto` (todas las pantallas en 12 tamaños y los 24 tramos de 480 a 900 px de alto).
-- La versión pública tiene el mismo problema, más leve, sólo por debajo de unos 650 px (41 px fuera a 600).
+- La estable tenía el mismo problema, más leve, por debajo de unos 650 px (41 px fuera a 600): corregido en la 27.12-D (y en la 28.12-D, el archivo para itch.io).
 
 ## 30.12-G: lo que se vio en las grabaciones del iPhone y la tableta
 
