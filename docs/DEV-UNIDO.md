@@ -686,6 +686,7 @@ El autor mandó un video con los cuatro, por fuera y en cabina. Sólo se midió 
 
 - Mítico VI y Lino 206: cuatro cilindros con banco `rally`; el Lino 206 truena suelto (`trr:0`), como en el video. Yarará R1: truena como Rally1. Yarará R2: tres cilindros, truena más suave.
 - El tono queda casi siempre a menos de 4 dB por octava de lo medido, por fuera y en cabina. `vc` (nuevo en `MOT`) ajusta sólo el volumen de la cabina.
+- **Aprobados por el autor** el 30 de diciembre: «me gustan los cuatro».
 - El archivo pasa de 15.8 a 17.0 MB, pero se empieza a jugar igual de pronto: cada motor baja con su carro.
 
 ## 30.12-E: Personalizar
