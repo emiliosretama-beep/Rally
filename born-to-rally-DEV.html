@@ -6809,7 +6809,7 @@ function metaCam(dt,land){const F=S.finCam,c=S.car,trk=S.trk,cam=S.cam,H=S.W.H,i
   const fx=tx-cam.eye[0],fz=tz-cam.eye[2],l=Math.hypot(fx,fz)||1,of=land?(1.55+1.0*Math.max(0,(Math.cos(c.a)*fz-Math.sin(c.a)*fx)/l))*k:0;cam.tgt=[tx+fz/l*of,gy+(land?0.85:-1.75),tz-fx/l*of];cam.up=[0,1,0];cam.y=c.h;cam.a=c.a;const fv=(land?47:74)*Math.PI/180;cam.fov=fv;F.nuevo=false;}
 // ===== Retar: un código que se manda por donde sea, sin servidor. Lleva tramo, carro, clima, tiempo y nombre =====
 const RT_A='0123456789ABCDEFGHJKMNPQRSTVWXYZ',RT_N='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÁÉÍÓÚÜÑáéíóúüñ _.-',RT_V=1,RT_ST=['bosque','nieve','asfalto','desierto','colinas','riudecanyes','finlandia','portugal','suecia','montecarlo','vallserena','grecia','xisto','cerdeiro','aalto',...TR8]; // RT_ST: números fijos, los nuevos van al final; RT_V cambia si cambia el trazado de algún tramo
-const VERSION='30.12-G';$('verNum').textContent='Born to Rally · '+VERSION+' · Cabin sound: “Interior Rally Racing Car” by efksound, CC BY 3.0 · Backfire: sound 873008 by klankbeeld, CC BY 4.0 (freesound.org), both edited'; // súbela en cada entrega: sale en Opciones y junto a los FPS
+const VERSION='30.12-H';$('verNum').textContent='Born to Rally · '+VERSION+' · Cabin sound: “Interior Rally Racing Car” by efksound, CC BY 3.0 · Backfire: sound 873008 by klankbeeld, CC BY 4.0 (freesound.org), both edited'; // súbela en cada entrega: sale en Opciones y junto a los FPS
 const PORTAL=''; // lo rellena tools/portal.js. En un portal de juegos no hay enlaces hacia fuera ni botón propio de pantalla completa (lo ponen ellos)
 const JUEGO_URL=PORTAL?'':(/^https:\/\/[\w-]+\.itch\.io\/[\w-]*/.exec(document.referrer||'')||[''])[0]; // en itch.io la da el propio navegador; // página del juego (la de itch.io): si está, va en el mensaje del reto
 const retoCk=b=>{let h=7;for(const c of b)h=(h*31+(c==='1'?2:1))%1021;return h;};
@@ -7031,6 +7031,8 @@ addEventListener('blur',releaseAll);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseAll();});
 // Una pulsación larga abre el menú contextual / lupa en el móvil y se come el pointerup: bloquearlo
 $('controls').addEventListener('contextmenu',e=>e.preventDefault());
+// iOS enseña su lupa de texto sobre el pedal al tocar dos veces y dejar el dedo, aunque nada se pueda seleccionar: sólo se quita parando el toque. Los botones de verdad (pausa, cámara) siguen con su click
+addEventListener('touchstart',e=>{if(S.mode!=='run'&&S.mode!=='countdown'||!e.cancelable)return;const q=e.target;if(q===cv||q.closest&&q.closest('#controls'))e.preventDefault();},{passive:false,capture:true});
 addEventListener('contextmenu',e=>{if(S.mode!=='menu')e.preventDefault();});
 $('controls').addEventListener('lostpointercapture',ptrEnd);
 // Red de seguridad táctil: reconstruir los dedos activos a partir de la lista real de toques.
@@ -7559,7 +7561,7 @@ const Post={esc:1,sw:0,sh:0,ok:false,ms:null,res:null,L:[],w:0,h:0,G:null,hdr:fa
 const AO_K=(()=>{const r=mulberry32(4242),k=new Float32Array(48);for(let i=0;i<16;i++){let x,y,z,l;do{x=r()*2-1;y=r()*2-1;z=r();l=Math.hypot(x,y,z);}while(l>1||l<0.1);
   const s=0.15+0.85*Math.pow((i+1)/16,2);k[i*3]=x/l*s;k[i*3+1]=y/l*s;k[i*3+2]=z/l*s;}return k;})();
 const INVP=new Float32Array(16);
-function applyGfx(auto){const G=gfx();PR_MAX=Math.min(G.prMax,window.devicePixelRatio||1);PR=auto?Math.min(PR,PR_MAX):PR_MAX;perfGood=0;
+function applyGfx(auto){const G=gfx();PR_MAX=Math.min(S.tope30&&gfxCap?Math.max(G.prMax,1.5):G.prMax,window.devicePixelRatio||1);PR=auto?Math.min(PR,PR_MAX):PR_MAX;perfGood=0;
   Shadow.init(G.shadow,G.R0,G.R1);resize();}
 const P=new Float32Array(16),V=new Float32Array(16),VP=new Float32Array(16),INV=new Float32Array(16),MI=M4.ident(),TM=new Float32Array(16),TB=new Float32Array(16),TW=new Float32Array(16),TT=new Float32Array(16);
 function resize(){VW=window.innerWidth;VH=window.innerHeight;cv.width=Math.round(VW*PR);cv.height=Math.round(VH*PR);cv.style.width=VW+'px';cv.style.height=VH+'px';Post.resize(cv.width,cv.height);}
@@ -8647,9 +8649,17 @@ const Elas={t:0,n:0,h:0,vac:0,bien:0,techo:1,pena:0,pr:null,sorda:0,esp:20,ref:0
     else{this.bien+=t;if(e0<m)Post.esc=m;else if(e0<this.techo-0.004&&this.bien>(hueco>0.8?0.9:5)){Post.esc=Math.min(this.techo,e0+(hueco>0.8?0.05:0.03));this.bien=0;this.pena=2;}else if(this.pena>0)this.pena-=t;}}};
 // 4) Tope de 30 del aparato (ahorro de batería): casi todos los cuadros duran 33 ms y ninguno llega antes, aunque se pierda alguno. El promedio
 //    no servía: con uno perdido de cada ocho salían 26 y el juego bajaba la nitidez sin ganar nada.
-const Tope={n:0,r:0,x:0,v:0,i:0,mira(real){this.n++;if(real<0.028)this.r++;else if(real>0.0295&&real<0.0372)this.x++;if(this.n<60)return;const si=this.r<=1&&this.x>=36,no=this.r>12;this.n=this.r=this.x=0;
-  if(S.tope30){if(no){S.tope30=false;this.v=0;}return;}if(!si){this.v=0;return;}if(!this.v++)this.i=escI;if(this.v<3)return;this.pon(this.i);},
-  pon(i){S.tope30=true;S.antes=null;this.v=0;escPrueba=null;if(S.mode==='menu')i=0;if(i!==escI)escPon(i);Post.esc=1;Elas.techo=1;Elas.pr=null;Elas.cero();}};
+// Se recuerda un día: la próxima vez arranca sabiéndolo, y en un segundo se da cuenta si ya no es así. Si con tope hubo que bajar a Baja (menos
+// objetos y sin sombras, que es lo que ahoga al procesador en bajo consumo), la nitidez no baja: la gráfica va sobrada.
+// Con tope no se prueba el paisaje ligero (en el teléfono no ganó nada): con cuatro segundos y medio de media por debajo de 25 (floja) se va derecho a la calidad de abajo.
+const Tope={n:0,r:0,x:0,v:0,i:0,l:0,L:[],floja:false,mira(real){this.n++;if(real<0.028)this.r++;else if(real>0.0295&&real<0.0372)this.x++;if(this.n<60)return;const si=this.r<=1&&this.x>=36,no=this.r>12;this.n=this.r=this.x=0;
+  if(no){if(S.tope30)this.quita();this.v=0;return;}if(S.tope30||!si)return;if(!this.v++)this.i=escI;if(this.v>=3)this.pon(S.mode==='menu'?0:this.i);},
+  pon(i){S.tope30=true;S.antes=null;this.v=this.l=0;store.set('tope',Date.now());escPrueba=null;if(i!==escI)escPon(i);this.nitido();Post.esc=1;Elas.techo=1;Elas.pr=null;Elas.cero();},
+  quita(){S.tope30=false;this.l=0;store.set('tope',0);this.nitido();},
+  nitido(){const p=PR_MAX;PR_MAX=Math.min(S.tope30&&gfxCap?Math.max(gfx().prMax,1.5):gfx().prMax,window.devicePixelRatio||1);if(PR_MAX!==p){PR=PR_MAX;resize();}},
+  media(avg){const L=this.L;L.push(avg);if(L.length>3)L.shift();this.m=L.reduce((a,b)=>a+b,0)/L.length;this.floja=L.length===3&&this.m>1/25.5;},
+  lento(avg){this.l=avg>1/19?(this.l||0)+1:0;return this.l>=2;}};
+if(Date.now()-store.get('tope',0)<864e5)S.tope30=true;
 function escPon(i,avisa){const L=escalones(),q0=gfxLevel();escI=clamp(i,0,L.length-1);const e=L[escI];gfxCap=GFX_ORDER[e.q]===settings.gfx?null:GFX_ORDER[e.q];S.ligero=e.lig;if(gfxLevel()!==q0){applyGfx(true);PR=PR_MAX;}resize();Elas.cero();Elas.techo=1;Post.esc=clamp(Post.esc,Elas.min(),1);
   if(avisa)escAvisa();store.set('esc:v2',{g:settings.gfx,i:escI,t:Date.now()});}
 const escAvisa=()=>{if(gfxCap&&S.mode!=='menu')toast(t('gfxAuto')+' '+HTML_T[settings.lang][{baja:'qLow',media:'qMed',alta:'qHigh'}[gfxLevel()]],true);};
@@ -8678,12 +8688,12 @@ function cuadro(now){
   if(perfT>=1.5&&(perfN>=6||perfT>=3)){const avg=perfT/Math.max(1,Gpu.on?Math.min(perfN,Gpu.hechos):perfN);perfT=0;perfN=0;Gpu.hechos=0;
     const n=escalones().length;
     // Tope del aparato (modo de bajo consumo del iPhone: 30 cuadros exactos): si bajar la calidad no cambia nada, se deja como estaba
-    if(S.tope30){if(avg<1/40||avg>1/19)S.tope30=false;}
-    else if(Math.abs(avg-1/30)<0.0012){if(!S.antes)S.antes={i:escI,n:0};else if(++S.antes.n>=5){const a=S.antes;S.tope30=true;S.antes=null;escPon(a.i);Post.esc=1;Elas.techo=1;Elas.pr=null;}}
+    if(S.tope30){Tope.media(avg);if(avg<1/40||Tope.lento(avg))Tope.quita();}
+    else if(Math.abs(avg-1/30)<0.0012){if(!S.antes)S.antes={i:escI,n:0};else if(++S.antes.n>=5)Tope.pon(S.antes.i);}
     else S.antes=null;
-    if(escPrueba&&++escPrueba.n>1){const q=escPrueba;escPrueba=null;if(avg>q.a*0.93){escNo=now+9e4;escPon(q.i,false);Post.esc=Math.max(Post.esc,q.e);}else if(gfxLevel()!==q.g)escAvisa();} // la primera medida no cuenta: el cambio da un tirón
+    if(escPrueba&&++escPrueba.n>(S.tope30?4:1)){const q=escPrueba;escPrueba=null;if((S.tope30?Tope.m:avg)>q.a*0.93){escNo=now+(S.tope30?6e5:9e4);escPon(q.i,false);Post.esc=Math.max(Post.esc,q.e);}else if(gfxLevel()!==q.g)escAvisa();} // la primera medida no cuenta: el cambio da un tirón
     else if(escPrueba);
-    else if(avg>(S.tope30?1/26:1/45)){perfGood=0;if(now>escNo&&(!Post.ms||Post.esc<=Elas.min()+0.01&&!Elas.pr||avg>1/22||Elas.sorda>0&&avg>1/26)){escMal[escI]=(escMal[escI]||0)+1;if(escI<n-1){const i=escI,g=gfxLevel(),e=Post.esc;escPon(escI+(avg>1/10?3:avg>1/16?2:1),false);escPrueba={i,g,e,a:avg,n:0};}}}
+    else if(S.tope30?Tope.floja:avg>1/45){perfGood=0;if(now>escNo&&(S.tope30||!Post.ms||Post.esc<=Elas.min()+0.01&&!Elas.pr||avg>1/22||Elas.sorda>0&&avg>1/26)){escMal[escI]=(escMal[escI]||0)+1;if(escI<n-1){const i=escI,g=gfxLevel(),e=Post.esc,L=escalones(),tm=Tope.m,ab=S.tope30?L.findIndex((x,k)=>k>i&&x.q<L[i].q):-1;Tope.L=[];Tope.floja=false;escPon(ab>0?ab:escI+(avg>1/10?3:avg>1/16?2:1),false);escPrueba={i,g,e,a:S.tope30?tm:avg,n:0};}}}
     else if(avg<1/55&&escI>0&&Post.esc>0.97&&(escMal[escI-1]||0)<2&&S.mode==='menu'){if(++perfGood>=4){perfGood=0;escPon(escI-1,false);}} // si sobra, sube; sólo en el menú, para no dar un tirón en carrera
     else if(avg>=1/55)perfGood=0;}
   if(S.tut&&S.mode==='run')tutTick(dt);

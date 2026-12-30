@@ -717,3 +717,12 @@ El autor grabó su iPhone (393×738 útiles dentro del visor): el botón quedaba
 - El aviso al cambiar de cámara sale chico y a un lado; antes tapaba el carro y la cuenta atrás.
 - Tableta con la 30.12-E, en Weinhalde de día y de noche: casi siempre de 53 a 60 cuadros (mínimo visto, 48), pero a 0.85x: la gráfica va al tope.
 
+## 30.12-H: Terra Blanca en el iPhone, en bajo consumo
+
+El autor grabó una carrera con la 30.12-G. En Media daba de 22 a 27 cuadros, también a 0.85x y con paisaje ligero; en Baja, 30 fijos. El tope se detectó a los 25 s de carrera, cuando ya se había bajado a Baja a 1.00x.
+
+- `Tope` se recuerda un día (`store 'tope'`) y ya no pierde la cuenta por un tirón de carga: se nota en el menú. Si el aparato pasa de 30 lo olvida en un segundo.
+- Con tope, la medida es la media de 4.5 s: por debajo de 25 va directo a la calidad de abajo, sin pasar por el paisaje ligero, y se queda sólo si gana un 7 %. Si no, vuelve y no lo repite en diez minutos.
+- Baja con tope conserva hasta 1.5x de nitidez (`Tope.nitido`): ahí lo que ahoga es el procesador (sombras y objetos), no los píxeles. La resolución elástica sigue vigilando.
+- **Lupa de iOS**: al tocar dos veces y dejar el dedo en el Gas salía la lupa de texto encima del pedal, aun con `user-select:none`. Se para el `touchstart` en los pedales y la pista, sólo en carrera. **Falta confirmarlo en el iPhone.**
+
