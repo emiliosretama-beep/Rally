@@ -671,3 +671,11 @@ El autor leyó la auditoría de la 29.12-AO y contestó «sí, mejorar todo».
 - **Clip** (30.12-B): en la repetición, «Grabar clip» busca los diez segundos con más derrape y saltos, los graba con sonido en 720p y los comparte o los guarda. No sube nada a ningún sitio. Si el aparato no puede grabar, el botón no sale. **Falta probarlo en iPhone y en la tableta.**
 - Los nombres de marcas salieron de la documentación y de las herramientas; la carpeta de cada modelo va en `tools/carros/modelos.local.json`, que no se sube. El historial de git los conserva.
 - Pruebas nuevas: `carga`, `estrella`, `clip` y `sql-v10.test.sh`. `version-ligera.py` conserva el Rally2 como primer carro para que las demás pruebas midan lo de siempre.
+
+## 30.12-C: los tres detalles de la segunda auditoría
+
+La segunda auditoría (30.12-B) dio 7.6 de 10; la primera, 7.2. El autor pidió arreglar los tres detalles nuevos:
+
+- **El primer premio es para el carro inicial**: la medalla 1 da una pintura del Fiera (`fiera:0`) y la del Nopal (`r2:0`) pasó a las 6 medallas. `PRG.eco` sube a 2: a quien ya tenía la del Nopal con la meta de antes no se le quita.
+- **El rival estrella se explica antes de correr** (`estHoja`, `#outDuel`): dónde, qué se gana, qué tiempo hay que vencer con el carro elegido y que su fantasma va en la pista. El fondo se oscurece y tocar fuera la cierra sin arrancar nada. `estMs` calcula el tiempo sin tocar los ajustes.
+- **Fotos** de Monte Cerdeiro (en grava; es la de la tarjeta de Portugal), Steinplatte (la de Alemania) y Rebental, con el pueblo de entramado. Van en `thumb-data`, de 520×222.
