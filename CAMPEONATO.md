@@ -9,8 +9,8 @@ Decidido con Emilio el 1 de noviembre de 2026.
 - Los tramos actuales (TC1–TC6) quedan como **modo libre**, para divertirse.
 - España = **Vallserena** (ya hecho).
 
-## Estilo de los tramos: referencia Dirt Rally 2.0
-Todos los tramos se hacen como Vallserena: con el **estilo y el carácter** con que Dirt Rally 2.0
+## Estilo de los tramos: rally de verdad
+Todos los tramos se hacen como Vallserena: con el **estilo y el carácter** con que los buenos simuladores de rally
 representa cada país (tipo de carretera, ritmo, relieve, vegetación, casas, público, peligros).
 El trazado, los nombres y los modelos son **nuestros**: se toma la inspiración, no se copian sus
 tramos uno a uno (son diseño de otro estudio y el juego se publica en itch.io).
@@ -19,7 +19,7 @@ tramos uno a uno (son diseño de otro estudio y el juego se publica en itch.io).
 |---|---|
 | Montecarlo | Asfalto de montaña estilo Col de Turini: horquillas encadenadas, muros de piedra y pretiles, caídas al barranco, placas de hielo y nieve en la calzada, pueblos alpinos, de noche muy atmosférico. |
 | Suecia | Nieve compacta y muy rápida, bancos de nieve a los lados en los que se puede apoyar el coche, bosque de pinos, lagos helados, casas rojas de madera. |
-| Portugal | Grava dura y polvorienta entre eucaliptos y pinos, lomas, mucho público en las laderas, un gran salto con espectadores (tipo Fafe). Ojo: Dirt Rally 2.0 no tiene rally en Portugal (sólo rallycross); se usa el mismo estilo visual con el Rally de Portugal real como referencia (confirmado con Emilio). |
+| Portugal | Grava dura y polvorienta entre eucaliptos y pinos, lomas, mucho público en las laderas, un gran salto con espectadores (tipo Fafe). La referencia es el rally de Portugal de verdad. |
 | Finlandia | Grava muy rápida y estrecha, rasantes ciegas y saltos enormes, bosque de pinos y abedules, lagos, granjas y casas rojas, campos abiertos. |
 | España | Vallserena (hecho): pueblo de piedra, muros de piedra seca, congost, riera con puente. |
 
@@ -37,7 +37,7 @@ tramos uno a uno (son diseño de otro estudio y el juego se publica en itch.io).
   Usa el sistema de tramos hechos a mano (el camino de Vallserena) con `flora:'alpes'` (abetos nevados, rocas, montículos de nieve)
   y el campo nuevo `ice` (placas de hielo: `[m inicio, m fin, intensidad]`, con `ICE_K` = 0,5 de agarre perdido).
   Zonas: pueblo (0), subida en horquillas (200), desfiladero (800), col (1140), bajada (1370).
-  Del Montecarlo de Dirt Rally 2.0 se tomó lo que lo hace único: **superficie mezclada en un mismo tramo** (seco, mojado,
+  De los tramos de Montecarlo de verdad se tomó lo que los hace únicos: **superficie mezclada en un mismo tramo** (seco, mojado,
   nieve y hielo, también a mitad de curva), noche, postes de nieve, paneles de flechas en las horquillas y piedra gris.
   Campos: `snow` y `wet` (como `ice`); agarre perdido: `SNOW_K` 0,3 y `WET_K` 0,12. Estilo por tramo: `flora`, `stone`, `flag`.
 - **Suecia (hecho, 3 de noviembre de 2026)**: `suecia`, *Tallsjön*, 2 km. `SE_LAYOUT`. Campos nuevos: `snowRoad` (carretera de

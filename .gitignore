@@ -12,3 +12,6 @@ __pycache__/
 # voz con licencia sin aclarar: no subir (ver tools/voces/gemini-c/README.md)
 tools/voces/gemini-c/*.json
 tools/voces/gemini-c/clips/
+
+# carpeta de cada modelo de carro: sólo en local (ver tools/carros/LEEME.md)
+tools/carros/modelos.local.json

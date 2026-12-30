@@ -22,7 +22,7 @@ De la colección gratuita **#GameAudioGDC de Sonniss** (licencia leída completa
 | Auto de rally con el micrófono en el escape, a fondo y soltando (`rally`) | Pole Position |
 | Silbido de la caja de un auto de rally clásico (`silbo`) | Pole Position |
 | Seis cilindros opuestos de los setenta, a bordo (`flat6`) | Pole Position |
-| Bóxer turbo: escape a 5000 vueltas y bajada (`subaru`) | Soundholder |
+| Bóxer turbo: escape a 5000 vueltas y bajada (`boxer`) | Soundholder |
 
 Los archivos originales no se guardan en el repositorio.
 

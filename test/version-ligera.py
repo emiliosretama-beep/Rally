@@ -9,6 +9,7 @@ e=sys.argv[1] if len(sys.argv)>1 else 'born-to-rally-DEV.html'; o=sys.argv[2] if
 s=open(e,encoding='utf8').read()
 for a in ("cv.width=Math.round(VW*PR)","cv.height=Math.round(VH*PR)"):
     assert s.count(a)==1; s=s.replace(a,a[:-1]+"*0.25)")
+s=s.replace("car:CARS.findIndex(c=>c.id==='fiera'),",'car:1,') # las pruebas miden con el Rally2 de siempre; el carro inicial de verdad lo prueba carga.test.js
 s=s.replace('const LB_PAUSA=true;','const LB_PAUSA=false;') # las pruebas de la clasificación siguen corriendo (con Supabase bloqueado)
 if viejo:
     assert s.count("ui:'new',")==1; s=s.replace("ui:'new',","ui:'old',")

@@ -223,7 +223,7 @@ const TAM=[['1440x900',1440,900,false],['1180x820',1180,820,true],['844x390',844
       toMenu('champ');return {a,s,g,tag,w:__prg().w,title:$('finTitle').textContent,dif:$('champDif').textContent};});
     ok(/Campeonato 1\/18\nDecoración nueva|Campeonato 1\/18\nMedalla nueva/.test(r.a),'campeonato, tramo normal: la línea sobrevive ("'+r.a.replace(/\n/g,' | ')+'")');
     ok(/Carro intacto/.test(r.s)&&/Campeonato 2\/12/.test(r.s),'con "Coche intacto" la tarjeta conserva sus líneas ("'+r.s.replace(/\n/g,' | ')+'")');
-    ok(same(r.w,[3])&&/3 decoraciones nuevas\. Míralas en Piloto\./.test(r.g),'ganar en Profesional: copa 3 y las 3 decoraciones de 1 a 3 ("'+r.g.replace(/\n/g,' | ')+'")');
+    ok(same(r.w,[3])&&/3 decoraciones nuevas\. Míralas en Premios\./.test(r.g),'ganar en Profesional: copa 3 y las 3 decoraciones de 1 a 3 ("'+r.g.replace(/\n/g,' | ')+'")');
     ok(r.tag==='Clasificación final · Profesional'&&r.dif==='Profesional','el podio final y el campeonato dicen la dificultad');
     r=await p.evaluate(()=>{PRG={v:1,m:{},w:[],seen:[],mig:1};localStorage.removeItem('tramo3d:prg:v1');settings.lang='en';applyLang();const si=STAGES.findIndex(q=>q.id==='bosque');__fin(si,medalsFor(si).bronze);const a=__cond();__card();__fin(si,medalsFor(si).silver);const z=__cond();toMenu('title');settings.lang='es';applyLang();return [a,z,__prg()];});
     ok(/New livery: Slate$/.test(r[0])&&/New medal: 1\/48$/.test(r[1])&&!/Pizarra|Slate/.test(J(r[2])),'en inglés; prg guarda ids, no textos');

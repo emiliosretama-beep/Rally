@@ -154,7 +154,7 @@ En los menús se navega con las flechas o la cruceta; Enter o A acepta y Esc o B
 - El coche se ve entero en el podio aunque conduzcas con la cámara de cabina o la de capó (antes sólo salían la cabina o nada).
 
 **Finlandia: Harjuvaara (DEV, campeonato)** — con ella el campeonato tiene sus 5 países hechos a mano
-- Cuarto país de la fase 3 (2 km, en verano), con el carácter de los tramos de Jämsä de Dirt Rally 2.0: **grava muy rápida
+- Cuarto país de la fase 3 (2 km, en verano), con el carácter de los tramos de la zona de Jämsä: **grava muy rápida
   y estrecha** (el piloto automático va a 122 km/h de media, el tramo más rápido del juego), rasantes ciegas y **3 saltos**
   (el grande, en los campos, con público).
 - Bosque de pinos y abedules, la **orilla de un lago de verdad** (con agua; si acabas dentro, vuelves a la carretera con +5 s),
@@ -162,8 +162,7 @@ En los menús se navega con las flechas o la cruceta; Enter o A acepta y Esc o B
 - Oro con el Rally 2: 1:01.
 
 **Portugal: Serra das Fragas (DEV, campeonato)**
-- Tercer país de la fase 3 (2 km, en primavera). Dirt Rally 2.0 no tiene rally en Portugal (sólo el rallycross de Montalegre),
-  así que se inspira en el **Rally de Portugal real** con el manejo en grava de Dirt Rally.
+- Tercer país de la fase 3 (2 km, en primavera). Se inspira en el **rally de Portugal de verdad**.
 - **Grava suelta fuera de la trazada**: el centro está limpio y agarra; hacia el borde hay piedra suelta y se pierde hasta un 20 %
   de agarre. Piedras arrastradas al cortar las curvas lentas y mucho polvo.
 - Sale de una **aldea de granito** (casas de piedra gris y encaladas con tejas naranjas), sube entre **eucaliptos** con una
@@ -173,7 +172,7 @@ En los menús se navega con las flechas o la cruceta; Enter o A acepta y Esc o B
 - Oro con el Rally 2: 1:13,5.
 
 **Suecia: Tallsjön (DEV, campeonato)**
-- Segundo país de la fase 3 (2 km, sólo en invierno), con el carácter de los tramos de Värmland de Dirt Rally 2.0: **nieve
+- Segundo país de la fase 3 (2 km, sólo en invierno), con el carácter de los tramos de Värmland: **nieve
   compacta y muy rápida** (unos 100 km/h de media), bosque cerrado de pinos nevados y abedules sin hojas, sol muy bajo y dorado.
 - **Carretera angosta** (5,8 m, la más estrecha del juego): hay poco margen entre los bancos y cuesta más trazar limpio.
 - **Bancos de nieve** a los dos lados, de más de un metro: el coche se puede apoyar en ellos para sostener una curva; la nieve lo
@@ -191,7 +190,7 @@ En los menús se navega con las flechas o la cruceta; Enter o A acepta y Esc o B
   coche agarra la mitad (frenada, tracción y de lado). Se ven brillar sobre el asfalto (de noche, con los faros) y el
   copiloto las avisa: «¡Ojo! Izquierda 2 con hielo». El piloto automático levanta el pie antes, así que las medallas las tienen
   en cuenta.
-- **Superficie mezclada, como el Montecarlo de Dirt Rally 2.0**: en el mismo tramo hay asfalto seco, **asfalto mojado** por el agua
+- **Superficie mezclada, como en Montecarlo**: en el mismo tramo hay asfalto seco, **asfalto mojado** por el agua
   de la nieve (agarra un 12 % menos), **placas de nieve** con roderas (un 30 % menos; el copiloto canta «con nieve») y el hielo.
 - Postes de nieve rojos y blancos en los arcenes, paneles de flechas rojas por fuera de las horquillas y las curvas lentas,
   pretiles y muros de piedra gris, nieve apartada en los arcenes, rocas con nieve, montañas nevadas al fondo y la bandera de
@@ -272,11 +271,11 @@ En los menús se navega con las flechas o la cruceta; Enter o A acepta y Esc o B
 **Coches rediseñados**
 - Carrocerías con forma de verdad (por secciones) en lugar de cajas, pasos de rueda con
   aletas ensanchadas, cristales oscuros con pilares negros, retrovisores y llantas de radios.
-- **Rally 1** (estilo WRC actual): muy ancho, alerón alto con soportes de cuello de cisne,
+- **Rally 1**: muy ancho, alerón alto con soportes de cuello de cisne,
   splitter con aletas, rejillas en capó y aletas, toma de techo y difusor; llantas doradas.
 - **Rally 2**: hatchback con aletas ensanchadas, alerón de techo y ala en el portón, barra de
   cuatro faros, faldillas y llantas blancas.
-- **Lino 206** (inspirado en el Peugeot 206): compacto y redondeado, capó inclinado, faros
+- **Lino 206**: compacto y redondeado, capó inclinado, faros
   grandes que suben por la aleta, boca de rejilla ancha, pilotos verticales y alerón pequeño.
 
 **Gráficos**

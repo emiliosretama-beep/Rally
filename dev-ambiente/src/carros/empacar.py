@@ -4,8 +4,8 @@ Uso: python3 empacar.py CARPETA_CON_LOS_GLB . Sólo cambia de ejes, junta materi
 import base64, glob, io, json, pathlib, struct, sys
 import numpy as np
 from PIL import Image
-CAR = {'r1': 'hyundai_i20n_rally1', 'r2': 'skoda_fabia_rs_rally2', 'lino': 'peugeot_208_rally4',
-       'lince': 'ford_puma_rally1', 'lanza': 'lancia_ypsilon_rally2', 'fiera': 'ford_fiesta_rally3', 'rayo': 'renault_clio_rally4'}
+import json as _j, os as _o  # carpeta de cada modelo: en un archivo local que no se sube (tools/carros/LEEME.md)
+_N = _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '../../../tools/carros', 'modelos.local.json'))); CAR = {k: _N[k] for k in ['r1', 'r2', 'lino', 'lince', 'lanza', 'fiera', 'rayo']}
 EM = {'faro_luz': [1.75, 1.75, 1.65], 'calavera': [1.2, .10, .09], 'luz_roja': [1.3, .1, .08], 'luz_naranja': [1.25, .5, .08]}
 AQUI = pathlib.Path(__file__).resolve().parent
 srgb = lambda c: c * 12.92 if c <= .0031308 else 1.055 * c ** (1 / 2.4) - .055

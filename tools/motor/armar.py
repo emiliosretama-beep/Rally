@@ -29,7 +29,7 @@ for k in M:
     if k not in SIN_MEDIR:continue # todos los carros usan ya la suya medida: las genéricas quedan de ingrediente
     d=json.load(open(f'{bs}/b_{k}/idx.json'))[k];tr=[];et=[]
     for lado in ('gas','suelto'):
-        if k=='subaru' and lado=='gas': # bóxer del banco de potencia, con los armónicos del escape de un bóxer turbo de rally a 4760 vueltas (los medios órdenes dan el borboteo)
+        if k=='boxer' and lado=='gas': # bóxer del banco de potencia, con los armónicos del escape de un bóxer turbo de rally a 4760 vueltas (los medios órdenes dan el borboteo)
             x=lee(f'{src}/sub_esc5k.ogg');N=1<<19;P=np.abs(np.fft.rfft(x[:N]*np.hanning(min(N,len(x))),N))*2/N;q=39.7*N/F2;ref=np.array([P[int(q*h)-12:int(q*h)+13].max() for h in range(1,25)]);ref/=np.sqrt((ref**2).sum());L=json.load(open(f'{bs}/b_boxer4/idx.json'))['boxer4']['gas'];Z=[]
             for r,n in L:
                 y=np.load(f'{bs}/b_boxer4/boxer4_gas_{r}.npy').astype(float);Y=np.fft.rfft(y);c=int(round(n*r/120/SR));Z.append((r,Y,c,n,np.array([abs(Y[c*h]) for h in range(1,25)])))

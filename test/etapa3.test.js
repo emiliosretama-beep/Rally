@@ -18,13 +18,14 @@ function servidor(){
   const srv={log:[],modo:{}};
   srv.def=(fn,body)=>{
     if(/submit/.test(fn))return {status:200,body:{rank:1,total:1,best_ms:body.p_time_ms,improved:true,name:body.p_name}};
+    if(fn==='rally10_on')return {status:200,body:true}; // las tablas de los tramos y carros nuevos ya están
     if(fn==='rally_rename')return {status:200,body:{name:body.p_name}};
     return {status:200,body:{top:[],me:null,total:0}};};
   srv.route=async r=>{
     const req=r.request(),fn=(req.url().match(/rpc\/([a-z0-9_]+)/)||[])[1];
     if(!fn)return r.abort();
     if(req.method()==='OPTIONS')return r.fulfill({status:204,headers:CORS});
-    const body=JSON.parse(req.postData()||'{}');srv.log.push({fn,body});
+    const body=JSON.parse(req.postData()||'{}');if(fn!=='rally10_on')srv.log.push({fn,body});
     const a=await (srv.modo[fn]?srv.modo[fn](body):srv.def(fn,body));
     if(a==='abort')return r.abort();
     return r.fulfill({status:a.status,headers:CORS,contentType:'application/json',body:J(a.body)});};
@@ -83,28 +84,28 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   const srv=servidor();
   const {p,ctx}=await open(b,srv);
 
-  console.log('1. Envío: 10 tramos x 12 carros x seco/mojado');
+  console.log('1. Envío: 24 tramos x 16 carros x seco/mojado');
   const combos=await p.evaluate(()=>FREE.filter(hasBoard).map(i=>({si:i,id:STAGES[i].id})));
   const CID=await p.evaluate(()=>CARS.map(c=>c.id)),esperado=[];
-  for(const c of combos)for(let car=0;car<12;car++)for(const wet of [false,true]){
+  for(const c of combos)for(let car=0;car<16;car++)for(const wet of [false,true]){
     const n=await p.evaluate(([si,car,wet])=>{settings.car=car;settings.rain=wet;return __fin(si);},[c.si,car,wet]);
     esperado.push({stage:c.id,car:CID[car],wet,n});}
   await p.evaluate(()=>toMenu('title'));
-  await until(()=>srv.de('rally7_submit').length>=240);
+  await until(()=>srv.de('rally7_submit').length>=768);
   const env=srv.de('rally7_submit').map(x=>x.body);
-  ok(env.length===240&&srv.log.every(x=>x.fn==='rally7_submit'),`240 envíos a rally7_submit (${env.length}) y ninguno a las tablas de antes`);
-  const malos=esperado.filter((e,i)=>{const x=env[i]||{};return !(x.p_stage===e.stage&&x.p_car===e.car&&x.p_wet===e.wet&&/lluvia/.test(x.p_cond)===e.wet&&!/regreso/.test(x.p_cond)&&
+  ok(env.length===768&&srv.log.every(x=>x.fn==='rally7_submit'),`768 envíos a rally7_submit (${env.length}) y ninguno a las tablas de antes`);
+  const malos=esperado.filter((e,i)=>{const x=env[i]||{};return !(x.p_stage===(e.stage==='portugal'?'portugal2':e.stage)&&x.p_car===e.car&&x.p_wet===e.wet&&/lluvia/.test(x.p_cond)===e.wet&&!/regreso/.test(x.p_cond)&&
     x.p_time_ms===90000&&x.p_cp.length===e.n&&x.p_name&&x.p_player&&Object.keys(x).sort().join()==='p_car,p_cond,p_cp,p_name,p_player,p_stage,p_time_ms,p_wet');});
-  ok(combos.length===10&&malos.length===0,'p_stage, p_car, p_wet, p_cond y p_cp correctos en las 240 combinaciones '+J(malos.slice(0,3)));
-  ok(new Set(env.map(x=>x.p_stage+x.p_car+x.p_wet)).size===240,'240 tablas distintas');
+  ok(combos.length===24&&malos.length===0,'p_stage, p_car, p_wet, p_cond y p_cp correctos en las 768 combinaciones (el Portugal rehecho, a su tabla nueva) '+J(malos.slice(0,3)));
+  ok(new Set(env.map(x=>x.p_stage+x.p_car+x.p_wet)).size===768,'768 tablas distintas');
 
   console.log('2. Lo que no envía y el rally clásico');
   srv.log.length=0;
   await p.evaluate(()=>{settings.car=1;settings.rain=false;settings.rev=true;__fin(0);});
-  const regreso=await p.evaluate(()=>{__card();const h=$('finRank').hidden;settings.rev=false;toMenu('title');return h;});
+  const regreso=await p.evaluate(()=>{__card();const h=!$('finRank').hidden&&/De regreso no hay tabla mundial/.test($('finRank').textContent);settings.rev=false;toMenu('title');return h;});
   await p.evaluate(()=>{startTut();S.mode='run';S.t=50;finishRace();__card();toMenu('title');});
   await sleep(500);
-  ok(regreso&&srv.log.length===0,'ni el regreso ni el tramo guiado envían nada ('+srv.log.map(x=>x.fn)+')');
+  ok(regreso&&srv.log.length===0,'ni el regreso (la tarjeta dice por qué) ni el tramo guiado envían nada ('+srv.log.map(x=>x.fn)+')');
   await p.evaluate(()=>{settings.car=1;startRally();for(let k=0;k<RALLY.length;k++){__meta(90+k);if(k<RALLY.length-1)$('nextBtn').click();}});
   await until(()=>srv.de('rally7_submit').length>=6);
   const rs=srv.de('rally7_submit').map(x=>x.body),ry=rs.filter(x=>x.p_stage==='rally2');
@@ -122,7 +123,7 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   await p.evaluate(()=>{settings.car=0;settings.rain=false;settings.stage=0;$('finRank').click();});await cargada(p);
   s=await lb(p);let q=srv.de('rally6_top').map(x=>x.body).pop();
   ok(q&&q.p_stage==='asfalto'&&J(q.p_cars)==='["lino"]'&&q.p_wet===true&&q.p_limit===10,'pide asfalto, Lino 208, mojado ('+J(q&&[q.p_stage,q.p_cars,q.p_wet])+')');
-  ok(/^TC3 · Alemania · Lino 208 · Mojado$/.test(s.title)&&/TC3\|R4\|Lino 208\|Mojado/.test(s.on),'título y filtros de esa pasada: '+s.title);
+  ok(/^Rebental · Alemania · Lino 208 · Mojado$/.test(s.title)&&/\|Rebental\|R4\|Lino 208\|Mojado/.test(s.on),'título y filtros de esa pasada: '+s.title);
   ok(await p.evaluate(()=>settings.car===0&&!settings.rain&&settings.stage===0),'sin tocar los ajustes');
   ok(s.msg==='Aún no hay tiempos con este carro. ¡Sé el primero!','tabla vacía: '+s.msg);
 
@@ -133,21 +134,21 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   await p.evaluate(()=>__abrir());await lista(p,2);
   s=await lb(p);q=srv.de('rally6_top').pop().body;
   ok(q.p_stage==='bosque'&&J(q.p_cars)==='["r2"]'&&q.p_wet===false&&q.p_player,'Clasificación abre con el tramo, coche y clima de los ajustes');
-  ok(/^TC1 · Finlandia 2 · Nopal R2 · Seco2 pilotos$/.test(s.title),'título: '+s.title);
+  ok(/^Mäntymäki · Finlandia · Nopal R2 · Seco2 pilotos$/.test(s.title),'título: '+s.title);
   ok(s.rows[0].small==='Verano · De noche'&&!/Rally/.test(s.rows[0].small),'la fila solo lleva condiciones ('+s.rows[0].small+')');
   ok(s.rows[0].nm.startsWith('<img')&&await p.evaluate(()=>!window.__xss&&!$('lbList').querySelector('img')),'un nombre con HTML se escapa');
   const aj=s.aj;let bien=true;
-  for(const [sel,k,campo,valor] of [['#lbTabs',1,'p_stage','nieve'],['#lbCls',0,'p_cars',null],['#lbCls',1,'p_cars',['r1','lince']],['#lbCar',1,'p_cars',['lince']],['#lbCar',1,'p_cars',['r1','lince']],['#lbCls',3,'p_cars',['fiera']],['#lbCls',5,'p_cars',['subito']],['#lbCls',6,'p_cars',['coloso','centella','saeta','coyote']],['#lbCar',3,'p_cars',['coyote']],['#lbCls',4,'p_cars',['lino','rayo']],['#lbCar',0,'p_cars',['lino']],['#lbWet',1,'p_wet',true],['#lbTabs',6,'p_stage',null],['#lbWet',0,'p_wet',false]]){
+  for(const [sel,k,campo,valor] of [['#lbTabs',1,'p_stage','bjork'],['#lbSt',1,'p_stage','nieve'],['#lbCls',0,'p_cars',null],['#lbCls',1,'p_cars',['r1','lince','yarara1']],['#lbCar',1,'p_cars',['lince']],['#lbCar',1,'p_cars',['r1','lince','yarara1']],['#lbCar',2,'p_cars',['yarara1']],['#lbCls',3,'p_cars',['fiera']],['#lbCls',5,'p_cars',['subito','mitico','lino206']],['#lbCls',6,'p_cars',['coloso','centella','saeta','coyote']],['#lbCar',3,'p_cars',['coyote']],['#lbCls',4,'p_cars',['lino','rayo']],['#lbCar',0,'p_cars',['lino']],['#lbWet',1,'p_wet',true],['#lbTabs',6,'p_stage','riudecanyes'],['#lbTabs',3,'p_stage','xisto'],['#lbSt',1,'p_stage','portugal2'],['#lbWet',0,'p_wet',false]]){
     const n=srv.de('rally6_top').length;
     await p.evaluate(()=>{LB.cache={};});await p.click(`${sel} button >> nth=${k}`);await until(()=>srv.de('rally6_top').length>n);await lista(p,2);
-    const x=srv.de('rally6_top').pop().body,v=valor===null&&campo==='p_stage'?await p.evaluate(()=>LB_BOARDS[6]):valor;s=await lb(p);
+    const x=srv.de('rally6_top').pop().body,v=valor;s=await lb(p);
     const foco=await p.evaluate(([sel,k])=>document.activeElement===document.querySelectorAll(sel+' button')[k],[sel,k]);
-    const varios=!x.p_cars||x.p_cars.length>1,bueno=J(x[campo])===J(v)&&foco&&s.rows[1].nm===(x.p_cars||['todos']).join('+')+x.p_wet&&varios===/^(Titán|Coloso|Lino)/.test(s.rows[1].small);if(!bueno)console.log('       ',sel,k,J(x),s.foco);bien=bien&&bueno;}
+    const varios=!x.p_cars||x.p_cars.length>1,bueno=J(x[campo])===J(v)&&foco&&s.rows[1].nm===(x.p_cars||['todos']).join('+')+x.p_wet&&varios===/^(Titán|Coloso|Lino|Súbito)/.test(s.rows[1].small);if(!bueno)console.log('       ',sel,k,J(x),s.foco);bien=bien&&bueno;}
   ok(bien,'cada tramo, categoría, carro y piso pide lo suyo, el foco se queda y la fila dice el carro sólo si hay varios');
-  s=await lb(p);ok(s.on==='TC7|R4|Lino 208|Seco','cambiar de tramo conserva coche y piso ('+s.on+')');
+  s=await lb(p);ok(s.on==='|Serra das Fragas|R4|Lino 208|Seco','cambiar de tramo conserva coche y piso ('+s.on+')');
   ok(s.aj===aj,'los filtros no cambian los ajustes del juego');
   const n0=srv.de('rally6_top').length;await p.click('#lbTabs button >> nth=0');await lista(p,2);
-  await p.click('#lbTabs button >> nth=6');await lista(p,2);
+  await p.click('#lbTabs button >> nth=3');await lista(p,2);
   ok(srv.de('rally6_top').length-n0<=1,'una tabla ya leída sale de la caché (tramo, coche y piso)');
 
   console.log('5. Una respuesta lenta y vieja no pisa la nueva');
@@ -163,7 +164,7 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   await p.evaluate(()=>{settings.car=1;LB.cache={};__abrir();});await cargada(p);
   const foco=async()=>(await lb(p)).foco;
   const hasta=async(tecla,re)=>{const v=[];for(let i=0;i<8;i++){await p.keyboard.press(tecla);v.push(await foco());if(re.test(v[v.length-1]))return true;}console.log('       ',v.join(' > '));return false;};
-  ok(await foco()==='lbTabs:TC1','el foco entra en la pestaña pulsada ('+await foco()+')');
+  ok(await foco()==='lbTabs:','el foco entra en la pestaña pulsada ('+await foco()+')');
   ok(await hasta('ArrowDown',/^lbCls:/),'flecha abajo llega a la categoría');
   ok(await hasta('ArrowDown',/^lbCar:/),'y luego al carro');
   ok(await foco()==='lbCar:Lanza R2'||await hasta('ArrowRight',/^lbCar:Lanza/),'flechas entre carros');await p.keyboard.press('Enter');await cargada(p);
@@ -177,9 +178,9 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   console.log('7. Textos en inglés');
   await p.evaluate(()=>{settings.lang='en';applyLang();settings.car=1;settings.rain=false;LB.cache={};__abrir();});await cargada(p);
   s=await lb(p);
-  ok(s.msg==='No times with this car yet. Be the first!'&&/^SS1 .* · Nopal R2 · Dry$|· Nopal R2 · Dry$/.test(s.title),'vacía y título: '+s.title);
+  ok(s.msg==='No times with this car yet. Be the first!'&&/^Mäntymäki · Finland · Nopal R2 · Dry$/.test(s.title),'vacía y título: '+s.title);
   ok(await p.evaluate(()=>$('lbCar').getAttribute('aria-label')==='Car'&&$('lbWet').getAttribute('aria-label')==='Surface'&&$('lbWet').textContent==='DryWet'),'Car, Surface, Dry, Wet');
-  await p.click('#lbTabs button >> nth=10');await p.click('#lbCls button >> nth=0');await cargada(p);s=await lb(p);
+  await p.click('#lbTabs button >> nth=8');await p.click('#lbCls button >> nth=0');await cargada(p);s=await lb(p);
   ok(/All cars · Dry$/.test(s.title)&&s.msg==='No times yet. Be the first!','rally: '+s.title);
   await p.evaluate(()=>{settings.lang='es';applyLang();toMenu('title');});
   ok(await p.evaluate(()=>$('lbCar').getAttribute('aria-label')==='Carro'&&$('lbWet').getAttribute('aria-label')==='Piso'),'y en español Carro y Piso');
@@ -214,7 +215,7 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   delete srv.modo.rally7_submit;
   for(const [w,h] of [[1440,900],[1180,820],[844,390],[667,375],[390,844],[360,640]]){
     await p.setViewportSize({width:w,height:h});
-    for(const [tab,nombre] of [[0,'tramo'],[10,'rally']]){
+    for(const [tab,nombre] of [[0,'tramo'],[8,'rally']]){
       await p.evaluate(tab=>{toMenu('title');LB.cache={};settings.car=8;settings.rain=false;$('btnLb').click();if(tab)$('lbTabs').children[tab].click();},tab);
       await lista(p,tab?10:11);await sleep(400);
       const m=await p.evaluate(()=>{const P=document.querySelector('.lbPanel'),C=P.querySelector('.lbCtl'),M=P.querySelector('.lbMain'),R=P.getBoundingClientRect(),out=[];
@@ -230,7 +231,7 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
       const port=h>w;
       ok(m.out.length===0&&m.abajo,`${w}x${h} ${nombre}: nada se sale ${m.out.slice(0,4).join('; ')}`);
       ok(m.bajos.length===0,`${w}x${h} ${nombre}: botones de 44 px o más ${m.bajos.join('; ')}`);
-      ok(port?(!m.dos&&m.cols===6):(m.dos&&m.cols===4&&m.izqCabe),`${w}x${h} ${nombre}: ${port?'una columna, tramos 6x2':'dos columnas ('+m.izq+' px), tramos 4x3 sin scroll a la izquierda'} [${m.dos} ${m.cols} ${m.scroll}]`);
+      ok(port?(!m.dos&&m.cols===9):(m.dos&&m.cols===5&&m.izqCabe),`${w}x${h} ${nombre}: ${port?'una columna, países en una fila':'dos columnas ('+m.izq+' px), países en dos filas, sin scroll a la izquierda'} [${m.dos} ${m.cols} ${m.scroll}]`);
       await p.screenshot({path:path.join(OUT,`lb-${w}x${h}-${nombre}.png`)});
       // el nombre (abajo del todo) se puede alcanzar desplazando
       ok(await p.evaluate(()=>{$('lbNameOk').scrollIntoView({block:'nearest'});const r=$('lbNameOk').getBoundingClientRect();const v=r.top>=0&&r.bottom<=innerHeight;
@@ -239,14 +240,20 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   delete srv.modo.rally6_top;
   await ctx.close();
 
+  console.log('9b. Con el SQL v10 sin aplicar: lo nuevo no se manda y se explica');
+  {const srv=servidor();srv.modo.rally10_on=()=>({status:404,body:{}});const {p,ctx}=await open(b,srv),F=(id,c)=>p.evaluate(([id,c])=>{toMenu('title');settings.car=CARS.findIndex(q=>q.id===c);__fin(STAGES.findIndex(q=>q.id===id));__card();},[id,c]);
+    for(const [id,c] of [['terra','r2'],['portugal','r1'],['bosque','mitico']]){await F(id,c);await espera(p,()=>/abre pronto/.test($('finRank').textContent));ok(!srv.log.length&&/abre pronto/.test(await txt(p,'finRank')),`${id} con ${c}: «${await txt(p,'finRank')}» y 0 envíos`);}
+    await F('bosque','r2');await until(()=>srv.log.length>0);ok(srv.log.map(x=>x.fn).join()==='rally7_submit','lo de siempre sí se manda');
+    await p.evaluate(()=>{settings.stage=STAGES.findIndex(q=>q.id==='terra');settings.car=1;__abrir();});await msgIs(p,'abre pronto');ok(/abre pronto/.test((await lb(p)).msg),'y en Tiempos se lee lo mismo');await ctx.close();}
+
   console.log('10. Servidor sin la temporada nueva (404): se avisa y NUNCA se escribe en las tablas de antes');
   {
     const srv=servidor();const {p,ctx}=await open(b,srv),no=()=>({status:404,body:{code:'PGRST202'}});
     for(const f of ['rally7_submit','rally6_submit','rally6_week_submit','rally6_week_top','rally6_top','rally7_week_submit','rally7_week_top'])srv.modo[f]=no;
-    await p.evaluate(()=>{__fin(0);__card();});await espera(p,()=>/todavía no está activa/.test($('finRank').textContent));
+    await p.evaluate(()=>{__fin(0);__card();});await espera(p,()=>/abre pronto/.test($('finRank').textContent));
     ok(/Tu tiempo se guarda aquí/.test(await txt(p,'finRank')),'la meta lo dice: '+await txt(p,'finRank'));
-    await p.evaluate(()=>{toMenu('title');__fin(1);__card();});await espera(p,()=>/todavía no está activa/.test($('finRank').textContent));
-    await p.evaluate(()=>__abrir());await msgIs(p,'todavía no está activa');await sleep(300);
+    await p.evaluate(()=>{toMenu('title');__fin(1);__card();});await espera(p,()=>/abre pronto/.test($('finRank').textContent));
+    await p.evaluate(()=>__abrir());await msgIs(p,'abre pronto');await sleep(300);
     ok(srv.log.map(x=>x.fn).join()==='rally7_submit,rally6_submit','pregunta por la función nueva y por la de antes, y nada más en toda la sesión ('+srv.log.map(x=>x.fn)+')');
     await ctx.close();
   }

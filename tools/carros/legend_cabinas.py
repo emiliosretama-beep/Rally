@@ -5,7 +5,8 @@ y guarda aparte lo que se mueve: volante, palanca, freno de mano y pedales, con 
 import base64, glob, io, json, math, pathlib, struct, sys
 import numpy as np
 from PIL import Image
-CAR = {'centella': 'lancia_037_legend', 'coloso': 'audi_quattro_s1_legend', 'saeta': 'lancia_stratos_legend', 'coyote': 'porsche_911_legend'}
+import json as _j, os as _o  # carpeta de cada modelo: en un archivo local que no se sube (tools/carros/LEEME.md)
+_N = _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '.', 'modelos.local.json'))); CAR = {k: _N[k] for k in ['centella', 'coloso', 'saeta', 'coyote']}
 if len(sys.argv) > 3: CAR = {sys.argv[3]: sys.argv[4]}  # un solo carro: id y nombre del GLB
 MOV = ['volante', 'palanca_cambios', 'freno_mano', 'pedal_embrague', 'pedal_freno', 'pedal_acelerador', 'aguja_rpm', 'aguja_velocidad']
 AQUI = pathlib.Path(sys.argv[2]); b64 = lambda a: base64.b64encode(a.tobytes()).decode()

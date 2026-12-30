@@ -4,7 +4,8 @@ Igual que dev-ambiente/src/carros/empacar.py, pero la librea viene en PNG aparte
 import base64, glob, io, json, pathlib, struct, sys
 import numpy as np
 from PIL import Image
-CAR = {'centella': 'lancia_037_legend', 'coloso': 'audi_quattro_s1_legend', 'saeta': 'lancia_stratos_legend', 'coyote': 'porsche_911_legend'}
+import json as _j, os as _o  # carpeta de cada modelo: en un archivo local que no se sube (tools/carros/LEEME.md)
+_N = _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '.', 'modelos.local.json'))); CAR = {k: _N[k] for k in ['centella', 'coloso', 'saeta', 'coyote']}
 if len(sys.argv) > 3: CAR = {sys.argv[3]: sys.argv[4]}  # un solo carro: id y nombre del GLB
 EM = {'faro_luz': [1.75, 1.75, 1.65], 'calavera': [1.2, .10, .09], 'luz_roja': [1.3, .1, .08], 'luz_naranja': [1.25, .5, .08]}
 AQUI = pathlib.Path(sys.argv[2]); Z = pathlib.Path(sys.argv[1]); LJ = json.loads((Z / 'libreas/libreas.json').read_text())

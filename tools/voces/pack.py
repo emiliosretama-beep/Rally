@@ -17,9 +17,10 @@ def proc(path,lang):
     af=f'atempo={TEMPO[lang]}' if TEMPO[lang]!=1 else 'anull'
     subprocess.run(['ffmpeg','-loglevel','error','-y','-i',w,'-af',af,'-ar','24000','-ac','1','-b:a','48k',m],check=True)
     return base64.b64encode(open(m,'rb').read()).decode(), len(a)/sr/TEMPO[lang]
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','carga'));from partir import juntar,partir
 def main():
   es,en=sys.argv[1],sys.argv[2];html=sys.argv[3] if len(sys.argv)>3 else os.path.join(os.path.dirname(__file__),'..','..','index.html')
-  s=open(html,encoding='utf-8').read();a=s.find('<script id="vo-data">');old=json.JSONDecoder().raw_decode(s[s.index('const VO_DATA=',a)+14:])[0] if a>=0 else {}
+  s=juntar(open(html,encoding='utf-8').read());a=s.find('<script id="vo-data">');old=json.JSONDecoder().raw_decode(s[s.index('const VO_DATA=',a)+14:])[0] if a>=0 else {}
   data={};tot=0
   for lang,dirp in (('es',es),('en',en)):
     if dirp=='-':data[lang]=old[lang];tot+=sum(map(len,old[lang].values()));continue
@@ -31,5 +32,5 @@ def main():
   if a>=0:b=s.index('</script>\n',a)+len('</script>\n');s=s[:a]+block+s[b:]
   else:
     i=s.rfind('<script>');s=s[:i]+block+s[i:] # justo antes del script principal
-  open(html,'w',encoding='utf-8').write(s);print('clips:',sum(len(v) for v in data.values()),'· base64:',round(tot/1024),'KB')
+  open(html,'w',encoding='utf-8').write(partir(s));print('clips:',sum(len(v) for v in data.values()),'· base64:',round(tot/1024),'KB')
 main()

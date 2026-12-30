@@ -35,8 +35,8 @@ cortar más, así que los tiempos no son del todo comparables con los de la vers
 
 ## Velocidades, caja, reversa y ambientes (24 de diciembre)
 
-- Velocidad máxima en asfalto (`CARS.top`): Titán 200, Lince 201, Nopal y Lanza 200, Fiera 185, Lino y Rayo 180 km/h. Fuentes: ficha del Toyota GR Yaris Rally1 (201),
-  Hyundai i20 N Rally1 (unos 200), Škoda Fabia RS Rally2 (unos 200), Ford Fiesta Rally3 (115 mph). **Estimadas**, sin dato publicado: Lanza (como el Nopal), Lino y Rayo.
+- Velocidad máxima en asfalto (`CARS.top`): Titán 200, Lince 201, Nopal y Lanza 200, Fiera 185, Lino y Rayo 180 km/h. Fuentes: fichas públicas de carros de cada categoría: Rally1 (200 y 201),
+  Rally2 (unos 200) y Rally3 (115 mph). **Estimadas**, sin dato publicado: Lanza (como el Nopal), Lino y Rayo.
   En grava y nieve, proporcionalmente menos. El arranque y el agarre en curva son los de antes; las medallas y los rivales están recalculados.
 - Caja de cinco marchas en los siete, como los de verdad.
 - En reversa el volante ya no se invierte. El piloto automático levanta antes de los saltos.
@@ -59,12 +59,12 @@ Quinta categoría, con nombres inventados. Los modelos salen de `rally_legend.zi
 
 | Carro | id | Inspirado en | Potencia y peso | Tracción | Marchas | Punta |
 |---|---|---|---|---|---|---|
-| Coloso 85 | `coloso` | Audi Sport quattro S1 E2 | 476 CV, 1090 kg (Audi) | 4×4 | 6 | 235 km/h (146 mph) |
-| Centella 82 | `centella` | Lancia Rally 037 Evo 2 | 325 CV, 960 kg | trasera | 5 (ZF) | 220 km/h, la del 037 de calle |
-| Saeta 74 | `saeta` | Lancia Stratos Grupo 4 | 280 CV, 880 kg | trasera | 5 | 213 km/h |
-| Coyote 84 | `coyote` | Porsche 911 SC RS | 255 CV, 960 kg | trasera | 5 | 250 km/h, la del de calle |
+| Coloso 85 | `coloso` | Grupo B, 1985 | 476 CV, 1090 kg | 4×4 | 6 | 235 km/h (146 mph) |
+| Centella 82 | `centella` | Grupo B, 1982 | 325 CV, 960 kg | trasera | 5 (ZF) | 220 km/h, la de la versión de calle |
+| Saeta 74 | `saeta` | Grupo 4, 1974 | 280 CV, 880 kg | trasera | 5 | 213 km/h |
+| Coyote 84 | `coyote` | Grupo B, 1984 | 255 CV, 960 kg | trasera | 5 | 250 km/h, la del de calle |
 
-- Las fuentes no coinciden del todo (el S1 aparece entre 235 y 249 km/h; el Stratos, entre 265 y 320 CV). No hay ficha oficial de punta de ninguno.
+- Las fuentes no coinciden del todo (el Coloso aparece entre 235 y 249 km/h; el Saeta, entre 265 y 320 CV). No hay ficha oficial de punta de ninguno.
 - `rwd`, `rearK` y `pR` dan el carácter: por debajo de `rearK` 1,05 trompean y se atoran en las horquillas de asfalto.
 - `cola` (grados): los de tracción trasera abren la cola a la vista en todas las curvas, con humo, marcas y contravolante (`colaVe`, `colaPon`): unos 4° en las abiertas y 11° de tope en las horquillas. El Coloso (4×4), sólo en las horquillas. Es sólo dibujo, pedido así por Emilio:
   la trayectoria y los tiempos son los mismos. No se aplica desde la cabina.
@@ -90,7 +90,7 @@ Pasos para activarla: `ranking/README.md`.
   página de itch.io para que vaya en el mensaje. `RT_V` se sube si cambia un trazado.
 - **Tramos rehechos**, los tres hechos a mano y con las cuatro estaciones:
   - **Harjuvaara** (3,1 km, antes 2,0): grava gris y ancha entre muros de bosque, en olas, con la casa amarilla y un salto de casi 50 m, lago, granja, campos y un trozo estrecho.
-    Referencias: Škoda Storyboard, Autosport, Crash.net, DirtFish, Wikipedia y las portadas de los videos a bordo de Ouninpohja (WRC). El trazado es inventado.
+    Referencias: prensa de rally, Wikipedia y las portadas de los videos a bordo de Ouninpohja. El trazado es inventado.
   - **Bosque de pinos** (2,4 km): revirado, tres horquillas, cresta con salto, bajada fuerte, aserradero y puente.
   - **Colinas del norte** (2,6 km): lomas, barranco, muros de piedra, molinos, salto de 54 m y montaña rusa.
   - Piezas nuevas en `genDecorCD`: `tunel`, `muros`, `logs`, color por casa en `farms`, zonas `slope`, `moor` y `gorge`.
@@ -99,7 +99,7 @@ Pasos para activarla: `ranking/README.md`.
 
 ## Suecia, Valle helado, Portugal y Puerto de montaña rehechos (24 de diciembre, DEV)
 
-Los cuatro son inventados y hechos a mano (`tools/tramos/defs4.js`). Referencias: guías de tramos y avances de WRC, Pirelli, Hyundai y Wikipedia, y portadas y cuadros de videos a bordo.
+Los cuatro son inventados y hechos a mano (`tools/tramos/defs4.js`). Referencias: guías de tramos, prensa de rally y Wikipedia, y portadas y cuadros de videos a bordo.
 
 - **Tallsjön** (Suecia, 2,8 km): bosque blanco de escarcha (`frost`, `geoPine('f')`), bancos de nieve irregulares y claros (`banks`, `bankH`), la granja roja, un salto de casi 40 m con
   tablas de distancia (`tablas`, `geoTabla`), el lago helado y olas hasta la meta.
@@ -138,7 +138,7 @@ Los cuatro son inventados y hechos a mano (`tools/tramos/defs4.js`). Referencias
 - La nota "Túnel" sale sólo en la tarjeta: la voz grabada no tiene esa palabra.
 - **Hielo:** un comentario se comía el código que pinta las placas (`iceCanvas`), desde noviembre. Ya se ven, también en Tallsjön y Valle helado, y acaban en punta.
 - Prueba nueva: `node test/tunel.test.js`.
-- Inspiración: el tramo nocturno de 2024 con bengalas rojas (onboard de Evans en YouTube), el aviso de la FIA de 2026 sobre bengalas y niebla (DirtFish) y las carreteras talladas de Combe Laval. La idea de entrar en seco y salir a lo
+- Inspiración: el tramo nocturno de 2024 con bengalas rojas (onboard de Evans en YouTube), el aviso de la FIA de 2026 sobre bengalas y niebla y las carreteras talladas de Combe Laval. La idea de entrar en seco y salir a lo
   resbaladizo viene de un extracto de Motorsport.com sobre 2021 que no se pudo abrir para comprobarlo.
 
 ## Piso del Bosque de pinos y sombra del carro (24 de diciembre, DEV)
@@ -331,7 +331,7 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 
 ## Portugal con tres tramos y más detalle en todos (29.12-B, sólo DEV)
 
-**Los tres trazados** (`tools/tramos/defs7.js` comprueba ritmo, cruces y perfil, y dibuja los mapas). Al autor no le gustó el primer diseño (29.12-B): era recta-curva-recta, ninguna curva enlazada y 69 a 75 % de recta. Rehechos en la **29.12-C**, siguiendo el orden de momentos de las guías reales (AutoSport.pt y DirtFish):
+**Los tres trazados** (`tools/tramos/defs7.js` comprueba ritmo, cruces y perfil, y dibuja los mapas). Al autor no le gustó el primer diseño (29.12-B): era recta-curva-recta, ninguna curva enlazada y 69 a 75 % de recta. Rehechos en la **29.12-C**, siguiendo el orden de momentos de las guías reales (prensa de rally):
 - `xisto` · Vale do Xisto · corto, 1.5 km (Lousã): curva tras curva subiendo entre árboles, la cresta, cascada de cinco horquillas con la aldea a la vista, dos esquinas empedradas entre las casas y el salto del puente.
 - `portugal` · Serra das Fragas · medio, 2.4 km (Fafe): eucaliptos, la aldea, la sierra pelada casi a fondo, primer salto, bajada en horquillas, cruce de asfalto, horquilla en subida, rápidas y el gran salto a 300 m de la meta. **Cambia el trazado del tramo que ya se corre en itch.io**: récords `@4` y `sinTabla:true` hasta el SQL.
 - `cerdeiro` · Monte Cerdeiro · largo, 3.8 km (Amarante): bosque ancho con ritmo, horquilla, puente, subida, la villa, 800 m de asfalto, horquilla de asfalto a tierra, la cresta, los peñascos, el gran salto y la bajada más empinada con la meta en plena frenada.
@@ -364,7 +364,7 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 ## Finlandia con tres tramos: Aaltokangas (29.12-I, sólo DEV)
 
 - Portugal quedó aprobado por el autor (29 de diciembre) y pidió seguir con Finlandia. Ya tenía mediano (`bosque`, Mäntymäki, 2.4 km) y largo (`finlandia`, Harjuvaara, 3.4 km): faltaba el **corto**, `aalto` · Aaltokangas, 1.6 km. Los otros dos no cambian.
-- Sigue el orden de Ruuhimäki según la guía de DirtFish: camino estrecho y rápido, un trozo de asfalto (aquí, la calle de un pueblo de madera), bosque junto al lago y, en el camino principal, **cinco saltos seguidos a fondo** cada 88 m, con el grande 52 m antes de la meta. Curvas, nombre y lugar son inventados.
+- Sigue el orden de Ruuhimäki según la guía del rally: camino estrecho y rápido, un trozo de asfalto (aquí, la calle de un pueblo de madera), bosque junto al lago y, en el camino principal, **cinco saltos seguidos a fondo** cada 88 m, con el grande 52 m antes de la meta. Curvas, nombre y lugar son inventados.
 - Trazado `AA` en `tools/tramos/defs7.js`. Las olas del final son perfil (±1.2 m) más `kicks` crecientes (0.75 a 1.9 m). El piloto automático vuela en los cinco (0.3 a 1.2 s) y no se sale, ni de regreso.
 - Una granja (`farms`) puesta por dentro de una esquina cae encima del camino: probar siempre el tramo con el piloto antes de darlo por bueno.
 - `nuevo:true`: sin tabla mundial hasta el SQL. Hereda estaciones, luz y sonidos de `finlandia`. Oro con el Lince: 67 s.
@@ -439,7 +439,7 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 ## Cada carro con su motor (29.12-P, sólo DEV)
 
 - El autor pidió el sonido real de cada carro, empezando por un Rally2. No hay ninguna grabación libre de un Rally2 actual; lo más cercano es un auto de rally con el micrófono en el escape (banco `rally`), y por dentro la cabina de carreras que ya estaba.
-- Nuevos bancos: `rally` (R1, Lince, Nopal, Lanza), `flat6` (Saeta) y `subaru` (Súbito: bóxer con los armónicos de un escape bóxer turbo real; los medios órdenes dan el borboteo). `seis` sigue en Coloso y Coyote: al Coloso le falta un cinco cilindros de verdad (hay un video CC BY 3.0 en Wikimedia; el 29 de diciembre rechazaba descargas por exceso de peticiones).
+- Nuevos bancos: `rally` (R1, Lince, Nopal, Lanza), `flat6` (Saeta) y `boxer` (Súbito: bóxer con los armónicos de un escape bóxer turbo real; los medios órdenes dan el borboteo). `seis` sigue en Coloso y Coyote: al Coloso le falta un cinco cilindros de verdad (hay un video CC BY 3.0 en Wikimedia; el 29 de diciembre rechazaba descargas por exceso de peticiones).
 - Comprobado por octavas contra tres autos de rally grabados al pasar en un rally: los modernos quedan a unos 5 dB o menos de 125 a 4000 Hz.
 - El audio de videos ajenos de YouTube no se copia; sirven de referencia si el autor manda un fragmento.
 
@@ -543,7 +543,7 @@ El autor pidió corto, medio y largo en cada país (24 en total), con referencia
 
 - **Coloso**: el exterior ya es medido (`q5_fuera`), antes era deducido. **Centella** (`c4_*`), **Saeta** (seis en V, `v6_*`) y **Coyote** (seis opuestos, `f6_*`): por fuera y a bordo. Antes el Saeta usaba la grabación del bóxer y el Coyote la del seis en línea, al revés.
 - **Súbito**: se queda como estaba (exterior medido, cabina deducida), ya aprobado. El video a bordo trae 5 s con la voz del copiloto encima y no sirve para medir; otro a bordo da un balance muy parecido al deducido.
-- `parecer.py` mide también seis cilindros. Los doce carros tienen banco propio por fuera y en cabina; las grabaciones genéricas (`rally`, `cabina`, `seis`, `flat6`, `cuatro`, `subaru`) quedan sólo como ingrediente y ya no van dentro del juego.
+- `parecer.py` mide también seis cilindros. Los doce carros tienen banco propio por fuera y en cabina; las grabaciones genéricas (`rally`, `cabina`, `seis`, `flat6`, `cuatro`, `boxer`) quedan sólo como ingrediente y ya no van dentro del juego.
 
 ## 29.12-AD — truenos de los clásicos como en los videos
 

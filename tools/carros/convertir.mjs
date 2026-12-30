@@ -1,7 +1,7 @@
 // Convierte los GLB de ERA Garaje al formato compacto del juego. Uso: node convertir.mjs carpeta_entrada salida.json [triangulos]
 import fs from 'fs';import {createRequire} from 'module';import {MeshoptSimplifier as S} from 'meshoptimizer';import {marca} from './aristas.mjs';const require=createRequire(import.meta.url);const {chromium}=require('playwright');
 const [,,IN,OUT,TRI='20000']=process.argv;await S.ready;S.useExperimentalFeatures=true;
-const CAR={r1:'hyundai_i20n_rally1',r2:'skoda_fabia_rs_rally2',lino:'peugeot_208_rally4'};
+const CAR=JSON.parse((await import('node:fs')).readFileSync(new URL('./modelos.local.json',import.meta.url),'utf8')); // carpeta de cada modelo (LEEME.md)
 const lee=f=>{const d=fs.readFileSync(f),n=d.readUInt32LE(12),j=JSON.parse(d.subarray(20,20+n)),b=d.subarray(20+n+8);const acc=i=>{const a=j.accessors[i],v=j.bufferViews[a.bufferView],o=b.byteOffset+(v.byteOffset||0)+(a.byteOffset||0),k={SCALAR:1,VEC2:2,VEC3:3}[a.type],T={5126:Float32Array,5125:Uint32Array,5123:Uint16Array}[a.componentType];return new T(b.buffer.slice(o,o+a.count*k*T.BYTES_PER_ELEMENT));};return {j,b,acc};};
 const srgb=c=>c<=0.0031308?c*12.92:1.055*Math.pow(c,1/2.4)-0.055;
 // malla única (posición en ejes del juego: +x delante, +y arriba, +z derecha), un material por vértice

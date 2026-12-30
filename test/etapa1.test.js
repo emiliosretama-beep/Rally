@@ -102,7 +102,7 @@ const RUN_TUT=()=>{
     ok(r.finShown&&r.mode==='finish','el tramo acaba con la tarjeta de meta del tutorial');
     ok(/¡Ya sabes correr!|You\'re ready to rally!/.test(r.finTitle),'la tarjeta de meta dice "¡Ya sabes correr!"');
     ok(r.finTime==='none','la tarjeta de meta oculta el tiempo ('+r.finTime+')');
-    ok(r.forced&&r.forced.car===1&&r.forced.season==='verano'&&r.forced.night===false&&r.forced.rain===false&&r.forced.rev===false&&r.forced.damage===false&&r.forced.stage==='bosque','durante el tutorial: coche 1, verano, de día, seco, ida, sin daños, en bosque');
+    ok(r.forced&&r.forced.car===5&&r.forced.season==='verano'&&r.forced.night===false&&r.forced.rain===false&&r.forced.rev===false&&r.forced.damage===false&&r.forced.stage==='bosque','durante el tutorial: el Rally3 (coche 5), verano, de día, seco, ida, sin daños, en bosque');
     const storeAfter=await p.evaluate(()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/best|rally|champ/.test(k))o[k]=localStorage.getItem(k);}return o;});
     ok(JSON.stringify(storeBefore)===JSON.stringify(storeAfter),'no se crea ni cambia ninguna clave best, rally o champ');
     ok(reqs.length===0,'0 peticiones a Supabase durante el tutorial ('+reqs.length+')');

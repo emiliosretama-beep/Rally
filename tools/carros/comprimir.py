@@ -29,11 +29,12 @@ def img(t):
     assert (np.array(Image.open(io.BytesIO(e.getvalue())).convert('RGBA')) == a).all(); r = base64.b64encode(e.getvalue()).decode(); return r if len(r) < len(t) else t
 def uno(x): return x[1], (img(x[1]) if x[0] == 'png' else geo(*x))
 if __name__ == '__main__':
-    f = sys.argv[1] if len(sys.argv) > 1 else 'born-to-rally-DEV.html'; s = open(f, encoding='utf8').read(); antes = len(s.encode()); L = {}
+    sys.path.insert(0, __file__.rsplit('/', 2)[0] + '/carga'); from partir import juntar, partir
+    f = sys.argv[1] if len(sys.argv) > 1 else 'born-to-rally-DEV.html'; s = juntar(open(f, encoding='utf8').read()); antes = len(s.encode()); L = {}
     for q in ('carros-data', 'legend-data'):
         i = s.index(f'<script id="{q}">'); t = s[i:s.index('</script>', i)]
         for k, v in re.findall(r'"([pnumci])":"([A-Za-z0-9+/=]{40,})"', t): L[v] = k
         for v in re.findall(r'"(iVBORw0KGgo[A-Za-z0-9+/=]+)"', t): L[v] = 'png'
     with ProcessPoolExecutor() as ex: C = dict(ex.map(uno, [(k, v) for v, k in L.items()]))
     s = re.sub(r'"([A-Za-z0-9+/=]{40,})"', lambda m: '"' + C.get(m[1], m[1]) + '"', s)
-    open(f, 'w', encoding='utf8').write(s); print(f'{len(C)} piezas: {antes/1e6:.2f} -> {len(s.encode())/1e6:.2f} MB')
+    s = partir(s); open(f, 'w', encoding='utf8').write(s); print(f'{len(C)} piezas: {antes/1e6:.2f} -> {len(s.encode())/1e6:.2f} MB')

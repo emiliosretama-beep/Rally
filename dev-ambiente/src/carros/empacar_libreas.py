@@ -4,11 +4,13 @@ Uso: python3 -I empacar_libreas.py CARPETA . En el juego se llaman por patrocina
 import base64, io, json, pathlib, sys
 from PIL import Image
 AQUI = pathlib.Path(__file__).resolve().parent; Z = pathlib.Path(sys.argv[1])
-L = {'r2': ('skoda_fabia_rs_rally2', [('solberg', 'Frenazzo 22'), ('mikkelsen', 'ERAGames 20'), ('lappi', 'Garrazo 34'), ('kajetanowicz', 'Nopalub 25')]),
-     'lanza': ('lancia_ypsilon_rally2', [('crugnola', 'Garrazo 1'), ('gonay', 'Gravazul 9'), ('verde7', 'Garrazo 7')]),
-     'fiera': ('ford_fiesta_rally3', [('armstrong', 'ERAGames 59'), ('virves', 'Garrazo 58'), ('turkkan', 'Nopalub 54'), ('joona', 'Gravazul 59')]),
-     'lino': ('peugeot_208_rally4', [('palomo', 'Garrazo 46'), ('antunes', 'Gravazul 36'), ('kramer', 'Garrazo 14'), ('maior', 'Relampo 21')]),
-     'rayo': ('renault_clio_rally4', [('era28', 'ERA 28'), ('mabellini', 'Garrazo 28'), ('pieri', 'Turbo Taco 39'), ('21belga', 'Garrazo 21'), ('tsjoen', 'Gravazul 27')])}
+import json as _j, os as _o  # carpeta de cada modelo: en un archivo local que no se sube (tools/carros/LEEME.md)
+_N = _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '../../../tools/carros', 'modelos.local.json')))
+L = {'r2': (_N['r2'], [('solberg', 'Frenazzo 22'), ('mikkelsen', 'ERAGames 20'), ('lappi', 'Garrazo 34'), ('kajetanowicz', 'Nopalub 25')]),
+     'lanza': (_N['lanza'], [('crugnola', 'Garrazo 1'), ('gonay', 'Gravazul 9'), ('verde7', 'Garrazo 7')]),
+     'fiera': (_N['fiera'], [('armstrong', 'ERAGames 59'), ('virves', 'Garrazo 58'), ('turkkan', 'Nopalub 54'), ('joona', 'Gravazul 59')]),
+     'lino': (_N['lino'], [('palomo', 'Garrazo 46'), ('antunes', 'Gravazul 36'), ('kramer', 'Garrazo 14'), ('maior', 'Relampo 21')]),
+     'rayo': (_N['rayo'], [('era28', 'ERA 28'), ('mabellini', 'Garrazo 28'), ('pieri', 'Turbo Taco 39'), ('21belga', 'Garrazo 21'), ('tsjoen', 'Gravazul 27')])}
 J = json.loads((Z / 'libreas.json').read_text()); out = {}
 for k, (auto, ls) in L.items():
     out[k] = []

@@ -13,3 +13,8 @@ triángulos por carro y guarda la librea. Con `liso` como último argumento deja
 Los GLB originales no están en el repositorio.
 
 **Al final, siempre:** `python3 tools/carros/comprimir.py` (sin pérdida; baja cada carro a cerca de la mitad) y `node test/comprimido.test.js antes.html despues.html`.
+
+## modelos.local.json
+
+Dice en qué carpeta viene cada modelo: `{"r1": "carpeta_del_modelo", ...}`, con los ids del juego. No se sube al repositorio (está en `.gitignore`).
+Si falta, se vuelve a escribir mirando los nombres de las carpetas de la entrega.

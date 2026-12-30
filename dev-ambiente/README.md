@@ -40,17 +40,17 @@ resplandor: `test/luz.test.js` mide 0 % quemado en los 11 tramos, con un brillo 
 
 ## Carros
 
-Los tres GLB low-poly de ERAGames con su librea (`src/carros/empacar.py CARPETA`): Hyundai → Titán R1 (`r1`), Škoda → Nopal R2 (`r2`), Peugeot → Lino 208.
+Los tres GLB low-poly de ERAGames con su librea (`src/carros/empacar.py CARPETA`): Titán R1 (`r1`), Nopal R2 (`r2`) y Lino 208 (`lino`).
 En esos tres es sólo la carrocería: potencia, agarre, peso y choque no cambian. La decoración *De equipo* es la librea; los 4 colores de siempre siguen.
 
 ### Cuatro carros más
 
 | Carro | id | Modelo del zip | Clase | Carácter |
 |---|---|---|---|---|
-| Lince R1 | `lince` | Puma Rally1 | 4×4, 500 CV | menos potencia que el Titán, más agarre y freno |
-| Lanza R2 | `lanza` | Ypsilon Rally2 | 4×4, 290 CV | gira más rápido que el Nopal |
-| Fiera R3 | `fiera` | Fiesta Rally3 | 4×4, 235 CV | entre el Nopal y el Lino |
-| Rayo R4 | `rayo` | Clio Rally4 | 4×2, 212 CV | más estable que el Lino |
+| Lince R1 | `lince` | Rally1 | 4×4, 500 CV | menos potencia que el Titán, más agarre y freno |
+| Lanza R2 | `lanza` | Rally2 | 4×4, 290 CV | gira más rápido que el Nopal |
+| Fiera R3 | `fiera` | Rally3 | 4×4, 235 CV | entre el Nopal y el Lino |
+| Rayo R4 | `rayo` | Rally4 | 4×2, 212 CV | más estable que el Lino |
 
 Van al final de `CARS` (índices 3-6), así los récords y campeonatos guardados no cambian; `CAR_ORD` da el orden del garaje. `test/equilibrio.test.js`
 comprueba con el piloto automático que cada uno queda en su clase. **Clasificación online:** el servidor (`ranking/supabase.sql`) sólo acepta
@@ -68,7 +68,7 @@ La elegida se guarda por carro (`settings.libs`). Se llaman por patrocinador inv
 tiene la suya: volante, palanca, freno de mano y pedales se mueven con los mandos, y las pantallas muestran marcha, velocidad, vueltas, tramo y crono.
 Se ve la carrocería propia, con sus abolladuras, y el parabrisas se estrella con el daño.
 
-**Antes de vender:** los diseños se parecen a carros de Hyundai, Škoda, Peugeot, Ford, Lancia y Renault. El LEEME de los modelos lo avisa: hace falta permiso o cambiarles rasgos.
+**Antes de vender:** las formas se inspiran en carros de rally de verdad. El LEEME de los modelos lo avisa: hace falta permiso o cambiarles rasgos.
 
 ## Interfaz: portada → garaje → afuera → correr
 

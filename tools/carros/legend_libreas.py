@@ -3,10 +3,12 @@
 import base64, io, json, pathlib, sys
 from PIL import Image
 AQUI = pathlib.Path(sys.argv[2]); Z = pathlib.Path(sys.argv[1])
-L = {'centella': ('lancia_037_legend', [('tricolor', 'Turbo Taco 4'), ('negra', 'Nopalub 2'), ('celeste', 'Relampo 3')]),
-     'coloso': ('audi_quattro_s1_legend', [('pikes', 'Turbo Taco 1'), ('colores83', 'Garrazo 4'), ('roja', 'ERAGames 81')]),
-     'saeta': ('lancia_stratos_legend', [('azul', 'Gravazul 4'), ('roja', 'Nopalub 14'), ('olas', 'Gravazul 8')]),
-     'coyote': ('porsche_911_legend', [('safari', 'ERAGames 14'), ('celeste', 'Nopalub 3'), ('roja', 'Turbo Taco 14')]),
+import json as _j, os as _o  # carpeta de cada modelo: en un archivo local que no se sube (tools/carros/LEEME.md)
+_N = _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '.', 'modelos.local.json')))
+L = {'centella': (_N['centella'], [('tricolor', 'Turbo Taco 4'), ('negra', 'Nopalub 2'), ('celeste', 'Relampo 3')]),
+     'coloso': (_N['coloso'], [('pikes', 'Turbo Taco 1'), ('colores83', 'Garrazo 4'), ('roja', 'ERAGames 81')]),
+     'saeta': (_N['saeta'], [('azul', 'Gravazul 4'), ('roja', 'Nopalub 14'), ('olas', 'Gravazul 8')]),
+     'coyote': (_N['coyote'], [('safari', 'ERAGames 14'), ('celeste', 'Nopalub 3'), ('roja', 'Turbo Taco 14')]),
      'subito': (sys.argv[4] if len(sys.argv) > 4 else '', [('roja', 'Relampo 7'), ('2004', 'ERAGames 1'), ('99', 'Frenazzo 5'), ('95', 'Nopalub 4')]),
      'yarara1': (sys.argv[4] if len(sys.argv) > 4 else '', [('negra', 'Relampo 17'), ('roja', 'Garrazo 1'), ('finlandia', 'Frenazzo 97'), ('camuflaje', 'ERAGames 21')]),
      'mitico': (sys.argv[4] if len(sys.argv) > 4 else '', [('blanca', 'Garrazo 5'), ('tigre', 'Relampo 2'), ('rombos', 'Nopalub 30'), ('plata', 'ERAGames 85')]),
