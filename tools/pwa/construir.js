@@ -21,6 +21,7 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
  let ok=await esta();if(ok&&!navigator.onLine)return;if(!ok)pon('Guardando el juego… no cierres','Saving the game… keep it open');
  for(let i=0;!ok&&i<600;i++){await new Promise(r=>setTimeout(r,500));ok=await esta()&&!!g.active;}
  if(ok)pon('✓ Guardado: ya se puede jugar sin internet','✓ Saved: you can play offline');else pon('No se pudo guardar. Revisa tu internet y vuelve a abrir','Could not save. Check your connection and reopen');
+ while(document.getElementById('era-splash'))await new Promise(r=>setTimeout(r,300)); // el logo lo tapa: los 7 s cuentan desde que se quita
  setTimeout(()=>{A.hidden=true;},7000);
 }).catch(()=>{}));
 </script>
