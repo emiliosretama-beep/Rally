@@ -726,3 +726,12 @@ El autor grabó una carrera con la 30.12-G. En Media daba de 22 a 27 cuadros, ta
 - Baja con tope conserva hasta 1.5x de nitidez (`Tope.nitido`): ahí lo que ahoga es el procesador (sombras y objetos), no los píxeles. La resolución elástica sigue vigilando.
 - **Lupa de iOS**: al tocar dos veces y dejar el dedo en el Gas salía la lupa de texto encima del pedal, aun con `user-select:none`. Se para el `touchstart` en los pedales y la pista, sólo en carrera. **Falta confirmarlo en el iPhone.**
 
+## 30.12-I: con tope, nunca en Ultra a 13 cuadros
+
+Segunda grabación de Terra Blanca, con la 30.12-H y Ultra elegida: 25 s a 12-14 cuadros y luego 30 parejos en Baja a 1.50x. La causa era de la 30.12-H: comparó una medida del menú con otra de la carrera, dio por inútil bajar, volvió a Ultra y no lo intentaba en diez minutos.
+
+- Con tope decide sólo `Tope.pasa`, aparte de lo de siempre: 4.5 s por debajo de 26, o dos medidas por debajo de 21, y baja; de Alta o Ultra, derecho a Media. Sólo al llegar a Baja compara con el principio: si no ganó un 12 %, vuelve, nunca por encima de Media. Las medidas se borran al cargar un tramo.
+- En teléfono y tableta, con tope se empieza como mucho en Media (`Tope.movil`), y la calidad encontrada se recuerda tal cual.
+- `calidad-auto` prueba 72 carreras al azar: decide bien en todas. Con un 7 % en lugar del 12 % acertaba casi siempre, no siempre.
+- El **carro fantasma** se desvanece a menos de unos 8 m de la cámara: en la salida, desde la cabina, tapaba el parabrisas.
+
