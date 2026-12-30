@@ -764,3 +764,10 @@ El autor abrió el juego, tocó «Toca para entrar» y apareció en el garaje y 
 
 «Súbito Imperio» se montaba en los medidores en teléfonos en vertical (lo vio el chat de videos). `garCabe` achica el nombre hasta que quepa. `personalizar` mide ahora el texto y no la caja, con los 16 carros en 11 tamaños.
 
+## 30.12-O: voz nueva en inglés y paso a la estable
+
+- Voz inglesa elegida por el autor (chat de voces): 67 clips limpios, con `yL1`…, `tun` y `ytun`. Llevan el mismo casco que la española (`VO.play`). Comprobado: las 927 notas de los 24 tramos tienen clip en los dos idiomas.
+- `medir-notas` (umbral de cantidad bajado de 700 a 600: son 13 tramos con unas 780 notas por ritmo): 0 % sin decir y 0.4 % tarde como mucho, en inglés y en español.
+- `pon_voz.py` acepta la inglesa como cuarto argumento. **Nadie la ha oído todavía manejando.**
+- Prueba grande de la 30.12-N completa en verde (46 partes); la O sólo cambia el casco del inglés y se repitieron las de voz, túnel, menús y entrada.
+

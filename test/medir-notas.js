@@ -43,5 +43,5 @@ const PIL=[['rapido (Rally 1)',0,1e9],['normal (Rally 2)',1,1e9],['70 km/h',1,24
     console.log(n.padEnd(18),String(o.n).padStart(6),po(o.no,o.n).padStart(10),po(o.tarde,o.n).padStart(17),po(o.pronto,o.n).padStart(22),'   ',pc(v.map(x=>x.ant),.05),'/',pc(v.map(x=>x.ant),.5),'/',pc(v.map(x=>x.ant),.95),'  ',po(o.ficha=a.filter(x=>x.ficha<1).length,o.n),pc(a.map(x=>x.ficha),.05),'/',pc(a.map(x=>x.ficha),.5));return o;});
   if(process.env.PEORES)R.filter(x=>x.sev&&x.mar!=null&&x.q===2).sort((a,b)=>a.mar-b.mar).slice(0,14).forEach(x=>console.log(x.s,x.rev?'regreso':'ida','nota',x.i,'n'+x.sev,'margen',x.mar.toFixed(1)));
   if(errs.length)console.log('ERRORES',errs.slice(0,5));
-  const mal=errs.length||out.some(o=>o.n<700||(o.no+o.tarde)/o.n>0.04||o.pronto/o.n>0.02);console.log(mal?'FALLA: notas fuera de tiempo':'OK: menos del 4 % tarde o sin decir y del 2 % demasiado pronto');process.exitCode=mal?1:0;
+  const mal=errs.length||out.some(o=>o.n<600||(o.no+o.tarde)/o.n>0.04||o.pronto/o.n>0.02);console.log(mal?'FALLA: notas fuera de tiempo':'OK: menos del 4 % tarde o sin decir y del 2 % demasiado pronto');process.exitCode=mal?1:0;
 })();
