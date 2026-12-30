@@ -708,3 +708,11 @@ El autor grabó su iPhone (393×738 útiles dentro del visor): el botón quedaba
 - Prueba nueva: `alto` (todas las pantallas en 12 tamaños y los 24 tramos de 480 a 900 px de alto).
 - La versión pública tiene el mismo problema, más leve, sólo por debajo de unos 650 px (41 px fuera a 600).
 
+## 30.12-G: lo que se vio en las grabaciones del iPhone y la tableta
+
+- **Tope de 30 del aparato** (`Tope`): el iPhone del autor iba en bajo consumo (batería amarilla; en ese modo iOS deja las páginas en 30 cuadros). Con uno perdido de cada pocos, el promedio salía en 26 y la detección de antes no lo veía: minuto y medio a 0.85x y con paisaje ligero, sin ganar fluidez. Ahora se cuenta cuadro por cuadro (casi todos de 33 ms y ninguno más rápido) y en unos 7 s devuelve la nitidez. Simulado con uno perdido de cada seis: antes borroso el 95 % del tiempo; ahora, 2 % o menos. **Falta confirmarlo en el iPhone.**
+- Si hay tope, Opciones → Calidad lo dice y menciona el ahorro de batería.
+- **Meta**: los botones quedan fijos abajo y se desliza lo de arriba (`.finB` ya no es caja). En 393×738 «Repetición» y «Otro tramo» quedaban fuera. `alto` lo comprueba en 11 tamaños.
+- El aviso al cambiar de cámara sale chico y a un lado; antes tapaba el carro y la cuenta atrás.
+- Tableta con la 30.12-E, en Weinhalde de día y de noche: casi siempre de 53 a 60 cuadros (mínimo visto, 48), pero a 0.85x: la gráfica va al tope.
+
