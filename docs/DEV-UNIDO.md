@@ -780,3 +780,4 @@ Pedido del autor: «el tramo que jueguen sea el más fácil y el más corto». L
 - Los metros de cada lección están juntos en `TUT_T` (antes, repartidos por el código): frenar en la horquilla 1, freno de mano en la 2 y reintento en la 3. Si se cambia el trazado de Kakia hay que volver a medirlos.
 - La lección 4 dura hasta 14 s para que no se acabe antes de la curva a quien va despacio.
 - **Falta** que lo pruebe una persona que no conozca el juego.
+- `carga` se corre con el juego completo, no con la ligera: ésta conserva el Rally2 como primer carro y la prueba falla ahí.
