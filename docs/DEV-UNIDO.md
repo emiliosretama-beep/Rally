@@ -802,3 +802,4 @@ El autor la pidió para un vuelo. Un `.html` suelto no se abre como juego en el 
 - Aviso nuevo en pantalla: «Guardando el juego…» y «✓ Guardado: ya se puede jugar sin internet», que mira la copia de verdad. Si algo borra la copia, se vuelve a guardar al abrir con internet.
 - Lugar: carpeta `born-to-rally/` en la rama `main` de este repositorio (`emiliosretama-beep.github.io/Rally/born-to-rally/`), junto a Business AI y sin tocarla. Autorizado por el autor; en `main` sólo se toca esa carpeta. El `sw.js` de Business AI borra las copias ajenas cuando se actualiza; por eso lo de volver a guardar.
 - Probado en Chromium (`tools/auditoria/avion.js`): tres tramos sin red, cerrar y abrir, copia borrada. **Falta** en iPhone y iPad de verdad.
+- **Sale con todo ganado** (48 oros, 4 copas, 8 rivales y sus 89 premios), a petición del autor: `TODO=1 node tools/pwa/construir.js …`. Vale para cualquiera que abra ese enlace. **Para Google Play hay que construirla sin `TODO`.**

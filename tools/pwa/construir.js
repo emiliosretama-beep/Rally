@@ -1,5 +1,6 @@
 // Arma el sitio de la app (PWA) para emiliosretama-beep.github.io a partir de la ESTABLE, sin modificarla. No publica nada.
 // Uso: node tools/pwa/construir.js [carpeta] [juego.html]   (por defecto dist-pwa e index.html)
+// Con TODO=1 sale con todo ganado (medallas, copas, rivales y sus premios): es la del autor para el avión. Para Google Play, sin TODO.
 // El juego va en /born-to-rally/ y no en la raíz: en esa dirección viven también otras apps (/Rea/...) y un service worker en la raíz las tocaría.
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),R=path.resolve(__dirname,'../..');
 const out=path.resolve(process.argv[2]||R+'/dist-pwa'),J=path.resolve(process.argv[3]||R+'/index.html'),A=out+'/born-to-rally';
@@ -11,7 +12,13 @@ if(s.includes('visor de Claude'))r('visor de Claude, navegador de Instagram','vi
 // el enlace que acompaña a los retos es el de esta página, no el de itch.io
 const ju=/const JUEGO_URL=PORTAL[^\n]*/.exec(s)[0];r(ju,"const JUEGO_URL=/^https:/.test(location.href)?location.href.split(/[?#]/)[0]:'';");
 r('<meta name="theme-color" content="#0e0f12">','<meta name="theme-color" content="#0e0f12">\n<link rel="manifest" href="manifest.json">\n<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">\n<meta name="version" content="__V__">');
-const fin=s.lastIndexOf('</body>');s=s.slice(0,fin)+`<div id="pwaAviso" role="status" hidden style="position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483646;max-width:92vw;box-sizing:border-box;padding:9px 16px;border-left:4px solid #ffcc00;background:#101116f2;color:#fff;font:600 14px/1.3 system-ui,sans-serif;text-align:center;pointer-events:none"></div>
+if(process.env.TODO==='1'){
+  const st=[...new Set([...(/const PAISES=\[[\s\S]*?\];/.exec(s)[0]).matchAll(/st:\[([^\]]+)\]/g)].flatMap(m=>m[1].replace(/'/g,'').split(',')))],pa=[...(/const PAISES=\[[\s\S]*?\];/.exec(s)[0]).matchAll(/\{id:'(\w+)'/g)].map(m=>m[1]);
+  if(st.length!==24||pa.length!==8){console.error('esperaba 24 tramos y 8 países',st.length,pa.length);process.exit(1);}
+  // antes del juego: se guarda la partida completa encima de la que haya; al final: nada sale como «nuevo»
+  r('<meta name="version" content="__V__">',`<meta name="version" content="__V__">\n<script>(function(){try{var K='tramo3d:prg:v1',P=null;try{P=JSON.parse(localStorage.getItem(K));}catch(e){}if(!P||P.v!==1)P={v:1};P.m=P.m||{};${JSON.stringify(st)}.forEach(function(i){P.m[i]=P.m[i+'~r']=3;});P.w=[1,2,3,4];P.e=${JSON.stringify(pa)};P.seen=P.seen||[];P.mig=1;P.eco=2;localStorage.setItem(K,JSON.stringify(P));}catch(e){}})();</script>`);
+}
+const fin=s.lastIndexOf('</body>');s=s.slice(0,fin)+(process.env.TODO==='1'?`<script>try{PRG.seen=[...new Set(PRG.seen.concat(prgOwned()))];prgSave();prgBadge();uiRender();}catch(e){}</script>\n`:'')+`<div id="pwaAviso" role="status" hidden style="position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483646;max-width:92vw;box-sizing:border-box;padding:9px 16px;border-left:4px solid #ffcc00;background:#101116f2;color:#fff;font:600 14px/1.3 system-ui,sans-serif;text-align:center;pointer-events:none"></div>
 <script>
 // Service worker: abre sin internet y busca versión nueva al abrir y al volver a la app (como mucho una vez por hora)
 // El aviso dice cuándo quedó guardado de verdad: se mira la copia, no sólo que el service worker exista
