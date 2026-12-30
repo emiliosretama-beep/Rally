@@ -742,3 +742,11 @@ Col des Lacets de noche en el iPhone (30.12-I, bajo consumo): 13 s a 20-26 cuadr
 - En el menú `Tope.pasa` ya no decide (sólo quita el tope si ni el menú se mueve) y olvida lo intentado. La cuenta atrás sí cuenta, así que el cambio cae antes de salir.
 - Dos medidas seguidas por debajo de 23.5 (antes 21) bastan para bajar.
 
+## 30.12-K: sombras lejanas uno de cada cuatro cuadros en Media
+
+Steinplatte en el iPhone sin bajo consumo (30.12-J, batería en rojo y grabando la pantalla): de 28 a 60 cuadros, alrededor de 50, y lo más lento hacia el pueblo del final. Bajar a 0.85x no ayudaba, así que el freno no eran los píxeles.
+
+- Medido: 600 a 950 órdenes de WebGL y 330 a 480 mil triángulos por cuadro; las sombras son casi la mitad de lo que se dibuja. No hay órdenes repetidas que quitar (`GL.vuelca` ya lo hace).
+- La cascada lejana se rehacía un cuadro sí y otro no, y los cuadros pesados perdían el turno. En Media ahora es uno de cada cuatro o cada 6 m (Alta y Ultra, igual que antes). La mitad de cuadros pesados y un 5 % menos de triángulos; la imagen no cambia.
+- **Falta** repetirlo en el iPhone con batería: con la carga en rojo el propio teléfono puede ir más lento.
+
