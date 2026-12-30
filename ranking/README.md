@@ -234,3 +234,4 @@ update rally_players set name = 'Piloto' where name = 'NombreFeo';
 - El identificador de cada jugador se guarda en su navegador. Si borra los datos del navegador o
   juega en otro dispositivo, aparece como un jugador nuevo.
 - `supabase-v10.sql` suma las tablas de los tramos y carros nuevos y `rally10_on()`. Necesita v7, v8 y v9. Se prueba con `bash test/sql-v10.test.sh`.
+- `supabase-v11.sql` guarda la repetición de quien va primero en el reto semanal (`rally11_put`, `rally11_get`). Necesita v7. Se prueba con `bash test/sql-v11.test.sh`.

@@ -1,0 +1,36 @@
+// Reto semanal: quien se pone primero manda su repetición, el servidor sólo recibe la del primero, y al terminar se ve escribiendo GANADOR.
+// Uso: node test/ganador.test.js   (GAME=archivo SHOTS=carpeta). El servidor es de mentira: no se conecta a Supabase.
+const {chromium}=require('playwright'),path=require('path');const G=path.resolve(process.env.GAME||__dirname+'/../born-to-rally-DEV.html'),OUT=process.env.SHOTS||__dirname+'/shots';
+let mal=0;const ok=(c,t)=>{console.log((c?'  OK    ':'  FALLA ')+t);if(!c)mal++;};
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const err=[];
+const abre=async(srv,dias,sinZip)=>{const c=await b.newContext({viewport:{width:844,height:390},hasTouch:true,isMobile:true}),p=await c.newPage();p.on('pageerror',e=>err.push(e.message));
+ await p.route(/^https?:/,r=>{const f=(/rpc\/(\w+)/.exec(r.request().url())||[])[1];if(!f)return r.abort();const a=srv(f,JSON.parse(r.request().postData()||'{}'));if(a===undefined)return r.abort();return r.fulfill({status:a&&a.__s||200,contentType:'application/json',headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*'},body:JSON.stringify(a)});});
+ await p.addInitScript(([d,z])=>{const n=Date.now;Date.now=()=>n()+d*864e5;if(z)delete window.CompressionStream;localStorage.setItem('tramo3d:tutSeen','1');localStorage.setItem('tramo3d:langEn','true');if(!localStorage.getItem('tramo3d:settings'))localStorage.setItem('tramo3d:settings',JSON.stringify({lang:'es',langSet:true,gfx:'baja',sound:false,voice:false,rev:false}));},[dias||0,!!sinZip]);
+ await p.goto('file://'+G);await p.waitForFunction(()=>typeof S!=='undefined'&&S.mode==='menu'&&!!S.W&&document.readyState==='complete',null,{timeout:80000});await p.evaluate(()=>{const e=document.getElementById('era-splash');if(e)e.remove();window.requestAnimationFrame=()=>0;});return p;};
+const corre=(p,k)=>p.evaluate(k=>{playerInput=()=>botInput(S.car,S.st,S.trk,k);const L=(LIBREAS.r1||[]);PRG.own=L.map(l=>l.id);settings.libs=Object.assign({},settings.libs,{r1:1});PRG.e=PAISES.map(q=>q.id);const rin=EXTRAS.find(q=>q.x==='rin'&&prgHas(q));settings.extC={r1:{rin:rin.k}};
+ retoRun();let n=0;while(S.mode!=='finish'&&n++<120*300)tick(FIX);for(let i=0;i<420;i++)tick(FIX);const R=S.rec;return {car:curCar().id,t:Math.round(S.finishTotal*1000),n:R.d.length/REP_N,lib:libDe(curCar().id).id,rin:rin.id,d:R.d.slice(),corte:R.corte};},k);
+const env=[],base=(rank,imp,put)=>(f,a)=>f==='rally7_week_submit'?{rank,total:180,improved:imp}:f==='rally11_put'?(env.push(a),put):f==='rally7_week_top'?{top:[],me:null,total:0}:[];
+// primero
+let p=await abre(base(1,true,{ok:true}));const A=await corre(p,1.3);await p.waitForTimeout(5500);
+ok(env.length===1&&env[0].p_time_ms===A.t&&env[0].p_data[0]==='z',`el primero manda su repetición una vez: ${A.n} muestras en ${(env[0]?env[0].p_data.length/1024:0).toFixed(0)} KB`);ok(await p.evaluate(()=>store.get('repPend',null)===null),'y no queda nada pendiente');
+const dato=env[0]&&env[0].p_data;await p.context().close();
+// segundo, o primero sin mejorar: nada
+for(const [r,i,x] of [[2,true,'el segundo'],[1,false,'el primero que no mejora']]){env.length=0;p=await abre(base(r,i,{ok:true}));await corre(p,1.1);await p.waitForTimeout(5000);ok(env.length===0&&await p.evaluate(()=>store.get('repPend',null)===null),x+' no manda nada');await p.context().close();}
+// sin red al mandar: queda pendiente y sale al volver al reto; también sin compresión del navegador
+env.length=0;let cae=true;p=await abre((f,a)=>f==='rally11_put'&&cae?undefined:base(1,true,{ok:true})(f,a),0,true);const B=await corre(p,1.2);await p.waitForTimeout(5500);const pe=await p.evaluate(()=>!!store.get('repPend',null));cae=false;await p.evaluate(()=>toMenu('week'));await p.waitForTimeout(900);
+ok(pe&&env.length===1&&env[0].p_data[0]==='r'&&await p.evaluate(()=>store.get('repPend',null)===null),`si falla la red, se manda al volver al reto (sin compresión, ${(env[0]?env[0].p_data.length/1024:0).toFixed(0)} KB)`);const datoR=env[0]&&env[0].p_data;
+await p.screenshot({path:OUT+'/ganador-aviso.png'});await p.context().close();
+// una semana después, en otro teléfono sin nada ganado
+let resp=null;const vis=(f,a)=>f==='rally11_get'?(vis.w=a.p_week,resp):f==='rally7_week_top'?{top:[],me:null,total:0}:[];p=await abre(vis,7);
+const pide=async()=>{await p.evaluate(()=>{toMenu('week');weekTab('all');$('duelTx').value='ganador';$('duelGo').click();});await p.waitForTimeout(1500);return p.evaluate(()=>[S.mode,$('duelMsg').textContent]);};
+resp={error:'empty'};let v=await pide();ok(v[0]==='menu'&&/Todavía no hay ganador/.test(v[1]),'sin ganador: '+v[1]);resp={name:'<b>Ana',time_ms:98000,data:null};v=await pide();ok(v[0]==='menu'&&/<b>Ana.*98|<b>Ana con 1:38/.test(v[1]),'ganador con la versión vieja: '+v[1]);
+resp={name:'Ana',time_ms:1,data:'z'+'A'.repeat(300)};v=await pide();ok(v[0]==='menu'&&/No se pudo/.test(v[1]),'repetición dañada: '+v[1]);resp={__s:404};v=await pide();ok(v[0]==='menu'&&v[1].length>5,'servidor sin la función: '+v[1]);
+for(const [x,D,M] of [['comprimida',dato,A],['sin comprimir',datoR,B]]){resp={name:'Ana',time_ms:M.t,data:D};const antes=await p.evaluate(()=>JSON.stringify(settings));v=await pide();const w=await p.evaluate(()=>semanaDe(Date.now()));
+ const q=await p.evaluate(()=>{render(1/60);const f=S.rec;return {mode:S.mode,car:curCar().id,lib:libDe(curCar().id).id,rin:(prgExt('rin')||{}).id,tit:$('repTit').textContent,d:f.d.slice(),corte:f.corte,st:S.st.id};});
+ let e=0,ep=0;for(let i=0;i<q.d.length;i++){const k=i%20,z=Math.abs(q.d[i]-(+M.d[i]||0));if(k<2)ep=Math.max(ep,z*0.08);else if([2,4,5].includes(k))e=Math.max(e,z);}
+ ok(v[0]==='replay'&&q.d.length===M.n*20&&ep<0.01&&e<0.01&&q.corte===M.corte,`${x}: se abre idéntica (error de ${(ep*1000).toFixed(1)} mm)`);ok(vis.w===w-1&&q.car===M.car&&q.lib===M.lib&&q.rin===M.rin&&/Ana/.test(q.tit),`con su carro, su pintura y sus rines: ${q.car} ${q.lib} ${q.rin} · ${q.tit}`);
+ if(x==='comprimida'){await p.evaluate(()=>{for(let i=0;i<120*20;i++)repTick(1/120);for(let i=0;i<20;i++)render(1/60);});await p.screenshot({path:OUT+'/ganador-rep.png'});}
+ const s=await p.evaluate(()=>{const m=S.rep.t;for(let i=0;i<120*400&&S.mode==='replay';i++)repTick(1/60);return [m,S.mode,menuScr,Gan.on,JSON.stringify(settings),Object.keys(localStorage).filter(k=>/best|reto:/.test(k)).length];});
+ ok(s[1]==='menu'&&s[2]==='week'&&s[3]===null&&s[4]===antes&&s[5]===0,'al acabar vuelve al reto, con los ajustes de antes y sin guardar tiempos'+(s[4]===antes?'':' '+Object.entries(JSON.parse(s[4])).filter(([k,z])=>JSON.stringify(z)!==JSON.stringify(JSON.parse(antes)[k])).map(q=>q.join(':'))+' / '+JSON.stringify(s.slice(0,4)))+' '+s[5]);}
+ok(await p.evaluate(()=>{startRace(0);let n=0;playerInput=()=>botInput(S.car,S.st,S.trk,1.3);while(S.mode!=='finish'&&n++<120*300)tick(FIX);for(let i=0;i<420;i++)tick(FIX);repAbre();const a=S.mode;repCierra();return a==='replay'&&S.mode==='finish'&&curCar().id!==undefined&&!$('finish').hidden;}),'la repetición propia sigue igual');
+ok(!err.length,'sin errores '+err.slice(0,3).join(' | '));await b.close();console.log(mal?mal+' fallos':'TODO OK');process.exit(mal?1:0);})();

@@ -5,6 +5,7 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 ## Dónde está todo
 
 - **`ranking/supabase-v10.sql` ya está aplicado** (30 de diciembre) y comprobado sólo con lecturas.
+- **DEV 30.12-Q** (repetición del ganador del reto): entregada para itch.io junto con `ranking/supabase-v11.sql`, que aplica el autor. Falta que confirme las dos cosas.
 - **DEV 30.12-P** (tutorial en Kakia Petra): entregada para itch.io en lugar de la O, con las dos voces. **La estable sigue en la 30.12-O** hasta que el autor autorice pasarla.
 - **30 de diciembre: la DEV 30.12-O pasó a la estable** (`index.html`), autorizada por el autor, con respaldo de la 27.12-D. El archivo para itch.io es el mismo juego con las voces nuevas en español e inglés (`tools/voces/pon_voz.py vo-es.json entrada salida vo-en.json`); lo sube el autor. Textos en `docs/ITCH-30.12-O.md`. Falta que confirme que ya está arriba.
 - **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **30.12-O**, en la DEV y en la estable (menús por país, Portugal con tres tramos y más detalle en todos); la 28.12-C (ligas, carros comprimidos y arreglo de lo borroso) se entregó para itch.io; la estable también es la **30.12-O**; itch.io tiene la 27.12-C o la 28.12-C hasta que el autor suba la nueva (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).

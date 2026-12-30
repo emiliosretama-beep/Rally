@@ -803,3 +803,14 @@ El autor la pidió para un vuelo. Un `.html` suelto no se abre como juego en el 
 - Lugar: carpeta `born-to-rally/` en la rama `main` de este repositorio (`emiliosretama-beep.github.io/Rally/born-to-rally/`), junto a Business AI y sin tocarla. Autorizado por el autor; en `main` sólo se toca esa carpeta. El `sw.js` de Business AI borra las copias ajenas cuando se actualiza; por eso lo de volver a guardar.
 - Probado en Chromium (`tools/auditoria/avion.js`): tres tramos sin red, cerrar y abrir, copia borrada. **Falta** en iPhone y iPad de verdad.
 - **Sale con todo ganado** (48 oros, 4 copas, 8 rivales y sus 89 premios), a petición del autor: `TODO=1 node tools/pwa/construir.js …`. Vale para cualquiera que abra ese enlace. **Para Google Play hay que construirla sin `TODO`.**
+
+## 30.12-Q: la repetición del ganador del reto semanal
+
+El autor quiere hacerle un video al ganador del reto, y «que el único video que nos llegue sea el más rápido». Llegan datos de la carrera (27 KB), no un video.
+
+- `ranking/supabase-v11.sql` (**lo aplica el autor; sin aplicar todavía**): `rally11_replay` guarda una fila por semana, la de quien va primero; quien lo rebasa la reemplaza. Sólo quedan la semana en curso y la anterior. `rally11_put` comprueba que el tiempo sea el primero de la tabla. `rally11_get` sólo contesta cuando el reto ya terminó (dos horas después).
+- En el juego, `Gan`: empaca `S.rec` (canal por canal, diferencias, deflate) y lo manda si el servidor contesta puesto 1 y mejora. Si falla la red queda en `repPend` y se intenta al volver al reto.
+- **Para verla:** Reto semanal → «¿Te retaron?» → escribir `GANADOR` → Aceptar. Se abre la del reto anterior con su carro, pintura, rines y apodo, con todas las cámaras y «Grabar clip». No está anunciado en el juego, pero cualquiera que sepa la palabra puede verla.
+- Aviso en el reto, en los dos idiomas: si vas primero, se manda tu repetición y podría salir en un video con tu apodo.
+- Quien gane con una versión anterior sale con nombre y tiempo, sin repetición.
+- Pruebas: `test/sql-v11.test.sh` y `ganador` (servidor de mentira). **Falta** verlo con el servidor real.
