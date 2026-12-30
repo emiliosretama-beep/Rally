@@ -7,13 +7,22 @@ if(out===R||R.startsWith(out+path.sep)){console.error('NO: esa carpeta contiene 
 let s=fs.readFileSync(J,'utf8');const r=(a,b)=>{const n=s.split(a).length-1;if(n!==1){console.error('esperaba 1 y hay '+n+': '+String(a).slice(0,80));process.exit(1);}s=s.replace(a,()=>b);};
 const ver=/const VERSION='([^']+)'/.exec(s)[1];
 const m=/<meta name="claude:search"[^>]*>\n?/.exec(s);if(m)r(m[0],'');
-r('11 stages, 10-round championship','11 stages, 12-round championship');
+if(s.includes('visor de Claude'))r('visor de Claude, navegador de Instagram','visores, navegador de Instagram');
 // el enlace que acompaña a los retos es el de esta página, no el de itch.io
 const ju=/const JUEGO_URL=PORTAL[^\n]*/.exec(s)[0];r(ju,"const JUEGO_URL=/^https:/.test(location.href)?location.href.split(/[?#]/)[0]:'';");
 r('<meta name="theme-color" content="#0e0f12">','<meta name="theme-color" content="#0e0f12">\n<link rel="manifest" href="manifest.json">\n<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">\n<meta name="version" content="__V__">');
-const fin=s.lastIndexOf('</body>');s=s.slice(0,fin)+`<script>
+const fin=s.lastIndexOf('</body>');s=s.slice(0,fin)+`<div id="pwaAviso" role="status" hidden style="position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483646;max-width:92vw;box-sizing:border-box;padding:9px 16px;border-left:4px solid #ffcc00;background:#101116f2;color:#fff;font:600 14px/1.3 system-ui,sans-serif;text-align:center;pointer-events:none"></div>
+<script>
 // Service worker: abre sin internet y busca versión nueva al abrir y al volver a la app (como mucho una vez por hora)
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(g=>{let t=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-t>36e5){t=Date.now();g.update().catch(()=>{});}});}).catch(()=>{}));
+// El aviso dice cuándo quedó guardado de verdad: se mira la copia, no sólo que el service worker exista
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(async g=>{let t=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-t>36e5){t=Date.now();g.update().catch(()=>{});}});
+ const A=document.getElementById('pwaAviso'),es=()=>typeof settings==='undefined'||settings.lang!=='en',C='born-to-rally-'+document.querySelector('meta[name=version]').content,esta=async()=>!!(await caches.has(C)&&await (await caches.open(C)).match('./')),pon=(a,b)=>{A.textContent=es()?a:b;A.hidden=false;};
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});}catch(e){}
+ let ok=await esta();if(ok&&!navigator.onLine)return;if(!ok)pon('Guardando el juego… no cierres','Saving the game… keep it open');
+ for(let i=0;!ok&&i<600;i++){await new Promise(r=>setTimeout(r,500));ok=await esta()&&!!g.active;}
+ if(ok)pon('✓ Guardado: ya se puede jugar sin internet','✓ Saved: you can play offline');else pon('No se pudo guardar. Revisa tu internet y vuelve a abrir','Could not save. Check your connection and reopen');
+ setTimeout(()=>{A.hidden=true;},7000);
+}).catch(()=>{}));
 </script>
 `+s.slice(fin);
 const sw=fs.readFileSync(R+'/pwa/sw.js','utf8'),h=crypto.createHash('sha256').update(s).update(sw);for(const f of ['manifest.json',...fs.readdirSync(R+'/pwa/iconos').map(f=>'iconos/'+f)])h.update(fs.readFileSync(R+'/pwa/'+f));

@@ -793,3 +793,12 @@ Sobre el archivo exacto para itch.io (con voces, sha256 `88473490ebaed998…`), 
 - Pruebas de modos sobre ese archivo, en verde: campeonato, Rally de 5, ligas, retos, clip, rival estrella, personalizar, carpa, menús y notas. La del campeonato se quedó sin tiempo con la máquina llena y pasó sola.
 - **Detalles sin arreglar:** «Repetir tramo» sale cortado en la meta con 667 px de ancho o menos; con el guardado bloqueado, Jugar no ofrece el tutorial.
 - **No comprobado:** Safari real en iPhone con esta versión, la página de itch.io (pide verificación humana) y los términos de Google para las voces: la sección 5(e) de los términos de sus APIs deja la duda.
+
+## App para jugar sin internet en iPhone y iPad (30 de diciembre, sin publicar)
+
+El autor la pidió para un vuelo. Un `.html` suelto no se abre como juego en el iPhone y la página privada necesita internet, así que se usa la PWA.
+
+- Se arma con `node tools/pwa/construir.js <carpeta> born-to-rally-DEV.html` y lleva las voces de antes: va en un repositorio público.
+- Aviso nuevo en pantalla: «Guardando el juego…» y «✓ Guardado: ya se puede jugar sin internet», que mira la copia de verdad. Si algo borra la copia, se vuelve a guardar al abrir con internet.
+- Lugar propuesto: carpeta `born-to-rally/` en la rama `main` de este repositorio (`emiliosretama-beep.github.io/Rally/born-to-rally/`), junto a Business AI y sin tocarla. **Falta el permiso del autor.** El `sw.js` de Business AI borra las copias ajenas cuando se actualiza; por eso lo de volver a guardar.
+- Probado en Chromium (`tools/auditoria/avion.js`): tres tramos sin red, cerrar y abrir, copia borrada. **Falta** en iPhone y iPad de verdad.

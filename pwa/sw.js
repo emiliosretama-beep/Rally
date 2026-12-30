@@ -31,6 +31,11 @@ self.addEventListener('fetch', e => {
     const c = await caches.open(CACHE);
     const inicio = q.mode === 'navigate' && /\/(index\.html)?$/.test(u.pathname);
     // si no está guardado (p. ej. justo mientras cambia de versión), se pregunta al servidor: la copia propia del navegador puede ser vieja
-    return (await c.match(inicio ? './' : q, { ignoreSearch: true })) || fetch(inicio ? new Request(self.registration.scope, { cache: 'no-cache' }) : q);
+    const g = await c.match(inicio ? './' : q, { ignoreSearch: true });
+    if (g) return g;
+    const r = await fetch(inicio ? new Request(self.registration.scope, { cache: 'no-cache' }) : q);
+    // si algo borró la copia (otra app de la misma dirección, o el aparato sin espacio), se vuelve a guardar
+    if (inicio && r.ok) { const k = r.clone(); e.waitUntil(k.clone().text().then(t => t.includes('<meta name="version" content="' + VERSION + '">') ? c.put('./', k) : null).catch(() => {})); }
+    return r;
   })());
 });
