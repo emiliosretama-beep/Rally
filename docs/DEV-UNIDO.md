@@ -794,11 +794,11 @@ Sobre el archivo exacto para itch.io (con voces, sha256 `88473490ebaed998…`), 
 - **Detalles sin arreglar:** «Repetir tramo» sale cortado en la meta con 667 px de ancho o menos; con el guardado bloqueado, Jugar no ofrece el tutorial.
 - **No comprobado:** Safari real en iPhone con esta versión, la página de itch.io (pide verificación humana) y los términos de Google para las voces: la sección 5(e) de los términos de sus APIs deja la duda.
 
-## App para jugar sin internet en iPhone y iPad (30 de diciembre, sin publicar)
+## App para jugar sin internet en iPhone y iPad (30 de diciembre, publicada)
 
 El autor la pidió para un vuelo. Un `.html` suelto no se abre como juego en el iPhone y la página privada necesita internet, así que se usa la PWA.
 
-- Se arma con `node tools/pwa/construir.js <carpeta> born-to-rally-DEV.html` y lleva las voces de antes: va en un repositorio público.
+- Se arma con `node tools/pwa/construir.js <carpeta> <juego.html>`. Está hecha con el archivo de itch.io (30.12-P con voces). **El autor pidió ponerle las voces nuevas** aunque la carpeta sea pública; fuera de ahí, `index.html` y la DEV siguen sin ellas.
 - Aviso nuevo en pantalla: «Guardando el juego…» y «✓ Guardado: ya se puede jugar sin internet», que mira la copia de verdad. Si algo borra la copia, se vuelve a guardar al abrir con internet.
-- Lugar propuesto: carpeta `born-to-rally/` en la rama `main` de este repositorio (`emiliosretama-beep.github.io/Rally/born-to-rally/`), junto a Business AI y sin tocarla. **Falta el permiso del autor.** El `sw.js` de Business AI borra las copias ajenas cuando se actualiza; por eso lo de volver a guardar.
+- Lugar: carpeta `born-to-rally/` en la rama `main` de este repositorio (`emiliosretama-beep.github.io/Rally/born-to-rally/`), junto a Business AI y sin tocarla. Autorizado por el autor; en `main` sólo se toca esa carpeta. El `sw.js` de Business AI borra las copias ajenas cuando se actualiza; por eso lo de volver a guardar.
 - Probado en Chromium (`tools/auditoria/avion.js`): tres tramos sin red, cerrar y abrir, copia borrada. **Falta** en iPhone y iPad de verdad.
