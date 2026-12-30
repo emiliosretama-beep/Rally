@@ -652,3 +652,22 @@ Cuatro cosas pedidas por el autor después de probar la AM:
 - Se intentó ver fotos de asistencias en Wikimedia, pero limitó las peticiones (429): la carpa está hecha sin fotos de referencia.
 - AO: en teléfonos acostados la tarjeta de asistencia se pasaba de alto y cortaba un botón; ahora los dos botones van lado a lado.
 - Prueba: `test/carpa.test.js` (`PARTE=1..4`).
+
+## 30.12-A y B: lo que pidió la auditoría
+
+El autor leyó la auditoría de la 29.12-AO y contestó «sí, mejorar todo».
+
+- **Entrar antes** (`tools/carga/partir.py`): los datos van en pedazos y en este orden: fotos de los tramos, carro inicial (Fiera), código, sonidos de la primera carrera, voz y, uno por uno, los demás carros con su motor. Se juega con unos 2.3 MB bajados en lugar de 15.8; el resto sigue bajando con el juego abierto. Con 4 Mbps simulados: menú a los 8.6 s y tutorial corriendo a los 13.6 (antes 25.7 y con el menú muerto 17). El juego sigue siendo **un solo HTML**, sin .zip.
+  - Las herramientas de carros, motores y voces usan `juntar()` al leer y `partir()` al escribir: siguen viendo los cuatro bloques de siempre. Un carro nuevo se apunta en `ORDEN`.
+  - `Carga` (arriba del todo) es la pantalla con el avance de verdad: cuenta las letras que ya llegaron de cada `<script>`. `Baja` (en el código) contesta si un carro, motor o voz ya llegó. Mientras falta, el Fiera ocupa su lugar en los menús, el garaje dice «Bajando el carro… 46 %» y la salida del tramo espera; si la descarga se para 12 s, deja correr con lo que haya.
+  - Si con esa conexión lo que falta llega en menos de 3 s, espera a tenerlo todo. En el menú, un aparato lento le cede tiempo a la lectura del archivo.
+- **Tutorial**: la primera lección sólo gasta su tiempo con el carro andando; el pedal de Gas brilla, y si el jugador se queda parado a medio tramo vuelve la ayuda. Se corre con el Rally3, que también es el primer carro de un jugador nuevo.
+- **Avisos**: «Calidad ajustada» sale chico, a un lado y sólo en carrera; el parcial va junto al tacómetro redondo y no sobre el carro.
+- **Un nombre por tramo**: `stName` da siempre el del lugar (Harjuvaara…), con el país aparte. `FREE` sigue el orden de los países, así que los TC van del 1 al 24 sin saltos. «Tiempos» se filtra por bandera y luego por tramo.
+- Botones y pantallas se llaman igual (Premios, Tiempos, Garaje); «Ambiente: nuevo» pasó a «Paisaje: cálido, natural o ligero»; un solo estilo de botón; ningún texto de menos de 14 px; los premios con las mismas medallas van del más fácil al más difícil.
+- **Alemania**: casas de entramado de madera, con tejado inclinado y jardineras, en Weinhalde, Rebental y Steinplatte. Sin balcones de hierro ni banderines.
+- **Tabla mundial de todo** (`ranking/supabase-v10.sql`, **sin aplicar**: lo pega el autor): los 14 tramos que faltaban y los 4 carros nuevos. El Serra das Fragas rehecho estrena tabla (`portugal2`). El juego pregunta una vez con `rally10_on()`: mientras no esté, no manda nada de eso y la meta dice que abre pronto. El reto semanal cambia al Portugal nuevo en la semana 2983 (marzo de 2027), que es la próxima que le toca: **la versión publicada tiene que ser ésta o posterior para entonces**.
+- **Rival estrella** (30.12-B): uno por país, en su tramo largo, con tu mismo carro, de día y en seco. Su tiempo es el oro más 2 % y su fantasma es una pasada del piloto automático hecha en el momento. Ganarle da unos rines de dos colores, delante y detrás. Se guarda en `PRG.e`. Los premios son 89.
+- **Clip** (30.12-B): en la repetición, «Grabar clip» busca los diez segundos con más derrape y saltos, los graba con sonido en 720p y los comparte o los guarda. No sube nada a ningún sitio. Si el aparato no puede grabar, el botón no sale. **Falta probarlo en iPhone y en la tableta.**
+- Los nombres de marcas salieron de la documentación y de las herramientas; la carpeta de cada modelo va en `tools/carros/modelos.local.json`, que no se sube. El historial de git los conserva.
+- Pruebas nuevas: `carga`, `estrella`, `clip` y `sql-v10.test.sh`. `version-ligera.py` conserva el Rally2 como primer carro para que las demás pruebas midan lo de siempre.

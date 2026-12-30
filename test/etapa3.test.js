@@ -138,7 +138,7 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   ok(s.rows[0].small==='Verano · De noche'&&!/Rally/.test(s.rows[0].small),'la fila solo lleva condiciones ('+s.rows[0].small+')');
   ok(s.rows[0].nm.startsWith('<img')&&await p.evaluate(()=>!window.__xss&&!$('lbList').querySelector('img')),'un nombre con HTML se escapa');
   const aj=s.aj;let bien=true;
-  for(const [sel,k,campo,valor] of [['#lbTabs',1,'p_stage','bjork'],['#lbSt',1,'p_stage','nieve'],['#lbCls',0,'p_cars',null],['#lbCls',1,'p_cars',['r1','lince','yarara1']],['#lbCar',1,'p_cars',['lince']],['#lbCar',1,'p_cars',['r1','lince','yarara1']],['#lbCar',2,'p_cars',['yarara1']],['#lbCls',3,'p_cars',['fiera']],['#lbCls',5,'p_cars',['subito','mitico','lino206']],['#lbCls',6,'p_cars',['coloso','centella','saeta','coyote']],['#lbCar',3,'p_cars',['coyote']],['#lbCls',4,'p_cars',['lino','rayo']],['#lbCar',0,'p_cars',['lino']],['#lbWet',1,'p_wet',true],['#lbTabs',6,'p_stage','riudecanyes'],['#lbTabs',3,'p_stage','xisto'],['#lbSt',1,'p_stage','portugal2'],['#lbWet',0,'p_wet',false]]){
+  for(const [sel,k,campo,valor] of [['#lbTabs',1,'p_stage','bjork'],['#lbSt',1,'p_stage','nieve'],['#lbCls',0,'p_cars',null],['#lbCls',1,'p_cars',['r1','lince','yarara1']],['#lbCar',1,'p_cars',['lince']],['#lbCar',1,'p_cars',['r1','lince','yarara1']],['#lbCar',2,'p_cars',['yarara1']],['#lbCls',3,'p_cars',['fiera']],['#lbCls',5,'p_cars',['subito','lino206','mitico']],['#lbCls',6,'p_cars',['coloso','centella','saeta','coyote']],['#lbCar',3,'p_cars',['coyote']],['#lbCls',4,'p_cars',['lino','rayo']],['#lbCar',0,'p_cars',['lino']],['#lbWet',1,'p_wet',true],['#lbTabs',6,'p_stage','riudecanyes'],['#lbTabs',3,'p_stage','xisto'],['#lbSt',1,'p_stage','portugal2'],['#lbWet',0,'p_wet',false]]){
     const n=srv.de('rally6_top').length;
     await p.evaluate(()=>{LB.cache={};});await p.click(`${sel} button >> nth=${k}`);await until(()=>srv.de('rally6_top').length>n);await lista(p,2);
     const x=srv.de('rally6_top').pop().body,v=valor;s=await lb(p);
@@ -147,9 +147,9 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   ok(bien,'cada tramo, categoría, carro y piso pide lo suyo, el foco se queda y la fila dice el carro sólo si hay varios');
   s=await lb(p);ok(s.on==='|Serra das Fragas|R4|Lino 208|Seco','cambiar de tramo conserva coche y piso ('+s.on+')');
   ok(s.aj===aj,'los filtros no cambian los ajustes del juego');
-  const n0=srv.de('rally6_top').length;await p.click('#lbTabs button >> nth=0');await lista(p,2);
+  await p.click('#lbTabs button >> nth=0');await lista(p,2);await p.click('#lbTabs button >> nth=3');await lista(p,2);const n0=srv.de('rally6_top').length;await p.click('#lbTabs button >> nth=0');await lista(p,2);
   await p.click('#lbTabs button >> nth=3');await lista(p,2);
-  ok(srv.de('rally6_top').length-n0<=1,'una tabla ya leída sale de la caché (tramo, coche y piso)');
+  ok(srv.de('rally6_top').length===n0,'una tabla ya leída sale de la caché (tramo, coche y piso)');
 
   console.log('5. Una respuesta lenta y vieja no pisa la nueva');
   await p.evaluate(()=>{toMenu('title');LB.cache={};settings.car=0;});

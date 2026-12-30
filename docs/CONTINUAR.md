@@ -1,11 +1,11 @@
-# Para seguir con Born to Rally en otra sesión (29 de diciembre de 2026)
+# Para seguir con Born to Rally en otra sesión (30 de diciembre de 2026)
 
 Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.md`.
 
 ## Dónde está todo
 
-- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **29.12-AO** sólo en la DEV (menús por país, Portugal con tres tramos y más detalle en todos); la 28.12-C (ligas, carros comprimidos y arreglo de lo borroso) se entregó para itch.io; la estable es la 27.12-C (Súbito Imperio) ; itch.io también tiene la 27.12-C (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
-- **`born-to-rally-DEV.html`** es la fuente y se edita directamente (9.7 MB, un solo HTML con WebGL2 y sin librerías).
+- **Rama de trabajo:** `claude/born-to-rally-jolt-dev`. Última entrega: versión **30.12-B** sólo en la DEV (menús por país, Portugal con tres tramos y más detalle en todos); la 28.12-C (ligas, carros comprimidos y arreglo de lo borroso) se entregó para itch.io; la estable es la 27.12-C (Súbito Imperio) ; itch.io también tiene la 27.12-C (`VERSION` en el juego; se ve al final de Opciones y junto a los FPS).
+- **`born-to-rally-DEV.html`** es la fuente y se edita directamente (15.8 MB, un solo HTML con WebGL2 y sin librerías). Los datos van en pedazos: ver `tools/carga/partir.py`.
 - **`index.html`** en esta rama es la **estable**: la 27.12-C. La anterior está en `respaldos/born-to-rally-ESTABLE-27.12-B.html`.
 - La rama `main` sirve **otra aplicación** (Business AI) en GitHub Pages. No pisarla.
 - `web/` + `node tools/web.js` arman la página web con el juego. `node tools/portal.js crazygames` arma la versión para portales.
@@ -23,10 +23,10 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 ## Decisiones que siguen valiendo
 
 - Estilo low-poly. El autor vio una prueba más realista (hojas, corteza, piedra, grano y luz de tarde) y la descartó el 28 de diciembre: no volver a proponerla. Lo que más importa después de que se vea bien son los **FPS en tableta**.
-- 11 tramos con nombre de país; los repetidos llevan número (Finlandia 2, Suecia 2, España 2). Campeonato de **12** carreras y 6 países; Alemania y Reino Unido quedan fuera.
+- 24 tramos, tres por país, cada uno con el nombre de su lugar y nada más. Campeonato de 6 países, de 6 a 18 tramos según la dificultad; Alemania y Reino Unido quedan fuera.
 - Las libreas son premios. Los arcos sólo llevan patrocinadores inventados; los letreros de cuadros junto a la meta se quedan. Sin barra de avance en carrera.
 - Hasta 1.5 m fuera de la pista no frena. 5 marchas (Coloso y Súbito Imperio, 6). El mundo va al 80 % de lo que marca el velocímetro (`RITMO`).
-- Sin neumáticos a elegir. Parrillas iguales. Tres ambientes: Nuevo (`fac`), Normal (`new`) y Rendimiento (`old`).
+- Sin neumáticos a elegir. Parrillas iguales. Tres paisajes: Cálido (`fac`), Natural (`new`) y Ligero (`old`).
 - El oro no se debe poder ganar a fondo sin frenar (`test/sin-frenar.test.js`).
 
 ## Cómo trabajar
