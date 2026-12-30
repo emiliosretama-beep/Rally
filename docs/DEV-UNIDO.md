@@ -758,3 +758,4 @@ El autor abrió el juego, tocó «Toca para entrar» y apareció en el garaje y 
 - **Rally de 5** usaba todavía la fila de números. Ahora cada tramo se elige igual que en Jugar: país y sus tres tramos con foto. Arriba dice «Rally de 5 · Tramo 1/5»; en los países, «Tramo 1/5: elige un país»; Atrás desde ahí vuelve al tramo. Prueba nueva: `rally5`.
 - La placa del país es un botón (`#outPlate`) en los dos modos: lleva a los países.
 
+**Comprobado en el iPhone del autor con la 30.12-M** (sin bajo consumo, 10 % de batería y grabando): Kakia Petra completa a 57-60 cuadros y 1.50x, con una sola caída a 41 al salir. El toque de entrada ya deja en el inicio. Falta repetir Steinplatte y Terra Blanca sin bajo consumo.
