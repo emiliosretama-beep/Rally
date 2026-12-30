@@ -322,11 +322,11 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   await p.evaluate(()=>toMenu('title'));
   ok(errs.length===0,'sin errores de consola en el juego libre '+(errs.length?JSON.stringify(errs.slice(0,3)):''));
 
-  console.log('7b. Campeonato (12 tramos)');
-  await p.evaluate(()=>{toMenu('title');store.set(CH_KEY,null);settings.season='verano';settings.night=false;settings.rain=true;settings.rev=true;saveSettings();});
+  console.log('7b. Campeonato en Leyenda (18 tramos: tres por país, con lluvia o nevada, de noche y con las dos cosas)');
+  await p.evaluate(()=>{toMenu('title');store.set(CH_KEY,null);settings.dif=1;settings.season='verano';settings.night=false;settings.rain=true;settings.rev=true;saveSettings();});
   await p.click('#btnChamp');await p.waitForTimeout(300);
   const scr=await p.evaluate(()=>({scr:menuScr,cal:$('champCal').children.length,tab:$('champTab').children.length,go:$('champGo').textContent,nw:$('champNew').hidden}));
-  ok(scr.scr==='champ'&&scr.cal===12&&scr.tab===10,`la pantalla del campeonato muestra 12 tramos y 10 pilotos (${scr.cal}, ${scr.tab})`);
+  ok(scr.scr==='champ'&&scr.cal===6&&scr.tab===10,`en Debutante la pantalla del campeonato muestra 6 tramos, uno por país, y 10 pilotos (${scr.cal}, ${scr.tab})`);
   ok(/Empezar/.test(scr.go)&&scr.nw,'sin campeonato guardado: "'+scr.go+'" y sin botón de nuevo campeonato');
   await p.screenshot({path:path.join(OUT,'campeonato-menu.png')});
   await p.click('#champGo');await p.waitForTimeout(200);
@@ -356,32 +356,32 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   ok(c1.pod&&c1.podTop===3&&c1.podMe===1&&c1.podHud==='none'&&/puesto/.test(c1.podTitle),`al acabar el país sale el podio (sin el HUD): "${c1.podTitle}", los 3 primeros y tu fila`);
   ok(c1.pods===1&&c1.card,'"Continuar" pasa del podio a la tarjeta de meta');
   ok(c1.podDraw.car>0&&c1.podDraw.cab===0,`con la cámara de cabina, el podio enseña el coche entero (${c1.podDraw.car} dibujos del coche, ${c1.podDraw.cab} de la cabina)`);
-  ok(c1.id==='montecarlo'&&c1.season==='invierno'&&c1.night===false&&c1.rain===false&&!c1.rev,`Montecarlo se corre en ${c1.id}, ${c1.season}, ${c1.night?'noche':'día'}, seco y de ida (aunque tuvieras elegido el regreso)`);
-  ok(c1.done&&/pts/.test(c1.title)&&/Montecarlo 2\/2/.test(c1.next||'')&&!c1.again,`meta en Col des Lacets: "${c1.title}", siguiente "${c1.next}", sin repetir`);
+  ok(c1.id==='brise'&&c1.season==='invierno'&&!c1.night&&c1.rain&&!c1.rev,`Montecarlo 1 se corre en ${c1.id}, ${c1.season}, ${c1.night?'noche':'día'}, ${c1.rain?'nevando':'seco'} y de ida (aunque tuvieras elegido el regreso)`);
+  ok(c1.done&&/Col de la Brise/.test(c1.title)&&/pts/.test(c1.title)&&/Montecarlo 2\/3/.test(c1.next||'')&&!c1.again,`meta en Col de la Brise: "${c1.title}", siguiente "${c1.next}", sin repetir`);
   ok(await p.evaluate(()=>{const g=store.get(CH_KEY,null);return g&&g.v===4&&g.i===1&&g.res.length===1&&g.rt[0].length===9;}),'el progreso se guarda al terminar cada tramo (con los 9 rivales)');
   await p.click('#nextBtn');
   ok(await p.evaluate(()=>{pauseGame();const h=$('restartBtn').hidden;resumeGame();return h;}),'en pausa no se puede reiniciar el tramo');
   const c2=await runCountry();
-  ok(c2.id==='montecarlo'&&c2.rev&&c2.season==='invierno'&&c2.night===true&&/regreso/.test(c2.title)&&/Suecia 1\/2/.test(c2.next||''),`Montecarlo 2: Col des Lacets de regreso, de noche ("${c2.title}"), siguiente: "${c2.next}"`);
+  ok(c2.id==='montecarlo'&&!c2.rev&&c2.season==='invierno'&&c2.night===true&&!c2.rain&&/Col des Lacets/.test(c2.title)&&/Montecarlo 3\/3/.test(c2.next||''),`Montecarlo 2: Col des Lacets, de noche ("${c2.title}"), siguiente: "${c2.next}"`);
   // guardar y salir a mitad del campeonato: vuelven las condiciones del jugador y se puede continuar
   await p.click('#menuBtn');await p.waitForTimeout(300);
-  const mid=await p.evaluate(()=>({scr:menuScr,season:settings.season,night:settings.night,rain:settings.rain,rev:settings.rev,saved:store.get('settings',{}),go:$('champGo').textContent,nw:!$('champNew').hidden}));
+  const mid=await p.evaluate(()=>({scr:menuScr,season:settings.season,night:settings.night,rain:settings.rain,rev:settings.rev,saved:store.get('settings',{}),go:$('champGo').textContent,nw:!$('champNew').hidden,cal:$('champCal').children.length}));
   ok(mid.scr==='champ'&&mid.season==='verano'&&!mid.night&&mid.rain&&mid.rev===true&&mid.saved.season==='verano'&&!mid.saved.night&&mid.saved.rain===true,'al salir vuelven tus condiciones (verano, día, lluvia, regreso) y no se guardan las del país');
-  ok(/Suecia/.test(mid.go)&&mid.nw,'la pantalla ofrece "'+mid.go+'" y "Nuevo campeonato"');
+  ok(/Montecarlo/.test(mid.go)&&mid.nw&&mid.cal===18,'la pantalla ofrece "'+mid.go+'" y "Nuevo campeonato", con '+mid.cal+' tramos');
   await p.click('#champGo');
-  const cs=[];for(let k=2;k<12;k++){cs.push(await runCountry());if(k<11)await p.click('#nextBtn');}
+  const cs=[];for(let k=2;k<18;k++){cs.push(await runCountry());if(k<17)await p.click('#nextBtn');}
   const cl=cs[cs.length-1];
-  ok(cs.map(c=>c.id).join()==='suecia,nieve,portugal,portugal,finlandia,bosque,grecia,grecia,vallserena,riudecanyes',`el resto del calendario en orden (${cs.map(c=>c.id).join(', ')})`);
-  ok(cs.map(c=>c.season).join()==='invierno,invierno,primavera,primavera,verano,verano,verano,verano,otono,otono','cada país con su estación (Suecia invierno, Portugal primavera, Finlandia y Grecia verano, España otoño)');
-  ok([c1,c2,...cs].map(c=>c.rev?'R':'I').join('')==='IRIIIRIIIRII','los países con dos tramos corren los dos de ida; los demás, el suyo de ida y de regreso');
+  ok(cs.map(c=>c.id).join()==='corneilles,bjork,nieve,suecia,xisto,portugal,cerdeiro,aalto,bosque,finlandia,kakia,grecia,elatos,riudecanyes,vallserena,terra',`el resto del calendario en orden (${cs.map(c=>c.id).join(', ')})`);
+  ok(cs.map(c=>c.season).join()==='invierno,invierno,invierno,invierno,primavera,primavera,primavera,verano,verano,verano,verano,verano,verano,otono,otono,otono','cada país con su estación (Suecia invierno, Portugal primavera, Finlandia y Grecia verano, España otoño)');
+  ok([c1,c2,...cs].map(c=>(c.night?'N':'D')+(c.rain?'r':'-')+(c.rev?'R':'')).join()===Array(6).fill('Dr,N-,Nr').join(),'en cada país: de día con lluvia o nevada, de noche en seco y de noche con lluvia o nevada; todos de ida');
   ok(cl.pods===2&&cl.podTags[1]==='Clasificación final · Leyenda',`al final, dos podios: el del último tramo y el del campeonato (${cl.podTags.join(' / ')})`);
   ok(cl.again&&cl.next===null&&/(Campeón|Campeonato terminado)/.test(cl.title)&&cl.sec>=5,`tarjeta final: "${cl.title}", con la general y "Nuevo campeonato"`);
   await p.screenshot({path:path.join(OUT,'campeonato-final.png')});
   const tot=await p.evaluate(()=>{const st=champStand(store.get(CH_KEY,null));return {sum:st.reduce((a,r)=>a+r.pts,0),me:st.findIndex(r=>r.me)+1,pts:st.find(r=>r.me).pts,top:st[0].name+' '+st[0].pts};});
-  ok(tot.sum===12*101,`se reparten 101 puntos por tramo (${tot.sum} en total); acabaste ${tot.me}.º con ${tot.pts} pts (líder: ${tot.top})`);
+  ok(tot.sum===18*101,`se reparten 101 puntos por tramo (${tot.sum} en total); acabaste ${tot.me}.º con ${tot.pts} pts (líder: ${tot.top})`);
   await p.waitForTimeout(1200);
   const sentB=[...new Set(champSent.filter(b=>b))].sort().join(',');
-  ok(sentB==='bosque,finlandia,grecia,montecarlo,nieve,riudecanyes,suecia,vallserena'&&[c1,c2,...cs].every(c=>c.rank===(!c.rev&&c.id!=='portugal')),'los tramos de ida van a su tabla online ('+sentB+'); los de regreso, no');
+  ok(sentB==='bosque,finlandia,grecia,montecarlo,nieve,riudecanyes,suecia,vallserena'&&[c1,c2,...cs].every(c=>c.rank===sentB.split(',').includes(c.id)),'los tramos con tabla online mandan su tiempo ('+sentB+'); los que aún no tienen tabla, no');
   await p.unroute(/rest\/v1\/rpc\/rally[67]_(submit|top)/);
   await p.click('#againBtn');await p.waitForTimeout(300);
   ok(await p.evaluate(()=>menuScr==='champ'&&/Empezar/.test($('champGo').textContent)),'"Nuevo campeonato" vuelve a la pantalla del campeonato');
