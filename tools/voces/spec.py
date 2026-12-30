@@ -8,20 +8,20 @@ for s in range(1,7):
   CLIPS[f'L{s}']=(f'Izquierda {NUM_ES[s]}.',f'Left {NUM_EN[s]}.')
   CLIPS[f'R{s}']=(f'Derecha {NUM_ES[s]}.',f'Right {NUM_EN[s]}.')
 CLIPS.update({
- 'HL':('Horquilla izquierda.','Hair pin left.'),
- 'HR':('Horquilla derecha.','Hair pin right.'),
+ 'HL':('Horquilla izquierda.','Hairpin left.'),
+ 'HR':('Horquilla derecha.','Hairpin right.'),
  'long':('Larga.','Long.'),
  'grav':('Con grava.','Gravel inside.'),
  'wIce':('Con hielo.','On ice.'),
  'wSnow':('Con nieve.','On snow.'),
- 'ice':('¡Hielo!','Ice, ice!'),
+ 'ice':('¡Hielo!','Ice!'),
  'snow':('¡Nieve!','Snow!'),
  'jump':('Salto.','Jump.'),
  'bigJump':('¡Salto grande!','Big jump!'),
  'crest':('Rasante.','Crest.'),
  'caution':('¡Ojo!','Caution!'),
  'chain':('Para...','Into...'),
- 'go':('¡Vamos!','Go, go!'),
+ 'go':('¡Vamos!','Go, go, go!'),
  'finish':('¡Meta! Buen tramo, muy bien.','Finish! Good stage, well done.'),
  'record':('¡Meta! ¡Y nuevo récord, vamos!','Finish! And that is a new record, come on!'),
  'rally':('¡Meta! Rally completado. ¡Enhorabuena, campeón!','Finish! Rally complete. Congratulations, champion!'),
@@ -37,3 +37,10 @@ for s_ in range(1,7):
   CHAIN_ES[f'yL{s_}']=f'Para izquierda {NUM_ES[s_]}.'
   CHAIN_ES[f'yR{s_}']=f'Para derecha {NUM_ES[s_]}.'
 CHAIN_ES.update({'yHL':'Para horquilla izquierda.','yHR':'Para horquilla derecha.','yjump':'Para salto.','ybigJump':'Para salto grande.','ycrest':'Para rasante.','tun':'Túnel.','ytun':'Para túnel.'})
+
+# Uniones en inglés ("into" + lo siguiente), también en un solo clip y con las mismas claves
+CHAIN_EN={}
+for s_ in range(1,7):
+  CHAIN_EN[f'yL{s_}']=f'Into left {NUM_EN[s_]}.'
+  CHAIN_EN[f'yR{s_}']=f'Into right {NUM_EN[s_]}.'
+CHAIN_EN.update({'yHL':'Into hairpin left.','yHR':'Into hairpin right.','yjump':'Into jump.','ybigJump':'Into big jump.','ycrest':'Into crest.','tun':'Tunnel.','ytun':'Into tunnel.'})
