@@ -6809,7 +6809,7 @@ function metaCam(dt,land){const F=S.finCam,c=S.car,trk=S.trk,cam=S.cam,H=S.W.H,i
   const fx=tx-cam.eye[0],fz=tz-cam.eye[2],l=Math.hypot(fx,fz)||1,of=land?(1.55+1.0*Math.max(0,(Math.cos(c.a)*fz-Math.sin(c.a)*fx)/l))*k:0;cam.tgt=[tx+fz/l*of,gy+(land?0.85:-1.75),tz-fx/l*of];cam.up=[0,1,0];cam.y=c.h;cam.a=c.a;const fv=(land?47:74)*Math.PI/180;cam.fov=fv;F.nuevo=false;}
 // ===== Retar: un código que se manda por donde sea, sin servidor. Lleva tramo, carro, clima, tiempo y nombre =====
 const RT_A='0123456789ABCDEFGHJKMNPQRSTVWXYZ',RT_N='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÁÉÍÓÚÜÑáéíóúüñ _.-',RT_V=1,RT_ST=['bosque','nieve','asfalto','desierto','colinas','riudecanyes','finlandia','portugal','suecia','montecarlo','vallserena','grecia','xisto','cerdeiro','aalto',...TR8]; // RT_ST: números fijos, los nuevos van al final; RT_V cambia si cambia el trazado de algún tramo
-const VERSION='30.12-I';$('verNum').textContent='Born to Rally · '+VERSION+' · Cabin sound: “Interior Rally Racing Car” by efksound, CC BY 3.0 · Backfire: sound 873008 by klankbeeld, CC BY 4.0 (freesound.org), both edited'; // súbela en cada entrega: sale en Opciones y junto a los FPS
+const VERSION='30.12-J';$('verNum').textContent='Born to Rally · '+VERSION+' · Cabin sound: “Interior Rally Racing Car” by efksound, CC BY 3.0 · Backfire: sound 873008 by klankbeeld, CC BY 4.0 (freesound.org), both edited'; // súbela en cada entrega: sale en Opciones y junto a los FPS
 const PORTAL=''; // lo rellena tools/portal.js. En un portal de juegos no hay enlaces hacia fuera ni botón propio de pantalla completa (lo ponen ellos)
 const JUEGO_URL=PORTAL?'':(/^https:\/\/[\w-]+\.itch\.io\/[\w-]*/.exec(document.referrer||'')||[''])[0]; // en itch.io la da el propio navegador; // página del juego (la de itch.io): si está, va en el mensaje del reto
 const retoCk=b=>{let h=7;for(const c of b)h=(h*31+(c==='1'?2:1))%1021;return h;};
@@ -8652,7 +8652,7 @@ const Elas={t:0,n:0,h:0,vac:0,bien:0,techo:1,pena:0,pr:null,sorda:0,esp:20,ref:0
 //    no servía: con uno perdido de cada ocho salían 26 y el juego bajaba la nitidez sin ganar nada.
 // Se recuerda un día: la próxima vez arranca sabiéndolo, y en un segundo se da cuenta si ya no es así. Si con tope hubo que bajar a Baja (menos
 // objetos y sin sombras, que es lo que ahoga al procesador en bajo consumo), la nitidez no baja: la gráfica va sobrada.
-// Con tope decide él (pasa): una media de 4.5 s por debajo de 26, o dos medidas seguidas por debajo de 21, y va a la calidad de abajo; de Alta o Ultra,
+// Con tope decide él (pasa): una media de 4.5 s por debajo de 26, o dos medidas seguidas por debajo de 23.5, y va a la calidad de abajo; de Alta o Ultra,
 // derecho a Media. El paisaje ligero no se prueba solo (en el teléfono no ganó nada). Al llegar a Baja compara con el principio: si no ganó claramente (12 %), vuelve
 // —nunca por encima de Media— y no lo repite salvo que empeore. En teléfono y tableta, con tope se empieza como mucho en Media.
 const Tope={n:0,r:0,x:0,v:0,i:0,l:0,L:[],m:0,de:null,tr:null,no:0,mira(real){this.n++;if(real<0.028)this.r++;else if(real>0.0295&&real<0.0372)this.x++;if(this.n<60)return;const si=this.r<=1&&this.x>=36,no=this.r>12;this.n=this.r=this.x=0;
@@ -8663,7 +8663,8 @@ const Tope={n:0,r:0,x:0,v:0,i:0,l:0,L:[],m:0,de:null,tr:null,no:0,mira(real){thi
   pon(i){S.tope30=true;S.antes=null;this.v=this.l=this.no=0;this.cero();store.set('tope',Date.now());escPrueba=null;if(this.movil)i=Math.max(i,this.media());if(i!==escI)escPon(i);this.nitido();Post.esc=1;Elas.techo=1;Elas.pr=null;Elas.cero();},
   quita(){S.tope30=false;this.l=this.no=0;this.cero();store.set('tope',0);this.nitido();},
   nitido(){const p=PR_MAX;PR_MAX=Math.min(S.tope30&&gfxCap?Math.max(gfx().prMax,1.5):gfx().prMax,window.devicePixelRatio||1);if(PR_MAX!==p){PR=PR_MAX;resize();}},
-  pasa(avg){if(avg<1/40){this.quita();return;}const L=this.L;L.push(avg);if(L.length>3)L.shift();const k=L.length,m=this.m=L.reduce((a,b)=>a+b,0)/k,muy=k>1&&L[k-1]>1/21&&L[k-2]>1/21;
+  pasa(avg){if(avg<1/40){this.quita();return;}const L=this.L;if(S.mode==='menu'){this.no=0;this.de=this.tr=null;L.push(avg);if(L.length>3)L.shift();if(L.length===3&&L.every(x=>x>1/16))this.quita();return;} // el menú no se parece a la carrera: lo medido ahí no vale, salvo que ni él se mueva. La cuenta atrás sí
+    L.push(avg);if(L.length>3)L.shift();const k=L.length,m=this.m=L.reduce((a,b)=>a+b,0)/k,muy=k>1&&L[k-1]>1/23.5&&L[k-2]>1/23.5;
     if(this.tr){if(++this.tr.n<4)return;const q=this.tr;this.tr=null;if(m>q.a*0.88){this.no=q.a;this.L=[];escPon(q.i);}return;}
     if(!(muy||k===3&&m>1/26)||this.no&&m<this.no*1.2)return;const E=escalones(),q=E[escI].q;
     if(q===0){if(m>1/19&&k===3)this.quita();return;} // ni en Baja: no es el tope, es que va lento, y decide lo de siempre

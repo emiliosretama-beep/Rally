@@ -735,3 +735,10 @@ Segunda grabación de Terra Blanca, con la 30.12-H y Ultra elegida: 25 s a 12-14
 - `calidad-auto` prueba 72 carreras al azar: decide bien en todas. Con un 7 % en lugar del 12 % acertaba casi siempre, no siempre.
 - El **carro fantasma** se desvanece a menos de unos 8 m de la cámara: en la salida, desde la cabina, tapaba el parabrisas.
 
+## 30.12-J: decidir en la cuenta atrás
+
+Col des Lacets de noche en el iPhone (30.12-I, bajo consumo): 13 s a 20-26 cuadros al salir y después de 28 a 30, nítido. La prueba de calidad se había hecho en el menú, no sirvió, y eso frenó la de la carrera.
+
+- En el menú `Tope.pasa` ya no decide (sólo quita el tope si ni el menú se mueve) y olvida lo intentado. La cuenta atrás sí cuenta, así que el cambio cae antes de salir.
+- Dos medidas seguidas por debajo de 23.5 (antes 21) bastan para bajar.
+
