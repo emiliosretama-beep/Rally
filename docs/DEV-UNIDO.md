@@ -697,3 +697,14 @@ Idea del autor: «un botón de personalizar en el garaje, y en inglés Customize
 - Lo que falta por ganar se puede **probar**: se ve en el carro y dice cómo se gana, pero vive en `garPrb`, no se guarda y se borra al cerrar, cambiar de carro o salir del garaje.
 - El punto rojo del botón avisa de premios sin estrenar y se quita al abrir la hoja.
 - Prueba nueva: `personalizar`. `garaje-ancho` mide ahora con la hoja abierta.
+
+## 30.12-F: en vertical, «¡A correr!» siempre completo
+
+El autor grabó su iPhone (393×738 útiles dentro del visor): el botón quedaba casi todo por debajo. Lo compacto sólo entraba por debajo de 720 px y entre 720 y unos 820 no cabía (hasta 81 px fuera). El navegador de Instagram o Safari dejan alturas parecidas o menores.
+
+- `#outMap` cede el alto que falte; barra, nombre y botones no se encogen. Bajo 560 px se quitan el carro en 3D y el mejor tiempo.
+- El resumen del Rally de 5 desliza su lista y deja a la vista «Empezar rally» (se salía hasta 360 px).
+- «Saltar» espera a que se quite el letrero del tutorial, y el nombre del paisaje sale abajo en Opciones.
+- Prueba nueva: `alto` (todas las pantallas en 12 tamaños y los 24 tramos de 480 a 900 px de alto).
+- La versión pública tiene el mismo problema, más leve, sólo por debajo de unos 650 px (41 px fuera a 600).
+

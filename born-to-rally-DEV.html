@@ -1015,6 +1015,14 @@ body:not(.uiOld) :is(#lbNameOk,#duelGo,#ligaCr,#ligaEn,#ligaBtns button){border-
 @media (max-height:520px) and (orientation:landscape){#garPer{height:52px;padding:0 14px 0 10px;gap:9px}#garPer b{font-size:19px}#garCus{padding:8px 12px;gap:4px 12px;width:min(760px,100%)}#cusTabs button,#cusOk{height:44px}#garCus #garLiv button{width:44px;height:44px}}
 @media (max-width:960px) and (orientation:landscape){#garPer small{display:none}}@media (max-width:800px) and (orientation:landscape){#garPer{grid-column:2;grid-row:2}}
 @media (orientation:portrait){#garPer{grid-column:1/-1;justify-self:stretch;justify-content:center;height:60px}#garCus{padding:12px 10px}.cusTop{display:contents}#cusTabs button{flex-direction:column;gap:2px;height:58px;font-size:15px}#cusAll{order:1}#cusOk{order:2;height:54px}#garCus{grid-template-columns:minmax(0,1fr)}#garCus .garPaint{grid-row:auto}#cusAll{justify-self:stretch}}
+/* en vertical el botón de correr nunca se sale: el mapa cede el alto que falte (visor de Claude, navegador de Instagram, teléfonos chicos) */
+@media (orientation:portrait){#scrOut>.uiBar,#scrOut>.outHead,#scrOut>.outDock{flex:none}#scrOut>#outMap{flex:0 1 min(24vh,200px);height:auto;min-height:0;margin:10px auto}#scrOut>#outMap svg{position:absolute;inset:0}}
+@media (orientation:portrait) and (min-height:721px) and (max-height:820px){#outName{font-size:min(9vw,42px)!important}}
+@media (orientation:portrait) and (max-height:560px){#outVer{display:none}#outBest{display:none}.uiLogo{margin-top:46px!important}#uiRally{padding-top:7px;padding-bottom:7px}.uiStart{gap:12px}}
+#scrSum .dock{min-height:0;display:flex;flex-direction:column}#scrSum .sumPanel{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}#scrSum .dockRow,#scrSum .topbar{flex:none}
+#toast.amb.abajo{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);font-size:21px;background:rgba(14,15,18,.92);padding:4px 16px;border-radius:8px}
+@media (orientation:portrait){body:has(#intro:not([hidden])) #tutSkip{visibility:hidden}}
+@media (max-width:350px){.uiTools{gap:0;left:4px;right:4px;justify-content:space-between}.uiTools button{padding-left:2px;padding-right:2px;min-width:0}}
 </style>
 </head>
 <body data-mode="menu" class="cargando">
@@ -5210,7 +5218,7 @@ const AmbS={w:null,tB:1,
 // ---------- Interruptor: cambia el ambiente en el momento, también en plena carrera (en pausa), sin tocar el coche ni el crono ----------
 function ambSwitch(v){const m=ambMode(STAGES[S.si].id);v=v||(m==='fac'?'new':m==='new'?'old':'fac');if(v===settings.amb)return;const rend=v==='old'||settings.amb==='old';settings.amb=v;saveSettings();if(rend)applyGfx();const c=getStage(S.si);
   if(S.mode==='menu')startAttract();else{worldFor(c);S.W=c.W;S.env=makeEnv(c.st,c.W);for(const f of S.W.xfans||[]){f.x=f.hx;f.y=f.hy;}S.W.updateFans();S.shOn=false;}
-  ambUI();toast(ambOn()?ambName(STAGES[S.si].id):t('ambOld'));$('toast').classList.add('amb');clearTimeout(ambSwitch.to);ambSwitch.to=setTimeout(()=>$('toast').classList.remove('amb'),1500);}
+  ambUI();toast(ambOn()?ambName(STAGES[S.si].id):t('ambOld'));$('toast').classList.add('amb');$('toast').classList.toggle('abajo',S.mode==='menu');clearTimeout(ambSwitch.to);ambSwitch.to=setTimeout(()=>$('toast').classList.remove('amb','abajo'),1500);}
 function ambUI(){const s=$('segAmb');if(s)s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===settings.amb)));const b=$('ambBtn');if(b)b.textContent=t('ambLbl')+': '+t({fac:'ambFacS',new:'ambNewS'}[S.st?ambMode(STAGES[S.si].id):'new']||'ambOldS');}
 
 // ===== Mäntymäki: luz propia y pinos por pisos. El suelo de triángulos que tenía se quitó en la 29.12-J: no le gustó al autor =====
@@ -6799,7 +6807,7 @@ function metaCam(dt,land){const F=S.finCam,c=S.car,trk=S.trk,cam=S.cam,H=S.W.H,i
   const fx=tx-cam.eye[0],fz=tz-cam.eye[2],l=Math.hypot(fx,fz)||1,of=land?(1.55+1.0*Math.max(0,(Math.cos(c.a)*fz-Math.sin(c.a)*fx)/l))*k:0;cam.tgt=[tx+fz/l*of,gy+(land?0.85:-1.75),tz-fx/l*of];cam.up=[0,1,0];cam.y=c.h;cam.a=c.a;const fv=(land?47:74)*Math.PI/180;cam.fov=fv;F.nuevo=false;}
 // ===== Retar: un código que se manda por donde sea, sin servidor. Lleva tramo, carro, clima, tiempo y nombre =====
 const RT_A='0123456789ABCDEFGHJKMNPQRSTVWXYZ',RT_N='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÁÉÍÓÚÜÑáéíóúüñ _.-',RT_V=1,RT_ST=['bosque','nieve','asfalto','desierto','colinas','riudecanyes','finlandia','portugal','suecia','montecarlo','vallserena','grecia','xisto','cerdeiro','aalto',...TR8]; // RT_ST: números fijos, los nuevos van al final; RT_V cambia si cambia el trazado de algún tramo
-const VERSION='30.12-E';$('verNum').textContent='Born to Rally · '+VERSION+' · Cabin sound: “Interior Rally Racing Car” by efksound, CC BY 3.0 · Backfire: sound 873008 by klankbeeld, CC BY 4.0 (freesound.org), both edited'; // súbela en cada entrega: sale en Opciones y junto a los FPS
+const VERSION='30.12-F';$('verNum').textContent='Born to Rally · '+VERSION+' · Cabin sound: “Interior Rally Racing Car” by efksound, CC BY 3.0 · Backfire: sound 873008 by klankbeeld, CC BY 4.0 (freesound.org), both edited'; // súbela en cada entrega: sale en Opciones y junto a los FPS
 const PORTAL=''; // lo rellena tools/portal.js. En un portal de juegos no hay enlaces hacia fuera ni botón propio de pantalla completa (lo ponen ellos)
 const JUEGO_URL=PORTAL?'':(/^https:\/\/[\w-]+\.itch\.io\/[\w-]*/.exec(document.referrer||'')||[''])[0]; // en itch.io la da el propio navegador; // página del juego (la de itch.io): si está, va en el mensaje del reto
 const retoCk=b=>{let h=7;for(const c of b)h=(h*31+(c==='1'?2:1))%1021;return h;};
