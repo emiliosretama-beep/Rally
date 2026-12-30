@@ -781,3 +781,15 @@ Pedido del autor: «el tramo que jueguen sea el más fácil y el más corto». L
 - La lección 4 dura hasta 14 s para que no se acabe antes de la curva a quien va despacio.
 - **Falta** que lo pruebe una persona que no conozca el juego.
 - `carga` se corre con el juego completo, no con la ligera: ésta conserva el Rally2 como primer carro y la prueba falla ahí.
+
+### Auditoría de lanzamiento de la 30.12-P (30 de diciembre)
+
+Sobre el archivo exacto para itch.io (con voces, sha256 `88473490ebaed998…`), sin modificarlo. Programas en `tools/auditoria/`.
+
+- El archivo es la DEV más las voces: sólo cambian 3 líneas. De la O a la P sólo cambia el tutorial. Sin claves privadas, correos ni marcas reales.
+- `todos.js`: 24 de 24 tramos llegan a la meta y los 16 carros cargan modelo y motor, sin errores.
+- `guardados.js` y `actualizar`: viniendo de la 28.12-C, 27.12-C y 26.12-C se conservan carro (los 11 o 12), ajustes, idioma y nombre; de la 28.12-C, también medallas, récords y campeonato a medias.
+- `itch.js`: jugador nuevo, táctil, dentro de un iframe de otro dominio: tutorial, meta y otro tramo. Igual con la red caída, con error 500, colgada y con el guardado prohibido.
+- Pruebas de modos sobre ese archivo, en verde: campeonato, Rally de 5, ligas, retos, clip, rival estrella, personalizar, carpa, menús y notas. La del campeonato se quedó sin tiempo con la máquina llena y pasó sola.
+- **Detalles sin arreglar:** «Repetir tramo» sale cortado en la meta con 667 px de ancho o menos; con el guardado bloqueado, Jugar no ofrece el tutorial.
+- **No comprobado:** Safari real en iPhone con esta versión, la página de itch.io (pide verificación humana) y los términos de Google para las voces: la sección 5(e) de los términos de sus APIs deja la duda.
