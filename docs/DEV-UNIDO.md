@@ -750,11 +750,11 @@ Steinplatte en el iPhone sin bajo consumo (30.12-J, batería en rojo y grabando 
 - La cascada lejana se rehacía un cuadro sí y otro no, y los cuadros pesados perdían el turno. En Media ahora es uno de cada cuatro o cada 6 m (Alta y Ultra, igual que antes). La mitad de cuadros pesados y un 5 % menos de triángulos; la imagen no cambia.
 - **Falta** repetirlo en el iPhone con batería: con la carga en rojo el propio teléfono puede ir más lento.
 
-## 30.12-L: el toque que atravesaba el logo y el Rally de 5 con los menús nuevos
+## 30.12-L y M: el toque que atravesaba el logo y el Rally de 5 con los menús nuevos
 
 El autor abrió el juego, tocó «Toca para entrar» y apareció en el garaje y luego en una fila de tramos del 1 al 24: «como en la versión vieja».
 
-- **El toque atravesaba el logo**: se quitaba al bajar el dedo, y el click, que llega al soltarlo, caía en lo de debajo («Rally de 5» o «Campeonato»). `ERATraga` se come ese click, también en la pantalla de carga. Prueba nueva: `entrar`.
+- **El toque atravesaba el logo**: se quitaba al bajar el dedo, y el click, que llega al soltarlo, caía en lo de debajo («Rally de 5» o «Campeonato»). `ERATraga` se come ese click, también en la pantalla de carga (30.12-M: y si ésta se quita sola con el dedo todavía puesto). Prueba nueva: `entrar`.
 - **Rally de 5** usaba todavía la fila de números. Ahora cada tramo se elige igual que en Jugar: país y sus tres tramos con foto. Arriba dice «Rally de 5 · Tramo 1/5»; en los países, «Tramo 1/5: elige un país»; Atrás desde ahí vuelve al tramo. Prueba nueva: `rally5`.
 - La placa del país es un botón (`#outPlate`) en los dos modos: lleva a los países.
 
