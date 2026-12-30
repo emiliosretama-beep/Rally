@@ -771,3 +771,12 @@ El autor abrió el juego, tocó «Toca para entrar» y apareció en el garaje y 
 - `pon_voz.py` acepta la inglesa como cuarto argumento. **Nadie la ha oído todavía manejando.**
 - Prueba grande de la 30.12-N completa en verde (46 partes); la O sólo cambia el casco del inglés y se repitieron las de voz, túnel, menús y entrada.
 
+## 30.12-P: el tutorial, en el tramo más corto
+
+Pedido del autor: «el tramo que jueguen sea el más fácil y el más corto». La primera carrera era Mäntymäki (2.4 km).
+
+- Ahora es **Kakia Petra** (Grecia, 1.24 km): el más corto de los 24. Tiene dificultad 3 de 5, la misma que Mäntymäki pero en la mitad de camino. **Björkheden (Suecia) se propuso primero y el autor lo descartó: no le gusta.**
+- Medido con un novato simulado (teclas, 0.25 s de retraso, giro impreciso), Fiera R3, media de 4 carreras, 220 s como mucho. Salidas por carrera y cuántas veces llega: Björkheden 0, 4 de 4; Kakia 3.8, 4 de 4; Aaltokangas 4, 0 de 4; Mäntymäki 5, 0 de 4; Cwm Oer 5.3, 4 de 4; Vale do Xisto 5.5, 1 de 4; Col de la Brise 5.8, 4 de 4; Weinhalde 8.3, 4 de 4.
+- Los metros de cada lección están juntos en `TUT_T` (antes, repartidos por el código): frenar en la horquilla 1, freno de mano en la 2 y reintento en la 3. Si se cambia el trazado de Kakia hay que volver a medirlos.
+- La lección 4 dura hasta 14 s para que no se acabe antes de la curva a quien va despacio.
+- **Falta** que lo pruebe una persona que no conozca el juego.

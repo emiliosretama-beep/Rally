@@ -5,6 +5,7 @@ Base: `born-to-rally-DEV.html`. La física y los tiempos no cambian. Estilo: sol
 ## Etapa 1: "Aprende a correr"
 
 ### 1.1 Entrada, salida y estado
+- **Desde la 30.12-P el tutorial es en `kakia`** (Kakia Petra) y sus metros están en `TUT_T`; lo de abajo sobre `bosque` es el diseño original.
 - **Condiciones fijas**: `bosque`, verano, día, seco, ida, Rally 2, `damage` apagado, `ghost` apagado. Se conservan `autoGas`, `manual`, `steerSens`, `lang`, `cam`, voz y sonido del jugador.
 - **Restaurar ajustes**: usa el mecanismo de `CH_OV` (guarda `car`, `season`, `night`, `rain`, `rev`, `damage`, `ghost`; `champRestore()` al salir). Así `saveSettings()` (por ejemplo, al cambiar cámara con C) nunca graba lo forzado.
 - **No guarda nada**: en `startRace` con `S.tut`: `S.best=null`, sin fantasma. `finishRace` sale antes: sin `saveBest`, medallas, `lbFinish` ni claves de rally o campeonato.
