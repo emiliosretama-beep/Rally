@@ -759,3 +759,8 @@ El autor abrió el juego, tocó «Toca para entrar» y apareció en el garaje y 
 - La placa del país es un botón (`#outPlate`) en los dos modos: lleva a los países.
 
 **Comprobado en el iPhone del autor con la 30.12-M** (sin bajo consumo, 10 % de batería y grabando): Kakia Petra completa a 57-60 cuadros y 1.50x, con una sola caída a 41 al salir. El toque de entrada ya deja en el inicio. Falta repetir Steinplatte y Terra Blanca sin bajo consumo.
+
+## 30.12-N: nombres largos en el garaje
+
+«Súbito Imperio» se montaba en los medidores en teléfonos en vertical (lo vio el chat de videos). `garCabe` achica el nombre hasta que quepa. `personalizar` mide ahora el texto y no la caja, con los 16 carros en 11 tamaños.
+
