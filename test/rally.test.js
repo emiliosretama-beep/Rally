@@ -190,7 +190,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   ok(fr.plates.length===24&&fr.plates[0]==='TC1 Aaltokangas'&&fr.plates[23]==='TC24 Coed Mawr'&&fr.plates[7]==='TC8 Col des Lacets'&&fr.plates[13]==='TC14 Rebental',`el modo libre tiene los 24 tramos (${fr.plates.slice(6).join(', ')})`);
   ok(fr.tile&&fr.done&&fr.card&&fr.gold>0,`Col des Lacets se elige y se corre en el modo libre (oro ${fr.gold}s), con su tarjeta de meta y sin podio`);
   ok(fr.rank&&fr.sent===1&&fr.cps===66,`los tramos del campeonato van a su tabla online (Col des Lacets, con sus ${fr.cps} puntos de control)`);
-  ok(fr.boards==='bosque,nieve,asfalto,grecia,colinas,riudecanyes,montecarlo,suecia,finlandia,vallserena,rally'&&fr.rally==='bosque,nieve,asfalto,grecia,colinas',`la clasificación tiene los 10 tramos con tabla (los de Portugal, al aplicar su SQL) y el Rally completo sigue con los suyos (${fr.rally})`);
+  ok(fr.boards==='aalto,bosque,finlandia,bjork,nieve,suecia,brise,montecarlo,corneilles,xisto,portugal,cerdeiro,weinhalde,asfalto,steinplatte,kakia,grecia,elatos,riudecanyes,vallserena,terra,cwm,colinas,coed,rally'&&fr.rally==='bosque,nieve,asfalto,grecia,colinas',`la clasificación tiene los 24 tramos y el Rally completo sigue con los suyos (${fr.rally})`);
 
   console.log('6g. Controles táctiles');
   const tc=await p.evaluate(()=>{const lang0=settings.lang;startRace(FREE[0]);let n=0;while(S.mode!=='run'&&n<600){tick(FIX);n++;}
@@ -254,10 +254,10 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
     for(let i=0;i<STAGES.length;i++){settings.car=1;settings.stage=i;settings.rev=true;startRace();
       let n=0;while(S.mode!=='finish'&&n<120*400){tick(FIX);n++;}let m=0;while(!S.finShown&&m<120*20){tick(FIX);m++;}
       res.push({id:STAGES[i].id,done:S.mode==='finish',card:!$('finish').hidden,rev:!!S.trk.rev&&!!S.W.rev,hits:S.hits,resets:S.resets,stop:+((S.car.ti-S.trk.stopI)*SP*PX2M).toFixed(1),
-        cond:$('finCond').textContent.includes(t('dirRev')),rank:!$('finRank').hidden,t:+S.finishTotal.toFixed(1),gold:medalsFor(i).gold});}
+        cond:$('finCond').textContent.includes(t('dirRev')),rank:!/De regreso no hay|No world times in reverse/.test($('finRank').textContent),t:+S.finishTotal.toFixed(1),gold:medalsFor(i).gold});}
     LB.submit=sub;[settings.car,settings.rev]=keep;toMenu('title');return {res,subs};});
   for(const r of rr.res)ok(r.done&&r.card&&r.rev&&r.resets===0&&r.hits<=1&&Math.abs(r.stop)<6,`regreso de ${r.id}: meta en ${r.t}s (oro ${r.gold}s), ${r.hits} golpes, sin reinicios, parado en el STOP (${r.stop} m)`);
-  ok(rr.res.every(r=>r.cond&&!r.rank)&&rr.subs===0,'la tarjeta de meta dice "Regreso" y el regreso no va a la clasificación online (envíos: '+rr.subs+')');
+  ok(rr.res.every(r=>r.cond&&!r.rank)&&rr.subs===0,'la tarjeta de meta dice "Regreso" y por qué no hay puesto mundial, y no se manda nada (envíos: '+rr.subs+')');
   ok(await p.evaluate(()=>{const k=[settings.rev,settings.season,settings.night,settings.rain,settings.car];Object.assign(settings,{season:'verano',night:false,rain:false,car:1}); // verano, de día, seco, Rally 2: la clave de siempre
     settings.rev=false;const a=bestKey('portugal');settings.rev=true;const b=bestKey('portugal');[settings.rev,settings.season,settings.night,settings.rain,settings.car]=k;return a==='best:v4:portugal@4'&&b!==a&&/regreso/.test(b);}),'los récords y el fantasma del regreso se guardan aparte (los de la ida no cambian de nombre)');
   const rc=await p.evaluate(()=>{const keep=[settings.stage,settings.season,settings.night,settings.rain,settings.rev],bad=[];let n=0;settings.rev=true;
