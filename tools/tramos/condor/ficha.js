@@ -23,6 +23,7 @@ const o={plate:'AR1',name:'Argentina',layout:L.filter(q=>q[0][0]!=='#'),prof,see
  col:{ground:'#8f8a50',speck:['#857f48','#a0965a','#767a44','#b0a064'],edge:'#9c6a48',road:'#b07a5a',rut:'rgba(122,66,42,0.42)',dust:[204,156,122],mark:'rgba(104,54,36,0.34)',cut:'#a8714e'}};
 const js=v=>v===undefined?'undefined':typeof v==='string'?"'"+v+"'":Array.isArray(v)?'['+v.map(js).join(',')+']':v&&typeof v==='object'?'{'+Object.entries(v).map(([k,x])=>k+':'+js(x)).join(',')+'}':String(v);
 const R=Object.fromEntries(Object.entries(o).map(([k,v])=>[k,k==='col'?v:r5(v)]));
-module.exports={m,p1,p2,p3,o:R};
-if(require.main===module){console.log("{const m=STAGES.find(q=>q.id==='grecia'),r={};for(const k in m)if(!/^(id|plate|name|seed|champ|thumb|sinTabla|layout|prof|agua|valle|pelado|relieve|sideH|rojas)$/.test(k)&&(typeof m[k]!=='object'||/^(roofs|shut|loose|render|stoneW)$/.test(k)))r[k]=m[k];Object.assign(r,"+js(R)+",{id:'condor',nuevo:true});for(const k in r)if(r[k]===undefined)delete r[k];STAGES.push(r);}");
+const emite=(id,R)=>("{const m=STAGES.find(q=>q.id==='grecia'),r={};for(const k in m)if(!/^(id|plate|name|seed|champ|thumb|sinTabla|layout|prof|agua|valle|pelado|relieve|sideH|rojas)$/.test(k)&&(typeof m[k]!=='object'||/^(roofs|shut|loose|render|stoneW)$/.test(k)))r[k]=m[k];Object.assign(r,"+js(R)+",{id:'"+id+"',nuevo:true});for(const k in r)if(r[k]===undefined)delete r[k];STAGES.push(r);}");
+module.exports={m,p1,p2,p3,o:R,emite,r5};
+if(require.main===module){console.log(emite('condor',R));
  console.error(JSON.stringify({m,p1,p2,p3}));}

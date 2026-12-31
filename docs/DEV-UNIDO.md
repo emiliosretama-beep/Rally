@@ -850,3 +850,11 @@ Lo piden varios jugadores. El autor quiso probar sólo este tramo, sin tocar el 
 - `banderas.js` sólo pone una bandera si la tela queda en el aire (`libre`: terreno, lomos, peñas, plantas, arco, torres y otras banderas). Se revisó una foto de cada una.
 - También se quita a la gente que caía dentro de carpas, carros o animales (14 personas).
 - Medido: 258-382 mil triángulos por cuadro en Media.
+
+### Argentina 6: Cuesta Giulio, segundo tramo de prueba (31 de diciembre)
+- Lo pidió un jugador (Mina Clavero–Giulio Cesare). El nombre «Cuesta Giulio» es provisional. Ficha en `tools/tramos/condor/ficha2.js`, trazado GC en `defs8.js`: 3,0 km, sin horquillas, sin cruces. Es el largo de Argentina.
+- El orden de curvas sale de unos 4 minutos de video a bordo grabados por el autor, en siete pedazos (la grabación tiene saltos). Como casi no se ve el sol, la medida tiene deriva: se corrigió suponiendo que el camino no da vueltas completas. Ángulos y distancias son aproximados.
+- Suyo: camino de arena clara, bolas de granito, monte bajo pegado al camino, peña que se asoma (metro 1087), vado de concreto con agua (1345), postes de luz, salto (1960), árboles de otoño y casas en la llegada.
+- La página de prueba trae los dos tramos (`aplica.py` los mete juntos). `ficha.js` exporta `emite`, que usa `ficha2.js`.
+- Medido: 270-397 mil triángulos por cuadro en Media entre los dos. El bot termina los dos de ida y de regreso; en el Giulio, a ritmo 1.4, se abre un poco en 2 o 3 curvas. Los cuatro climas sin errores. 34 banderas en el Giulio, revisadas en foto.
+- Falta: probarlos en iPhone y tableta, y el tercer tramo.
