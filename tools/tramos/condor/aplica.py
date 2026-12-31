@@ -1,12 +1,12 @@
 # Arma la PRUEBA de los tramos de Argentina (Paso del Cóndor y Cuesta Giulio) en un archivo aparte, a partir de la DEV y sin modificarla.
-# Uso: python3 tools/tramos/condor/aplica.py entrada.html salida.html [completo]   (completo: deja los menús y todos los tramos)
+# Uso: python3 tools/tramos/condor/aplica.py entrada.html salida.html [completo|juego]   (completo: deja los menús y todos los tramos; juego: como entró a la DEV 31.12-A)
 import sys,subprocess,os,base64
 A=os.path.dirname(os.path.abspath(__file__));s=open(sys.argv[1]).read();lee=lambda f:open(os.path.join(A,f)).read()
 def r(a,b,n=1):
     global s
     if s.count(a)!=n:print('NO:',s.count(a),repr(a[:110]));global mal;mal=1;return
     s=s.replace(a,b)
-mal=0
+mal=0;JUEGO=len(sys.argv)>3 and sys.argv[3]=='juego'
 def tras(a,b):r(a,a+b)
 def antes(a,b):r(a,b+a)
 fi=''.join(subprocess.run(['node',os.path.join(A,f)],capture_output=True,text=True,check=True).stdout for f in ('ficha.js','ficha2.js','ficha3.js'))
@@ -57,7 +57,7 @@ r("GL.instOf(geoHead());W.fanX=amb?FAN_T.map(q=>","GL.instOf(geoHead());W.fanX=a
 r("const J=W.fanJ[i],sy=","let J=W.fanJ[i];const sy=")
 r("if(T===1&&frio)T=-1;","if(T===1&&frio)T=-1;if(W.st.sierra){if(f.ban){T=0;J=[1,1,1];}else if(T===0)T=-1;}")
 r("PO=hex('#8a6a42'),JK=[","PO=hex('#8a6a42'),JK=st.sierra?['#74acdf','#f4f4f4','#74acdf','#1d3fa3','#d7263d','#ffcf33','#2a2a2a']:[")
-r("if(okSoft(x,z,1))add('x_band',geoBigFlag,x,z,rnd()*6.28,1,1,1,FC[Math.floor(rnd()*FC.length)],0);};","if(okSoft(x,z,1)){const c=FC[Math.floor(rnd()*FC.length)];rnd();if(!st.sierra)add('x_band',geoBigFlag,x,z,rnd()*6.28,1,1,1,c,0);}};")
+r("if(okSoft(x,z,1))add('x_band',geoBigFlag,x,z,rnd()*6.28,1,1,1,FC[Math.floor(rnd()*FC.length)],0);};","if(okSoft(x,z,1)){if(st.sierra){rnd();rnd();}else add('x_band',geoBigFlag,x,z,rnd()*6.28,1,1,1,FC[Math.floor(rnd()*FC.length)],0);}};")
 r("if(okSoft(x,z,1))A.add('x_band',geoBigFlag,x,z,r()*6.28,1,1,1,","if(!st.sierra&&okSoft(x,z,1))A.add('x_band',geoBigFlag,x,z,r()*6.28,1,1,1,")
 r("x_band:0.02,","x_band:0.02,x_bandar:0.018,")
 r("/^x_(band|carpa|","/^x_(band|bandar|carpa|")
@@ -92,10 +92,28 @@ r("const LUGAR={","const LUGAR={condor:'Paso del Cóndor',giulio:'Cuesta Giulio'
 ES='Meseta de granito, un arco de roca, tres puentes colgantes sobre las quebradas y una cornisa sin perdón hasta el paso entre peñas.';EN='A granite plateau, a rock arch, three suspension bridges over the ravines and an unforgiving ledge down to the pass between the crags.'
 ES2='Camino de arena clara entre bolas de granito, una peña que se asoma, un vado con agua y bajada rápida hasta las casas entre árboles de otoño.';EN2='A pale sandy road between granite boulders, an overhanging rock, a concrete ford and a fast run down to the houses among autumn trees.'
 antes("Object.assign(T.es.names,{\"brise\"","T.es.names.condor=T.en.names.condor='Argentina';T.es.stDesc.condor='%s';T.en.stDesc.condor='%s';T.es.names.tala=T.en.names.tala='Argentina 3';T.es.stDesc.tala='Valle verde entre árboles: el río se cruza tres veces por el agua, un salto a media loma y el campamento de la afición antes de la meta.';T.en.stDesc.tala='A green valley among trees: three river fords, a jump halfway up the hill and the fans\\' campsite before the finish.';T.es.names.giulio='Argentina 2';T.en.names.giulio='Argentina 2';T.es.stDesc.giulio='%s';T.en.stDesc.giulio='%s';"%(ES,EN,ES2,EN2))
-r("const PAISES=[","const PAISES=[{id:'ar',n:['Argentina','Argentina'],st:['tala','condor','giulio'],b:['h','#74acdf','#ffffff','#74acdf']},")
-r("R=estRival(P.id),y=estGano(P.id);e.hidden=!!menuRally;","R=estRival(P.id)||RIVALS[0],y=estGano(P.id);e.hidden=!!menuRally||P.id==='ar';")
-r("const LB_PAUSA=false;","const LB_PAUSA=true;")
-r("const VERSION='30.12-R'","const VERSION='30.12-R · prueba Argentina 8'")
+if JUEGO:
+    # al final de la lista: la numeración TC de los demás tramos no cambia
+    import re
+    m=re.search(r"const PAISES=\[.*?\}\];",s,re.S);assert m and s.count(m[0])==1
+    s=s.replace(m[0],m[0][:-2]+",{id:'ar',n:['Argentina','Argentina'],st:['tala','condor','giulio'],b:['h','#74acdf','#ffffff','#74acdf']}];")
+else:r("const PAISES=[","const PAISES=[{id:'ar',n:['Argentina','Argentina'],st:['tala','condor','giulio'],b:['h','#74acdf','#ffffff','#74acdf']},")
+if JUEGO:
+    # Argentina sólo da medallas: sin rival estrella, récord mundial, reto semanal ni campeonato (lo pidió el autor)
+    r("e.hidden=!!menuRally;e.classList.toggle('ya',y);q('small',e).textContent=t('estT');q('b',e).textContent=t(y?'estV':'estG').replace('{n}',R[0]);","e.hidden=!!menuRally||!R;if(R){e.classList.toggle('ya',y);q('small',e).textContent=t('estT');q('b',e).textContent=t(y?'estV':'estG').replace('{n}',R[0]);}")
+    r("#paisL{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))","#paisL{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))")
+    r("const hasBoard=i=>!!STAGES[i],","const hasBoard=i=>!!STAGES[i]&&!STAGES[i].sinRecord,")
+    r("const el=$('finRank');if(!LB.on){el.hidden=true;return;}","const el=$('finRank');if(!LB.on||!S.week&&!hasBoard(S.si)){finTok++;el.hidden=true;return;}")
+    r("finTok++;e.hidden=!LB.on;","finTok++;e.hidden=!LB.on||!hasBoard(S.si);")
+    r("tabs.innerHTML=PAISES.map(P=>","tabs.innerHTML=PAISES.filter(P=>P.st.some(x=>LB_BOARDS.includes(x))).map(P=>")
+    r("[ORD.slice(0,12),ORD.slice(12)]","[ORD.slice(0,half),ORD.slice(half)]")
+    r("24 stages, championship","27 stages, championship");r("24 stages in 8 countries","27 stages in 9 countries")
+    r("Repartidas en las 48 medallas de los 24 tramos;","Repartidas en 48 medallas (con Argentina ya hay 54, que cuentan igual pero no traen premio nuevo);")
+    antes("Object.assign(T.es.names,{\"brise\"","for(const k of ['tala','condor','giulio']){T.es.sDesc[k]={primavera:'Pasto verde y flores',verano:'Seco, polvo y piedra suelta',otono:'Monte seco y luz baja',invierno:'Frío: la grava agarra menos'};T.en.sDesc[k]={primavera:'Green grass and flowers',verano:'Dry, dusty and rocky',otono:'Dry hills and low light',invierno:'Cold: the gravel grips less'};}")
+else:r("R=estRival(P.id),y=estGano(P.id);e.hidden=!!menuRally;","R=estRival(P.id)||RIVALS[0],y=estGano(P.id);e.hidden=!!menuRally||P.id==='ar';")
+if not JUEGO:r("const LB_PAUSA=false;","const LB_PAUSA=true;")
+if JUEGO:r("const VERSION='30.12-R'","const VERSION='31.12-A'")
+else:r("const VERSION='30.12-R'","const VERSION='30.12-R · prueba Argentina 8'")
 for N0,F0 in (('condor','foto.jpg'),('giulio','foto2.jpg'),('tala','foto3.jpg')):
   FO=os.path.join(A,F0)
   if os.path.exists(FO):r('const THUMB={','const THUMB={"'+N0+'": "data:image/jpeg;base64,'+base64.b64encode(open(FO,'rb').read()).decode()+'", ')
@@ -106,5 +124,7 @@ if len(sys.argv)<4:
     r("if(!FREE.includes(settings.stage))settings.stage=FREE[0];","settings.stage=FREE[0];")
     r("if(uiNuevo()){startTut();return;}setScr('pais');};","settings.stage=FREE[0];setScr('out');};")
 if mal:sys.exit(1)
+if JUEGO:
+    sys.path.insert(0,os.path.join(A,'../../carga'));import partir;s=partir.pesos(s)
 open(sys.argv[2],'w').write(s)
 i=s.rindex('<script>');open(sys.argv[2]+'.js','w').write(s[i+8:s.index('</script>',i)])

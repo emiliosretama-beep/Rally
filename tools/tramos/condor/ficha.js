@@ -5,7 +5,7 @@ const len=q=>q[0]==='S'?q[1]:Math.abs(q[1])*Math.PI/180*q[2];
 // centro de cada puente: la mitad de la recta larga de su parte
 const centro=n=>{let s=0,en=false,mejor=null;for(const q of L){if(q[0][0]==='#'){en=q[0]==='#'+n;continue;}const l=len(q);if(en&&q[0]==='S'&&(!mejor||l>mejor[1]))mejor=[s+l/2,l];s+=l;}return Math.round(mejor[0]);};
 const p1=centro('puente1'),p2=centro('puente2'),p3=centro('puente3'),z=[];{let s=0;for(const q of L){if(q[0][0]==='#')continue;const l=len(q);if(q[0]==='A'&&Math.abs(q[1])>130)z.push(Math.round(s+l/2));s+=l;}}
-const o={plate:'AR1',name:'Argentina',layout:L.filter(q=>q[0][0]!=='#'),prof,seed:20311,roadW:82,pais:'ar',noArmco:true,granito:true,sierra:true,cutK:0.7,sideH:62,density:0.55,scrub:1500,frost:undefined,
+const o={plate:'AR1',name:'Argentina',layout:L.filter(q=>q[0][0]!=='#'),prof,seed:20311,roadW:82,pais:'ar',sinRecord:true,noArmco:true,granito:true,sierra:true,cutK:0.7,sideH:62,density:0.55,scrub:1500,frost:undefined,
  flag:['#74acdf','#ffffff'],stone:['#8d8276','#7d7368','#9a8f82','#74695f','#877c70'],rockC:['#87827a','#a09a8e'],
  // [metro del centro, ancho arriba, hondo, largo hacia cada lado, ángulo]
  quebradas:[[p1,40,19,190,0.08],[p2,38,17,170,-0.1],[p3,48,25,210,0.06]],

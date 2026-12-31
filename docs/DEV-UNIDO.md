@@ -876,3 +876,12 @@ Lo piden varios jugadores. El autor quiso probar sólo este tramo, sin tocar el 
 - Medido: 302-411 mil triángulos por cuadro en Media en el Tala. El bot termina los tres de ida y de regreso. Cuatro climas sin errores. 11 banderas.
 - Pruebas de estos tramos en `tools/tramos/condor/pruebas/` (variable `T` = tala, condor o giulio).
 - Falta para meterlos al juego: que el autor los pruebe y apruebe, medallas y premios, rival estrella, tablas del récord (SQL), fantasmas y campeonato.
+
+## DEV 31.12-A: Argentina en el juego (31 de diciembre)
+- El autor aprobó los tres tramos y decidió su alcance: **sólo cuentan para ganar medallas**. No tienen rival estrella, premios nuevos, tabla mundial, SQL, reto semanal ni campeonato. Piensa meter Chile después de la misma forma (no empezarlo sin que lo pida).
+- 27 tramos en 9 países; Vado del Tala (TC25, corto), Paso del Cóndor (TC26, medio) y Cuesta Giulio (TC27, largo). Argentina va al final de `PAISES` para no mover los números de los demás. 54 medallas; los premios que se ganan con 48 o menos no cambiaron.
+- `sinRecord:true` en la ficha apaga todo lo de récord mundial: `hasBoard(i)` lo lee, la meta no manda nada ni muestra puesto y la pestaña del país no sale en Récords. Un país nuevo sólo necesita su fila en `PAISES` y esa marca en sus fichas.
+- Se generó con `python3 tools/tramos/condor/aplica.py <DEV 30.12-R> <salida> juego`.
+- Los códigos de reto entre amigos guardan el tramo en 5 bits: caben 32. Hoy se usan 28; con tres de Chile serían 31.
+- Comprobado: los 24 tramos de antes salen idénticos (trazado, objetos, choques, público y tiempos de los rivales) y Argentina, igual a la página que aprobó el autor. Prueba nueva: `test/argentina.test.js`.
+- La estable no se tocó.

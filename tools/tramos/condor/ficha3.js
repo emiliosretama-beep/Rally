@@ -2,7 +2,7 @@
 // Valle verde: tierra café, árboles pegados al camino, un río que se cruza tres veces por el agua y el campamento de la afición. Sin video a bordo: curvas inventadas
 const {info}=require('../defs7.js'),{emite,r5}=require('./ficha.js'),{L,M:m,prof}=info('VT'),len=q=>q[0]==='S'?q[1]:Math.abs(q[1])*Math.PI/180*q[2];
 const centro=n=>{let s=0,en=false,mejor=null;for(const q of L){if(q[0][0]==='#'){en=q[0]==='#'+n;continue;}const l=len(q);if(en&&q[0]==='S'&&(!mejor||l>mejor[1]))mejor=[s+l/2,l];s+=l;}return Math.round(mejor[0]);},V=['vado1','vado2','vado3'].map(centro);
-const o={plate:'AR3',name:'Argentina 3',layout:L.filter(q=>q[0][0]!=='#'),prof,seed:30817,roadW:80,pais:'ar',noArmco:true,granito:true,sierra:true,cutK:0.8,sideH:40,density:0.75,scrub:1900,frost:undefined,
+const o={plate:'AR3',name:'Argentina 3',layout:L.filter(q=>q[0][0]!=='#'),prof,seed:30817,roadW:80,pais:'ar',sinRecord:true,noArmco:true,granito:true,sierra:true,cutK:0.8,sideH:40,density:0.75,scrub:1900,frost:undefined,
  flag:['#74acdf','#ffffff'],stone:['#8f8577','#7f7668','#9b9182','#776d60','#8a7f70'],rockC:['#8d857a','#a39a8c'],tonoP:[1.04,1.0,0.93],
  mezcla:[0.42,0.47],plumeros:-0.7,monte:[12,13],postes:true,cieloZ:[0.10,0.30,0.70],arbolado:true,arbolProb:0.62,
  // el río: cauce bajo y ancho; el camino lo cruza por el agua (tipo 2). 'vado' pinta el agua encima del camino y hace la salpicadura

@@ -1,5 +1,5 @@
 // Ningún botón queda fuera de la vista: todas las pantallas en teléfonos de verdad, con la altura que dejan Safari, Instagram o el visor de Claude.
-// Además, «¡A correr!» con los 24 tramos en vertical, de 480 a 900 px de alto.  Uso: GAME=archivo node test/alto.test.js
+// Además, «¡A correr!» con los 27 tramos en vertical, de 480 a 900 px de alto.  Uso: GAME=archivo node test/alto.test.js
 const {chromium}=require('playwright'),path=require('path');const F=path.resolve(process.env.GAME||__dirname+'/../born-to-rally-DEV.html');let mal=0;const ok=(c,t)=>{console.log((c?'  OK    ':'  FALLA ')+t);if(!c)mal++;};(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const p=await(await b.newContext({viewport:{width:393,height:738},hasTouch:true})).newPage();p.on('pageerror',e=>ok(false,'error '+e.message));await p.route(/^https?:/,r=>r.abort());
 await p.addInitScript(()=>{const o={tutSeen:1,langEn:true,settings:{lang:'es',gfx:'baja',voice:false,sound:false},'prg:v1':{v:1,m:{bosque:3},w:[],seen:[],mig:1}};for(const k in o)localStorage.setItem('tramo3d:'+k,JSON.stringify(o[k]));});
