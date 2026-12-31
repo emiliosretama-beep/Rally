@@ -814,3 +814,14 @@ El autor quiere hacerle un video al ganador del reto, y «que el único video qu
 - Aviso en el reto, en los dos idiomas: si vas primero, se manda tu repetición y podría salir en un video con tu apodo.
 - Quien gane con una versión anterior sale con nombre y tiempo, sin repetición.
 - Pruebas: `test/sql-v11.test.sh` y `ganador` (servidor de mentira). En el servidor real responde y está cerrado lo que debe; **falta** que llegue la primera repetición de verdad.
+
+## PRUEBA: Paso del Cóndor (Argentina), 30 de diciembre. No está en el juego
+
+Lo piden varios jugadores. El autor quiso probar sólo este tramo, sin tocar el juego. Vive en `tools/tramos/condor/` y se arma aparte:
+
+`python3 tools/tramos/condor/aplica.py born-to-rally-DEV.html salida.html` (con `completo` al final deja todos los menús y tramos). `node tools/tramos/condor/corre.js salida.html` lo recorre con el piloto automático.
+
+- Referencias: videos de El Cóndor–Copina (sólo mirados). Trazado `EC` en `defs8.js`, 2.66 km: meseta, lomos de granito, arco de roca (inventado, lo pidió el autor), tres puentes colgantes con torres de piedra, cornisa, dos horquillas, salto, balcón y meta entre peñas con la gente arriba.
+- Piezas nuevas del motor, que sólo actúan si la ficha las trae: `quebradas` (barrancos con arroyo y puente), `lomos` (domos de piedra; la gente va en sus vértices), `arco`, `granito` (roca en las laderas y piedras al borde), `sierra` (sin árboles, pajonal, plumeros, carpas, llanura abajo y sierras con bruma).
+- Medido: 200 a 394 mil triángulos por cuadro en Media (Portugal, 323 a 390; Elatos, 373 a 419) y carga en 1.3 s. El piloto lo termina en 121 a 141 s sin salirse, de ida y de regreso. Chocando a fondo contra puentes, arco y cornisa no atraviesa nada.
+- **Falta:** que lo pruebe el autor en el iPhone. Para meterlo al juego: los otros dos tramos del país, premios (54 medallas), rival estrella, tabla en Supabase, fantasmas y campeonato.

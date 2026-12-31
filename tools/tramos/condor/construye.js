@@ -1,0 +1,29 @@
+  // ===== Argentina: lomos de granito, arco natural, puentes colgantes y arroyo de las quebradas =====
+  const piedra=(v,k)=>{const A=[[0.445,0.445,0.435],[0.50,0.495,0.475],[0.395,0.395,0.39],[0.475,0.455,0.415]][Math.floor(v*3.999)];return A.map(q=>q*k);};
+  for(const l of decor.lomos||[]){const g=cellOf(l.x,l.z).g,V=l.V,lr=mulberry32(Math.floor(l.x*71+l.z*13)>>>0),ctr=[l.x,l.y-4,l.z];
+    for(let j=0;j<V.length-1;j++){const A=V[j],B=V[j+1],n=B.length;for(let k=0;k<n;k++){const b0=B[k],b1=B[(k+1)%n],c=piedra(lr(),(j<1?1.08:j<3?1:0.88)*(0.93+lr()*0.14)),liq=j<3&&lr()<0.14?[c[0]*1.04,c[1]*1.0,c[2]*0.76]:c;
+      if(A.length===1)g.tri(A[0],b0,b1,liq,ctr);else{const m=j%2?0:1,a0=A[k],a1=A[(k+1)%n];if(j%2===0){g.tri(a0,b0,a1,liq,ctr);g.tri(a1,b0,b1,c,ctr);}else{g.tri(a0,b0,b1,c,ctr);g.tri(a0,b1,a1,liq,ctr);}}}}}
+  for(const s of st.arco||[]){const i=clamp(Math.round(s/K/SP),0,N-1),a=trk.as[i],f=[Math.cos(a),Math.sin(a)],r=[-Math.sin(a),Math.cos(a)],cx=trk.xs[i]*K,cz=trk.ys[i]*K,y0=H.hr[i]-1.6,wi=hw+2.9,Hi=8.4,NS=13,ar=mulberry32(st.seed+99),g=cellOf(cx,cz).g,P=(u,y,e)=>[cx+r[0]*u+f[0]*e,y0+y,cz+r[1]*u+f[1]*e],S=[];
+    for(let q=0;q<=NS;q++){const t=q/NS*Math.PI,c=-Math.cos(t),n=Math.sin(t),T=3.4+2.6*Math.pow(1-n,1.4)+(ar()-0.5)*1.3,L=3.4+2.2*(1-n)+(ar()-0.5)*1.5,ji=(ar()-0.5)*0.5;S.push([[c*(wi+ji*0.4),n*Hi+ji,-L],[c*(wi+ji*0.4),n*Hi+ji*0.6,L+(ar()-0.5)],[c*(wi+T),n*(Hi+T*0.72)+0.4+ji,-L*(0.8+ar()*0.3)],[c*(wi+T),n*(Hi+T*0.72)+0.4-ji,L*(0.8+ar()*0.3)]].map(v=>P(...v)));}
+    for(let q=0;q<NS;q++){const A=S[q],B=S[q+1],t=(q+0.5)/NS*Math.PI,ctr=P(-Math.cos(t)*(wi+2),Math.sin(t)*(Hi+1.4),0),c=()=>piedra(ar(),0.86+ar()*0.24);g.quad(A[0],B[0],B[1],A[1],c().map(v=>v*0.82),ctr);g.quad(A[2],B[2],B[3],A[3],c().map(v=>v*1.08),ctr);g.quad(A[0],B[0],B[2],A[2],c(),ctr);g.quad(A[1],B[1],B[3],A[3],c(),ctr);}}
+  // la llanura, muy abajo y muy lejos: sin ella, desde la cornisa se veía el corte del mundo
+  if(st.granito){const xs=[],zs=[];for(let i=0;i<N;i+=40){xs.push(trk.xs[i]*K);zs.push(trk.ys[i]*K);}const cx=(Math.min(...xs)+Math.max(...xs))/2,cz=(Math.min(...zs)+Math.max(...zs))/2,y=Math.min(...H.hr)-66,g=new Geo(),C=['#8f9a6a','#a09a68','#7f8f6c','#a8a076'].map(hex),n=28,RR=[0,330,560,820,1180];
+    for(let j=0;j<4;j++)for(let k=0;k<n;k++){const a=k/n*6.283,b=(k+1)/n*6.283,c=C[(k*5+j*3+((k*k)>>2))%4];g.quad([cx+Math.cos(a)*RR[j],y,cz+Math.sin(a)*RR[j]],[cx+Math.cos(b)*RR[j],y,cz+Math.sin(b)*RR[j]],[cx+Math.cos(b)*RR[j+1],y,cz+Math.sin(b)*RR[j+1]],[cx+Math.cos(a)*RR[j+1],y,cz+Math.sin(a)*RR[j+1]],c,[cx,y-50,cz]);}W.llano=g;W.llC=[cx,cz];}
+  for(const q of H.QUE||[]){const HIE=hex('#b9ae9a'),OXI=hex('#a2583a'),TAB=['#8a6f50','#7c6246','#957a5a','#6f573f'].map(hex),MAD=hex('#8c7a62'),CAB=hex('#4a4744'),TOR=['#9a7f66','#8a7060','#a58b72','#7f675a','#93786a'].map(hex);
+    const pt=(i,u,y)=>{const a=trk.as[i];return [trk.xs[i]*K-Math.sin(a)*u,y,trk.ys[i]*K+Math.cos(a)*u];},Y=i=>H.hr[i]+0.25,i0=q.i0,i1=q.i1,ic=(i0+i1)>>1,ub=hw+0.55,g=cellOf(q.x,q.z).g,paso=6;
+    // tablero: tablones atravesados, algo gastados
+    for(let i=i0;i<i1;i+=1){const w=hw+0.7,y0=Y(i)+0.035+((i*37)%5)*0.004,y1=Y(i+1)+0.035+((i*37)%5)*0.004,c=TAB[(i*7+(i>>2))%4];g.quad(pt(i,-w,y0),pt(i+1,-w,y1),pt(i+1,w,y1),pt(i,w,y0),c,pt(i,0,y0-3));}
+    // vigas de hierro oxidado por debajo y cara inferior
+    for(let i=i0;i<i1;i+=4){const j=Math.min(i1,i+4);for(const sd of [-1,1]){const u=sd*(hw+0.95);g.quad(pt(i,u,Y(i)+0.05),pt(j,u,Y(j)+0.05),pt(j,u,Y(j)-0.95),pt(i,u,Y(i)-0.95),(i>>2)%3?OXI:HIE,pt(i,0,Y(i)-0.4));}
+      g.quad(pt(i,-hw-0.95,Y(i)-0.95),pt(j,-hw-0.95,Y(j)-0.95),pt(j,hw+0.95,Y(j)-0.95),pt(i,hw+0.95,Y(i)-0.95),hex('#3b342e'),pt(i,0,Y(i)+3));}
+    // barandal: postes, pasamanos y aspas
+    for(const sd of [-1,1])for(let i=i0;i<i1;i+=paso){const j=Math.min(i1,i+paso),u=sd*ub;g.beam(pt(i,u,Y(i)),pt(i,u,Y(i)+1.25),0.12,0.12,HIE);g.beam(pt(i,u,Y(i)+1.2),pt(j,u,Y(j)+1.2),0.1,0.12,HIE);g.beam(pt(i,u,Y(i)+0.12),pt(j,u,Y(j)+0.12),0.08,0.1,HIE);g.beam(pt(i,u,Y(i)+0.12),pt(j,u,Y(j)+1.2),0.07,0.07,MAD);g.beam(pt(i,u,Y(i)+1.2),pt(j,u,Y(j)+0.12),0.07,0.07,MAD);}
+    // torres de piedra, dos en cada punta, más anchas abajo; cables, péndolas y tirantes
+    const HT=9.2,uT=hw+2.0,top={};for(const [e,i] of [[-1,i0-2],[1,i1+2]])for(const sd of [-1,1]){const a=trk.as[i],c=Math.cos(a),s=Math.sin(a),O=pt(i,sd*uT,0),y=Y(i),n=8,B=(k,l)=>{const w=1.25-0.075*k;return [[-w,-w],[w,-w],[w,w],[-w,w]].map(([p,v])=>[O[0]+c*p-s*v,l,O[2]+s*p+c*v]);};
+      for(let k=0;k<n;k++){const ya=k?y+(k-1)*HT/(n-1):y-7,yb=y+k*HT/(n-1);if(!k){g.hexa([...B(-1,ya),...B(0,yb)],TOR[4]);continue;}const cc=TOR[(k*3+(e>0?1:0)+(sd>0?2:0))%5];g.hexa([...B(k-1,ya),...B(k-0.7,yb)],cc,[0,1,2,3,4,5].map(f=>TOR[(k*3+f*2+(sd>0?1:0))%5]));}
+      g.hexa([...B(n-3.4,y+HT),...B(n-3.2,y+HT+0.35)],hex('#b7a088'));top[e+'|'+sd]=[O[0],y+HT-0.25,O[2]];
+      const ia=clamp(i+e*Math.round(15/K/SP),0,N-1),an=pt(ia,sd*(uT+1.6),0);g.beam([O[0],y+HT-0.25,O[2]],[an[0],H(an[0],an[2])+0.1,an[2]],0.1,0.1,CAB);{const h=H(an[0],an[2]);g.box(an[0]-0.5,an[0]+0.5,h-0.6,h+0.5,an[2]-0.5,an[2]+0.5,TOR[2]);}}
+    for(const sd of [-1,1]){const A=top['-1|'+sd],B=top['1|'+sd],n=14,yb=Math.max(Y(ic)+1.7,Math.min(A[1],B[1])-7.2),C=t=>[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t-(A[1]+(B[1]-A[1])*0.5-yb)*4*t*(1-t),A[2]+(B[2]-A[2])*t];
+      for(let k=0;k<n;k++){g.beam(C(k/n),C((k+1)/n),0.13,0.13,CAB);if(k){const p=C(k/n),i=Math.round(i0-2+(i1-i0+4)*k/n);g.beam(p,pt(i,sd*ub,Y(i)+1.2),0.05,0.05,CAB);}}}
+    // arroyo en el fondo, con algún salto de agua
+    let pr=null;for(let t=-q.len*0.8;t<=q.len*0.8;t+=5){const u=H.queEje(q,t),x=q.x+q.ux*t-q.uz*u,z=q.z+q.uz*t+q.ux*u,y=H.nat(x,z)+0.16,w=1.3+0.4*Math.sin(t*0.3);const A=[x-q.uz*w*-1,y,z+q.ux*w*-1],B=[x+q.uz*w*-1,y,z-q.ux*w*-1];if(pr){const c=Math.abs(pr[0][1]-y)>0.7?[0.86,0.92,0.95]:[0.42,0.60,0.66];cellOf(x,z).g.quad(pr[0],A,B,pr[1],c,[x,y-5,z]);}pr=[A,B];}}
