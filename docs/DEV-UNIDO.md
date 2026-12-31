@@ -844,3 +844,9 @@ Lo piden varios jugadores. El autor quiso probar sólo este tramo, sin tocar el 
 - El autor aprobó el Cóndor 3 («Si») y pidió muchas banderas de Argentina en las rocas, iguales a la oficial: tres franjas iguales, 5:8 y Sol de Mayo con disco y rayos (`telaAr` en `plantas.js`; dónde van, en `banderas.js`). Hay en lomos, peñas, torres de los puentes, arco, trapos delante del público, telas extendidas sobre la piedra y en manos de la gente; muchas camisetas celestes y blancas.
 - Medido: 271-410 mil triángulos por cuadro en Media. Los cuatro climas sin errores.
 - Siguiente: un tramo inspirado en Mina Clavero–Giulio Cesare (lo pidió un jugador). Se ve en las imágenes públicas: camino de arena clara, bolas enormes de granito, monte verde y un puente de fierro. Falta la grabación del video a bordo para sacar el orden de las curvas, y después el tercer tramo.
+
+### Cóndor 5: banderas en su lugar (31 de diciembre)
+- La 4 tenía 543 banderas y al autor le pareció demasiado («se ve muy mal tantas y algunas atraviesan piedras»). Ahora son 38: 22 de palo (arco, una en cada punta de los puentes, cima de los lomos con gente, salida y meta), 4 trapos y 12 en mano. No volver a ponerlas al azar ni sobre las peñas o extendidas en la piedra.
+- `banderas.js` sólo pone una bandera si la tela queda en el aire (`libre`: terreno, lomos, peñas, plantas, arco, torres y otras banderas). Se revisó una foto de cada una.
+- También se quita a la gente que caía dentro de carpas, carros o animales (14 personas).
+- Medido: 258-382 mil triángulos por cuadro en Media.

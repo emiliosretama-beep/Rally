@@ -29,7 +29,3 @@
       for(let k=0;k<n;k++){g.beam(C(k/n),C((k+1)/n),0.13,0.13,CAB);if(k){const p=C(k/n),i=Math.round(i0-2+(i1-i0+4)*k/n);g.beam(p,pt(i,sd*ub,Y(i)+1.2),0.05,0.05,CAB);}}}
     // arroyo en el fondo, con algún salto de agua
     let pr=null;for(let t=-q.len*0.8;t<=q.len*0.8;t+=5){const u=H.queEje(q,t),x=q.x+q.ux*t-q.uz*u,z=q.z+q.uz*t+q.ux*u,y=H.nat(x,z)+0.16,w=1.3+0.4*Math.sin(t*0.3);const A=[x-q.uz*w*-1,y,z+q.ux*w*-1],B=[x+q.uz*w*-1,y,z-q.ux*w*-1];if(pr){const c=Math.abs(pr[0][1]-y)>0.7?[0.86,0.92,0.95]:[0.42,0.60,0.66];cellOf(x,z).g.quad(pr[0],A,B,pr[1],c,[x,y-5,z]);}pr=[A,B];}}
-  if(st.sierra){const br=mulberry32(st.seed+1817),roadD=(x,z)=>{const r=H.road(x,z);return r?r[1]:Math.max(15,H.dist(x,z));};for(const l of decor.lomos||[]){
-      // bandera extendida sobre la piedra, del lado del camino
-      if(br()<0.5){let k0=0,m=1e9;l.V[3].forEach((v,k)=>{const d=roadD(v[0],v[2]);if(d<m){m=d;k0=k;}});const n=l.V[3].length,A=l.V[2],B=l.V[4],g=cellOf(l.x,l.z).g,sa=v=>{const e=[v[0]-l.x,1.2,v[2]-l.z],q=0.26/Math.hypot(...e);return v.map((w,i)=>w+e[i]*q);},a0=sa(A[k0]),a1=sa(A[(k0+1)%n]),b0=sa(B[k0]),b1=sa(B[(k0+1)%n]),c0=sa(l.V[3][k0]),c1=sa(l.V[3][(k0+1)%n]),mz=(p,q,t)=>p.map((v,i)=>v+(q[i]-v)*t),L=t=>t<0.5?mz(a0,c0,t*2):mz(c0,b0,t*2-1),R=t=>t<0.5?mz(a1,c1,t*2):mz(c1,b1,t*2-1);
-        telaAr(g,(u,v,e)=>{const t=0.06+v*0.8,p=mz(L(t),R(t),u),d=[p[0]-l.x,1.2,p[2]-l.z],w=(e+0.02)/Math.hypot(...d);return p.map((q,i)=>q+d[i]*w);},2,16,1.3,false,false);}}}

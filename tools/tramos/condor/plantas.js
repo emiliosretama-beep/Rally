@@ -10,7 +10,7 @@ function geoCortadera(lo){const g=new Geo(),V=['#7d8a48','#98974f','#66773c','#b
     for(let q=0;q<3;q++){const r=(q+1)%3;g.tri(M[q],M[r],Bt,P[(k+1)%3],ct);if(lo)g.tri(M[q],M[r],T,P[k%3],ct);else{g.quad(M[q],M[r],U[r],U[q],P[k%3],ct);g.tri(U[q],U[r],T,P[(k+2)%3],ct);}}}return g;}
 // Bandera oficial de Argentina: tres franjas iguales, proporción 5:8 y Sol de Mayo (disco y rayos rectos y ondulados alternados) en la blanca.
 // P(u,v,e): punto de la tela, u y v de 0 a 1, separado e metros de ella. rayos: 16 de cerca, 8 en las chicas. La tela deja pasar la luz: normales hacia arriba
-const AR_C=['#74acdf','#ffffff','#74acdf'].map(q=>hex(q).map(v=>v*1.22)),AR_S=hex('#f6b40e').map(v=>v*1.25),AR_B=hex('#9a4a0c');
+const AR_C=['#74acdf','#ffffff','#74acdf'].map(q=>hex(q).map(v=>v*0.98)),AR_S=hex('#f0a500'),AR_B=hex('#9a4a0c');
 function telaAr(g,P,n,rayos,asp,dos,luz){const m0=g.p.length;for(let i=0;i<n;i++)for(let k=0;k<3;k++)g.quad(P(i/n,(k+1)/3,0),P((i+1)/n,(k+1)/3,0),P((i+1)/n,k/3,0),P(i/n,k/3,0),AR_C[k]);
   for(const e of dos?[-0.025,0.025]:[0.03]){const q=(r,a,h)=>P(0.5+Math.cos(a)*r/asp,0.5+Math.sin(a)*r,e*(h||1)),R=0.075,L=rayos>8?10:7;
     for(let k=0;k<rayos;k++){const a=k/rayos*6.2832,w=2.9/rayos*0.62,on=k%2?0.045:0,l=k%2?0.155:0.17;g.tri(q(R*0.9,a-w),q(R*0.9,a+w),q(l,a+on*2.2),AR_S);}
