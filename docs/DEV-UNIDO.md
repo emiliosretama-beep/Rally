@@ -808,9 +808,9 @@ El autor la pidió para un vuelo. Un `.html` suelto no se abre como juego en el 
 
 El autor quiere hacerle un video al ganador del reto, y «que el único video que nos llegue sea el más rápido». Llegan datos de la carrera (27 KB), no un video.
 
-- `ranking/supabase-v11.sql` (**lo aplica el autor; sin aplicar todavía**): `rally11_replay` guarda una fila por semana, la de quien va primero; quien lo rebasa la reemplaza. Sólo quedan la semana en curso y la anterior. `rally11_put` comprueba que el tiempo sea el primero de la tabla. `rally11_get` sólo contesta cuando el reto ya terminó (dos horas después).
+- `ranking/supabase-v11.sql` (**aplicado por el autor y comprobado sólo leyendo** el 30 de diciembre): `rally11_replay` guarda una fila por semana, la de quien va primero; quien lo rebasa la reemplaza. Sólo quedan la semana en curso y la anterior. `rally11_put` comprueba que el tiempo sea el primero de la tabla. `rally11_get` sólo contesta cuando el reto ya terminó (dos horas después).
 - En el juego, `Gan`: empaca `S.rec` (canal por canal, diferencias, deflate) y lo manda si el servidor contesta puesto 1 y mejora. Si falla la red queda en `repPend` y se intenta al volver al reto.
 - **Para verla:** Reto semanal → «¿Te retaron?» → escribir `GANADOR` → Aceptar. Se abre la del reto anterior con su carro, pintura, rines y apodo, con todas las cámaras y «Grabar clip». No está anunciado en el juego, pero cualquiera que sepa la palabra puede verla.
 - Aviso en el reto, en los dos idiomas: si vas primero, se manda tu repetición y podría salir en un video con tu apodo.
 - Quien gane con una versión anterior sale con nombre y tiempo, sin repetición.
-- Pruebas: `test/sql-v11.test.sh` y `ganador` (servidor de mentira). **Falta** verlo con el servidor real.
+- Pruebas: `test/sql-v11.test.sh` y `ganador` (servidor de mentira). En el servidor real responde y está cerrado lo que debe; **falta** que llegue la primera repetición de verdad.
