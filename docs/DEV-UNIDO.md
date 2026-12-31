@@ -868,3 +868,11 @@ Lo piden varios jugadores. El autor quiso probar sólo este tramo, sin tocar el 
 ### Argentina 7 (prueba), según la misma grabación
 - iPhone en modo de ahorro de batería y grabando pantalla: el arranque del Giulio iba a 21-28 FPS en Media; ya en Baja, los dos tramos van casi siempre a 28-31 (en ese modo el tope es 30).
 - Menos público en los primeros 850 m del Giulio. Los cerros lejanos ya no se ven con la punta cortada. Oro más difícil en los dos tramos (sacó oro chocando).
+
+### Argentina 8: Vado del Tala, tercer tramo de prueba (31 de diciembre)
+- El corto de Argentina: 1,4 km, tres cruces del río por el agua (metros 270, 772 y 1154), un salto (600), una horquilla y el campamento de la afición antes de la meta. Ficha en `ficha3.js`, trazado VT en `defs8.js`. Nombre provisional. Sin video a bordo: las curvas son inventadas; el ambiente sale de imágenes públicas del valle de Calamuchita.
+- Quebrada tipo 2 (río) junto con el `vado` del juego; salpicadura más alta y blanca en estos tramos.
+- Salió en una grabación del autor en cabina: al salirse, la vista quedaba tapada dentro de la roca. Las piedras del corte (borde 9) sólo tenían choque por el lado del camino; ahora también por atrás. Los matorrales y plumeros se aplastan cuando la cámara les pasa encima. Medido con `pruebas/tapado.js` en el Giulio, metros 850-1150: de 6 vistas tapadas a 0 en 180 salidas. En los tramos completos quedan paredes en sombra vistas de frente, con el carro afuera.
+- Medido: 302-411 mil triángulos por cuadro en Media en el Tala. El bot termina los tres de ida y de regreso. Cuatro climas sin errores. 11 banderas.
+- Pruebas de estos tramos en `tools/tramos/condor/pruebas/` (variable `T` = tala, condor o giulio).
+- Falta para meterlos al juego: que el autor los pruebe y apruebe, medallas y premios, rival estrella, tablas del récord (SQL), fantasmas y campeonato.

@@ -9,9 +9,9 @@ def r(a,b,n=1):
 mal=0
 def tras(a,b):r(a,a+b)
 def antes(a,b):r(a,b+a)
-fi=''.join(subprocess.run(['node',os.path.join(A,f)],capture_output=True,text=True,check=True).stdout for f in ('ficha.js','ficha2.js'))
-r('"cwm":"colinas","coed":"colinas"},idM=','"cwm":"colinas","coed":"colinas","condor":"grecia","giulio":"grecia"},idM=')
-r('"terra", "cwm", "coed"];','"terra", "cwm", "coed", "condor", "giulio"];')
+fi=''.join(subprocess.run(['node',os.path.join(A,f)],capture_output=True,text=True,check=True).stdout for f in ('ficha.js','ficha2.js','ficha3.js'))
+r('"cwm":"colinas","coed":"colinas"},idM=','"cwm":"colinas","coed":"colinas","condor":"grecia","giulio":"grecia","tala":"grecia"},idM=')
+r('"terra", "cwm", "coed"];','"terra", "cwm", "coed", "condor", "giulio", "tala"];')
 antes("// ===== Final de tramo como en un rally de verdad: cartel amarillo",'// ---- PRUEBA: Paso del Cóndor (tools/tramos/condor) ----\n'+fi+'\n')
 # relieve
 antes("  const nat=(x,z)=>{\n    const d=bil(dist,x,z);let h=bil(base,x,z);",lee('relieve.js'))
@@ -26,9 +26,9 @@ antes("  const DT=genDetalle(st,trk,H,{",lee('gente.js'))
 r("if(!st.noArmco||inR(st.armco,s))kind[i*2+sd]=","if(st.granito)kind[i*2+sd]=8;else if(!st.noArmco||inR(st.armco,s))kind[i*2+sd]=")
 r("else if(n10>3.2&&n5>0.9)kind[i*2+sd]=2;","else if(n10>3.2&&n5>0.9)kind[i*2+sd]=st.granito?9:2;")
 r("for(const sd of [0,1])for(const K0 of [1,2,3,4]){","for(const sd of [0,1])for(const K0 of st.granito?[8,9]:[1,2,3,4]){")
-r("  for(let i=1;i<N;i+=2)for(const sd of [0,1])kind[i*2+sd]=kind[(i-1)*2+sd];","  for(const q of H.QUE||[])for(let i=q.i0-(q.vado?0:6);i<=q.i1+(q.vado?0:6);i+=1)kind[i*2]=kind[i*2+1]=6; // el puente: se choca con el barandal y las torres\n  for(let i=1;i<N;i+=2)for(const sd of [0,1])kind[i*2+sd]=kind[(i-1)*2+sd];")
+r("  for(let i=1;i<N;i+=2)for(const sd of [0,1])kind[i*2+sd]=kind[(i-1)*2+sd];","  for(const q of (H.QUE||[]).filter(q=>q.vado!==2))for(let i=q.i0-(q.vado?0:6);i<=q.i1+(q.vado?0:6);i+=1)kind[i*2]=kind[i*2+1]=6; // el puente: se choca con el barandal y las torres\n  for(let i=1;i<N;i+=2)for(const sd of [0,1])kind[i*2+sd]=kind[(i-1)*2+sd];")
 r("const BOFF=[0,0.95,1.15,1.0,1.6,0,1.3,0.6];","const BOFF=[0,0.95,1.15,1.0,1.6,0,H.QUE?0.5:1.3,0.6,1.0,1.1];")
-r("  detSolidos(DT.det,box,solids);","  detSolidos(DT.det,box,solids);for(const l of lomos)solids.push({x:l.x,z:l.z,r:l.R*0.86});for(const p of penas)solids.push({x:p.x,z:p.z,r:3.3});for(const c of casasAr)box(c.x,c.z,Math.cos(c.yaw),Math.sin(c.yaw),c.w/2,c.d/2);for(const as of st.arco||[])for(const sd of [-1,1]){const [px,pz,a]=posAt(as),o=(hw+2.9+2.4)*sd;box(px-Math.sin(a)*o,pz+Math.cos(a)*o,Math.cos(a),Math.sin(a),4.2,2.3);}")
+r("  detSolidos(DT.det,box,solids);","  detSolidos(DT.det,box,solids);if(st.granito)for(let i=0;i<N;i+=Math.max(1,Math.round(1.8/K/SP)))for(const sd of [0,1])if(kind[i*2+sd]===9){const a=trk.as[i],u=(hw+2.2)*(sd?1:-1);solids.push({x:trk.xs[i]*K-Math.sin(a)*u,z:trk.ys[i]*K+Math.cos(a)*u,r:0.85});}for(const l of lomos){solids.push({x:l.x,z:l.z,r:l.R*0.6});for(const v of l.V[4])solids.push({x:l.x+(v[0]-l.x)*0.74,z:l.z+(v[2]-l.z)*0.74,r:l.R*0.24});}for(const o of items)if(o.t==='crag'&&o.gr&&o.r*K>1.1&&roadD(o.x*K,o.y*K)<45)solids.push({x:o.x*K,z:o.y*K,r:o.r*K*0.62});for(const p of penas)solids.push({x:p.x,z:p.z,r:4.1});for(const c of casasAr)box(c.x,c.z,Math.cos(c.yaw),Math.sin(c.yaw),c.w/2,c.d/2);for(const as of st.arco||[])for(const sd of [-1,1]){const [px,pz,a]=posAt(as),o=(hw+2.9+2.4)*sd;box(px-Math.sin(a)*o,pz+Math.cos(a)*o,Math.cos(a),Math.sin(a),4.2,2.3);}")
 r("return {det:DT.det,pav:DT.pav,items,","return {lomos,penas,casasAr,det:DT.det,pav:DT.pav,items,")
 r("else if(st.village)B.push(","else if(st.village&&!st.sierra)B.push(")
 # detalle: ganado, sin postes ni tractores, y campamentos con carpas
@@ -64,31 +64,44 @@ r("/^x_(band|carpa|","/^x_(band|bandar|carpa|")
 r("if(!okSoft(x,z,0.8)||Math.abs(","if((W.banderas||[]).some(b=>b.t==='trapo'&&Math.hypot(b.x-x,b.z-z)<2.2)||!okSoft(x,z,0.8)||Math.abs(")
 # árboles de otoño de la Cuesta Giulio
 r("    case 'pebble':add('rock',geoIco,","    case 'otono':{const vr=Math.floor(v*2.999),h=r*(4.6+v*1.4);add('tree_autumn'+vr,()=>geoTree('autumn',vr),x,z,v*20,r,h,r,tint([0.86,0.8,0.5],v));break;}\n    case 'alamo':{const vr=Math.floor(v*2.999),h=r*(7+v*2),R=r*0.62;add('birch_autumn'+vr,()=>geoBirch('autumn',vr),x,z,v*20,R,h,R,tint([0.95,0.88,0.6],v));break;}\n    case 'pebble':add('rock',geoIco,")
+# matorral: se aplasta al pasarle encima, para que la cámara no quede adentro
+r("uniform float uFade;uniform float uCheer;uniform vec3 uPas[2];uniform highp vec3 uEye;flat out vec3 vCF;","uniform float uFade;uniform float uCheer;uniform float uCer;uniform vec3 uPas[2];uniform highp vec3 uEye;flat out vec3 vCF;")
+r("distance(iPos,uEye)); // la hierba crece al acercarse","distance(iPos,uEye));if(uCer>0.0)p*=smoothstep(uCer*0.5,uCer,distance(iPos.xz,uEye.xz)); // la hierba crece al acercarse")
+r("gl.uniform1f(u.uSway,(m.sway||0)*E.wind);GL.draw(m);}\n  gl.uniform1f(u.uSway,0);","gl.uniform1f(u.uSway,(m.sway||0)*E.wind);gl.uniform1f(u.uCer,W.st.sierra&&/^(garrigue|corta|bush|shrub)/.test(m.key)?2.7:0);GL.draw(m);}\n  gl.uniform1f(u.uSway,0);gl.uniform1f(u.uCer,0);")
+# vados: dos filas de salpicadura y paredes de agua más altas
+r("OX=hw+1.9,AG2=mix3(hex('#6d9fb8'),RC,0.16)","OX=hw+1.9,AG2=mix3(hex(st.sierra?'#6f8a86':'#6d9fb8'),RC,0.16)")
+r("(H(x,z)+0.07)*k+dy,z];};","(H(x,z)+0.07)*k+dy+(st.sierra?0.085:0),z];};")
+r("W.char.push({x,z,r:2.6,t:0});}}","W.char.push({x,z,r:2.6,t:0,g:st.sierra?1:0});if(st.sierra){const [x2,z2]=at(Math.min(N-12,j0+Math.round(4.6*M)),k*hw*0.55);W.char.push({x:x2,z:z2,r:2.6,t:0,g:1});}}}")
+r("n=Math.round(26*F*poco)","n=Math.round(26*F*poco*(q.g?2.6:1))")
+r("(1.6+Math.random()*3.4)*F,c.vy*K*0.42","(1.6+Math.random()*3.4)*F*(q.g?1.55:1),c.vy*K*0.42")
+r("n=Math.round(7*F*poco)","n=Math.round(7*F*poco*(q.g?2.4:1))")
+r("col=[0.60,0.57,0.52];Snd.agua","col=q.g?[0.70,0.76,0.79]:[0.60,0.57,0.52];Snd.agua")
+r("0.3+Math.random()*0.3,[0.66,0.66,0.64]);break;","0.3+Math.random()*0.3,q.g?[0.60,0.67,0.71]:[0.66,0.66,0.64]);break;")
 # luz y nombres
 r("    {const z=e.zen,m=Math.max(...z),","    if(st.sierra){e.zen=(st.cieloZ||[0.07,0.23,0.64]).slice();e.med=[-0.06,0.02,0.13];}else{const z=e.zen,m=Math.max(...z),") # altura: azul fuerte, sin aclarar
 r("YE=[1.0,0.78,0.08],BK=[0.09,0.09,0.1]","YE=st.sierra?[0.86,0.06,0.08]:[1.0,0.78,0.08],BK=st.sierra?[0.80,0.05,0.07]:[0.09,0.09,0.1]")
 r("return [q(R-230,st.sideH?-260:-70),q(R-110+j*40,h*(0.42+j*0.16)),q(R,h)];}","return st.sierra?[q(R-170,-46),q(R-110+j*40,h*(0.30+j*0.14)),q(R,h)]:[q(R-230,st.sideH?-260:-70),q(R-110+j*40,h*(0.42+j*0.16)),q(R,h)];}")
 r("g.tri(A[k],B[k+1],A[k+1],c.map(x=>x*0.94),ctr);}}\n  const m=GL.fromGeo(g,{inst:true});","g.tri(A[k],B[k+1],A[k+1],c.map(x=>x*(st.sierra?0.98:0.94)),ctr);if(st.sierra){const F=hex(L.fog).map(x=>x*0.86),e=g.c.length;for(let q=g.p.length-18;q<g.p.length;q+=3){const y=g.p[q+1],t=y<-40?0:y<top*0.3?0.55:1;for(let u=0;u<3;u++){g.c[q+u]=F[u]+(g.c[q+u]-F[u])*t;g.n[q+u]=u===1?0.8:g.n[q+u]*0.5;}}}}}\n  const m=GL.fromGeo(g,{inst:true});")
 r("md.push(Math.cos(a)*d,-35,Math.sin(a)*d,","md.push(Math.cos(a)*d,look.mbase||-35,Math.sin(a)*d,")
-r("LOOK.xisto=Object.assign({},LOOK.portugal,","Object.assign(LOOK.giulio,{zen:'#2f6cc0',hor:'#a9cbec',fog:'#b4c8da',ground:'#87834f',ground2:'#6b7142',mount:'#7f93a8',mbase:70,mtn:[1.0,0.55],mfog:0.86,shoulderIn:'#b3a083',shoulderMid:'#bba98a',verge:'#a5935f'});Object.assign(LOOK.condor,{zen:'#0c3a9c',hor:'#8db6e6',fog:'#a6bdd6',ground:'#988c4e',ground2:'#7c7f46',mount:'#7189ab',mbase:70,mtn:[1.0,0.55],mfog:0.86,shoulderIn:'#935c3e',shoulderMid:'#a06a48',verge:'#ab7650'});LOOK.xisto=Object.assign({},LOOK.portugal,")
-r("AMB.aalto=Object.assign({},AMB.finlandia,","AMB.giulio=Object.assign({},AMB.grecia,{n:['Mediodía en la cuesta','Midday on the hill'],el:36,az:150,zen:'#2f6cc0',hor:'#a9cbec',fog:'#b4c8da',mist:[-40,26,0.12],band:[0.02,0.02,0.01],sun:[1.38,1.32,1.2],sky:[0.36,0.42,0.52],gnd:[0.40,0.36,0.29],g1:'#8f8850',g2:'#6d7542',mount:'#7f93a8',cloud:0.12,cl:'#ffffff',cd:'#b4c2d2',forest:null,grass:1.0,gc:'#b8a862',gh:1.1,bush:['#56642f','#64703a','#4a5a2c'],snd:'grillo'});AMB.condor=Object.assign({},AMB.grecia,{n:['Mañana en la altura','High morning'],el:16,az:-140,zen:'#0a3698',hor:'#8db6e6',fog:'#a6bdd6',mist:[-40,26,0.12],band:[0.04,0.03,0.0],sky:[0.40,0.47,0.60],gnd:[0.40,0.33,0.25],g1:'#a0924e',g2:'#7f8145',mount:'#7089ac',cloud:0.2,cl:'#ffffff',cd:'#a9b8cc',forest:null,grass:1.0,gc:'#c9b45e',gh:1.25,bush:['#55632f','#67703a','#475628'],snd:'viento'});AMB.aalto=Object.assign({},AMB.finlandia,")
-r("terra:-30,cwm:-100,coed:20}","terra:-30,cwm:-100,coed:20,condor:-140,giulio:150}")
-r("cwm:'uk',coed:'uk'};","cwm:'uk',coed:'uk',condor:'ar',giulio:'ar'};")
-r("cwm:0.95,coed:0.93};","cwm:0.95,coed:0.93,condor:0.885,giulio:0.88};");r("cwm:3,coed:4};","cwm:3,coed:4,condor:4,giulio:4};")
-r("const LUGAR={","const LUGAR={condor:'Paso del Cóndor',giulio:'Cuesta Giulio',")
+r("LOOK.xisto=Object.assign({},LOOK.portugal,","Object.assign(LOOK.tala,{zen:'#2a66ba',hor:'#a4c6ea',fog:'#aec4d2',ground:'#6f7a3e',ground2:'#59692f',mount:'#5f7f86',mbase:70,mtn:[1.0,0.55],mfog:0.86,shoulderIn:'#866a4e',shoulderMid:'#917458',verge:'#7f7146'});Object.assign(LOOK.giulio,{zen:'#2f6cc0',hor:'#a9cbec',fog:'#b4c8da',ground:'#87834f',ground2:'#6b7142',mount:'#7f93a8',mbase:70,mtn:[1.0,0.55],mfog:0.86,shoulderIn:'#b3a083',shoulderMid:'#bba98a',verge:'#a5935f'});Object.assign(LOOK.condor,{zen:'#0c3a9c',hor:'#8db6e6',fog:'#a6bdd6',ground:'#988c4e',ground2:'#7c7f46',mount:'#7189ab',mbase:70,mtn:[1.0,0.55],mfog:0.86,shoulderIn:'#935c3e',shoulderMid:'#a06a48',verge:'#ab7650'});LOOK.xisto=Object.assign({},LOOK.portugal,")
+r("AMB.aalto=Object.assign({},AMB.finlandia,","AMB.tala=Object.assign({},AMB.grecia,{n:['Mañana en el valle','Valley morning'],el:30,az:-60,zen:'#2a66ba',hor:'#a4c6ea',fog:'#aec4d2',mist:[-40,26,0.16],band:[0.03,0.02,0.0],sun:[1.40,1.28,1.06],sky:[0.36,0.42,0.52],gnd:[0.34,0.34,0.24],g1:'#6f7d3c',g2:'#5a6c30',mount:'#5f7f86',cloud:0.3,cl:'#ffffff',cd:'#a9b8cc',forest:null,grass:1.3,gc:'#8f9a4a',gh:1.3,bush:['#46602c','#557034','#3c5226'],snd:'bosque'});AMB.giulio=Object.assign({},AMB.grecia,{n:['Mediodía en la cuesta','Midday on the hill'],el:36,az:150,zen:'#2f6cc0',hor:'#a9cbec',fog:'#b4c8da',mist:[-40,26,0.12],band:[0.02,0.02,0.01],sun:[1.38,1.32,1.2],sky:[0.36,0.42,0.52],gnd:[0.40,0.36,0.29],g1:'#8f8850',g2:'#6d7542',mount:'#7f93a8',cloud:0.12,cl:'#ffffff',cd:'#b4c2d2',forest:null,grass:1.0,gc:'#b8a862',gh:1.1,bush:['#56642f','#64703a','#4a5a2c'],snd:'grillo'});AMB.condor=Object.assign({},AMB.grecia,{n:['Mañana en la altura','High morning'],el:16,az:-140,zen:'#0a3698',hor:'#8db6e6',fog:'#a6bdd6',mist:[-40,26,0.12],band:[0.04,0.03,0.0],sky:[0.40,0.47,0.60],gnd:[0.40,0.33,0.25],g1:'#a0924e',g2:'#7f8145',mount:'#7089ac',cloud:0.2,cl:'#ffffff',cd:'#a9b8cc',forest:null,grass:1.0,gc:'#c9b45e',gh:1.25,bush:['#55632f','#67703a','#475628'],snd:'viento'});AMB.aalto=Object.assign({},AMB.finlandia,")
+r("terra:-30,cwm:-100,coed:20}","terra:-30,cwm:-100,coed:20,condor:-140,giulio:150,tala:-60}")
+r("cwm:'uk',coed:'uk'};","cwm:'uk',coed:'uk',condor:'ar',giulio:'ar',tala:'ar'};")
+r("cwm:0.95,coed:0.93};","cwm:0.95,coed:0.93,condor:0.885,giulio:0.88,tala:0.9};");r("cwm:3,coed:4};","cwm:3,coed:4,condor:4,giulio:4,tala:3};")
+r("const LUGAR={","const LUGAR={condor:'Paso del Cóndor',giulio:'Cuesta Giulio',tala:'Vado del Tala',")
 ES='Meseta de granito, un arco de roca, tres puentes colgantes sobre las quebradas y una cornisa sin perdón hasta el paso entre peñas.';EN='A granite plateau, a rock arch, three suspension bridges over the ravines and an unforgiving ledge down to the pass between the crags.'
 ES2='Camino de arena clara entre bolas de granito, una peña que se asoma, un vado con agua y bajada rápida hasta las casas entre árboles de otoño.';EN2='A pale sandy road between granite boulders, an overhanging rock, a concrete ford and a fast run down to the houses among autumn trees.'
-antes("Object.assign(T.es.names,{\"brise\"","T.es.names.condor=T.en.names.condor='Argentina';T.es.stDesc.condor='%s';T.en.stDesc.condor='%s';T.es.names.giulio='Argentina 2';T.en.names.giulio='Argentina 2';T.es.stDesc.giulio='%s';T.en.stDesc.giulio='%s';"%(ES,EN,ES2,EN2))
-r("const PAISES=[","const PAISES=[{id:'ar',n:['Argentina','Argentina'],st:['condor','giulio'],b:['h','#74acdf','#ffffff','#74acdf']},")
-r("R=estRival(P.id),y=estGano(P.id);e.hidden=!!menuRally;","R=estRival(P.id)||RIVALS[0],y=estGano(P.id);e.hidden=!!menuRally||P.st.length<3;")
+antes("Object.assign(T.es.names,{\"brise\"","T.es.names.condor=T.en.names.condor='Argentina';T.es.stDesc.condor='%s';T.en.stDesc.condor='%s';T.es.names.tala=T.en.names.tala='Argentina 3';T.es.stDesc.tala='Valle verde entre árboles: el río se cruza tres veces por el agua, un salto a media loma y el campamento de la afición antes de la meta.';T.en.stDesc.tala='A green valley among trees: three river fords, a jump halfway up the hill and the fans\\' campsite before the finish.';T.es.names.giulio='Argentina 2';T.en.names.giulio='Argentina 2';T.es.stDesc.giulio='%s';T.en.stDesc.giulio='%s';"%(ES,EN,ES2,EN2))
+r("const PAISES=[","const PAISES=[{id:'ar',n:['Argentina','Argentina'],st:['tala','condor','giulio'],b:['h','#74acdf','#ffffff','#74acdf']},")
+r("R=estRival(P.id),y=estGano(P.id);e.hidden=!!menuRally;","R=estRival(P.id)||RIVALS[0],y=estGano(P.id);e.hidden=!!menuRally||P.id==='ar';")
 r("const LB_PAUSA=false;","const LB_PAUSA=true;")
-r("const VERSION='30.12-R'","const VERSION='30.12-R · prueba Argentina 7'")
-for N0,F0 in (('condor','foto.jpg'),('giulio','foto2.jpg')):
+r("const VERSION='30.12-R'","const VERSION='30.12-R · prueba Argentina 8'")
+for N0,F0 in (('condor','foto.jpg'),('giulio','foto2.jpg'),('tala','foto3.jpg')):
   FO=os.path.join(A,F0)
   if os.path.exists(FO):r('const THUMB={','const THUMB={"'+N0+'": "data:image/jpeg;base64,'+base64.b64encode(open(FO,'rb').read()).decode()+'", ')
 if len(sys.argv)<4:
     # todos los carros y pinturas abiertos: es para probar el tramo con el que se quiera
-    r("let PRG=prgClean(store.get(PRG_KEY,null))","store.set('tutSeen',1);{const m={};for(const q of STAGES)m[q.id]=m[q.id+'~r']=/^(condor|giulio)$/.test(q.id)?0:3;for(const k of ['condor','giulio']){delete m[k];delete m[k+'~r'];}store.set(PRG_KEY,{v:1,m,w:[1,2,3,4],seen:[],e:['fi','se','mc','pt','de','gr','es','uk'],mig:1,eco:2});}let PRG=prgClean(store.get(PRG_KEY,null))")
+    r("let PRG=prgClean(store.get(PRG_KEY,null))","store.set('tutSeen',1);{const m={};for(const q of STAGES)m[q.id]=m[q.id+'~r']=/^(condor|giulio|tala)$/.test(q.id)?0:3;for(const k of ['condor','giulio','tala']){delete m[k];delete m[k+'~r'];}store.set(PRG_KEY,{v:1,m,w:[1,2,3,4],seen:[],e:['fi','se','mc','pt','de','gr','es','uk'],mig:1,eco:2});}let PRG=prgClean(store.get(PRG_KEY,null))")
     r("</style>\n</head>","/* prueba: sólo el Paso del Cóndor */#uiRally,#uiChamp,#uiWeek,#uiRank,#uiPilot{display:none!important}#outPlate{pointer-events:none}\n</style>\n</head>") if "</style>\n</head>" in s else None
     r("if(!FREE.includes(settings.stage))settings.stage=FREE[0];","settings.stage=FREE[0];")
     r("if(uiNuevo()){startTut();return;}setScr('pais');};","settings.stage=FREE[0];setScr('out');};")
