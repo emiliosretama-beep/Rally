@@ -839,3 +839,8 @@ Lo piden varios jugadores. El autor quiso probar sólo este tramo, sin tocar el 
 - Nuevo en la ficha: `talud` (el camino va hundido, alto a cada lado) e `hileras` (público en fila arriba del talud). Sol a 16° casi de frente y cielo azul fuerte.
 - Medido: 242-390 mil triángulos por cuadro en Media. El bot termina de ida (107-125 s) y de regreso (105-109 s) sin salirse; día, noche, lluvia e invierno sin errores.
 - Falta probarlo en iPhone y tableta.
+
+### Cóndor 4: banderas (31 de diciembre)
+- El autor aprobó el Cóndor 3 («Si») y pidió muchas banderas de Argentina en las rocas, iguales a la oficial: tres franjas iguales, 5:8 y Sol de Mayo con disco y rayos (`telaAr` en `plantas.js`; dónde van, en `banderas.js`). Hay en lomos, peñas, torres de los puentes, arco, trapos delante del público, telas extendidas sobre la piedra y en manos de la gente; muchas camisetas celestes y blancas.
+- Medido: 271-410 mil triángulos por cuadro en Media. Los cuatro climas sin errores.
+- Siguiente: un tramo inspirado en Mina Clavero–Giulio Cesare (lo pidió un jugador). Se ve en las imágenes públicas: camino de arena clara, bolas enormes de granito, monte verde y un puente de fierro. Falta la grabación del video a bordo para sacar el orden de las curvas, y después el tercer tramo.

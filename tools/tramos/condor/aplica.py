@@ -51,6 +51,16 @@ r("    if(H.DAM&&y<3.2&&y>-2.5){const e=H.lake(x,z);","    if(H.QUE){const q=H.q
 r("case 'crag':{const rc=hex(dc.rock||'#a59c8c');","case 'crag':{const rc=hex(o.gr?(v<0.5?'#6c6b66':'#7d796f'):dc.rock||'#a59c8c');")
 r("  for(const k in cells){const C=cells[k];if(!C.g.count)continue;const m=GL.fromGeo(C.g);","  if(W.llano){const m=GL.fromGeo(W.llano);m.cx=W.llC[0];m.cz=W.llC[1];m.rad=1300;W.statics.push(m);W.llano=null;}\n  for(const k in cells){const C=cells[k];if(!C.g.count)continue;const m=GL.fromGeo(C.g);")
 r("  if(!TC1){ // vecinos en los portales","  for(const [a,b,ld,n] of st.hileras||[])for(const sd of ld?[ld]:[-1,1])for(let s=a;s<b;s+=(0.7+rnd()*1.3)/n){const [px,pz,q]=posAt(s),off=hw+5.2+rnd()*rnd()*3;fan(px-Math.sin(q)*off*sd,pz+Math.cos(q)*off*sd);}\n  if(!TC1){ // vecinos en los portales")
+# banderas de Argentina
+antes("  // balizas\n  const D=dtrk||trk;",lee('banderas.js'))
+r("GL.instOf(geoHead());W.fanX=amb?FAN_T.map(q=>","GL.instOf(geoHead());W.fanX=amb?(st.sierra?[[geoFanAr,1,0],...FAN_T.slice(1)]:FAN_T).map(q=>")
+r("const J=W.fanJ[i],sy=","let J=W.fanJ[i];const sy=")
+r("if(T===1&&frio)T=-1;","if(T===1&&frio)T=-1;if(T===0&&W.st.sierra)J=[1,1,1];")
+r("PO=hex('#8a6a42'),JK=[","PO=hex('#8a6a42'),JK=st.sierra?['#74acdf','#f4f4f4','#74acdf','#1d3fa3','#d7263d','#ffcf33','#2a2a2a']:[")
+r("if(okSoft(x,z,1))add('x_band',geoBigFlag,x,z,rnd()*6.28,1,1,1,FC[Math.floor(rnd()*FC.length)],0);};","if(okSoft(x,z,1)){const c=FC[Math.floor(rnd()*FC.length)];if(st.sierra)add('x_bandar',geoBanAr,x,z,rnd()*0.9,1.1,1.1,1.1,[1,1,1],0);else add('x_band',geoBigFlag,x,z,rnd()*6.28,1,1,1,c,0);}};")
+r("if(okSoft(x,z,1))A.add('x_band',geoBigFlag,x,z,r()*6.28,1,1,1,","if(okSoft(x,z,1))A.add(st.sierra?'x_bandar':'x_band',st.sierra?geoBanAr:geoBigFlag,x,z,r()*6.28,1,1,1,st.sierra?[1,1,1]:")
+r("x_band:0.02,","x_band:0.02,x_bandar:0.018,")
+r("/^x_(band|carpa|","/^x_(band|bandar|carpa|")
 # luz y nombres
 r("    {const z=e.zen,m=Math.max(...z),","    if(st.sierra){e.zen=[0.07,0.23,0.64];e.med=[-0.06,0.02,0.13];}else{const z=e.zen,m=Math.max(...z),") # altura: azul fuerte, sin aclarar
 r("YE=[1.0,0.78,0.08],BK=[0.09,0.09,0.1]","YE=st.sierra?[0.86,0.06,0.08]:[1.0,0.78,0.08],BK=st.sierra?[0.80,0.05,0.07]:[0.09,0.09,0.1]")
@@ -68,7 +78,7 @@ antes("Object.assign(T.es.names,{\"brise\"","T.es.names.condor=T.en.names.condor
 r("const PAISES=[","const PAISES=[{id:'ar',n:['Argentina','Argentina'],st:['condor'],b:['h','#74acdf','#ffffff','#74acdf']},")
 r("R=estRival(P.id),y=estGano(P.id);e.hidden=!!menuRally;","R=estRival(P.id)||RIVALS[0],y=estGano(P.id);e.hidden=!!menuRally||P.st.length<3;")
 r("const LB_PAUSA=false;","const LB_PAUSA=true;")
-r("const VERSION='30.12-Q'","const VERSION='30.12-Q · prueba Cóndor 3'")
+r("const VERSION='30.12-Q'","const VERSION='30.12-Q · prueba Cóndor 4'")
 FO=os.path.join(A,'foto.jpg')
 if os.path.exists(FO):r('const THUMB={','const THUMB={"condor": "data:image/jpeg;base64,'+base64.b64encode(open(FO,'rb').read()).decode()+'", ')
 if len(sys.argv)<4:

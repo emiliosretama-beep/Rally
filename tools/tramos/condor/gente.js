@@ -1,3 +1,5 @@
+  // camisetas: muchos de celeste y blanco
+  if(st.sierra){const cr=mulberry32(st.seed+78);for(const f of fans){const u=cr();if(u<0.34)f.c='#74acdf';else if(u<0.48)f.c='#f4f4f4';}}
   // ===== Argentina: sin árboles; pajonal dorado, plumeros y algún arbusto. Gente encima de los lomos, contra el cielo =====
   if(st.sierra){let w=0;for(const o of items){if(/^(olive|aleppo|cypress|tree|oak|poplar|rcono|rcopa|pine|birch|almond|upine)$/.test(o.t)){if(o.v>0.16)continue;o.t='garrigue';o.c=0;o.r=9+o.v*30;}
       else if(o.t==='garrigue')o.t=o.v<0.5?'paja':o.v<0.64?'corta':'garrigue';if(o.t==='rock'&&lomos.some(l=>Math.hypot(l.x-o.x*K,l.z-o.y*K)<l.R*1.05))continue;if(/^(paja|corta|garrigue|pebble)$/.test(o.t)&&lomos.some(l=>Math.hypot(l.x-o.x*K,l.z-o.y*K)<l.R*0.95))continue;items[w++]=o;}items.length=w;

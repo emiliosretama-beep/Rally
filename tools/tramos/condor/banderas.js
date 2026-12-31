@@ -1,0 +1,8 @@
+  // ===== Argentina: banderas por todos lados: en los lomos y las peñas, en las torres de los puentes, en el arco y en trapos largos delante del público =====
+  if(st.sierra){const N=trk.N,br=mulberry32(st.seed+1816),roadD=(x,z)=>{const r=H.road(x,z);return r?r[1]:Math.max(15,H.dist(x,z));},pone=(x,z,y,q)=>{let m=1e18,b=0;for(let i=0;i<N;i+=12){const d=(trk.xs[i]*K-x)**2+(trk.ys[i]*K-z)**2;if(d<m){m=d;b=i;}}add('x_bandar',geoBanAr,x,z,-trk.as[b]-Math.PI/2+(br()-0.5)*1.1,q,q,q,[1,1,1],y-H(x,z));};
+    for(const l of decor.lomos||[]){const p=l.V[0][0];if(l.gente||br()<0.7)pone(p[0]+0.3,p[2]+0.3,p[1]-0.1,1.15+br()*0.75);if(l.gente&&br()<0.6){const v=l.V[1][Math.floor(br()*l.V[1].length)];pone(v[0],v[2],v[1]-0.1,0.9+br()*0.4);}}
+    for(const o of decor.items){if(o.t!=='crag'||br()>0.3)continue;const x=o.x*K,z=o.y*K,d=roadD(x,z);if(d>34||H.queH&&H.queH(x,z)<H.nat(x,z)+0.1)continue;pone(x,z,H(x,z)+o.r*K*0.55,1+br()*0.5);}
+    for(const q of H.QUE||[])for(const i of [q.i0-2,q.i1+2])for(const sd of [-1,1]){const a=trk.as[i],u=sd*(hw+2.0);pone(trk.xs[i]*K-Math.sin(a)*u,trk.ys[i]*K+Math.cos(a)*u,H.hr[i]+0.25+9.1,1.35);}
+    for(const s of st.arco||[]){const i=clamp(Math.round(s/K/SP),0,N-1),a=trk.as[i];for(const u of [-4.6,0,4.6])pone(trk.xs[i]*K-Math.sin(a)*u,trk.ys[i]*K+Math.cos(a)*u,H.hr[i]+(u?7.6:9.7),u?1.2:1.35);}
+    // trapos: lonas largas con dos palos, mirando al camino
+    for(const [a,b,ld] of st.hileras||[])for(const sd of ld?[ld]:[-1,1])for(let s=a+6+br()*10;s<b-4;s+=17+br()*16){const i=clamp(Math.round(s/K/SP),0,N-1),q=trk.as[i],u=sd*(hw+4.7),x=trk.xs[i]*K-Math.sin(q)*u,z=trk.ys[i]*K+Math.cos(q)*u;if(roadD(x,z)<hw+3.8)continue;add('x_trapo',geoTrapo,x,z,-q+(sd>0?Math.PI:0),1,1,1,[1,1,1],0);}}
