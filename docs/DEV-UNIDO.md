@@ -825,3 +825,10 @@ Lo piden varios jugadores. El autor quiso probar sólo este tramo, sin tocar el 
 - Piezas nuevas del motor, que sólo actúan si la ficha las trae: `quebradas` (barrancos con arroyo y puente), `lomos` (domos de piedra; la gente va en sus vértices), `arco`, `granito` (roca en las laderas y piedras al borde), `sierra` (sin árboles, pajonal, plumeros, carpas, llanura abajo y sierras con bruma).
 - Medido: 200 a 394 mil triángulos por cuadro en Media (Portugal, 323 a 390; Elatos, 373 a 419) y carga en 1.3 s. El piloto lo termina en 121 a 141 s sin salirse, de ida y de regreso. Chocando a fondo contra puentes, arco y cornisa no atraviesa nada.
 - **Falta:** que lo pruebe el autor en el iPhone. Para meterlo al juego: los otros dos tramos del país, premios (54 medallas), rival estrella, tabla en Supabase, fantasmas y campeonato.
+
+### Cóndor 2 (31 de diciembre)
+- Referencia: un video a bordo que mandó el autor. Desde aquí sólo se pudieron ver 4 imágenes públicas, no el video completo.
+- Puentes con tierra encima (los tablones asoman en las orillas), torres más delgadas, cinta roja, camino más colorado y un poco más angosto, cielo más azul, menos bruma.
+- Plumeros más altos que el carro pegados al camino, sobre todo a la entrada de los puentes; más peñas en las laderas.
+- Medido: 274-371 mil triángulos por cuadro en Media y 426 mil en el metro 1890 (el punto más pesado, por el público). El bot termina de ida (121-141 s) y de regreso (119-123 s) sin salirse; no se atraviesan puentes, arco ni paredes.
+- Falta probarlo en iPhone y tableta.

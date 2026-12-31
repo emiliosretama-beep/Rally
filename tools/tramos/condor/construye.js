@@ -13,13 +13,15 @@
     const pt=(i,u,y)=>{const a=trk.as[i];return [trk.xs[i]*K-Math.sin(a)*u,y,trk.ys[i]*K+Math.cos(a)*u];},Y=i=>H.hr[i]+0.25,i0=q.i0,i1=q.i1,ic=(i0+i1)>>1,ub=hw+0.55,g=cellOf(q.x,q.z).g,paso=6;
     // tablero: tablones atravesados, algo gastados
     for(let i=i0;i<i1;i+=1){const w=hw+0.7,y0=Y(i)+0.035+((i*37)%5)*0.004,y1=Y(i+1)+0.035+((i*37)%5)*0.004,c=TAB[(i*7+(i>>2))%4];g.quad(pt(i,-w,y0),pt(i+1,-w,y1),pt(i+1,w,y1),pt(i,w,y0),c,pt(i,0,y0-3));}
+    // la tierra que dejan los carros: tapa casi todo el centro y se abre hacia las orillas
+    {const T1=hex(st.col.road).map(v=>v*0.93),T2=hex(st.col.edge);let pr=null;for(let i=i0;i<=i1;i+=2){const w=hw*(0.62+0.13*Math.sin(i*0.37)+0.09*Math.sin(i*0.83+1)),y=Y(i)+0.062,A=[pt(i,-w,y),pt(i,-w*0.4,y+0.006),pt(i,w*0.4,y+0.006),pt(i,w,y)];if(pr)for(let k=0;k<3;k++)g.quad(pr[k],A[k],A[k+1],pr[k+1],k===1?T1:T2,pt(i,0,y-3));pr=A;}}
     // vigas de hierro oxidado por debajo y cara inferior
     for(let i=i0;i<i1;i+=4){const j=Math.min(i1,i+4);for(const sd of [-1,1]){const u=sd*(hw+0.95);g.quad(pt(i,u,Y(i)+0.05),pt(j,u,Y(j)+0.05),pt(j,u,Y(j)-0.95),pt(i,u,Y(i)-0.95),(i>>2)%3?OXI:HIE,pt(i,0,Y(i)-0.4));}
       g.quad(pt(i,-hw-0.95,Y(i)-0.95),pt(j,-hw-0.95,Y(j)-0.95),pt(j,hw+0.95,Y(j)-0.95),pt(i,hw+0.95,Y(i)-0.95),hex('#3b342e'),pt(i,0,Y(i)+3));}
     // barandal: postes, pasamanos y aspas
     for(const sd of [-1,1])for(let i=i0;i<i1;i+=paso){const j=Math.min(i1,i+paso),u=sd*ub;g.beam(pt(i,u,Y(i)),pt(i,u,Y(i)+1.25),0.12,0.12,HIE);g.beam(pt(i,u,Y(i)+1.2),pt(j,u,Y(j)+1.2),0.1,0.12,HIE);g.beam(pt(i,u,Y(i)+0.12),pt(j,u,Y(j)+0.12),0.08,0.1,HIE);g.beam(pt(i,u,Y(i)+0.12),pt(j,u,Y(j)+1.2),0.07,0.07,MAD);g.beam(pt(i,u,Y(i)+1.2),pt(j,u,Y(j)+0.12),0.07,0.07,MAD);}
     // torres de piedra, dos en cada punta, más anchas abajo; cables, péndolas y tirantes
-    const HT=9.2,uT=hw+2.0,top={};for(const [e,i] of [[-1,i0-2],[1,i1+2]])for(const sd of [-1,1]){const a=trk.as[i],c=Math.cos(a),s=Math.sin(a),O=pt(i,sd*uT,0),y=Y(i),n=8,B=(k,l)=>{const w=1.25-0.075*k;return [[-w,-w],[w,-w],[w,w],[-w,w]].map(([p,v])=>[O[0]+c*p-s*v,l,O[2]+s*p+c*v]);};
+    const HT=8.8,uT=hw+2.0,top={};for(const [e,i] of [[-1,i0-2],[1,i1+2]])for(const sd of [-1,1]){const a=trk.as[i],c=Math.cos(a),s=Math.sin(a),O=pt(i,sd*uT,0),y=Y(i),n=8,B=(k,l)=>{const w=1.0-0.055*k;return [[-w,-w],[w,-w],[w,w],[-w,w]].map(([p,v])=>[O[0]+c*p-s*v,l,O[2]+s*p+c*v]);};
       for(let k=0;k<n;k++){const ya=k?y+(k-1)*HT/(n-1):y-7,yb=y+k*HT/(n-1);if(!k){g.hexa([...B(-1,ya),...B(0,yb)],TOR[4]);continue;}const cc=TOR[(k*3+(e>0?1:0)+(sd>0?2:0))%5];g.hexa([...B(k-1,ya),...B(k-0.7,yb)],cc,[0,1,2,3,4,5].map(f=>TOR[(k*3+f*2+(sd>0?1:0))%5]));}
       g.hexa([...B(n-3.4,y+HT),...B(n-3.2,y+HT+0.35)],hex('#b7a088'));top[e+'|'+sd]=[O[0],y+HT-0.25,O[2]];
       const ia=clamp(i+e*Math.round(15/K/SP),0,N-1),an=pt(ia,sd*(uT+1.6),0);g.beam([O[0],y+HT-0.25,O[2]],[an[0],H(an[0],an[2])+0.1,an[2]],0.1,0.1,CAB);{const h=H(an[0],an[2]);g.box(an[0]-0.5,an[0]+0.5,h-0.6,h+0.5,an[2]-0.5,an[2]+0.5,TOR[2]);}}
