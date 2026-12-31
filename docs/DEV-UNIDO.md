@@ -832,3 +832,10 @@ Lo piden varios jugadores. El autor quiso probar sólo este tramo, sin tocar el 
 - Plumeros más altos que el carro pegados al camino, sobre todo a la entrada de los puentes; más peñas en las laderas.
 - Medido: 274-371 mil triángulos por cuadro en Media y 426 mil en el metro 1890 (el punto más pesado, por el público). El bot termina de ida (121-141 s) y de regreso (119-123 s) sin salirse; no se atraviesan puentes, arco ni paredes.
 - Falta probarlo en iPhone y tableta.
+
+### Cóndor 3 (31 de diciembre)
+- El autor mandó una grabación de 4 minutos de un video a bordo. Se midió el giro del carro cuadro por cuadro (corrigiendo la deriva con el sol) en los 134 s seguidos que trae: de ahí sale el ORDEN de curvas de la primera parte (metros 0 a 1380). Los radios y las distancias son aproximados: la velocidad real no se conoce. La segunda parte (puentes y Copina) es inventada con ese estilo; en el real los puentes también van al final.
+- El trazado EC cambió: 2,4 km, una sola horquilla, puentes en 1425, 1735 y 2022.
+- Nuevo en la ficha: `talud` (el camino va hundido, alto a cada lado) e `hileras` (público en fila arriba del talud). Sol a 16° casi de frente y cielo azul fuerte.
+- Medido: 242-390 mil triángulos por cuadro en Media. El bot termina de ida (107-125 s) y de regreso (105-109 s) sin salirse; día, noche, lluvia e invierno sin errores.
+- Falta probarlo en iPhone y tableta.
