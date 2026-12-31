@@ -105,6 +105,7 @@ if JUEGO:
     r("const hasBoard=i=>!!STAGES[i],","const hasBoard=i=>!!STAGES[i]&&!STAGES[i].sinRecord,")
     r("const el=$('finRank');if(!LB.on){el.hidden=true;return;}","const el=$('finRank');if(!LB.on||!S.week&&!hasBoard(S.si)){finTok++;el.hidden=true;return;}")
     r("finTok++;e.hidden=!LB.on;","finTok++;e.hidden=!LB.on||!hasBoard(S.si);")
+    r("function estHoja(p){const D=","function estHoja(p){if(p&&!estRival(p))p=null;const D=") # país sin rival estrella
     r("tabs.innerHTML=PAISES.map(P=>","tabs.innerHTML=PAISES.filter(P=>P.st.some(x=>LB_BOARDS.includes(x))).map(P=>")
     r("[ORD.slice(0,12),ORD.slice(12)]","[ORD.slice(0,half),ORD.slice(half)]")
     r("24 stages, championship","27 stages, championship");r("24 stages in 8 countries","27 stages in 9 countries")
