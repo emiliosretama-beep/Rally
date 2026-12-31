@@ -74,7 +74,7 @@ r("LOOK.xisto=Object.assign({},LOOK.portugal,","Object.assign(LOOK.giulio,{zen:'
 r("AMB.aalto=Object.assign({},AMB.finlandia,","AMB.giulio=Object.assign({},AMB.grecia,{n:['Mediodía en la cuesta','Midday on the hill'],el:36,az:150,zen:'#2f6cc0',hor:'#a9cbec',fog:'#b4c8da',mist:[-40,26,0.12],band:[0.02,0.02,0.01],sun:[1.38,1.32,1.2],sky:[0.36,0.42,0.52],gnd:[0.40,0.36,0.29],g1:'#8f8850',g2:'#6d7542',mount:'#7f93a8',cloud:0.12,cl:'#ffffff',cd:'#b4c2d2',forest:null,grass:1.0,gc:'#b8a862',gh:1.1,bush:['#56642f','#64703a','#4a5a2c'],snd:'grillo'});AMB.condor=Object.assign({},AMB.grecia,{n:['Mañana en la altura','High morning'],el:16,az:-140,zen:'#0a3698',hor:'#8db6e6',fog:'#a6bdd6',mist:[-40,26,0.12],band:[0.04,0.03,0.0],sky:[0.40,0.47,0.60],gnd:[0.40,0.33,0.25],g1:'#a0924e',g2:'#7f8145',mount:'#7089ac',cloud:0.2,cl:'#ffffff',cd:'#a9b8cc',forest:null,grass:1.0,gc:'#c9b45e',gh:1.25,bush:['#55632f','#67703a','#475628'],snd:'viento'});AMB.aalto=Object.assign({},AMB.finlandia,")
 r("terra:-30,cwm:-100,coed:20}","terra:-30,cwm:-100,coed:20,condor:-140,giulio:150}")
 r("cwm:'uk',coed:'uk'};","cwm:'uk',coed:'uk',condor:'ar',giulio:'ar'};")
-r("cwm:0.95,coed:0.93};","cwm:0.95,coed:0.93,condor:0.92,giulio:0.92};");r("cwm:3,coed:4};","cwm:3,coed:4,condor:4,giulio:4};")
+r("cwm:0.95,coed:0.93};","cwm:0.95,coed:0.93,condor:0.885,giulio:0.88};");r("cwm:3,coed:4};","cwm:3,coed:4,condor:4,giulio:4};")
 r("const LUGAR={","const LUGAR={condor:'Paso del Cóndor',giulio:'Cuesta Giulio',")
 ES='Meseta de granito, un arco de roca, tres puentes colgantes sobre las quebradas y una cornisa sin perdón hasta el paso entre peñas.';EN='A granite plateau, a rock arch, three suspension bridges over the ravines and an unforgiving ledge down to the pass between the crags.'
 ES2='Camino de arena clara entre bolas de granito, una peña que se asoma, un vado con agua y bajada rápida hasta las casas entre árboles de otoño.';EN2='A pale sandy road between granite boulders, an overhanging rock, a concrete ford and a fast run down to the houses among autumn trees.'
@@ -82,7 +82,7 @@ antes("Object.assign(T.es.names,{\"brise\"","T.es.names.condor=T.en.names.condor
 r("const PAISES=[","const PAISES=[{id:'ar',n:['Argentina','Argentina'],st:['condor','giulio'],b:['h','#74acdf','#ffffff','#74acdf']},")
 r("R=estRival(P.id),y=estGano(P.id);e.hidden=!!menuRally;","R=estRival(P.id)||RIVALS[0],y=estGano(P.id);e.hidden=!!menuRally||P.st.length<3;")
 r("const LB_PAUSA=false;","const LB_PAUSA=true;")
-r("const VERSION='30.12-Q'","const VERSION='30.12-Q · prueba Argentina 6'")
+r("const VERSION='30.12-R'","const VERSION='30.12-R · prueba Argentina 7'")
 for N0,F0 in (('condor','foto.jpg'),('giulio','foto2.jpg')):
   FO=os.path.join(A,F0)
   if os.path.exists(FO):r('const THUMB={','const THUMB={"'+N0+'": "data:image/jpeg;base64,'+base64.b64encode(open(FO,'rb').read()).decode()+'", ')

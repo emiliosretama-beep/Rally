@@ -858,3 +858,13 @@ Lo piden varios jugadores. El autor quiso probar sólo este tramo, sin tocar el 
 - La página de prueba trae los dos tramos (`aplica.py` los mete juntos). `ficha.js` exporta `emite`, que usa `ficha2.js`.
 - Medido: 270-397 mil triángulos por cuadro en Media entre los dos. El bot termina los dos de ida y de regreso; en el Giulio, a ritmo 1.4, se abre un poco en 2 o 3 curvas. Los cuatro climas sin errores. 34 banderas en el Giulio, revisadas en foto.
 - Falta: probarlos en iPhone y tableta, y el tercer tramo.
+
+## DEV 30.12-R: gravilla negra en el último escalón de calidad (31 de diciembre)
+- Error del juego entero, también en la 30.12-Q que está en itch.io. Salió en una grabación del autor en su iPhone («baja ligero 2»): en el último escalón de Baja no hay MSAA, y la gravilla suelta de las curvas cerradas (`W.cut`) y los remiendos (`W.patches`) dependen del alfa a cobertura. Sin MSAA el fondo transparente se pintaba negro.
+- Arreglo: `atcOn`/`atcOff` mezclan con transparencia cuando `Post.ns` es 0. Prueba nueva `test/gravilla.test.js` (falla en la 30.12-Q en kakia, elatos, xisto y cwm; pasa en la 30.12-R).
+- Pruebas con la 30.12-R: calidad-auto, carga, suelo, tramos-nuevos, no-se-congela, ambiente, orilla y gravilla pasan. `imagen.test.js` falla en una toma del menú a contraluz de corneilles, igual que en la 30.12-Q: queda pendiente. No se corrió la batería completa.
+- La estable (`index.html`) sigue en 30.12-Q, sin el arreglo, hasta que el autor lo autorice.
+
+### Argentina 7 (prueba), según la misma grabación
+- iPhone en modo de ahorro de batería y grabando pantalla: el arranque del Giulio iba a 21-28 FPS en Media; ya en Baja, los dos tramos van casi siempre a 28-31 (en ese modo el tope es 30).
+- Menos público en los primeros 850 m del Giulio. Los cerros lejanos ya no se ven con la punta cortada. Oro más difícil en los dos tramos (sacó oro chocando).
