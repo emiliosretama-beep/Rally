@@ -893,3 +893,10 @@ Lo piden varios jugadores. El autor quiso probar sólo este tramo, sin tocar el 
 - Cámara al caer a un barranco (`caido`, `camCae`): el terreno tapaba el carro. Si el carro está más de 1.3 m por debajo del camino, la cámara de atrás sube hasta verlo, en carrera y en la repetición; las de tele se cambian a esa vista mientras dura la caída. Caídas medidas junto a los puentes del Cóndor: carro a la vista de 33, 62 y 74 % a 87, 95 y 97 %. Con una carrera limpia, la cámara es idéntica cuadro por cuadro en los 27 tramos.
 - La toma del helicóptero sube hasta 8 m si una loma le tapa el carro (en el Vado del Tala lo perdía 0.9 s). `vivo.test.js` ya recorre también los tres tramos de Argentina; antes sólo los 24 de siempre.
 - Desde aquí la DEV se edita directamente; `aplica.py` sólo sirve para rehacer la 31.12-A.
+
+## DEV 31.12-C: puente colgante en el Vado del Tala (1 de enero)
+- Lo pidió el autor: «un puente en el primer tramo de Argentina», «como los de Argentina». Es el mismo puente colgante del Cóndor (torres de piedra, cables, tablones) sobre el río ancho, en el metro 1265, entre el tercer vado y el campamento. **Un puente de hierro que probé antes lo descartó: no volver a proponerlo.**
+- Trazado VT: sección nueva `#puente` con una recta de 84 m; el tramo pasa de 1,40 a 1,49 km. Siguen los tres vados y el salto. Oro de 59,5 a 62 s.
+- Quebrada tipo 3 (`rio3`): puente con el río ancho abajo. Tipo 1, losa con agua; tipo 2, río a ras del camino; sin tipo, barranco con arroyo.
+- Debajo de los puentes de Argentina (también los tres del Cóndor) el terreno dibujado seguía al camino y se veía una pared de tierra; ahora queda el hueco (`hueco` en `buildWorld`). La física no cambió.
+- Comprobado: los otros 26 tramos salen idénticos (carreras y cámara), ida y regreso con el piloto automático, cuatro climas, 10 banderas, 306-316 mil triángulos en Media junto al puente.
