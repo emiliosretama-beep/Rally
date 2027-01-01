@@ -4,7 +4,7 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 
 ## Dónde está todo
 
-- **DEV 31.12-D** (1 de enero; puente colgante en el Vado del Tala y los 12 puentes abiertos por abajo): Argentina con tres tramos, sólo para medallas, el arreglo de la gravilla negra de la 30.12-R y el de la repetición que se trababa en Argentina. Está sólo en la DEV; falta que el autor autorice pasarla a la estable y a itch.io.
+- **DEV 31.12-E** (1 de enero; puente colgante en el Vado del Tala y los 12 puentes abiertos por abajo): Argentina con tres tramos, sólo para medallas, el arreglo de la gravilla negra de la 30.12-R y el de la repetición que se trababa en Argentina. Está sólo en la DEV; falta que el autor autorice pasarla a la estable y a itch.io.
 - **NO subir Argentina a itch.io ni pasarla a la estable todavía** (lo pidió el autor el 31 de diciembre). La DEV la lleva: no publicar esa versión hasta que él lo diga. Lo publicado sigue siendo la 30.12-Q.
 - **`ranking/supabase-v10.sql` ya está aplicado** (30 de diciembre) y comprobado sólo con lecturas.
 - **DEV 30.12-Q** (repetición del ganador del reto): entregada para itch.io junto con `ranking/supabase-v11.sql`, ya aplicado. **El autor confirmó el 30 de diciembre que la subió a itch.io** (la página no se puede comprobar desde aquí: pide verificación humana). **También es la estable** (`index.html`), autorizada por él, con respaldo de la 30.12-O.

@@ -906,3 +906,8 @@ Lo piden varios jugadores. El autor quiso probar sólo este tramo, sin tocar el 
 - `tools/tramos/puente_arco.js` (copia de la pieza que va en `cdBuild`): arco abierto con caras de sillares, dovelas y bóveda. El arcén de encima va en una tira aparte (`arP`) con su textura de siempre; el terreno dibujado baja al cauce (`hueco`), y el pretil y la nieve ya no llegan al suelo por delante.
 - Sólo dibujo: `H`, los choques y las carreras no cambiaron (27 tramos idénticos). Desde el camino se ve igual.
 - Prueba nueva: `test/puentes.test.js`, un rayo por el cauce de cada puente contra las mallas fijas. En la 31.12-B daba tapados los 11 que había.
+
+## DEV 31.12-E: revisión completa (1 de enero)
+- Batería completa sobre la 31.12-D (rally 596, progresión 214, etapas 1-3, menús, garaje, medallas, campeonato, retos, ligas, controles, sonido, repeticiones) sin fallos reales. `calidad-auto` mide tiempos: con la máquina cargada puede fallar; sola pasa. 104 vistas lejos de los puentes salen iguales a las de la 31.12-B.
+- Corregido: en el paisaje Natural, el menú de Col des Corneilles quedaba a contraluz (venía de antes de la 30.12-Q). Ahora el sol entra por el mismo lado que en Cálido.
+- `imagen.test.js`: el cielo de Argentina tiene su propio límite, porque su azul es más fuerte a propósito.
