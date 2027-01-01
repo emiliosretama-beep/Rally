@@ -1,5 +1,5 @@
 // Mide con el piloto automático los límites de la clasificación por coche y clima (ranking/supabase-v6.sql; lo escribe ranking/generar-v6.js).
-// Uso: [CARRO=subito | SOLO=v10] node test/medir-limites.js [archivo.html]   → JSON con, por tablero, el mejor tiempo del bot, los puntos de control
+// Uso: [CARRO=subito | SOLO=v10 | SOLO=v12] node test/medir-limites.js [archivo.html]   → JSON con, por tablero, el mejor tiempo del bot, los puntos de control
 // y el tramo de 40 m y la ventana de 10 puntos (400 m) más rápidos.
 const {chromium}=require('playwright');const path=require('path');
 const FILE=path.resolve(process.argv[2]||path.resolve(__dirname,'..','born-to-rally-DEV.html'));
@@ -9,7 +9,7 @@ const FILE=path.resolve(process.argv[2]||path.resolve(__dirname,'..','born-to-ra
   await p.goto('file://'+FILE);await p.waitForFunction(()=>typeof S!=='undefined'&&S.mode==='menu'&&!!S.W,null,{timeout:60000});
   return p.evaluate(([w,W,solo])=>{window.requestAnimationFrame=()=>0;const o={};let n=0;settings.rev=false;S.dmg={f:0,b:0,l:0,r:0,v:0};
     for(let i=0;i<STAGES.length;i++){const id=STAGES[i].id,c=getStage(i),trk=c.trk;
-      for(let k=0;k<CARS.length;k++)for(const wet of [0,1]){if(solo==='v10'?!(STAGES[i].nuevo||STAGES[i].sinTabla||CARS[k].nuevo):solo&&CARS[k].id!==solo)continue;if(n++%W!==w)continue;let best=1e9,seg=1e9,win=1e9,first=1e9,cps=0,slow=0;settings.car=k;settings.rain=!!wet;
+      for(let k=0;k<CARS.length;k++)for(const wet of [0,1]){if(solo==='v12'?!STAGES[i].sql12:solo==='v10'?STAGES[i].sql12||!(STAGES[i].nuevo||STAGES[i].sinTabla||CARS[k].nuevo):solo&&CARS[k].id!==solo)continue;if(n++%W!==w)continue;let best=1e9,seg=1e9,win=1e9,first=1e9,cps=0,slow=0;settings.car=k;settings.rain=!!wet;
         for(const s of seasonLocked(id)?['invierno']:SEASONS)for(const n of [false,true])for(const mg of [1.4,1.25]){settings.season=s;settings.night=n;
           const st=carStage(effStage(c)),car=newCar(trk,trk.startI-6);let t=0;const cp=[];
           while(t<400){physicsStep(car,botInput(car,st,trk,mg),st,trk,FIX);t+=FIX;const d=car.ti*SP;while(d>=trk.startD+(cp.length+1)*CPD)cp.push(t);if(d>=trk.finishD)break;}

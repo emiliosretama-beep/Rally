@@ -3,7 +3,7 @@
 // ladera con el valle a la izquierda, postes de luz y llegada entre árboles de otoño y casas
 const {info}=require('../defs7.js'),{emite,r5}=require('./ficha.js'),{L,M:m,prof}=info('GC'),len=q=>q[0]==='S'?q[1]:Math.abs(q[1])*Math.PI/180*q[2];
 let vado=0;{let s=0,en=false;for(const q of L){if(q[0][0]==='#'){en=q[0]==='#vado';continue;}const l=len(q);if(en&&q[0]==='S')vado=Math.round(s+l/2);s+=l;}}
-const o={plate:'AR2',name:'Argentina 2',layout:L.filter(q=>q[0][0]!=='#'),prof,seed:47119,roadW:78,pais:'ar',sinRecord:true,noArmco:true,granito:true,sierra:true,cutK:0.75,sideH:46,density:0.6,scrub:2300,frost:undefined,
+const o={plate:'AR2',name:'Argentina 2',layout:L.filter(q=>q[0][0]!=='#'),prof,seed:47119,roadW:78,pais:'ar',sql12:true,noArmco:true,granito:true,sierra:true,cutK:0.75,sideH:46,density:0.6,scrub:2300,frost:undefined,
  flag:['#74acdf','#ffffff'],stone:['#a89a86','#978a78','#b5a792','#8d8170','#a09280'],rockC:['#a3988a','#b8ab98'],tonoP:[1.2,1.13,1.03],
  mezcla:[0.24,0.27],plumeros:-0.82,monte:[14,14],bola:true,postes:true,cieloZ:[0.13,0.36,0.74],
  // vado: igual que una quebrada, pero baja y con agua, y el camino pasa por una losa de concreto

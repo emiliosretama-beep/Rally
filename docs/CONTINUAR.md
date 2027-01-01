@@ -4,7 +4,7 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 
 ## Dónde está todo
 
-- **DEV 31.12-E** (1 de enero; puente colgante en el Vado del Tala y los 12 puentes abiertos por abajo): Argentina con tres tramos, sólo para medallas, el arreglo de la gravilla negra de la 30.12-R y el de la repetición que se trababa en Argentina. Está sólo en la DEV; falta que el autor autorice pasarla a la estable y a itch.io.
+- **DEV 01.01-A** (1 de enero): Argentina con tres tramos, medallas y **récord mundial** (`ranking/supabase-v12.sql`, entregado; falta que el autor lo aplique), puente colgante en el Vado del Tala, los 12 puentes abiertos por abajo y los arreglos de la gravilla negra y de la repetición. Sólo en la DEV.
 - **NO subir Argentina a itch.io ni pasarla a la estable todavía** (lo pidió el autor el 31 de diciembre). La DEV la lleva: no publicar esa versión hasta que él lo diga. Lo publicado sigue siendo la 30.12-Q.
 - **`ranking/supabase-v10.sql` ya está aplicado** (30 de diciembre) y comprobado sólo con lecturas.
 - **DEV 30.12-Q** (repetición del ganador del reto): entregada para itch.io junto con `ranking/supabase-v11.sql`, ya aplicado. **El autor confirmó el 30 de diciembre que la subió a itch.io** (la página no se puede comprobar desde aquí: pide verificación humana). **También es la estable** (`index.html`), autorizada por él, con respaldo de la 30.12-O.
@@ -29,7 +29,7 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 ## Decisiones que siguen valiendo
 
 - Estilo low-poly. El autor vio una prueba más realista (hojas, corteza, piedra, grano y luz de tarde) y la descartó el 28 de diciembre: no volver a proponerla. Lo que más importa después de que se vea bien son los **FPS en tableta**.
-- 27 tramos, tres por país (Argentina sólo da medallas; Chile irá igual cuando el autor lo pida), cada uno con el nombre de su lugar y nada más. Campeonato de 6 países, de 6 a 18 tramos según la dificultad; Alemania y Reino Unido quedan fuera.
+- 27 tramos, tres por país (Argentina, sin rival estrella, reto semanal ni campeonato; Chile irá igual cuando el autor lo pida), cada uno con el nombre de su lugar y nada más. Campeonato de 6 países, de 6 a 18 tramos según la dificultad; Alemania y Reino Unido quedan fuera.
 - Las libreas son premios. Los arcos sólo llevan patrocinadores inventados; los letreros de cuadros junto a la meta se quedan. Sin barra de avance en carrera.
 - Hasta 1.5 m fuera de la pista no frena. 5 marchas (Coloso y Súbito Imperio, 6). El mundo va al 80 % de lo que marca el velocímetro (`RITMO`).
 - Sin neumáticos a elegir. Parrillas iguales. Tres paisajes: Cálido (`fac`), Natural (`new`) y Ligero (`old`).

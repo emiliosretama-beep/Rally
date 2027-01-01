@@ -18,14 +18,14 @@ function servidor(){
   const srv={log:[],modo:{}};
   srv.def=(fn,body)=>{
     if(/submit/.test(fn))return {status:200,body:{rank:1,total:1,best_ms:body.p_time_ms,improved:true,name:body.p_name}};
-    if(fn==='rally10_on')return {status:200,body:true}; // las tablas de los tramos y carros nuevos ya están
+    if(fn==='rally10_on'||fn==='rally12_on')return {status:200,body:true}; // las tablas de los tramos y carros nuevos ya están
     if(fn==='rally_rename')return {status:200,body:{name:body.p_name}};
     return {status:200,body:{top:[],me:null,total:0}};};
   srv.route=async r=>{
     const req=r.request(),fn=(req.url().match(/rpc\/([a-z0-9_]+)/)||[])[1];
     if(!fn)return r.abort();
     if(req.method()==='OPTIONS')return r.fulfill({status:204,headers:CORS});
-    const body=JSON.parse(req.postData()||'{}');if(fn!=='rally10_on')srv.log.push({fn,body});
+    const body=JSON.parse(req.postData()||'{}');if(!/^rally1[02]_on$/.test(fn))srv.log.push({fn,body});
     const a=await (srv.modo[fn]?srv.modo[fn](body):srv.def(fn,body));
     if(a==='abort')return r.abort();
     return r.fulfill({status:a.status,headers:CORS,contentType:'application/json',body:J(a.body)});};
@@ -84,20 +84,20 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   const srv=servidor();
   const {p,ctx}=await open(b,srv);
 
-  console.log('1. Envío: 24 tramos x 16 carros x seco/mojado');
+  console.log('1. Envío: 27 tramos x 16 carros x seco/mojado');
   const combos=await p.evaluate(()=>FREE.filter(hasBoard).map(i=>({si:i,id:STAGES[i].id})));
   const CID=await p.evaluate(()=>CARS.map(c=>c.id)),esperado=[];
   for(const c of combos)for(let car=0;car<16;car++)for(const wet of [false,true]){
     const n=await p.evaluate(([si,car,wet])=>{settings.car=car;settings.rain=wet;return __fin(si);},[c.si,car,wet]);
     esperado.push({stage:c.id,car:CID[car],wet,n});}
   await p.evaluate(()=>toMenu('title'));
-  await until(()=>srv.de('rally7_submit').length>=768);
+  await until(()=>srv.de('rally7_submit').length>=864);
   const env=srv.de('rally7_submit').map(x=>x.body);
-  ok(env.length===768&&srv.log.every(x=>x.fn==='rally7_submit'),`768 envíos a rally7_submit (${env.length}) y ninguno a las tablas de antes`);
+  ok(env.length===864&&srv.log.every(x=>x.fn==='rally7_submit'),`864 envíos a rally7_submit (${env.length}) y ninguno a las tablas de antes`);
   const malos=esperado.filter((e,i)=>{const x=env[i]||{};return !(x.p_stage===(e.stage==='portugal'?'portugal2':e.stage)&&x.p_car===e.car&&x.p_wet===e.wet&&/lluvia/.test(x.p_cond)===e.wet&&!/regreso/.test(x.p_cond)&&
     x.p_time_ms===90000&&x.p_cp.length===e.n&&x.p_name&&x.p_player&&Object.keys(x).sort().join()==='p_car,p_cond,p_cp,p_name,p_player,p_stage,p_time_ms,p_wet');});
-  ok(combos.length===24&&malos.length===0,'p_stage, p_car, p_wet, p_cond y p_cp correctos en las 768 combinaciones (el Portugal rehecho, a su tabla nueva) '+J(malos.slice(0,3)));
-  ok(new Set(env.map(x=>x.p_stage+x.p_car+x.p_wet)).size===768,'768 tablas distintas');
+  ok(combos.length===27&&malos.length===0,'p_stage, p_car, p_wet, p_cond y p_cp correctos en las 864 combinaciones (el Portugal rehecho, a su tabla nueva) '+J(malos.slice(0,3)));
+  ok(new Set(env.map(x=>x.p_stage+x.p_car+x.p_wet)).size===864,'864 tablas distintas');
 
   console.log('2. Lo que no envía y el rally clásico');
   srv.log.length=0;
@@ -231,7 +231,7 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
       const port=h>w;
       ok(m.out.length===0&&m.abajo,`${w}x${h} ${nombre}: nada se sale ${m.out.slice(0,4).join('; ')}`);
       ok(m.bajos.length===0,`${w}x${h} ${nombre}: botones de 44 px o más ${m.bajos.join('; ')}`);
-      ok(port?(!m.dos&&m.cols===9):(m.dos&&m.cols===5&&m.izqCabe),`${w}x${h} ${nombre}: ${port?'una columna, países en una fila':'dos columnas ('+m.izq+' px), países en dos filas, sin scroll a la izquierda'} [${m.dos} ${m.cols} ${m.scroll}]`);
+      ok(port?(!m.dos&&m.cols===5):(m.dos&&m.cols===5&&m.izqCabe),`${w}x${h} ${nombre}: ${port?'una columna, países en dos filas':'dos columnas ('+m.izq+' px), países en dos filas, sin scroll a la izquierda'} [${m.dos} ${m.cols} ${m.scroll}]`);
       await p.screenshot({path:path.join(OUT,`lb-${w}x${h}-${nombre}.png`)});
       // el nombre (abajo del todo) se puede alcanzar desplazando
       ok(await p.evaluate(()=>{$('lbNameOk').scrollIntoView({block:'nearest'});const r=$('lbNameOk').getBoundingClientRect();const v=r.top>=0&&r.bottom<=innerHeight;
@@ -240,9 +240,9 @@ const top=rows=>({status:200,body:{top:rows,me:null,total:rows.length}});
   delete srv.modo.rally6_top;
   await ctx.close();
 
-  console.log('9b. Con el SQL v10 sin aplicar: lo nuevo no se manda y se explica');
-  {const srv=servidor();srv.modo.rally10_on=()=>({status:404,body:{}});const {p,ctx}=await open(b,srv),F=(id,c)=>p.evaluate(([id,c])=>{toMenu('title');settings.car=CARS.findIndex(q=>q.id===c);__fin(STAGES.findIndex(q=>q.id===id));__card();},[id,c]);
-    for(const [id,c] of [['terra','r2'],['portugal','r1'],['bosque','mitico']]){await F(id,c);await espera(p,()=>/abre pronto/.test($('finRank').textContent));ok(!srv.log.length&&/abre pronto/.test(await txt(p,'finRank')),`${id} con ${c}: «${await txt(p,'finRank')}» y 0 envíos`);}
+  console.log('9b. Con el SQL v10 y el v12 sin aplicar: lo nuevo no se manda y se explica');
+  {const srv=servidor();srv.modo.rally10_on=srv.modo.rally12_on=()=>({status:404,body:{}});const {p,ctx}=await open(b,srv),F=(id,c)=>p.evaluate(([id,c])=>{toMenu('title');settings.car=CARS.findIndex(q=>q.id===c);__fin(STAGES.findIndex(q=>q.id===id));__card();},[id,c]);
+    for(const [id,c] of [['terra','r2'],['portugal','r1'],['bosque','mitico'],['tala','r2'],['giulio','yarara1']]){await F(id,c);await espera(p,()=>/abre pronto/.test($('finRank').textContent));ok(!srv.log.length&&/abre pronto/.test(await txt(p,'finRank')),`${id} con ${c}: «${await txt(p,'finRank')}» y 0 envíos`);}
     await F('bosque','r2');await until(()=>srv.log.length>0);ok(srv.log.map(x=>x.fn).join()==='rally7_submit','lo de siempre sí se manda');
     await p.evaluate(()=>{settings.stage=STAGES.findIndex(q=>q.id==='terra');settings.car=1;__abrir();});await msgIs(p,'abre pronto');ok(/abre pronto/.test((await lb(p)).msg),'y en Tiempos se lee lo mismo');await ctx.close();}
 

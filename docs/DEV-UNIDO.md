@@ -879,7 +879,7 @@ Lo piden varios jugadores. El autor quiso probar sólo este tramo, sin tocar el 
 - Falta para meterlos al juego: que el autor los pruebe y apruebe, medallas y premios, rival estrella, tablas del récord (SQL), fantasmas y campeonato.
 
 ## DEV 31.12-A: Argentina en el juego (31 de diciembre)
-- El autor aprobó los tres tramos y decidió su alcance: **sólo cuentan para ganar medallas**. No tienen rival estrella, premios nuevos, tabla mundial, SQL, reto semanal ni campeonato. Piensa meter Chile después de la misma forma (no empezarlo sin que lo pida).
+- El autor aprobó los tres tramos y decidió su alcance: **sólo cuentan para ganar medallas** (cambió el 1 de enero: ver 01.01-A). No tienen rival estrella, premios nuevos, tabla mundial, SQL, reto semanal ni campeonato. Piensa meter Chile después de la misma forma (no empezarlo sin que lo pida).
 - 27 tramos en 9 países; Vado del Tala (TC25, corto), Paso del Cóndor (TC26, medio) y Cuesta Giulio (TC27, largo). Argentina va al final de `PAISES` para no mover los números de los demás. 54 medallas; los premios que se ganan con 48 o menos no cambiaron.
 - `sinRecord:true` en la ficha apaga todo lo de récord mundial: `hasBoard(i)` lo lee, la meta no manda nada ni muestra puesto y la pestaña del país no sale en Récords. Un país nuevo sólo necesita su fila en `PAISES` y esa marca en sus fichas.
 - Se generó con `python3 tools/tramos/condor/aplica.py <DEV 30.12-R> <salida> juego`.
@@ -911,3 +911,10 @@ Lo piden varios jugadores. El autor quiso probar sólo este tramo, sin tocar el 
 - Batería completa sobre la 31.12-D (rally 596, progresión 214, etapas 1-3, menús, garaje, medallas, campeonato, retos, ligas, controles, sonido, repeticiones) sin fallos reales. `calidad-auto` mide tiempos: con la máquina cargada puede fallar; sola pasa. 104 vistas lejos de los puentes salen iguales a las de la 31.12-B.
 - Corregido: en el paisaje Natural, el menú de Col des Corneilles quedaba a contraluz (venía de antes de la 30.12-Q). Ahora el sol entra por el mismo lado que en Cálido.
 - `imagen.test.js`: el cielo de Argentina tiene su propio límite, porque su azul es más fuerte a propósito.
+
+## DEV 01.01-A: récord mundial de Argentina (1 de enero)
+- El autor cambió de idea sobre «sólo medallas»: Vado del Tala, Paso del Cóndor y Cuesta Giulio ya tienen tabla mundial. Siguen sin rival estrella, reto semanal ni campeonato.
+- `ranking/supabase-v12.sql`: 96 filas (3 tramos x 16 carros x seco y mojado) y `rally12_on()`. No cambia nada de lo que había (`test/sql-v12.test.sh`, en un PostgreSQL local). **Falta que el autor lo aplique.** Se puede aplicar antes o después de publicar el juego: sin él no se manda nada de Argentina y la meta dice «abre pronto».
+- En el juego: la marca del tramo es `sql12` (antes `sinRecord`, que sigue sirviendo para un tramo sin tabla); `LB.abierta(tramo)` pregunta `rally10_on` o `rally12_on` una vez. Si da 404 vuelve a preguntar en la siguiente carrera.
+- **Desde que se aplique el SQL, no cambiar el trazado de esos tres tramos**: los límites y los puntos de control salen de la 31.12-E. Si hace falta, tabla nueva, como `portugal2`.
+- Tiempos: nueve banderas y el Rally en dos filas de cinco, también en vertical; los nombres largos parten en dos renglones; en 320 px los filtros ya no tapan el título.

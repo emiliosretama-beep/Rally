@@ -69,13 +69,13 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   ok(rally.done.join(',')==='bosque,nieve,asfalto,grecia,colinas','el Rally completo corre los 5 tramos originales en orden ('+rally.done.join(', ')+')');
   ok(!!rs&&rs.p_cp.length===5&&Math.abs(rs.p_cp.reduce((a,b)=>a+b,0)-rs.p_time_ms)<=10,'envía el total del rally con los 5 tiempos que suman el total '+(rs?`(${rally.time})`:'(no se envió)'));
   // las tablas del servidor (ranking/supabase-v6.sql, v7 y v8) coinciden con los tramos del juego: una por tramo y sus puntos de control
-  const sqlRows={},sqlN={};for(const m of ['supabase-v6.sql','supabase-v7.sql','supabase-v8.sql','supabase-v10.sql'].map(f=>require('fs').readFileSync(path.resolve(__dirname,'..','ranking',f),'utf8')).join('\n').replace(/'rally2'/g,"'rallydos'").replace(/'portugal2'/g,"'portugaldos'").matchAll(/\('([a-z]+)', '([a-z0-9]+)', (true|false), (\d+), (\d+|null),/g)){sqlRows[m[1]]={cp:m[5]==='null'?null:+m[5]};(sqlN[m[1]]=sqlN[m[1]]||new Set()).add(m[2]+m[3]);}
+  const sqlRows={},sqlN={};for(const m of ['supabase-v6.sql','supabase-v7.sql','supabase-v8.sql','supabase-v10.sql','supabase-v12.sql'].map(f=>require('fs').readFileSync(path.resolve(__dirname,'..','ranking',f),'utf8')).join('\n').replace(/'rally2'/g,"'rallydos'").replace(/'portugal2'/g,"'portugaldos'").matchAll(/\('([a-z]+)', '([a-z0-9]+)', (true|false), (\d+), (\d+|null),/g)){sqlRows[m[1]]={cp:m[5]==='null'?null:+m[5]};(sqlN[m[1]]=sqlN[m[1]]||new Set()).add(m[2]+m[3]);}
   const lbG=await p.evaluate(()=>{settings.lang='es';applyLang();lbBoard='montecarlo';setScr('lb');
     return {boards:LB_BOARDS.map(b=>b==='rally'?{b:'rallydos',cp:null}:{b:b==='portugal'?'portugaldos':b,cp:Math.floor((getStage(STAGES.findIndex(q=>q.id===b)).trk.finishD-getStage(STAGES.findIndex(q=>q.id===b)).trk.startD)/CPD)}),
       tabs:[...$('lbTabs').children].map(x=>x.getAttribute('aria-label')||x.textContent).join(',')+' / '+[...$('lbSt').children].map(x=>x.textContent).join(','),title:$('lbTitle').textContent};});
   const lbBad=lbG.boards.filter(x=>!sqlRows[x.b]||sqlRows[x.b].cp!==x.cp||sqlN[x.b].size!==32).map(x=>x.b);
-  ok(lbBad.length===0&&lbG.boards.length===25,`el SQL del servidor tiene tablas de los 16 carros, en seco y mojado, para los ${lbG.boards.length-1} tramos y el rally, con sus puntos de control`+(lbBad.length?' — no cuadran: '+lbBad.join(', '):''));
-  ok(lbG.tabs==='Finlandia,Suecia,Montecarlo,Portugal,Alemania,Grecia,España,Reino Unido,Rally / Col de la Brise,Col des Lacets,Col des Corneilles'&&/^Col des Lacets · Montecarlo/.test(lbG.title),`la pantalla de clasificación va por país y tramo (${lbG.tabs}) y "${lbG.title}"`);
+  ok(lbBad.length===0&&lbG.boards.length===28,`el SQL del servidor tiene tablas de los 16 carros, en seco y mojado, para los ${lbG.boards.length-1} tramos y el rally, con sus puntos de control`+(lbBad.length?' — no cuadran: '+lbBad.join(', '):''));
+  ok(lbG.tabs==='Finlandia,Suecia,Montecarlo,Portugal,Alemania,Grecia,España,Reino Unido,Argentina,Rally / Col de la Brise,Col des Lacets,Col des Corneilles'&&/^Col des Lacets · Montecarlo/.test(lbG.title),`la pantalla de clasificación va por país y tramo (${lbG.tabs}) y "${lbG.title}"`);
   await p.screenshot({path:path.join(OUT,'clasificacion.png')});
   // mientras no se ejecute el SQL nuevo, el servidor no conoce las tablas nuevas: la tarjeta de meta no dice "tiempo no válido"
   await p.unroute(/rest\/v1\/rpc\/rally[67]_(submit|top)/);
@@ -190,7 +190,7 @@ let fails=0;const ok=(c,msg)=>{console.log((c?'  OK   ':'  FALLA ')+msg);if(!c)f
   ok(fr.plates.length===27&&fr.plates[24]==='TC25 Vado del Tala'&&fr.plates[26]==='TC27 Cuesta Giulio'&&fr.plates[0]==='TC1 Aaltokangas'&&fr.plates[23]==='TC24 Coed Mawr'&&fr.plates[7]==='TC8 Col des Lacets'&&fr.plates[13]==='TC14 Rebental',`el modo libre tiene los 27 tramos (${fr.plates.slice(6).join(', ')})`);
   ok(fr.tile&&fr.done&&fr.card&&fr.gold>0,`Col des Lacets se elige y se corre en el modo libre (oro ${fr.gold}s), con su tarjeta de meta y sin podio`);
   ok(fr.rank&&fr.sent===1&&fr.cps===66,`los tramos del campeonato van a su tabla online (Col des Lacets, con sus ${fr.cps} puntos de control)`);
-  ok(fr.boards==='aalto,bosque,finlandia,bjork,nieve,suecia,brise,montecarlo,corneilles,xisto,portugal,cerdeiro,weinhalde,asfalto,steinplatte,kakia,grecia,elatos,riudecanyes,vallserena,terra,cwm,colinas,coed,rally'&&fr.rally==='bosque,nieve,asfalto,grecia,colinas',`la clasificación tiene los 24 tramos con tabla (Argentina no lleva) y el Rally completo sigue con los suyos (${fr.rally})`);
+  ok(fr.boards==='aalto,bosque,finlandia,bjork,nieve,suecia,brise,montecarlo,corneilles,xisto,portugal,cerdeiro,weinhalde,asfalto,steinplatte,kakia,grecia,elatos,riudecanyes,vallserena,terra,cwm,colinas,coed,tala,condor,giulio,rally'&&fr.rally==='bosque,nieve,asfalto,grecia,colinas',`la clasificación tiene los 24 tramos con tabla (Argentina no lleva) y el Rally completo sigue con los suyos (${fr.rally})`);
 
   console.log('6g. Controles táctiles');
   const tc=await p.evaluate(()=>{const lang0=settings.lang;startRace(FREE[0]);let n=0;while(S.mode!=='run'&&n<600){tick(FIX);n++;}
