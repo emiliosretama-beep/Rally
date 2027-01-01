@@ -900,3 +900,9 @@ Lo piden varios jugadores. El autor quiso probar sólo este tramo, sin tocar el 
 - Quebrada tipo 3 (`rio3`): puente con el río ancho abajo. Tipo 1, losa con agua; tipo 2, río a ras del camino; sin tipo, barranco con arroyo.
 - Debajo de los puentes de Argentina (también los tres del Cóndor) el terreno dibujado seguía al camino y se veía una pared de tierra; ahora queda el hueco (`hueco` en `buildWorld`). La física no cambió.
 - Comprobado: los otros 26 tramos salen idénticos (carreras y cámara), ida y regreso con el piloto automático, cuatro climas, 10 banderas, 306-316 mil triángulos en Media junto al puente.
+
+## DEV 31.12-D: todos los puentes con hueco por abajo (1 de enero)
+- Lo pidió el autor. Hay 12 puentes: cuatro colgantes en Argentina (ya abiertos en la 31.12-C) y ocho de piedra en Mäntymäki, Kalldal, Corneilles, Xisto, Cerdeiro, Elatos, Vallserena y Terra Blanca. En los ocho, el arco era un semicírculo negro pintado sobre una pared; en Kalldal lo tapaba el banco de nieve.
+- `tools/tramos/puente_arco.js` (copia de la pieza que va en `cdBuild`): arco abierto con caras de sillares, dovelas y bóveda. El arcén de encima va en una tira aparte (`arP`) con su textura de siempre; el terreno dibujado baja al cauce (`hueco`), y el pretil y la nieve ya no llegan al suelo por delante.
+- Sólo dibujo: `H`, los choques y las carreras no cambiaron (27 tramos idénticos). Desde el camino se ve igual.
+- Prueba nueva: `test/puentes.test.js`, un rayo por el cauce de cada puente contra las mallas fijas. En la 31.12-B daba tapados los 11 que había.

@@ -1152,7 +1152,7 @@ body.cargando #menu{visibility:hidden}
 <script>
 window.Carga=(function(){
   "use strict";
-  var W=/*pesos*/[["thumb-data",731394],["d-base",5862],["d-fiera",292319],["juego",1029290],["m-1",576387],["v-es",516823],["v-en",423662],["l-fiera",315740],["f-carros",413204],["f-legend",219891],["d-r2",1240489],["d-r1",1500667],["d-lino",867517],["d-rayo",890835],["d-lince",907130],["d-lanza",836223],["d-subito",736617],["d-mitico",701251],["d-lino206",717353],["d-yarara2",724842],["d-yarara1",744954],["d-coloso",589310],["d-centella",625965],["d-saeta",600115],["d-coyote",600150]]/*fin*/,E=document.getElementById("carga"),q=function(i){return document.getElementById(i);},es=/^es\b/i.test(navigator.language||"");
+  var W=/*pesos*/[["thumb-data",731394],["d-base",5862],["d-fiera",292319],["juego",1032110],["m-1",576387],["v-es",516823],["v-en",423662],["l-fiera",315740],["f-carros",413204],["f-legend",219891],["d-r2",1240489],["d-r1",1500667],["d-lino",867517],["d-rayo",890835],["d-lince",907130],["d-lanza",836223],["d-subito",736617],["d-mitico",701251],["d-lino206",717353],["d-yarara2",724842],["d-yarara1",744954],["d-coloso",589310],["d-centella",625965],["d-saeta",600115],["d-coyote",600150]]/*fin*/,E=document.getElementById("carga"),q=function(i){return document.getElementById(i);},es=/^es\b/i.test(navigator.language||"");
   try{var g=JSON.parse(localStorage.getItem("tramo3d:settings")||"null");if(g&&g.langSet)es=g.lang==="es";}catch(e){}
   var T=es?{b:"Bajando el juego…",p:"Preparando el tramo…",l:"La conexión va lenta. Sigue bajando…",o:"Intentar otra vez",c:["El número de la nota dice qué tan cerrada es la curva: 1 es la más cerrada y 6 la más abierta.","Frena antes de la curva, no dentro de ella.","El freno de mano ayuda a girar en las horquillas.","El juego sigue bajando carros mientras corres."]}
     :{b:"Downloading the game…",p:"Getting the stage ready…",l:"The connection is slow. Still downloading…",o:"Try again",c:["The number in a pace note is how tight the corner is: 1 is the tightest and 6 the most open.","Brake before the corner, not in it.","The handbrake helps you around hairpins.","More cars keep downloading while you drive."]};
@@ -4394,7 +4394,7 @@ function cdBuild(W,decor){
         g.quad([xa2,ya+0.47,za2],[xb2,yb+0.47,zb2],[xb2,yb+0.76,zb2],[xa2,ya+0.76,za2],GALV2,ctr);
         if(i%4===0){const m=g.mark();g.box(-0.06,0.06,-0.4,0.68,-0.06,0.06,POST);const a=trk.as[i];const xp=xa+(xa2-xa)*1.6,zp=za+(za2-za)*1.6;g.xform(m,rotY(-a,xp,ya,zp));}}
       else if(k===3){ // pretil de piedra (barranco y puente): cara interior en dos hiladas, albardilla clara y cara exterior hasta el suelo
-        const t=0.45,top=0.8,[xa2,za2]=sideP(i,sd,off+t),[xb2,zb2]=sideP(i+2,sd,off+t),ha=Math.min(ya,H(xa2,za2)-0.35),hb2=Math.min(yb,H(xb2,zb2)-0.35),c1=STONE[((i>>1)*3)%5],c2=STONE[((i>>1)*3+2)%5];
+        const t=0.45,top=0.8,enP=!!H.RIV&&i>=H.RIV.i0&&i+2<=H.RIV.i1,[xa2,za2]=sideP(i,sd,off+t),[xb2,zb2]=sideP(i+2,sd,off+t),ha=enP?ya-0.3:Math.min(ya,H(xa2,za2)-0.35),hb2=enP?yb-0.3:Math.min(yb,H(xb2,zb2)-0.35),c1=STONE[((i>>1)*3)%5],c2=STONE[((i>>1)*3+2)%5];
         g.quad([xa,ya-0.3,za],[xb,yb-0.3,zb],[xb,yb+top*0.5,zb],[xa,ya+top*0.5,za],tone(c1,1.08),back);
         g.quad([xa,ya+top*0.5,za],[xb,yb+top*0.5,zb],[xb,yb+top,zb],[xa,ya+top,za],tone(c2,1.12),back);
         g.quad([xa,ya+top,za],[xb,yb+top,zb],[xb2,yb+top,zb2],[xa2,ya+top,za2],tone(STONE[2],1.35),[xa,ya-2,za]);
@@ -4406,8 +4406,9 @@ function cdBuild(W,decor){
       else if(k===7){ // banco de nieve: la nieve apartada por la quitanieves, en montones irregulares de cara tendida
         const alto=(q,x,z)=>(st.bankH||1)*(0.98+0.2*Math.sin(q*0.011+sd*2)+0.13*Math.sin(q*0.21+sd*3)+0.1*Math.sin(q*0.47+sd)+0.07*Math.sin(q*1.13))*(1-0.5*(H.LK?Math.max(H.LK(x,z),0):0)),ba=alto(i,xa,za),bb=alto(i+2,xb,zb),ja=0.16*Math.sin(i*0.39+sd*4),jb=0.16*Math.sin((i+2)*0.39+sd*4);
         const prof7=[[-0.25,-0.12,'#eaf1fa'],[0.42,0.56,'#f6faff'],[1.15,1.0,'#fbfcfe'],[2.0,0.62,'#f6f8fb'],[3.0,-0.3,'#eef2f6']];
+        const enP=H.RIV?smoothstep(H.RIV.i0-14,H.RIV.i0,i)*(1-smoothstep(H.RIV.i1-2,H.RIV.i1+12,i)):0,kP=1-0.64*enP;if(enP)for(const q of prof7)if(q[0]>0)q[0]*=kP;
         for(let q=0;q<prof7.length-1;q++){const [da,ha,ca]=prof7[q],[db,hb]=prof7[q+1],la=q?1:0,ul=q===prof7.length-2,[x1,z1]=sideP(i,sd,off+da+ja*la),[x2,z2]=sideP(i+2,sd,off+da+jb*la),[x3,z3]=sideP(i+2,sd,off+db+jb),[x4,z4]=sideP(i,sd,off+db+ja);
-          const y1=ul?Math.min(ya+hb*ba,H(x4,z4)-0.05):ya+hb*ba,y2=ul?Math.min(yb+hb*bb,H(x3,z3)-0.05):yb+hb*bb,n0=g.n.length;
+          const y1=ul&&enP<0.9?Math.min(ya+hb*ba,H(x4,z4)-0.05):ya+hb*ba,y2=ul&&enP<0.9?Math.min(yb+hb*bb,H(x3,z3)-0.05):yb+hb*bb,n0=g.n.length;
           g.quad([x1,ya+ha*ba,z1],[x2,yb+ha*bb,z2],[x3,y2,z3],[x4,y1,z4],tone(hex(ca),0.94+0.04*Math.sin(i*0.37+q)),[(x1+x3)/2,Math.min(ya,yb)-6,(z1+z3)/2]);
           for(let e=n0;e<g.n.length;e+=3){const nx=g.n[e]*0.55,ny=g.n[e+1]+0.75,nz=g.n[e+2]*0.55,l=Math.hypot(nx,ny,nz)||1;g.n[e]=nx/l;g.n[e+1]=ny/l;g.n[e+2]=nz/l;}}} // luz más suave: la nieve no queda como un muro gris
       else if(k===8||k===9){ // Argentina: piedras sueltas al borde del barranco (8) o la roca viva del corte (9)
@@ -4447,15 +4448,21 @@ function cdBuild(W,decor){
           g.quad([oa[0],mid,oa[2]],[ob[0],mid,ob[2]],[ob[0],yt,ob[2]],[oa[0],yt,oa[2]],tone(cc,1.08),cin);
           g.quad([oa[0],yt,oa[2]],[ob[0],yt,ob[2]],[ib[0],yt,ib[2]],[ia[0],yt,ia[2]],tone(cc,1.25),[oa[0],yt-3,oa[2]]);
           g.quad([ia[0],yt,ia[2]],[ib[0],yt,ib[2]],[ib[0],lv-0.05,ib[2]],[ia[0],lv-0.05,ia[2]],tone(cc,1.0),[oa[0],yt,oa[2]]);}}}}
-  // ===== el puente de la riera: arco de piedra pintado en las dos caras (el pretil hace de tímpano) =====
-  if(H.RIV){const R=H.RIV,ib=R.ib,a=trk.as[ib],f=[Math.cos(a),Math.sin(a)],dark=hex('#2c2824'),vou=hex('#c0b29a');
-    for(const sd of [0,1]){const sg=sd?1:-1,off=hw+1.0+0.45+0.04,c0x=trk.xs[ib]*K-Math.sin(a)*off*sg,c0z=trk.ys[ib]*K+Math.cos(a)*off*sg;
-      let tb=0,db=1e9;for(let t=-7;t<=7;t+=0.25){const q=R.at(c0x+f[0]*t,c0z+f[1]*t);if(q&&q[0]<db){db=q[0];tb=t;}} // el cauce cruza en diagonal: el arco se centra sobre él
-      const cx=c0x+f[0]*tb,cz=c0z+f[1]*tb,bed=H.nat(cx-Math.sin(a)*sg*1.5,cz+Math.cos(a)*sg*1.5),deck=H.hr[ib];
-      const rA=Math.min(R.w/2+0.6,deck-bed-1.0),g=cellOf(cx,cz).g,ctr=[cx+Math.sin(a)*sg*2,bed+1,cz-Math.cos(a)*sg*2],NS=12;
-      const pt=(t,r,o)=>[cx+f[0]*Math.cos(t)*r-Math.sin(a)*sg*o,bed+Math.sin(t)*r,cz+f[1]*Math.cos(t)*r+Math.cos(a)*sg*o];
-      for(let q=0;q<NS;q++){const t0=q/NS*Math.PI,t1=(q+1)/NS*Math.PI;g.tri(pt(t0,0,0),pt(t0,rA,0),pt(t1,rA,0),dark,ctr);
-        g.quad(pt(t0,rA,0.01),pt(t1,rA,0.01),pt(t1,rA+0.55,0.01),pt(t0,rA+0.55,0.01),tone(vou,q%2?1:0.9),ctr);}}}
+  // ===== puente de piedra sobre el cauce: arco abierto de lado a lado, con caras de sillares, dovelas y bóveda (sólo dibujo: el choque es el mismo) =====
+  if(H.RIV){const R=H.RIV,off=hw+1.5,M=1/(SP*K),vou=hex('#c0b29a'),PI2=(st.stone||['#8f8571','#847a66','#978d78','#7c725f','#8a806b']).map(hex),s0=(R.i0-R.ib)/M,s1=(R.i1-R.ib)/M;
+    const L=(s,u)=>{const j=clamp(R.ib+s*M,0,N-1.001),i=Math.floor(j),f=j-i,a=trk.as[i]+angNorm(trk.as[i+1]-trk.as[i])*f;return [(trk.xs[i]+(trk.xs[i+1]-trk.xs[i])*f)*K-Math.sin(a)*u,(trk.ys[i]+(trk.ys[i+1]-trk.ys[i])*f)*K+Math.cos(a)*u];};
+    const arr=(s,u)=>{const [x,z]=L(s,Math.sign(u)*Math.min(Math.abs(u),hw+1.1));return H(x,z)+prof.lift(Math.min(Math.abs(u),hw+1.1));},lado=[-1,1].map(sg=>{let tb=0,db=1e9;for(let t=-7;t<=7;t+=0.25){const [x,z]=L(t,sg*off),q=R.at(x,z);if(q&&q[0]<db){db=q[0];tb=t;}}
+      const [bx,bz]=L(tb,sg*(off+0.3)),bed=H.nat(bx,bz)-0.15,rx=R.w/2+0.55,ry=Math.max(1.6,Math.min(rx,arr(tb,sg*off)-bed-0.95));return {sg,tb,bed,rx,ry};});
+    const P=(o,s,y,e)=>{const [x,z]=L(s,o.sg*(off+(e||0)));return [x,y,z];},NS=14,A=(o,q,r,e)=>{const t=Math.PI*q/NS;return P(o,o.tb+Math.cos(t)*(o.rx+(r||0)),o.bed+Math.sin(t)*(o.ry+(r||0)),e);};
+    for(const o of lado){const g=cellOf(...L(o.tb,o.sg*off)).g,dentro=s=>{const u=(s-o.tb)/o.rx;return Math.abs(u)<1?o.bed+o.ry*Math.sqrt(1-u*u):null;},cor=[s0,s1];for(let q=0;q<=NS;q++)cor.push(o.tb+Math.cos(Math.PI*q/NS)*o.rx);for(let s=s0+1.25;s<s1;s+=1.25)if(Math.abs(s-o.tb)>o.rx+0.4)cor.push(s);cor.sort((a,b)=>a-b);
+      const suelo=s=>{const [x,z]=L(s,o.sg*(off+0.35));return H.nat(x,z)-0.6;};
+      for(let c=0;c<cor.length-1;c++){const a=cor[c],b=cor[c+1],m=(a+b)/2;if(b-a<0.02)continue;const ar=dentro(m)!=null,ya=ar?dentro(a)??o.bed:suelo(a),yb=ar?dentro(b)??o.bed:suelo(b),ta=arr(a,o.sg*off)+0.02,tb=arr(b,o.sg*off)+0.02;if(ta<=ya+0.05&&tb<=yb+0.05)continue;const n=Math.max(1,Math.round((Math.max(ta-ya,tb-yb))/0.85));
+        for(let r=0;r<n;r++){const k0=r/n,k1=(r+1)/n;g.quad(P(o,a,ya+(ta-ya)*k0),P(o,b,yb+(tb-yb)*k0),P(o,b,yb+(tb-yb)*k1),P(o,a,ya+(ta-ya)*k1),tone(PI2[(c*3+r*7)%5],0.94+0.05*((c+r)%3)),P(o,m,(ya+ta)/2,-3));}}
+      // dovelas, un poco salidas
+      for(let q=0;q<NS;q++){const c=tone(vou,q%2?1:0.88),ct=P(o,o.tb,o.bed+o.ry*0.4,-3);g.quad(A(o,q,0,0.07),A(o,q+1,0,0.07),A(o,q+1,0.55,0.07),A(o,q,0.55,0.07),c,ct);g.quad(A(o,q,0.55,0),A(o,q+1,0.55,0),A(o,q+1,0.55,0.07),A(o,q,0.55,0.07),tone(c,0.9),P(o,o.tb,o.bed,0));}}
+    // bóveda
+    const [o0,o1]=lado,g=cellOf(...L(0,0)).g,cx=(o0.tb+o1.tb)/2;for(let q=0;q<NS;q++){const a=A(o0,q),b=A(o0,q+1),c=A(o1,q+1),d=A(o1,q),m=[0,1,2].map(v=>(a[v]+b[v]+c[v]+d[v])/4),[ex,ez]=L(cx,0),ey=(o0.bed+o1.bed)/2+0.6;for(let w=0;w<3;w++){const I=(p,r,k)=>p.map((v,i)=>v+(r[i]-v)*k),k0=w/3,k1=(w+1)/3;g.quad(I(a,d,k0),I(b,c,k0),I(b,c,k1),I(a,d,k1),tone(PI2[(q*2+w*3)%5],w===1?0.62:0.78),[2*m[0]-ex,2*m[1]-ey,2*m[2]-ez]);}}
+  }
   // ===== Argentina: lomos de granito, arco natural, puentes colgantes y arroyo de las quebradas =====
   const piedra=(v,k)=>{const A=[[0.445,0.445,0.435],[0.50,0.495,0.475],[0.395,0.395,0.39],[0.475,0.455,0.415]][Math.floor(v*3.999)];return A.map((q,i)=>q*k*(st.tonoP?st.tonoP[i]:1));};
   for(const l of decor.lomos||[]){const g=cellOf(l.x,l.z).g,V=l.V,lr=mulberry32(Math.floor(l.x*71+l.z*13)>>>0),ctr=[l.x,l.y-4,l.z];
@@ -4789,8 +4796,8 @@ function buildWorld(st,trk,decor,season,dtrk){ // dtrk: el trazado en el sentido
   const groundCol=(x,z,y,nn)=>{const k=0.9+0.2*noise(x,z),m=patchy(x,z)*0.8,b=[gcol[0]+(gcol2[0]-gcol[0])*m,gcol[1]+(gcol2[1]-gcol[1])*m,gcol[2]+(gcol2[2]-gcol[2])*m],cc=gfn?gfn(x,z,y,nn,b):b;return [cc[0]*k,cc[1]*k,cc[2]*k];};
   // altura de los vértices de la malla general: junto a la carretera se hunden bajo la franja (W.verge) para no asomar nunca por el asfalto
   const vg=!!(st.cd&&H.road);
-  const hueco=i=>!!(H.QUE&&H.QUE.some(q=>!q.vado&&i>q.i0+1&&i<q.i1-1));
-  const gridY=(x,z)=>{const h=H(x,z);if(!vg)return h-0.03;const R=H.road(x,z);if(!R||R[1]>=hw+VERGE_PUSH)return h-0.03;if(hueco(R[2]))return H.nat(x,z)-0.12;
+  const hueco=i=>!!(H.QUE&&H.QUE.some(q=>!q.vado&&i>q.i0+1&&i<q.i1-1))||!!(H.RIV&&i>H.RIV.i0&&i<H.RIV.i1);
+  const gridY=(x,z)=>{const h=H(x,z);if(!vg)return h-0.03;const R=H.road(x,z);if(!R||R[1]>=hw+VERGE_PUSH)return h-0.03;if(hueco(R[2]))return Math.min(H.nat(x,z),R[1]<hw+2.2?R[0]-0.45:1e9)-0.12;
     const im=R[2];if(im<3||im>trk.N-4){const a=trk.as[im],t=(x-trk.xs[im]*K)*Math.cos(a)+(z-trk.ys[im]*K)*Math.sin(a);if(im<3?t<0:t>0)return h-0.03;} // más allá de los extremos no hay franja
     return Math.min(h,R[0])-2.5;};
   W.gridY=gridY;
@@ -4799,7 +4806,7 @@ function buildWorld(st,trk,decor,season,dtrk){ // dtrk: el trazado en el sentido
   for(let tz=tz0;tz<tz1;tz++)for(let tx=tx0;tx<tx1;tx++){
     const cx=(tx+0.5)*TS,cz=(tz+0.5)*TS;if(!near(cx,cz,PAD+90))continue;
     const p=[],n=[],c=[],u=[],gk=tx+'|'+tz;let gt=GE.til.get(gk);const nueva=!gt;if(nueva)GE.til.set(gk,gt=new Float32Array(NV*NV*5));let g5=0;
-    for(let j=0;j<NV;j++)for(let i=0;i<NV;i++,g5+=5){let x=tx*TS+i*RES,z=tz*TS+j*RES;if(nueva){const hu=H.QUE&&H.road&&(R=>R&&R[1]<hw+5&&hueco(R[2]))(H.road(x,z)),m=terrainNormal(hu?H.nat:H,x,z,2);gt[g5]=gridY(x,z);gt[g5+1]=m[0];gt[g5+2]=m[1];gt[g5+3]=m[2];gt[g5+4]=H(x,z);}p.push(x,gt[g5],z);
+    for(let j=0;j<NV;j++)for(let i=0;i<NV;i++,g5+=5){let x=tx*TS+i*RES,z=tz*TS+j*RES;if(nueva){const hu=(H.QUE||H.RIV)&&H.road&&(R=>R&&R[1]<hw+5&&hueco(R[2]))(H.road(x,z)),m=terrainNormal(hu?H.nat:H,x,z,2);gt[g5]=gridY(x,z);gt[g5+1]=m[0];gt[g5+2]=m[1];gt[g5+3]=m[2];gt[g5+4]=H(x,z);}p.push(x,gt[g5],z);
       const nn=[gt[g5+1],gt[g5+2],gt[g5+3]];n.push(nn[0],nn[1],nn[2]);const cc=groundCol(x,z,gt[g5+4],nn);c.push(cc[0],cc[1],cc[2]);u.push(x/7,z/7);}
     W.tiles.push({cx,cz,r:TS*0.75,m:GL.mesh({p,n,c,u,idx:idxA})});
   }
@@ -4811,14 +4818,14 @@ function buildWorld(st,trk,decor,season,dtrk){ // dtrk: el trazado en el sentido
   let grab=GE.rd.get('c'),gi=0;const graba=!grab;if(graba)GE.rd.set('c',grab=[]);const alt4=(x,z,e)=>{if(graba){const m=terrainNormal(H,x,z,e);grab.push(H(x,z),m[0],m[1],m[2]);}const o=gi;gi+=4;return [grab[o],[grab[o+1],grab[o+2],grab[o+3]]];};
   for(let s0=0;s0<trk.N-1;s0+=CH){
     const s1=Math.min(trk.N-1,s0+CH);
-    const rp=[],rn=[],rc=[],ru=[],ri=[],sp=[],sn=[],sc=[],su=[],si=[];let k=0,ks=0,sx=0,sz=0,cnt=0;
+    const rp=[],rn=[],rc=[],ru=[],ri=[],sp=[],sn=[],sc=[],su=[],si=[],arP=[];let k=0,ks=0,sx=0,sz=0,cnt=0;
     for(let i=s0;;i+=2){if(i>s1)i=s1;
       const a=trk.as[i],cx=trk.xs[i]*K,cz=trk.ys[i]*K,rx=-Math.sin(a),rz=Math.cos(a),v=i*SP*K/20;
       sx+=cx;sz+=cz;cnt++;
       for(const [o,uu] of [[-hw,0],[0,0.5],[hw,1]]){const x=cx+rx*o,z=cz+rz*o;const [hh,nn]=alt4(x,z,1.5);rp.push(x,hh+0.25,z);rn.push(...nn);{const mk=H.mina?H.mina(x,z)*0.85:0,vk=amb?0.93+0.06*Math.sin(i*0.021+o*0.5)+0.045*Math.sin(i*0.057+1.7)-(st.gravelRoad&&!dc.winter&&uu===0.5?0.03:0):1;rc.push(vk*(1-0.1*mk),vk*(1-0.34*mk),vk*(1-0.5*mk));}ru.push(uu,v);}
       if(k>0){const b=(k-1)*3,c2=k*3;ri.push(b,b+1,c2,b+1,c2+1,c2,b+1,b+2,c2+1,b+2,c2+2,c2+1);}
-      const sM=i*SP*K,pv=!!(st.town&&sM>=st.town[0]-14&&sM<=st.town[1]),brg=!!(H.RIV&&i>=H.RIV.i0&&i<=H.RIV.i1)||!!(H.QUE&&H.QUE.some(q=>i>=q.i0&&i<=q.i1)),hu=hueco(i);
-      for(const side of [-1,1]){for(let q=0;q<VP.length;q++){const [d,off,ct]=VP[q];const x=cx+rx*d*side,z=cz+rz*d*side;let [h,nn]=alt4(x,z,ct>=3?2:1.5);if(hu){h=H.nat(x,z);nn=terrainNormal(H.nat,x,z,2);}else if(brg&&d>hw+0.9)h=Math.min(h,H.nat(x,z)); // puente: fuera del tablero, el cauce
+      const sM=i*SP*K,pv=!!(st.town&&sM>=st.town[0]-14&&sM<=st.town[1]),brg=!!(H.RIV&&i>=H.RIV.i0&&i<=H.RIV.i1)||!!(H.QUE&&H.QUE.some(q=>i>=q.i0&&i<=q.i1)),hu=hueco(i),enR=!!(H.RIV&&vg&&i>=H.RIV.i0&&i<=H.RIV.i1),fiA=enR?[]:null;if(vg&&H.RIV)arP.push(fiA);
+      for(const side of [-1,1]){for(let q=0;q<VP.length;q++){const [d,off,ct]=VP[q];const x=cx+rx*d*side,z=cz+rz*d*side;let [h,nn]=alt4(x,z,ct>=3?2:1.5);if(enR&&ct<=3){const u=Math.min(d,hw+1.1),h0=ct===3?H(cx+rx*u*side,cz+rz*u*side)+prof.lift(u):h+off,m0=terrainNormal(H,cx+rx*hw*0.9*side,cz+rz*hw*0.9*side,1.5),vr=0.94+0.06*Math.sin(x*1.3+z*0.7);fiA.push([x,h0,z,m0,ct===0?(pv?paveDk:lipC):(pv?paveC:gravC).map(v=>v*vr)]);}if(hu){h=H.nat(x,z);if(d<hw+1.45)h=Math.min(h,H.hr[i]-0.45);nn=terrainNormal(H.nat,x,z,2);}else if(brg&&d>hw+0.9)h=Math.min(h,H.nat(x,z)); // puente: fuera del tablero, el cauce
         sp.push(x,h+off,z);
         sn.push(...nn);
         if(vg){let col;if(ct===0)col=pv?paveDk:lipC;else if(ct<3){const mk=H.mina?H.mina(x,z)*0.85:0,mt=[1-0.1*mk,1-0.36*mk,1-0.52*mk];col=(pv?paveC:gravC).map((v,j)=>v*mt[j]*(0.94+0.06*Math.sin(x*1.3+z*0.7)));}else{const g=groundCol(x,z,h,nn);col=ct===3?g.map((v,j)=>v*0.6+(pv?paveC:gravC)[j]*0.4):g;}
@@ -4826,6 +4833,7 @@ function buildWorld(st,trk,decor,season,dtrk){ // dtrk: el trazado en el sentido
         else{const col=q===0?inC:q===1?inC:q===2?midC:gcol;sc.push(...col);su.push(0,0);}}}
       if(ks>0){const NP=VP.length*2,b=(ks-1)*NP,c2=ks*NP;for(let q=0;q<NP-1;q++){if(q===VP.length-1)continue;si.push(b+q,b+q+1,c2+q,b+q+1,c2+q+1,c2+q);}}
       k++;ks++;if(i===s1)break;}
+    for(let f=1;f<arP.length;f++){const A=arP[f-1],B=arP[f];if(!A||!B)continue;const b0=sp.length/3;for(const F of [A,B])for(const q of F){sp.push(q[0],q[1],q[2]);sn.push(...q[3]);sc.push(...q[4]);su.push(q[0]/7,q[2]/7);}for(const o of [0,4])for(let q=0;q<3;q++)si.push(b0+o+q,b0+o+q+1,b0+8+o+q,b0+o+q+1,b0+8+o+q+1,b0+8+o+q);}
 
     // en los extremos de la carretera, un remate de terreno que tapa la malla hundida
     if(vg)for(const [e,dir] of [[0,-1],[trk.N-1,1]]){if(e<s0||e>s1)continue;const a=trk.as[e],fx=Math.cos(a)*dir,fz=Math.sin(a)*dir,rx=-Math.sin(a),rz=Math.cos(a),cx=trk.xs[e]*K,cz=trk.ys[e]*K,EXT=hw+VERGE[VERGE.length-1][0],NL=Math.ceil(EXT*2/1.6),b0=sp.length/3;
@@ -7015,7 +7023,7 @@ function metaCam(dt,land){const F=S.finCam,c=S.car,trk=S.trk,cam=S.cam,H=S.W.H,i
   const fx=tx-cam.eye[0],fz=tz-cam.eye[2],l=Math.hypot(fx,fz)||1,of=land?(1.55+1.0*Math.max(0,(Math.cos(c.a)*fz-Math.sin(c.a)*fx)/l))*k:0;cam.tgt=[tx+fz/l*of,gy+(land?0.85:-1.75),tz-fx/l*of];cam.up=[0,1,0];cam.y=c.h;cam.a=c.a;const fv=(land?47:74)*Math.PI/180;cam.fov=fv;F.nuevo=false;}
 // ===== Retar: un código que se manda por donde sea, sin servidor. Lleva tramo, carro, clima, tiempo y nombre =====
 const RT_A='0123456789ABCDEFGHJKMNPQRSTVWXYZ',RT_N='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÁÉÍÓÚÜÑáéíóúüñ _.-',RT_V=1,RT_ST=['bosque','nieve','asfalto','desierto','colinas','riudecanyes','finlandia','portugal','suecia','montecarlo','vallserena','grecia','xisto','cerdeiro','aalto',...TR8]; // RT_ST: números fijos, los nuevos van al final; RT_V cambia si cambia el trazado de algún tramo
-const VERSION='31.12-C';$('verNum').textContent='Born to Rally · '+VERSION+' · Cabin sound: “Interior Rally Racing Car” by efksound, CC BY 3.0 · Backfire: sound 873008 by klankbeeld, CC BY 4.0 (freesound.org), both edited'; // súbela en cada entrega: sale en Opciones y junto a los FPS
+const VERSION='31.12-D';$('verNum').textContent='Born to Rally · '+VERSION+' · Cabin sound: “Interior Rally Racing Car” by efksound, CC BY 3.0 · Backfire: sound 873008 by klankbeeld, CC BY 4.0 (freesound.org), both edited'; // súbela en cada entrega: sale en Opciones y junto a los FPS
 const PORTAL=''; // lo rellena tools/portal.js. En un portal de juegos no hay enlaces hacia fuera ni botón propio de pantalla completa (lo ponen ellos)
 const JUEGO_URL=PORTAL?'':(/^https:\/\/[\w-]+\.itch\.io\/[\w-]*/.exec(document.referrer||'')||[''])[0]; // en itch.io la da el propio navegador; // página del juego (la de itch.io): si está, va en el mensaje del reto
 const retoCk=b=>{let h=7;for(const c of b)h=(h*31+(c==='1'?2:1))%1021;return h;};
