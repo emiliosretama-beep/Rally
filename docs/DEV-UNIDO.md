@@ -885,3 +885,10 @@ Lo piden varios jugadores. El autor quiso probar sólo este tramo, sin tocar el 
 - Los códigos de reto entre amigos guardan el tramo en 5 bits: caben 32. Hoy se usan 28; con tres de Chile serían 31.
 - Comprobado: los 24 tramos de antes salen idénticos (trazado, objetos, choques, público y tiempos de los rivales) y Argentina, igual a la página que aprobó el autor. Prueba nueva: `test/argentina.test.js`.
 - La estable no se tocó.
+
+## DEV 31.12-B: la repetición se trababa en Argentina (31 de diciembre)
+- Salió en una captura del autor: `The provided value is non-finite · lejos < repOido`. Las barreras de Argentina son tipos nuevos (8, piedras del borde; 9, roca del corte) y `REP_MURO`, la tabla de alturas de las cámaras de tele, sólo llegaba al 7: esas cámaras quedaban sin altura (NaN), el cuadro no se dibujaba y fallaba el sonido. Pasaba hasta con una carrera limpia. **Un tipo de barrera nuevo necesita su valor en `BOFF` y en `REP_MURO`.**
+- `repeticion.test.js` no corría ningún tramo de Argentina y su cuenta de «fuera del cuadro» no veía los NaN. Ahora corre los tres y exige que toda cámara tenga un lugar válido.
+- Cámara al caer a un barranco (`caido`, `camCae`): el terreno tapaba el carro. Si el carro está más de 1.3 m por debajo del camino, la cámara de atrás sube hasta verlo, en carrera y en la repetición; las de tele se cambian a esa vista mientras dura la caída. Caídas medidas junto a los puentes del Cóndor: carro a la vista de 33, 62 y 74 % a 87, 95 y 97 %. Con una carrera limpia, la cámara es idéntica cuadro por cuadro en los 27 tramos.
+- La toma del helicóptero sube hasta 8 m si una loma le tapa el carro (en el Vado del Tala lo perdía 0.9 s). `vivo.test.js` ya recorre también los tres tramos de Argentina; antes sólo los 24 de siempre.
+- Desde aquí la DEV se edita directamente; `aplica.py` sólo sirve para rehacer la 31.12-A.

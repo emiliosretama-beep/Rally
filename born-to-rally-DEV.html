@@ -1152,7 +1152,7 @@ body.cargando #menu{visibility:hidden}
 <script>
 window.Carga=(function(){
   "use strict";
-  var W=/*pesos*/[["thumb-data",731394],["d-base",5862],["d-fiera",292319],["juego",1027635],["m-1",576387],["v-es",516823],["v-en",423662],["l-fiera",315740],["f-carros",413204],["f-legend",219891],["d-r2",1240489],["d-r1",1500667],["d-lino",867517],["d-rayo",890835],["d-lince",907130],["d-lanza",836223],["d-subito",736617],["d-mitico",701251],["d-lino206",717353],["d-yarara2",724842],["d-yarara1",744954],["d-coloso",589310],["d-centella",625965],["d-saeta",600115],["d-coyote",600150]]/*fin*/,E=document.getElementById("carga"),q=function(i){return document.getElementById(i);},es=/^es\b/i.test(navigator.language||"");
+  var W=/*pesos*/[["thumb-data",731394],["d-base",5862],["d-fiera",292319],["juego",1028773],["m-1",576387],["v-es",516823],["v-en",423662],["l-fiera",315740],["f-carros",413204],["f-legend",219891],["d-r2",1240489],["d-r1",1500667],["d-lino",867517],["d-rayo",890835],["d-lince",907130],["d-lanza",836223],["d-subito",736617],["d-mitico",701251],["d-lino206",717353],["d-yarara2",724842],["d-yarara1",744954],["d-coloso",589310],["d-centella",625965],["d-saeta",600115],["d-coyote",600150]]/*fin*/,E=document.getElementById("carga"),q=function(i){return document.getElementById(i);},es=/^es\b/i.test(navigator.language||"");
   try{var g=JSON.parse(localStorage.getItem("tramo3d:settings")||"null");if(g&&g.langSet)es=g.lang==="es";}catch(e){}
   var T=es?{b:"Bajando el juego…",p:"Preparando el tramo…",l:"La conexión va lenta. Sigue bajando…",o:"Intentar otra vez",c:["El número de la nota dice qué tan cerrada es la curva: 1 es la más cerrada y 6 la más abierta.","Frena antes de la curva, no dentro de ella.","El freno de mano ayuda a girar en las horquillas.","El juego sigue bajando carros mientras corres."]}
     :{b:"Downloading the game…",p:"Getting the stage ready…",l:"The connection is slow. Still downloading…",o:"Try again",c:["The number in a pace note is how tight the corner is: 1 is the tightest and 6 the most open.","Brake before the corner, not in it.","The handbrake helps you around hairpins.","More cars keep downloading while you drive."]};
@@ -6474,7 +6474,7 @@ function hitDamage(car,dx,dy,imp){
 }
 // ===== Repetición con cámaras de televisión =====
 // Se guardan 20 muestras por segundo del coche (REP_N valores cada una) desde la salida hasta poco después de la meta, y los golpes con su hora.
-const REP_N=20,REP_DT=0.05,REP_MURO=[0,0.8,1.3,0.85,1.1,1.3,9,1.8]; // alto de cada tipo de barrera: la cámara mira por encima
+const REP_N=20,REP_DT=0.05,REP_MURO=[0,0.8,1.3,0.85,1.1,1.3,9,1.8,1.4,3.3]; // alto de cada tipo de barrera: la cámara mira por encima
 function repGraba(inp,dt){const R=S.rec;if(!R||S.tut||!(S.mode==='run'||S.mode==='finish'&&S.finT<2.6))return;R.q+=dt;R.t+=dt;if(R.d.length&&R.q<REP_DT)return;R.q=R.d.length?R.q-REP_DT:0;const c=S.car,n=c.nrm;
   R.d.push(c.x,c.y,c.a,c.h,c.roll,c.pitch,n[0],n[1],n[2],c.steer||0,c.spin,c.rpm||0,(inp.gas>0.3?1:0)|(inp.brake?2:0)|(inp.hand?4:0)|(c.air?8:0)|(c.off?16:0)|(c.onCut?32:0),c.slip||0,c.vf||0,c.ti,c.gearN||0,c.vh||0,c.wspin||0,c.td||0);}
 const repHay=()=>!!(S.rec&&S.rec.d.length>REP_N*60);
@@ -6529,15 +6529,16 @@ function repEstaciones(){const trk=S.trk,H=S.W.H,hw=S.W.hw,rnd=mulberry32((S.st.
   return E;}
 // ¿el helicóptero está de verdad en este trozo? (si eliges su cámara fuera de ahí, es una toma aérea de seguimiento)
 const heliVent=c=>heliRuta(S.W,S.trk).find(q=>c.ti>=q.a-q.pre&&c.ti<=q.b),heliAhi=(c,R)=>R.vista!==1||R.ahi;
-function repCam(dt){const R=S.rep,c=S.car,cam=S.cam,H=S.W.H,X=c.x*K,Z=c.y*K,Y=c.h+0.7;let k=R.est.findIndex(e=>c.ti<e.b);if(k<0)k=R.est.length-1;const ahi=R.vista===1&&!!heliVent(c),corte=k!==R.k&&!(R.vista===1&&ahi===R.ahi)||R.vista!==R.v0||ahi!==R.ahi;R.ahi=ahi;R.k=k;R.v0=R.vista;R.enHeli=false;const enT=tunK(X,Z)>0.02,tipo=(q=>enT&&(q==='heli'||q==='cola')?'frente':enT&&q==='baja'?'rueda':q)(R.vista===1?'heli':R.est[k].tipo),E=R.est[k],f=[Math.cos(c.a),Math.sin(c.a)],pon=(x,y,z,tx,ty,tz,fv)=>{if(enT&&tipo!=='tv')[x,y,z]=tunCam([x,y,z]);y=Math.max(y,H(x,z)+0.45);const q=corte?1:Math.min(1,dt*9);const e0=cam.eye;cam.eye=[x,y,z];cam.tgt=corte?[tx,ty,tz]:cam.tgt.map((v,j)=>v+([tx,ty,tz][j]-v)*Math.min(1,dt*13));cam.up=[0,1,0];cam.fov+=(fv-cam.fov)*(corte?1:Math.min(1,dt*3.5));void q;void e0;};
+function repCam(dt){const R=S.rep,c=S.car,cam=S.cam,H=S.W.H,X=c.x*K,Z=c.y*K,Y=c.h+0.7;let k=R.est.findIndex(e=>c.ti<e.b);if(k<0)k=R.est.length-1;const ahi=R.vista===1&&!!heliVent(c),cae=caido(c),corte=(cae?!R.cae:k!==R.k&&!(R.vista===1&&ahi===R.ahi)||R.vista!==R.v0||ahi!==R.ahi||!!R.cae);R.cae=cae;R.ahi=ahi;R.k=k;R.v0=R.vista;R.enHeli=false;const enT=tunK(X,Z)>0.02,tipo=(q=>cae&&!enT?'cola':enT&&(q==='heli'||q==='cola')?'frente':enT&&q==='baja'?'rueda':q)(R.vista===1?'heli':R.est[k].tipo),E=R.est[k],f=[Math.cos(c.a),Math.sin(c.a)],pon=(x,y,z,tx,ty,tz,fv)=>{if(enT&&tipo!=='tv')[x,y,z]=tunCam([x,y,z]);y=Math.max(y,H(x,z)+0.45);const q=corte?1:Math.min(1,dt*9);const e0=cam.eye;cam.eye=[x,y,z];cam.tgt=corte?[tx,ty,tz]:cam.tgt.map((v,j)=>v+([tx,ty,tz][j]-v)*Math.min(1,dt*13));cam.up=[0,1,0];cam.fov+=(fv-cam.fov)*(corte?1:Math.min(1,dt*3.5));void q;void e0;};
   R.h=corte?c.h:(R.h+(c.h-R.h)*Math.min(1,dt*6));if(corte)R.ang=c.a;else R.ang+=angNorm(c.a-R.ang)*Math.min(1,dt*3);const g=[Math.cos(R.ang),Math.sin(R.ang)],tt=S.clock,vib=Math.min(1,Math.hypot(c.vx,c.vy)*K/35);
   if(tipo==='tv'){const d=Math.hypot(E.x-X,E.z-Z);pon(E.x,E.y,E.z,X+f[0]*0.6+Math.sin(tt*2.1)*0.05,Y-0.1+Math.sin(tt*2.9)*0.04,Z+f[1]*0.6,clamp(2*Math.atan(3.9/Math.max(3,d)),0.17,1.05));}
-  else if(tipo==='heli'&&heliAhi(c,R)){const h=heliPaso(R.est[k].s||heliVent(c).s,corte),d=Math.hypot(h.p[0]-X,h.p[2]-Z);R.enHeli=true;pon(h.p[0]+Math.sin(tt*1.3)*0.12,h.p[1]-0.4+Math.sin(tt*1.9)*0.08,h.p[2],X+f[0]*1.2,Y,Z+f[1]*1.2,clamp(2*Math.atan(5.6/Math.max(8,d)),0.2,0.7));}
+  else if(tipo==='heli'&&heliAhi(c,R)){const h=heliPaso(R.est[k].s||heliVent(c).s,corte),d=Math.hypot(h.p[0]-X,h.p[2]-Z);R.enHeli=true;let su=0;for(let u=0.1;u<0.95;u+=0.06)su=Math.max(su,Y+0.3+(H(X+(h.p[0]-X)*u,Z+(h.p[2]-Z)*u)+0.5-Y-0.3)/u-h.p[1]);su=Math.min(8,su);R.su=corte?su:(R.su||0)+(su-(R.su||0))*Math.min(1,dt*(su>(R.su||0)?8:2));pon(h.p[0]+Math.sin(tt*1.3)*0.12,h.p[1]+R.su-0.4+Math.sin(tt*1.9)*0.08,h.p[2],X+f[0]*1.2,Y,Z+f[1]*1.2,clamp(2*Math.atan(5.6/Math.max(8,d)),0.2,0.7));}
   else if(tipo==='cola')pon(X-g[0]*7.4,R.h+2.3,Z-g[1]*7.4,X+g[0]*9,Y+1.7,Z+g[1]*9,0.98);
   else if(tipo==='heli'){const a=tt*0.10+k*1.7;pon(X-g[0]*13+Math.cos(a)*6,R.h+13,Z-g[1]*13+Math.sin(a)*6,X+g[0]*4,Y,Z+g[1]*4,0.72);}
   else if(tipo==='baja'){const kb=S.decor.kind?S.decor.kind[clamp(c.ti,0,(S.decor.kind.length>>1)-1)*2+1]:0;R.al=corte?(kb?2.5:0.75):R.al+((kb?2.5:0.75)-R.al)*Math.min(1,dt*2.5);pon(X+g[0]*1.6-g[1]*4.4,R.h+R.al,Z+g[1]*1.6+g[0]*4.4,X-f[0]*0.3,Y-0.1,Z-f[1]*0.3,0.86);}
   else if(tipo==='rueda'){const q=[X-f[0]*1.9-f[1]*1.35,c.h+0.75+Math.sin(tt*47)*0.006*vib,Z-f[1]*1.9+f[0]*1.35];pon(q[0],q[1],q[2],q[0]+f[0]*9+f[1]*1.2,c.h+0.55,q[2]+f[1]*9-f[0]*1.2,1.02);cam.tgt=[q[0]+f[0]*9+f[1]*1.2,c.h+0.55,q[2]+f[1]*9-f[0]*1.2];}
-  else pon(X+g[0]*6.4-g[1]*1.6,R.h+1.25,Z+g[1]*6.4+g[0]*1.6,X,Y,Z,0.80);}
+  else pon(X+g[0]*6.4-g[1]*1.6,R.h+1.25,Z+g[1]*6.4+g[0]*1.6,X,Y,Z,0.80);
+  if(cae||cam.cae)camCae(dt,cae,corte);}
 // oído de la cámara: volumen según la distancia, lado y Doppler
 function repOido(dt){const R=S.rep;if(!R)return;if(R.vista===3||R.vista===2){Snd.lejos(1,0,0);return;}const c=S.car,e=S.cam.eye,dx=c.x*K-e[0],dy=c.h-e[1],dz=c.y*K-e[2],d=Math.hypot(dx,dy,dz),tx=S.cam.tgt[0]-e[0],tz=S.cam.tgt[2]-e[2],l=Math.hypot(tx,tz)||1,ra=R.d0!=null&&R.kd===R.k&&dt>0?(R.d0-d)/dt:0;R.d0=d;R.kd=R.k;R.vr=(R.vr||0)*0.8+ra*0.2;Snd.lejos(R.pausa?0:clamp(9/(5+d),0.05,1.05),clamp((-tz/l*dx+tx/l*dz)/Math.max(6,d),-0.8,0.8),R.pausa?0:clamp(R.vr,-60,60));}
 // ---- Clip para compartir: los diez segundos más vistosos de la repetición, con el sonido, en un video ----
@@ -7013,7 +7014,7 @@ function metaCam(dt,land){const F=S.finCam,c=S.car,trk=S.trk,cam=S.cam,H=S.W.H,i
   const fx=tx-cam.eye[0],fz=tz-cam.eye[2],l=Math.hypot(fx,fz)||1,of=land?(1.55+1.0*Math.max(0,(Math.cos(c.a)*fz-Math.sin(c.a)*fx)/l))*k:0;cam.tgt=[tx+fz/l*of,gy+(land?0.85:-1.75),tz-fx/l*of];cam.up=[0,1,0];cam.y=c.h;cam.a=c.a;const fv=(land?47:74)*Math.PI/180;cam.fov=fv;F.nuevo=false;}
 // ===== Retar: un código que se manda por donde sea, sin servidor. Lleva tramo, carro, clima, tiempo y nombre =====
 const RT_A='0123456789ABCDEFGHJKMNPQRSTVWXYZ',RT_N='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÁÉÍÓÚÜÑáéíóúüñ _.-',RT_V=1,RT_ST=['bosque','nieve','asfalto','desierto','colinas','riudecanyes','finlandia','portugal','suecia','montecarlo','vallserena','grecia','xisto','cerdeiro','aalto',...TR8]; // RT_ST: números fijos, los nuevos van al final; RT_V cambia si cambia el trazado de algún tramo
-const VERSION='31.12-A';$('verNum').textContent='Born to Rally · '+VERSION+' · Cabin sound: “Interior Rally Racing Car” by efksound, CC BY 3.0 · Backfire: sound 873008 by klankbeeld, CC BY 4.0 (freesound.org), both edited'; // súbela en cada entrega: sale en Opciones y junto a los FPS
+const VERSION='31.12-B';$('verNum').textContent='Born to Rally · '+VERSION+' · Cabin sound: “Interior Rally Racing Car” by efksound, CC BY 3.0 · Backfire: sound 873008 by klankbeeld, CC BY 4.0 (freesound.org), both edited'; // súbela en cada entrega: sale en Opciones y junto a los FPS
 const PORTAL=''; // lo rellena tools/portal.js. En un portal de juegos no hay enlaces hacia fuera ni botón propio de pantalla completa (lo ponen ellos)
 const JUEGO_URL=PORTAL?'':(/^https:\/\/[\w-]+\.itch\.io\/[\w-]*/.exec(document.referrer||'')||[''])[0]; // en itch.io la da el propio navegador; // página del juego (la de itch.io): si está, va en el mensaje del reto
 const retoCk=b=>{let h=7;for(const c of b)h=(h*31+(c==='1'?2:1))%1021;return h;};
@@ -7792,6 +7793,11 @@ function camFree(oa,ax,R,dt){const c=S.car,T=S.trk,B=S.decor.bar,o=angNorm(oa-ax
 // cuánto se está frenando: frL enciende las luces (al momento) y frK acerca la cámara de fuera (entra en unas décimas y se suelta más despacio)
 function frenoUpd(dt){const c=S.car,m=S.mode,b=(m==='run'||m==='finish'||m==='replay')&&(S.lastInp.brake||0)>0.15&&(c.vf||0)>18,k=b&&!c.air&&m!=='finish'?clamp(((c.vf||0)-30)/170,0,1):0,va=(x,y,q)=>x+(y-x)*(1-Math.exp(-dt/q));
   S.frL=va(S.frL||0,b?1:0,b?0.025:0.07);S.frK=va(S.frK||0,k,k>(S.frK||0)?0.2:0.42);}
+// ¿el carro cayó por debajo del camino? (barranco, debajo de un puente)
+function caido(c){const k=S.trk,i=clamp(c.ti|0,0,k.N-1),d=S.W.H(k.xs[i]*K,k.ys[i]*K)-c.h;return S.caida=d>(S.caida?0.6:1.3);}
+// sube la cámara hasta que el terreno deje ver el carro; fuera de una caída no hace nada
+function camCae(dt,on,corte){const c=S.car,cam=S.cam,H=S.W.H,X=c.x*K,Z=c.y*K,Y=c.h+0.9;let q=0;if(on){const e=cam.eye;for(const u of [0.25,0.4,0.55,0.7,0.85,1])q=Math.max(q,Y+(H(X+(e[0]-X)*u,Z+(e[2]-Z)*u)+0.35-Y)/u-e[1]);q=Math.min(q,11);}
+  const v=corte?0:cam.cae||0;cam.cae=corte?q:v+(q-v)*Math.min(1,dt*(q>v?7:2.5));if(cam.cae<0.01){cam.cae=0;return;}cam.eye[1]+=cam.cae;const m=Math.min(1,cam.cae/2.5);cam.tgt=[cam.tgt[0]+(X-cam.tgt[0])*m,cam.tgt[1]+(c.h+0.6-cam.tgt[1])*m,cam.tgt[2]+(Z-cam.tgt[2])*m];}
 function updateCamera(dt){
   const c=S.car,cam=S.cam,X=c.x*K,Z=c.y*K,H=S.W.H;frenoUpd(dt);
   const spdN=clamp(Math.hypot(c.vx,c.vy)/(S.st.vRef||S.st.maxSpeed),0,1);
@@ -7826,7 +7832,7 @@ function updateCamera(dt){
      cam.a+=angNorm(ta-cam.a)*Math.min(1,dt*4.2);}
     const far=settings.cam===1,fr=settings.brakeCam===false?0:S.frK,dist=(far?8.6:5.6)+spdN*(far?1.2:0.9)-fr*(far?1.7:0.42),h=(far?3.2:2.0)-fr*(far?0.55:0.16),ah=(far?6:5)-fr*(far?1.2:0.6);fov-=fr*(far?3.5:1.75);
     const ex=X-Math.cos(cam.a)*dist,ez=Z-Math.sin(cam.a)*dist;
-    cam.eye=tunCam([ex,cam.y+h,ez]);cam.eye[1]=Math.max(cam.eye[1],H(cam.eye[0],cam.eye[2])+0.7);cam.tgt=[X+Math.cos(cam.a)*ah,cam.y+1.0,Z+Math.sin(cam.a)*ah];cam.up=[0,1,0];
+    cam.eye=tunCam([ex,cam.y+h,ez]);cam.eye[1]=Math.max(cam.eye[1],H(cam.eye[0],cam.eye[2])+0.7);cam.tgt=[X+Math.cos(cam.a)*ah,cam.y+1.0,Z+Math.sin(cam.a)*ah];cam.up=[0,1,0];camCae(dt,caido(c));
   }
   fov+=spdN*(S.env.amb?12.5:9);
   if(settings.shake&&S.mode!=='menu'){

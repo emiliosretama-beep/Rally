@@ -4,7 +4,7 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 
 ## Dónde está todo
 
-- **DEV 31.12-A** (31 de diciembre): Argentina con tres tramos, sólo para medallas, y el arreglo de la gravilla negra de la 30.12-R. Está sólo en la DEV; falta que el autor autorice pasarla a la estable y a itch.io.
+- **DEV 31.12-B** (31 de diciembre): Argentina con tres tramos, sólo para medallas, el arreglo de la gravilla negra de la 30.12-R y el de la repetición que se trababa en Argentina. Está sólo en la DEV; falta que el autor autorice pasarla a la estable y a itch.io.
 - **`ranking/supabase-v10.sql` ya está aplicado** (30 de diciembre) y comprobado sólo con lecturas.
 - **DEV 30.12-Q** (repetición del ganador del reto): entregada para itch.io junto con `ranking/supabase-v11.sql`, ya aplicado. **El autor confirmó el 30 de diciembre que la subió a itch.io** (la página no se puede comprobar desde aquí: pide verificación humana). **También es la estable** (`index.html`), autorizada por él, con respaldo de la 30.12-O.
 - **DEV 30.12-P** (tutorial en Kakia Petra): entregada para itch.io en lugar de la O, con las dos voces. La reemplazó la Q.
