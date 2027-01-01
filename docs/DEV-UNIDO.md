@@ -269,6 +269,7 @@ Emilio pidió que cada tramo se llame como el país que lo inspiró. Los `id` no
 - `.github/workflows/itch.yml` sube la estable con butler cuando cambia `tools/itch/publicar.txt` (primera línea, la versión; segunda, `usuario/juego`). `tools/itch/preparar.sh` comprueba que la estable sea esa versión. **Sólo se cambia ese archivo cuando Emilio pide publicar.**
 - Necesita el secreto `BUTLER_API_KEY` en el repositorio, que pone él; nunca por el chat. La primera vez hay que marcar en itch.io que se juega en el navegador y quitar el archivo subido a mano.
 - Probado aquí: la descarga de butler y `preparar.sh`. **Sin probar:** la subida de verdad.
+- **Camino directo (31 de diciembre), preferido:** `tools/itch/subir.sh juego.html versión` sube desde la sesión el archivo con las voces nuevas, que no puede pasar por el repositorio público. Sin `--subir` sólo ensaya. La clave la guarda el autor en los «Network secrets» del entorno Rally (host `api.itch.io`, cabecera `Authorization`, la clave sola). `api.itch.io` ya está permitido. Probado el ensayo; falta la clave y la primera subida. Cambia el archivo del juego, no los textos ni las fotos de la página.
 
 ## App instalable (PWA) para PWABuilder y Google Play (27 de diciembre, sin publicar)
 
