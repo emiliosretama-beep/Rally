@@ -5,7 +5,7 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 ## Dónde está todo
 
 - **DEV 01.01-A** (1 de enero): Argentina con tres tramos, medallas y **récord mundial** (`ranking/supabase-v12.sql`, ya aplicado), puente colgante en el Vado del Tala, los 12 puentes abiertos por abajo y los arreglos de la gravilla negra y de la repetición. Sólo en la DEV.
-- **NO subir Argentina a itch.io ni pasarla a la estable todavía** (lo pidió el autor el 31 de diciembre). La DEV la lleva: no publicar esa versión hasta que él lo diga. Lo publicado sigue siendo la 30.12-Q.
+- **1 de enero, noche: el autor pidió subir el juego a itch.io** (levanta la espera de Argentina). La clave de itch.io no está en el entorno, así que se le entregó el archivo 01.01-A con las voces y los textos (`docs/ITCH-01.01-A.md`) para subirlo a mano. Falta que confirme. La estable sigue en la 30.12-Q: pedirle permiso aparte.
 - **`ranking/supabase-v10.sql` ya está aplicado** (30 de diciembre) y comprobado sólo con lecturas.
 - **DEV 30.12-Q** (repetición del ganador del reto): entregada para itch.io junto con `ranking/supabase-v11.sql`, ya aplicado. **El autor confirmó el 30 de diciembre que la subió a itch.io** (la página no se puede comprobar desde aquí: pide verificación humana). **También es la estable** (`index.html`), autorizada por él, con respaldo de la 30.12-O.
 - **DEV 30.12-P** (tutorial en Kakia Petra): entregada para itch.io en lugar de la O, con las dos voces. La reemplazó la Q.
