@@ -4,7 +4,7 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 
 ## Dónde está todo
 
-- **DEV 01.01-A** (1 de enero): Argentina con tres tramos, medallas y **récord mundial** (`ranking/supabase-v12.sql`, entregado; falta que el autor lo aplique), puente colgante en el Vado del Tala, los 12 puentes abiertos por abajo y los arreglos de la gravilla negra y de la repetición. Sólo en la DEV.
+- **DEV 01.01-A** (1 de enero): Argentina con tres tramos, medallas y **récord mundial** (`ranking/supabase-v12.sql`, ya aplicado), puente colgante en el Vado del Tala, los 12 puentes abiertos por abajo y los arreglos de la gravilla negra y de la repetición. Sólo en la DEV.
 - **NO subir Argentina a itch.io ni pasarla a la estable todavía** (lo pidió el autor el 31 de diciembre). La DEV la lleva: no publicar esa versión hasta que él lo diga. Lo publicado sigue siendo la 30.12-Q.
 - **`ranking/supabase-v10.sql` ya está aplicado** (30 de diciembre) y comprobado sólo con lecturas.
 - **DEV 30.12-Q** (repetición del ganador del reto): entregada para itch.io junto con `ranking/supabase-v11.sql`, ya aplicado. **El autor confirmó el 30 de diciembre que la subió a itch.io** (la página no se puede comprobar desde aquí: pide verificación humana). **También es la estable** (`index.html`), autorizada por él, con respaldo de la 30.12-O.
@@ -21,7 +21,7 @@ Léelo antes de tocar nada. El detalle de cada sistema está en `docs/DEV-UNIDO.
 
 - No tocar la estable sin autorización expresa en el chat. Al pasarla, guardar antes un respaldo en `respaldos/`.
 - No publicar en ningún sitio por cuenta propia. En itch.io, sólo cuando el autor lo pide para esa versión, con `tools/itch/publicar.txt` (ver «Subida a itch.io» en `DEV-UNIDO.md`).
-- No aplicar nada en Supabase: se entrega el SQL con los pasos. Tablas y funciones nuevas sin borrar ni cambiar las que hay. En el juego sólo va la clave pública.
+- Supabase: el autor conectó el conector oficial. Un SQL sólo se aplica cuando él lo pide para ese archivo, ya probado en local, con una lectura antes y otra después para comprobar que lo demás no cambió. Sin el conector, se entrega el SQL con los pasos. Tablas y funciones nuevas sin borrar ni cambiar las que hay. En el juego sólo va la clave pública.
 - En las pruebas, bloquear siempre las peticiones a Supabase.
 - Decir qué se comprobó y qué no. Lo que sólo se ve en un aparato real (FPS, rayas de un chip móvil) lo confirma el autor.
 - Nada de identificadores de modelos en lo que se sube. No crear pull request si no se pide.

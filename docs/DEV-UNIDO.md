@@ -914,7 +914,7 @@ Lo piden varios jugadores. El autor quiso probar sólo este tramo, sin tocar el 
 
 ## DEV 01.01-A: récord mundial de Argentina (1 de enero)
 - El autor cambió de idea sobre «sólo medallas»: Vado del Tala, Paso del Cóndor y Cuesta Giulio ya tienen tabla mundial. Siguen sin rival estrella, reto semanal ni campeonato.
-- `ranking/supabase-v12.sql`: 96 filas (3 tramos x 16 carros x seco y mojado) y `rally12_on()`. No cambia nada de lo que había (`test/sql-v12.test.sh`, en un PostgreSQL local). **Falta que el autor lo aplique.** Se puede aplicar antes o después de publicar el juego: sin él no se manda nada de Argentina y la meta dice «abre pronto».
+- `ranking/supabase-v12.sql`: 96 filas (3 tramos x 16 carros x seco y mojado) y `rally12_on()`. No cambia nada de lo que había (`test/sql-v12.test.sh`, en un PostgreSQL local). **Aplicado el 1 de enero** con el conector de Supabase, a petición del autor, y comprobado: 96 filas idénticas al archivo; las 868 tablas y las funciones de antes, sin cambios. Se puede aplicar antes o después de publicar el juego: sin él no se manda nada de Argentina y la meta dice «abre pronto».
 - En el juego: la marca del tramo es `sql12` (antes `sinRecord`, que sigue sirviendo para un tramo sin tabla); `LB.abierta(tramo)` pregunta `rally10_on` o `rally12_on` una vez. Si da 404 vuelve a preguntar en la siguiente carrera.
 - **Desde que se aplique el SQL, no cambiar el trazado de esos tres tramos**: los límites y los puntos de control salen de la 31.12-E. Si hace falta, tabla nueva, como `portugal2`.
 - Tiempos: nueve banderas y el Rally en dos filas de cinco, también en vertical; los nombres largos parten en dos renglones; en 320 px los filtros ya no tapan el título.
