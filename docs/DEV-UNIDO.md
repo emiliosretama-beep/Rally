@@ -918,3 +918,7 @@ Lo piden varios jugadores. El autor quiso probar sólo este tramo, sin tocar el 
 - En el juego: la marca del tramo es `sql12` (antes `sinRecord`, que sigue sirviendo para un tramo sin tabla); `LB.abierta(tramo)` pregunta `rally10_on` o `rally12_on` una vez. Si da 404 vuelve a preguntar en la siguiente carrera.
 - **Desde que se aplique el SQL, no cambiar el trazado de esos tres tramos**: los límites y los puntos de control salen de la 31.12-E. Si hace falta, tabla nueva, como `portugal2`.
 - Tiempos: nueve banderas y el Rally en dos filas de cinco, también en vertical; los nombres largos parten en dos renglones; en 320 px los filtros ya no tapan el título.
+
+## DEV 02.01-A: fotos de Argentina y Grecia en «Elige un país» (1 de enero, noche)
+- `PAIS_FOTO` (en `thumb-data`): foto vertical propia para la tarjeta de un país; los demás usan la de su tramo largo. Argentina: puente del Cóndor, toma elegida por el autor (metro 1808, 12 m a un lado, 7 de alto). Grecia: templo de Petrovouni. Originales en `tools/tramos/fotos/`. También cambiaron las miniaturas del Paso del Cóndor y de Petrovouni. Montecarlo se queda como estaba (lo pidió).
+- App instalable del autor (carpeta `born-to-rally/` de `main`, `TODO=1`): actualizada de la 30.12-P a la 02.01-A, a petición suya; 54 oros y todos los premios. Probada sin red con `tools/auditoria/avion.js`.
